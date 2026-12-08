@@ -1,0 +1,1010 @@
+[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 2,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame.Target.cs",
+    "raw": "// Copyright Epic Games, Inc. All Rights Reserved.",
+    "desc": "文件第一行的 Epic 版权声明，C# 里只有 // 行注释这一种形态，内容为固定法律文本。",
+    "usage": "新建任何 UBT 脚本都原样照抄这一行，一个字都不改（含标点与大小写）；讲义里只在它正上方写中文说明，不改字符串本身。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using UnrealBuildTool;",
+    "kind": "using",
+    "line": 5,
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Programs\\UnrealBuildTool",
+    "srcline": 1,
+    "desc": "引入 UnrealBuildTool 命名空间，本文件用到的 TargetRules / TargetInfo / TargetType 三个类型都定义在这个命名空间下，逐个见 types。",
+    "types": [
+      {
+        "name": "TargetRules",
+        "line": 20,
+        "desclist": [
+          "第 20 行 public class LyraGameTarget : TargetRules 作基类",
+          "第 41 行 internal static void ApplySharedLyraTargetSettings(TargetRules Target)",
+          "第 127 行 static public bool ShouldEnableAllGameFeaturePlugins(TargetRules Target)",
+          "第 159 行 static public void ConfigureGameFeaturePlugins(TargetRules Target)",
+          "作用：把目标的全部可配置项交给基类，让三个静态方法能同时接收 Game 与 Editor 两种目标实例"
+        ]
+      },
+      {
+        "name": "TargetInfo",
+        "line": 23,
+        "desclist": [
+          "第 23 行 public LyraGameTarget(TargetInfo Target) : base(Target) 只出现这一次",
+          "参数随即原样交给基类构造函数",
+          "作用：把命令行传入的平台、配置、架构等信息带进 TargetRules，后续 Type、ExtraModuleNames 等设置都基于它"
+        ]
+      },
+      {
+        "name": "TargetType",
+        "line": 26,
+        "desclist": [
+          "第 26 行 Type = TargetType.Game; 声明本目标是游戏",
+          "第 56 行 bool bIsDedicatedServer = Target.Type == TargetType.Server; 判断专用服务器",
+          "第 90 行 if (Target.Type != TargetType.Editor)",
+          "第 105 行 if (Target.Type == TargetType.Editor)",
+          "第 130 行 if (Target.Type == TargetType.Editor)",
+          "第 252 行 if (bEditorOnly && (Target.Type != TargetType.Editor) && !bBuildAllGameFeaturePlugins)",
+          "作用：让同一套共用设置代码按目标类型走不同分支"
+        ]
+      },
+      {
+        "name": "BuildSettingsVersion",
+        "line": 47,
+        "desclist": [
+          "第 47 行 Target.DefaultBuildSettings = BuildSettingsVersion.V5;",
+          "作用：编译设置套装的版本枚举，V5 是 UE5 推荐值；定义在 UnrealBuildTool 命名空间下"
+        ]
+      },
+      {
+        "name": "EngineIncludeOrderVersion",
+        "line": 49,
+        "desclist": [
+          "第 49 行 Target.IncludeOrderVersion = EngineIncludeOrderVersion.Latest;",
+          "作用：头文件包含顺序版本的枚举，Latest 表示跟随当前引擎"
+        ]
+      },
+      {
+        "name": "UnrealTargetConfiguration",
+        "line": 52,
+        "desclist": [
+          "第 52 行 bool bIsTest = Target.Configuration == UnrealTargetConfiguration.Test;",
+          "第 54 行 bool bIsShipping = Target.Configuration == UnrealTargetConfiguration.Shipping;",
+          "作用：构建配置枚举，成员有 Debug / DebugGame / Development / Test / Shipping；定义在 UnrealBuildTool 命名空间下的 UEBuildTarget.cs"
+        ]
+      },
+      {
+        "name": "TargetBuildEnvironment",
+        "line": 58,
+        "desclist": [
+          "第 58 行 if (Target.BuildEnvironment == TargetBuildEnvironment.Unique)",
+          "作用：构建环境枚举，Unique = 源码编译引擎，Shared = 复用已安装引擎二进制"
+        ]
+      },
+      {
+        "name": "WarningLevel",
+        "line": 61,
+        "desclist": [
+          "第 61 行 Target.ShadowVariableWarningLevel = WarningLevel.Error;",
+          "作用：警告等级枚举，Off / Warning / Error，这里把变量遮蔽警告提升为错误"
+        ]
+      }
+    ],
+    "usage": "三个符号缺任一个都会报 CS0246「找不到类型」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using System;",
+    "kind": "using",
+    "line": 7,
+    "desc": "引入 .NET 基础命名空间，本文件用到的 Environment / Exception / StringComparison 三个类型都在这里。",
+    "types": [
+      {
+        "name": "Exception",
+        "line": 327,
+        "desclist": [
+          "第 327 行 catch (Exception ParseException) 捕获所有异常",
+          "第 330 行 ParseException.Message 取出异常消息拼进日志",
+          "作用：解析 .uplugin 文件失败时不中断构建，只把该插件禁用并打印警告"
+        ]
+      },
+      {
+        "name": "StringComparison",
+        "line": 270,
+        "desclist": [
+          "第 270 行 Target.Version.BranchName.Equals(RestrictToBranch, StringComparison.OrdinalIgnoreCase)",
+          "作用：分支名比较时忽略大小写，避免 Windows 与 Linux 分支名大小写差异导致误判"
+        ]
+      },
+      {
+        "name": "Environment",
+        "line": 138,
+        "desclist": [
+          "第 138 行 bool bIsBuildMachine = (Environment.GetEnvironmentVariable(\"IsBuildMachine\") == \"1\");",
+          "作用：读系统环境变量判断当前是否在构建机上运行，构建机上可开启全部 GameFeature 插件"
+        ]
+      }
+    ],
+    "usage": "三个符号缺任一个都会报 CS0103 或 CS0246「当前上下文中不存在名称」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using System.IO;",
+    "kind": "using",
+    "line": 9,
+    "desc": "引入 System.IO 命名空间，本文件只用到一个类型 Path。",
+    "types": [
+      {
+        "name": "Path",
+        "line": 173,
+        "desclist": [
+          "第 173 行 Unreal.GetExtensionDirs(Target.ProjectFile.Directory, Path.Combine(\"Plugins\", \"GameFeatures\"))",
+          "作用：用 Path.Combine 跨平台拼接出 Plugins\\GameFeatures 子目录，再去枚举其中所有 .uplugin"
+        ]
+      }
+    ],
+    "usage": "删掉本行会报 CS0103「当前上下文中不存在名称 Path」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using EpicGames.Core;",
+    "kind": "using",
+    "line": 11,
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Programs\\Shared\\EpicGames.Core",
+    "srcline": 1,
+    "desc": "引入 Epic 自己的基础库命名空间，本文件用到的 FileReference / DirectoryReference / JsonObject / Log 四个类型都在这里。",
+    "types": [
+      {
+        "name": "FileReference",
+        "line": 170,
+        "desclist": [
+          "第 170 行 List<FileReference> CombinedPluginList = new List<FileReference>();",
+          "第 188 行 foreach (FileReference PluginFile in CombinedPluginList)",
+          "第 191 行 if (PluginFile != null && FileReference.Exists(PluginFile))",
+          "作用：代表一个具体文件，这里用来存放枚举出来的 .uplugin 描述文件路径，并判断文件是否真实存在"
+        ]
+      },
+      {
+        "name": "DirectoryReference",
+        "line": 173,
+        "desclist": [
+          "第 173 行 List<DirectoryReference> GameFeaturePluginRoots = Unreal.GetExtensionDirs(Target.ProjectFile.Directory, Path.Combine(\"Plugins\", \"GameFeatures\"));",
+          "第 175 行 foreach (DirectoryReference SearchDir in GameFeaturePluginRoots)",
+          "作用：代表一个目录，这里用来接收 GameFeature 插件根目录，逐个遍历去搜插件"
+        ]
+      },
+      {
+        "name": "JsonObject",
+        "line": 153,
+        "desclist": [
+          "第 153 行 private static Dictionary<string, JsonObject> AllPluginRootJsonObjectsByName = new Dictionary<string, JsonObject>();",
+          "第 201 行 JsonObject RawObject;",
+          "第 206 行 RawObject = JsonObject.Read(PluginFile);",
+          "第 295 行 JsonObject[] PluginReferencesArray;",
+          "第 300 行 foreach (JsonObject ReferenceObject in PluginReferencesArray)",
+          "作用：把 .uplugin 读成 JSON 对象，再用 TryGetBoolField / TryGetStringField / TryGetObjectArrayField 逐字段判定插件是否启用"
+        ]
+      },
+      {
+        "name": "Log",
+        "line": 164,
+        "desclist": [
+          "第 164 行 Log.TraceInformationOnce(\"Compiling GameFeaturePlugins in branch {0}\", Target.Version.BranchName);",
+          "作用：静态日志类，TraceInformationOnce 保证整个进程内只打印一次当前分支信息"
+        ]
+      }
+    ],
+    "usage": "本文件所有文件/目录/JSON/日志能力都来自这里，删掉会连锁报 CS0246。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using System.Collections.Generic;",
+    "kind": "using",
+    "line": 13,
+    "desc": "引入泛型集合命名空间，本文件用到的 List 与 Dictionary 都在这里。",
+    "types": [
+      {
+        "name": "Dictionary",
+        "line": 153,
+        "desclist": [
+          "第 153 行 private static Dictionary<string, JsonObject> AllPluginRootJsonObjectsByName = new Dictionary<string, JsonObject>();",
+          "第 185 行 Dictionary<string, List<string>> AllPluginReferencesByName = new Dictionary<string, List<string>>();",
+          "作用：第 153 行缓存已解析的 uplugin 对象避免重复读盘；第 185 行记录每个插件引用了哪些别的插件"
+        ]
+      },
+      {
+        "name": "List",
+        "line": 170,
+        "desclist": [
+          "第 170 行 List<FileReference> CombinedPluginList = new List<FileReference>();",
+          "第 173 行 List<DirectoryReference> GameFeaturePluginRoots = ...",
+          "第 185 行 Dictionary<string, List<string>> AllPluginReferencesByName = ...",
+          "第 317 行 AllPluginReferencesByName[ReferencerName] = new List<string>();",
+          "作用：收集插件文件、插件根目录、引用名列表"
+        ]
+      }
+    ],
+    "usage": "删掉本行会报 CS0246「找不到类型 List / Dictionary」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using UnrealBuildBase;",
+    "kind": "using",
+    "line": 15,
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Programs\\Shared\\EpicGames.Build",
+    "srcline": 1,
+    "desc": "引入 UnrealBuildBase 命名空间，本文件用到的 Unreal 与 PluginsBase 两个工具类都在这里。",
+    "types": [
+      {
+        "name": "Unreal",
+        "line": 173,
+        "desclist": [
+          "第 173 行 Unreal.GetExtensionDirs(Target.ProjectFile.Directory, Path.Combine(\"Plugins\", \"GameFeatures\"))",
+          "作用：按工程目录去搜 Plugins/GameFeatures 下所有扩展目录，返回给 GameFeaturePluginRoots"
+        ]
+      },
+      {
+        "name": "PluginsBase",
+        "line": 178,
+        "desclist": [
+          "第 178 行 CombinedPluginList.AddRange(PluginsBase.EnumeratePlugins(SearchDir));",
+          "作用：枚举某个目录下所有 .uplugin 文件，一次性加进 CombinedPluginList"
+        ]
+      }
+    ],
+    "usage": "删掉本行会报 CS0103「当前上下文中不存在名称 Unreal / PluginsBase」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using Microsoft.Extensions.Logging;",
+    "kind": "using",
+    "line": 17,
+    "desc": "引入 .NET 标准日志命名空间，本文件用到的 ILogger 接口与 LogWarning / LogDebug 扩展方法都在这里。",
+    "types": [
+      {
+        "name": "ILogger",
+        "line": 44,
+        "desclist": [
+          "第 44 行 ILogger Logger = Target.Logger;",
+          "第 162 行 ILogger Logger = Target.Logger;",
+          "作用：日志接口，从 Target.Logger 拿到实例，后续所有警告与调试输出都走它"
+        ]
+      },
+      {
+        "name": "LogWarning",
+        "line": 119,
+        "desclist": [
+          "第 119 行 Logger.LogWarning(\"LyraGameEOS and dynamic target options are disabled when packaging from an installed version of the engine\");",
+          "第 229 行 Logger.LogWarning(\"GameFeaturePlugin {0}, does not set ExplicitlyLoaded to true...\")",
+          "第 330 行 Logger.LogWarning(\"Failed to parse GameFeaturePlugin file {Name}, disabling...\")",
+          "作用：输出警告级日志，用于共享构建禁插件、插件未设 ExplicitlyLoaded、uplugin 解析失败三种情况"
+        ]
+      },
+      {
+        "name": "LogDebug",
+        "line": 274,
+        "desclist": [
+          "第 274 行 Logger.LogDebug(\"... restricted to other branches. Disabling.\", ...)",
+          "第 280 行 Logger.LogDebug(\"... restricted to this branch. Leaving enabled.\", ...)",
+          "第 291 行 Logger.LogDebug(\"... was marked as NeverBuild, disabling.\", ...)",
+          "第 341 行 Logger.LogDebug(\"ConfigureGameFeaturePlugins() has decided to {Action} feature {Name}\", ...)",
+          "作用：输出调试级日志，记录每个 GameFeature 插件的启用/禁用判定过程"
+        ]
+      }
+    ],
+    "usage": "删掉本行后 Logger.LogWarning / LogDebug 会报 CS1061「不包含该定义」，扩展方法就在这个命名空间里。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public class LyraGameTarget : TargetRules",
+    "kind": "class",
+    "line": 20,
+    "desc": "定义 UBT 的目标规则类，继承引擎抽象基类 TargetRules，类名必须与文件名 LyraGame.Target.cs 的前缀一致。",
+    "types": [
+      {
+        "name": "LyraGameTarget",
+        "line": 20,
+        "desclist": [
+          "第 20 行 public class LyraGameTarget : TargetRules 声明类名",
+          "第 23 行 public LyraGameTarget(TargetInfo Target) 构造函数同名",
+          "第 32 行 LyraGameTarget.ApplySharedLyraTargetSettings(this) 静态调用同名",
+          "作用：类名由「模块名 LyraGame + Target」拼接，UBT 靠这个命名规则找到入口类"
+        ]
+      },
+      {
+        "name": "TargetRules",
+        "line": 20,
+        "desclist": [
+          "第 20 行冒号后面作基类",
+          "第 41 行 internal static void ApplySharedLyraTargetSettings(TargetRules Target)",
+          "第 127 行 static public bool ShouldEnableAllGameFeaturePlugins(TargetRules Target)",
+          "第 159 行 static public void ConfigureGameFeaturePlugins(TargetRules Target)",
+          "作用：提供 Type / ExtraModuleNames / Logger / DefaultBuildSettings 等全部可配置项，也是三个静态方法的参数类型"
+        ]
+      }
+    ],
+    "usage": "新建任何 X.Target.cs 都写 public class XTarget : TargetRules；类名与文件名前缀不一致时 UBT 报找不到目标类。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public LyraGameTarget(TargetInfo Target) : base(Target)",
+    "kind": "constructor",
+    "line": 23,
+    "desc": "目标类构造函数，UBT 创建目标时调用，必须把 TargetInfo 原样转交给基类 TargetRules。",
+    "types": [
+      {
+        "name": "TargetInfo",
+        "line": 23,
+        "desclist": [
+          "第 23 行 public LyraGameTarget(TargetInfo Target) : base(Target) 的参数类型",
+          "作用：携带命令行传入的平台、配置、架构、工程文件等信息，是后续所有判定的数据来源"
+        ]
+      },
+      {
+        "name": "Target",
+        "line": 23,
+        "desclist": [
+          "第 23 行形参名，仅在 base(Target) 中使用一次",
+          "作用：把构建信息原样传给基类构造函数，本身不存数据"
+        ]
+      },
+      {
+        "name": "base(Target)",
+        "line": 23,
+        "desclist": [
+          "第 23 行冒号后面的基类构造调用",
+          "作用：执行 TargetRules(TargetInfo) 初始化基类，之后 Type、ExtraModuleNames 等字段才可用"
+        ]
+      }
+    ],
+    "usage": "每个 X.Target.cs 都必须保留这一个构造函数，签名固定为 XTarget(TargetInfo Target) : base(Target)，改动会报 CS1729 或 CS7036。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Type = TargetType.Game;",
+    "kind": "field",
+    "line": 26,
+    "desc": "把本目标声明为游戏目标，产物是可独立运行的游戏可执行文件，不含编辑器。",
+    "types": [
+      {
+        "name": "Type",
+        "line": 26,
+        "desclist": [
+          "第 26 行 Type = TargetType.Game; 赋值",
+          "第 56 行 bool bIsDedicatedServer = Target.Type == TargetType.Server;",
+          "第 90 行 if (Target.Type != TargetType.Editor)",
+          "第 105 行 if (Target.Type == TargetType.Editor)",
+          "第 130 行 if (Target.Type == TargetType.Editor)",
+          "第 252 行 if (bEditorOnly && (Target.Type != TargetType.Editor) && !bBuildAllGameFeaturePlugins)",
+          "作用：决定本次构建的产物形态，后面五处判定都读它来决定是否启用插件与警告"
+        ]
+      },
+      {
+        "name": "TargetType.Game",
+        "line": 26,
+        "desclist": [
+          "第 26 行赋值右侧的枚举成员",
+          "作用：表示游戏目标；对应 Editor 写 TargetType.Editor，专用服务器写 TargetType.Server"
+        ]
+      }
+    ],
+    "usage": "游戏模块的 Target.cs 必然写这一行；漏写时 Type 保持默认值，产物形态可能不符合预期。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "ExtraModuleNames.AddRange(new string[] { \"LyraGame\" });",
+    "kind": "api",
+    "line": 29,
+    "desc": "把本目标要编译的模块名加入列表，这里是唯一的运行时模块 LyraGame。",
+    "types": [
+      {
+        "name": "ExtraModuleNames",
+        "line": 29,
+        "desclist": [
+          "第 29 行 ExtraModuleNames.AddRange(...) 调用对象",
+          "作用：基类 TargetRules 提供的 List<string> 字段，收集除引擎模块外要一起编译的模块名"
+        ]
+      },
+      {
+        "name": "AddRange",
+        "line": 29,
+        "desclist": [
+          "第 29 行 AddRange(new string[] { \"LyraGame\" })",
+          "作用：List 的批量添加方法，一次性把数组里的模块名全加进去"
+        ]
+      },
+      {
+        "name": "\"LyraGame\"",
+        "line": 29,
+        "desclist": [
+          "第 29 行数组里唯一的字符串元素",
+          "作用：模块名，必须与 Source\\LyraGame\\LyraGame.Build.cs 里声明的模块名完全一致"
+        ]
+      }
+    ],
+    "usage": "每新增一个运行时模块就要在这里补一个字符串；模块名写错会报「找不到模块」并中断编译。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "LyraGameTarget.ApplySharedLyraTargetSettings(this);",
+    "kind": "api",
+    "line": 32,
+    "desc": "调用本类的静态方法套用 Lyra 所有目标共用的编译设置，把自身实例当参数传进去。",
+    "types": [
+      {
+        "name": "ApplySharedLyraTargetSettings",
+        "line": 32,
+        "desclist": [
+          "第 32 行调用处，定义在同文件第 41 行",
+          "作用：internal static 静态方法，接收一个 TargetRules 参数，统一设置编译版本与插件开关"
+        ]
+      },
+      {
+        "name": "this",
+        "line": 32,
+        "desclist": [
+          "第 32 行实参 this",
+          "作用：当前目标实例，因 LyraGameTarget 继承 TargetRules，可直接作为参数传入"
+        ]
+      }
+    ],
+    "usage": "游戏与编辑器目标都必须调用它，漏掉则 DefaultBuildSettings、IncludeOrderVersion 与插件逻辑全部失效。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "private static bool bHasWarnedAboutShared = false;",
+    "kind": "field",
+    "line": 37,
+    "desc": "静态布尔标志，记录是否已警告过「共享引擎构建下无法动态开关插件」，防止刷屏。",
+    "types": [
+      {
+        "name": "bHasWarnedAboutShared",
+        "line": 37,
+        "desclist": [
+          "第 37 行 private static bool bHasWarnedAboutShared = false;",
+          "第 114 行 if (!bHasWarnedAboutShared) 判断是否需要警告",
+          "第 117 行 bHasWarnedAboutShared = true; 置位后不再重复警告",
+          "作用：UE 命名规范布尔加 b 前缀；static 保证整个 UBT 进程内只有一份，多个目标实例共享同一状态"
+        ]
+      }
+    ],
+    "usage": "只在共享构建分支里起作用；删掉它会导致每次构建都重复打印同一条警告。",
+    "frequency": "常用"
+  },
+  {
+    "name": "internal static void ApplySharedLyraTargetSettings(TargetRules Target)",
+    "kind": "method",
+    "line": 41,
+    "desc": "所有 Lyra 目标共用的设置入口，Game 与 Editor 两个 Target.cs 都调用它，集中配置编译版本、日志、ini 读取与插件开关。",
+    "types": [
+      {
+        "name": "internal",
+        "line": 41,
+        "desclist": [
+          "第 41 行访问修饰符 internal",
+          "作用：只允许同一个 UBT 程序集内的代码调用，LyraEditor.Target.cs 也在同一程序集，所以能复用"
+        ]
+      },
+      {
+        "name": "static",
+        "line": 41,
+        "desclist": [
+          "第 41 行修饰符 static",
+          "作用：不依赖具体实例，通过 LyraGameTarget. 直接调用，第 32 行就是静态调用"
+        ]
+      },
+      {
+        "name": "TargetRules Target",
+        "line": 41,
+        "desclist": [
+          "第 41 行参数 TargetRules Target，类型是基类而非 LyraGameTarget",
+          "作用：让 Game 目标与 Editor 目标都能传进来，方法内所有设置都写在 Target.xxx 上"
+        ]
+      },
+      {
+        "name": "调用点",
+        "line": 32,
+        "desclist": [
+          "第 32 行本类构造函数里 LyraGameTarget.ApplySharedLyraTargetSettings(this);",
+          "作用：Game 目标构建时必走这里；LyraEditor.Target.cs 有同样的调用"
+        ]
+      }
+    ],
+    "usage": "新增任何 Lyra 目标都要调用它，否则 DefaultBuildSettings、IncludeOrderVersion、插件扫描全部不生效。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "ILogger Logger = Target.Logger;",
+    "kind": "api",
+    "line": 44,
+    "desc": "从目标对象取出 UBT 日志器存进局部变量，供本方法后续输出警告。",
+    "types": [
+      {
+        "name": "ILogger",
+        "line": 44,
+        "desclist": [
+          "第 44 行局部变量类型 ILogger",
+          "作用：Microsoft.Extensions.Logging 的日志接口，提供 LogWarning / LogDebug 等扩展方法"
+        ]
+      },
+      {
+        "name": "Target.Logger",
+        "line": 44,
+        "desclist": [
+          "第 44 行赋值右侧，TargetRules 的 Logger 属性",
+          "作用：UBT 为当前目标准备的日志器，第 119 行 Logger.LogWarning 实际使用的就是它"
+        ]
+      }
+    ],
+    "usage": "本方法只在共享构建分支第 119 行用一次；删掉后那行警告无法编译。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Target.DefaultBuildSettings = BuildSettingsVersion.V5;",
+    "kind": "api",
+    "line": 47,
+    "desc": "把默认编译设置版本设为 V5，使用 UE5 推荐的警告等级与默认值。",
+    "types": [
+      {
+        "name": "DefaultBuildSettings",
+        "line": 47,
+        "desclist": [
+          "第 47 行赋值左侧，TargetRules 的 DefaultBuildSettings 属性",
+          "作用：一次性套用一整套编译选项，避免逐条手写 CppStandard、bUseUnity 等"
+        ]
+      },
+      {
+        "name": "BuildSettingsVersion.V5",
+        "line": 47,
+        "desclist": [
+          "第 47 行赋值右侧的枚举成员",
+          "作用：UE5 版本的推荐设置集合，比 V4 更严格，是 Lyra 的基准"
+        ]
+      }
+    ],
+    "usage": "所有 Lyra 目标都必然执行这一行；改成旧版本会退化警告等级并可能编译不过。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Target.IncludeOrderVersion = EngineIncludeOrderVersion.Latest;",
+    "kind": "api",
+    "line": 49,
+    "desc": "把头文件包含顺序版本设为最新，避免旧版包含顺序造成的隐式依赖。",
+    "types": [
+      {
+        "name": "IncludeOrderVersion",
+        "line": 49,
+        "desclist": [
+          "第 49 行赋值左侧，TargetRules 的 IncludeOrderVersion 属性",
+          "作用：控制引擎头文件按哪一代顺序展开，影响 IWYU 与 PCH 的兼容性"
+        ]
+      },
+      {
+        "name": "EngineIncludeOrderVersion.Latest",
+        "line": 49,
+        "desclist": [
+          "第 49 行赋值右侧的枚举成员",
+          "作用：始终跟随引擎最新顺序；写死旧版本会在升级引擎后出现包含报错"
+        ]
+      }
+    ],
+    "usage": "所有 Lyra 目标都必然执行这一行；漏写则可能踩到旧包含顺序的隐式依赖坑。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "bool bIsTest = Target.Configuration == UnrealTargetConfiguration.Test;",
+    "kind": "field",
+    "line": 52,
+    "desc": "判断当前配置是否为 Test，测试版带日志与统计但不带调试符号。",
+    "types": [
+      {
+        "name": "Target.Configuration",
+        "line": 52,
+        "desclist": [
+          "第 52 行读取 TargetRules 的 Configuration 属性",
+          "作用：命令行 -configuration= 指定，取值 Debug / Development / Test / Shipping"
+        ]
+      },
+      {
+        "name": "UnrealTargetConfiguration.Test",
+        "line": 52,
+        "desclist": [
+          "第 52 行比较的枚举成员",
+          "作用：Test 配置的标记，第 81 行与 bIsShipping 一起决定是否禁用 cook 后的 ini 读取"
+        ]
+      },
+      {
+        "name": "bIsTest",
+        "line": 52,
+        "desclist": [
+          "第 52 行声明，第 81 行使用",
+          "作用：只在第 81 行 if (bIsShipping || bIsTest) 里起作用，控制 ini 读取开关"
+        ]
+      }
+    ],
+    "usage": "每次构建必然执行；只影响第 81 行那一处判断。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "bool bIsShipping = Target.Configuration == UnrealTargetConfiguration.Shipping;",
+    "kind": "field",
+    "line": 54,
+    "desc": "判断当前配置是否为 Shipping，发行版无日志无调试、优化最高。",
+    "types": [
+      {
+        "name": "UnrealTargetConfiguration.Shipping",
+        "line": 54,
+        "desclist": [
+          "第 54 行比较的枚举成员",
+          "作用：发行配置标记，第 67 行与第 81 行两处判定使用"
+        ]
+      },
+      {
+        "name": "bIsShipping",
+        "line": 54,
+        "desclist": [
+          "第 54 行声明",
+          "第 67 行 if (bIsShipping && !bIsDedicatedServer) 判定玩家客户端",
+          "第 81 行 if (bIsShipping || bIsTest) 判定正式打包配置",
+          "作用：驱动证书校验与 ini 读取两项收紧策略"
+        ]
+      }
+    ],
+    "usage": "每次构建必然执行；Shipping 时第 67、81 行两支逻辑都会进。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "bool bIsDedicatedServer = Target.Type == TargetType.Server;",
+    "kind": "field",
+    "line": 56,
+    "desc": "判断当前目标是否为专用服务器，专用服务器无渲染无 UI，不需要客户端侧的证书校验。",
+    "types": [
+      {
+        "name": "bIsDedicatedServer",
+        "line": 56,
+        "desclist": [
+          "第 56 行声明",
+          "第 67 行 if (bIsShipping && !bIsDedicatedServer) 排除服务器",
+          "作用：保证 Shipping 下的 HTTPS 证书强校验只作用于玩家客户端"
+        ]
+      }
+    ],
+    "usage": "每次构建必然执行；只在第 67 行被读取。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (Target.BuildEnvironment == TargetBuildEnvironment.Unique)",
+    "kind": "api",
+    "line": 58,
+    "desc": "按构建环境分流：Unique 表示本工程独立编译引擎源码，Shared 表示复用已安装引擎的预编译二进制。",
+    "types": [
+      {
+        "name": "BuildEnvironment",
+        "line": 58,
+        "desclist": [
+          "第 58 行读取 TargetRules 的 BuildEnvironment 属性",
+          "作用：由 .uproject 与引擎安装方式共同决定，是整段分流的总开关"
+        ]
+      },
+      {
+        "name": "TargetBuildEnvironment.Unique",
+        "line": 58,
+        "desclist": [
+          "第 58 行比较的枚举成员",
+          "作用：源码构建分支，可以自由改编译选项；对应 else 分支为共享构建，改动受 PCH 限制"
+        ]
+      }
+    ],
+    "usage": "每次构建必然进入其中一个分支；源码工程走 59~98 行，安装版引擎走 99~122 行。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Target.ShadowVariableWarningLevel = WarningLevel.Error;",
+    "kind": "api",
+    "line": 61,
+    "desc": "把变量遮蔽（shadow variable）警告提升为错误，防止 lambda 捕获同名变量埋下 bug。",
+    "types": [
+      {
+        "name": "ShadowVariableWarningLevel",
+        "line": 61,
+        "desclist": [
+          "第 61 行赋值左侧，TargetRules 的 ShadowVariableWarningLevel 属性",
+          "作用：控制「内层作用域变量与外层同名」时的警告行为"
+        ]
+      },
+      {
+        "name": "WarningLevel.Error",
+        "line": 61,
+        "desclist": [
+          "第 61 行赋值右侧的枚举成员",
+          "作用：把警告升级为编译错误，强逼开发者改名；也可写 WarningLevel.Warning 只警告"
+        ]
+      }
+    ],
+    "usage": "只在源码构建（Unique）分支执行；共享构建下改这里会影响 PCH，所以被排除在外。",
+    "frequency": "必然执行（Unique 分支）"
+  },
+  {
+    "name": "Target.bUseLoggingInShipping = true;",
+    "kind": "api",
+    "line": 64,
+    "desc": "Shipping 下也保留日志，Lyra 需要线上日志排查问题。",
+    "types": [
+      {
+        "name": "bUseLoggingInShipping",
+        "line": 64,
+        "desclist": [
+          "第 64 行赋值，TargetRules 的 bUseLoggingInShipping 属性",
+          "作用：默认 Shipping 会裁掉日志，置 true 后保留；代价是略微增大体积与运行开销"
+        ]
+      }
+    ],
+    "usage": "只在 Unique 分支执行；Lyra 线上排障依赖它，删掉后 Shipping 版将无日志输出。",
+    "frequency": "必然执行（Unique 分支）"
+  },
+  {
+    "name": "if (bIsShipping && !bIsDedicatedServer)",
+    "kind": "api",
+    "line": 67,
+    "desc": "进入 Shipping 且不是专用服务器时成立，即「玩家客户端」的正式包。",
+    "types": [
+      {
+        "name": "bIsShipping",
+        "line": 67,
+        "desclist": [
+          "第 67 行条件之一，第 54 行定义",
+          "作用：限定只在正式发行配置下生效"
+        ]
+      },
+      {
+        "name": "bIsDedicatedServer",
+        "line": 67,
+        "desclist": [
+          "第 67 行条件之二取反，第 56 行定义",
+          "作用：排除专用服务器，服务器不需要证书校验与命令行过滤"
+        ]
+      }
+    ],
+    "usage": "只在 Unique + Shipping + 客户端三者同时成立时进入，执行 70~77 行。",
+    "frequency": "常用"
+  },
+  {
+    "name": "Target.bDisableUnverifiedCertificates = true;",
+    "kind": "api",
+    "line": 70,
+    "desc": "强制校验 HTTPS 证书，防止中间人攻击。",
+    "types": [
+      {
+        "name": "bDisableUnverifiedCertificates",
+        "line": 70,
+        "desclist": [
+          "第 70 行赋值，TargetRules 的 bDisableUnverifiedCertificates 属性",
+          "作用：置 true 表示禁止使用未验证证书；变量名是「禁用未验证证书」，值为 true 才是安全的一侧"
+        ]
+      }
+    ],
+    "usage": "只在 Shipping 玩家客户端构建时执行；开发包不设，方便本地自签证书调试。",
+    "frequency": "常用"
+  },
+  {
+    "name": "//Target.GlobalDefinitions.Add(\"UE_COMMAND_LINE_USES_ALLOW_LIST=1\");",
+    "kind": "api",
+    "line": 73,
+    "desc": "被注释掉的示例：开启命令行白名单机制，只允许白名单内的命令行参数生效。",
+    "types": [
+      {
+        "name": "GlobalDefinitions",
+        "line": 73,
+        "desclist": [
+          "第 73 行注释里的 Target.GlobalDefinitions.Add(...)，TargetRules 的编译宏列表",
+          "作用：向所有模块写 -D 宏；这里是 UE_COMMAND_LINE_USES_ALLOW_LIST=1 与 UE_OVERRIDE_COMMAND_LINE_ALLOW_LIST"
+        ]
+      },
+      {
+        "name": "FILTER_COMMANDLINE_LOGGING",
+        "line": 77,
+        "desclist": [
+          "第 77 行注释里的示例宏",
+          "作用：指定哪些命令行参数在打印日志时过滤掉，避免泄漏连接凭证"
+        ]
+      }
+    ],
+    "usage": "默认全部注释掉；需要防命令行注入时按需放开，属于模板示例。",
+    "frequency": "很少"
+  },
+  {
+    "name": "if (bIsShipping || bIsTest)",
+    "kind": "api",
+    "line": 81,
+    "desc": "进入正式打包配置（Shipping 或 Test）时成立，需要收紧 ini 读取策略。",
+    "types": [
+      {
+        "name": "bIsShipping",
+        "line": 81,
+        "desclist": [
+          "第 81 行条件之一，第 54 行定义",
+          "作用：覆盖发行配置"
+        ]
+      },
+      {
+        "name": "bIsTest",
+        "line": 81,
+        "desclist": [
+          "第 81 行条件之二，第 52 行定义",
+          "作用：覆盖测试配置，Test 也要求 ini 全部进 pak"
+        ]
+      }
+    ],
+    "usage": "只在 Unique 分支且配置为 Shipping 或 Test 时进入，执行 84~86 行。",
+    "frequency": "常用"
+  },
+  {
+    "name": "Target.bAllowGeneratedIniWhenCooked = false;",
+    "kind": "api",
+    "line": 84,
+    "desc": "禁止读取打包时生成的 ini，只认打包进 pak 的 ini。",
+    "types": [
+      {
+        "name": "bAllowGeneratedIniWhenCooked",
+        "line": 84,
+        "desclist": [
+          "第 84 行赋值，TargetRules 的 bAllowGeneratedIniWhenCooked 属性",
+          "作用：置 false 后运行时不加载 Saved/ 下临时生成的 ini，防止打包机配置泄漏进正式包"
+        ]
+      }
+    ],
+    "usage": "只在 Shipping / Test 打包时执行；Development 不设，方便本地改 ini 调试。",
+    "frequency": "常用"
+  },
+  {
+    "name": "Target.bAllowNonUFSIniWhenCooked = false;",
+    "kind": "api",
+    "line": 86,
+    "desc": "禁止读取非 UFS（未打包）的 ini，保证正式包只使用 pak 内配置。",
+    "types": [
+      {
+        "name": "bAllowNonUFSIniWhenCooked",
+        "line": 86,
+        "desclist": [
+          "第 86 行赋值，TargetRules 的 bAllowNonUFSIniWhenCooked 属性",
+          "作用：置 false 后不扫描磁盘上散落的 ini，避免玩家侧被篡改"
+        ]
+      }
+    ],
+    "usage": "只在 Shipping / Test 打包时执行；与第 84 行成对出现，共同锁定配置来源。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (Target.Type != TargetType.Editor)",
+    "kind": "api",
+    "line": 90,
+    "desc": "不是编辑器目标时成立，即 Game / Client / Server 这些运行时产物。",
+    "types": [
+      {
+        "name": "Target.Type",
+        "line": 90,
+        "desclist": [
+          "第 90 行读取 TargetRules 的 Type 属性，第 26 行已赋值为 TargetType.Game",
+          "作用：区分运行时产物与编辑器"
+        ]
+      },
+      {
+        "name": "TargetType.Editor",
+        "line": 90,
+        "desclist": [
+          "第 90 行比较的枚举成员",
+          "作用：编辑器需要路径追踪器出高质量截图，运行时不需要"
+        ]
+      }
+    ],
+    "usage": "只在 Unique 分支执行；Game 目标必进入，Editor 目标跳过。",
+    "frequency": "必然执行（Game）"
+  },
+  {
+    "name": "Target.DisablePlugins.Add(\"OpenImageDenoise\");",
+    "kind": "api",
+    "line": 93,
+    "desc": "运行时禁用 OpenImageDenoise 插件，它是出高质量截图用的路径追踪降噪器，DLL 体积很大。",
+    "types": [
+      {
+        "name": "DisablePlugins",
+        "line": 93,
+        "desclist": [
+          "第 93 行调用对象，TargetRules 的 DisablePlugins 列表",
+          "作用：构建期强制关闭插件，与 EnablePlugins 相对；优先级高于插件自身的 EnabledByDefault"
+        ]
+      },
+      {
+        "name": "\"OpenImageDenoise\"",
+        "line": 93,
+        "desclist": [
+          "第 93 行加入的插件名",
+          "作用：Intel 的降噪库插件名，必须与插件目录名一致，写错不会报错但不会生效"
+        ]
+      }
+    ],
+    "usage": "只在非编辑器目标执行；编辑器保留该插件以便截图。",
+    "frequency": "必然执行（Game）"
+  },
+  {
+    "name": "LyraGameTarget.ConfigureGameFeaturePlugins(Target);",
+    "kind": "api",
+    "line": 97,
+    "desc": "源码构建分支里扫描并配置 GameFeature 插件，方法定义在本文件下方第 159 行。",
+    "types": [
+      {
+        "name": "ConfigureGameFeaturePlugins",
+        "line": 97,
+        "desclist": [
+          "第 97 行调用处，定义在第 159 行",
+          "作用：static public void，读 Plugins/GameFeatures 下所有 .uplugin 逐个判定启用或禁用"
+        ]
+      },
+      {
+        "name": "Target",
+        "line": 97,
+        "desclist": [
+          "第 97 行传入的实参",
+          "作用：把当前目标交给插件配置方法，方法内通过它读写 EnablePlugins / DisablePlugins / Logger"
+        ]
+      }
+    ],
+    "usage": "Unique 分支必然调用；共享构建里只有编辑器目标才调用（第 108 行）。",
+    "frequency": "必然执行（Unique 分支）"
+  },
+  {
+    "name": "if (Target.Type == TargetType.Editor)",
+    "kind": "api",
+    "line": 105,
+    "desc": "共享引擎构建下，只有编辑器目标允许动态开关插件。",
+    "types": [
+      {
+        "name": "Target.Type",
+        "line": 105,
+        "desclist": [
+          "第 105 行读取 TargetRules 的 Type 属性",
+          "作用：共享构建下用它判断能否改插件集合"
+        ]
+      },
+      {
+        "name": "TargetType.Editor",
+        "line": 105,
+        "desclist": [
+          "第 105 行比较的枚举成员",
+          "作用：编辑器目标不受 PCH 限制，可以安全地增删插件；非编辑器走第 111 行 else 分支只警告"
+        ]
+      }
+    ],
+    "usage": "只在 Shared 构建分支里执行；编辑器目标进入后调用第 108 行配置插件。",
+    "frequency": "常用"
+  },
+  {
+    "name": "Logger.LogWarning(\"LyraGameEOS and dynamic target options are disabled when packaging from an installed version of the engine\");",
+    "kind": "api",
+    "line": 119,
+    "desc": "共享构建 + 非编辑器目标时输出警告：从已安装引擎打包时，LyraGameEOS 与动态目标选项会被禁用。",
+    "types": [
+      {
+        "name": "LogWarning",
+        "line": 119,
+        "desclist": [
+          "第 119 行调用的扩展方法",
+          "作用：输出警告级日志，在 UBT 输出里显黄色，不中断构建"
+        ]
+      },
+      {
+        "name": "bHasWarnedAboutShared",
+        "line": 114,
+        "desclist": [
+          "第 114 行 if (!bHasWarnedAboutShared) 先判断",
+          "第 117 行 bHasWarnedAboutShared = true; 再置位",
+          "作用：保证同一次 UBT 进程内这条警告只打印一次，避免刷屏"
+        ]
+      }
+    ],
+    "usage": "只在「共享引擎 + 非编辑器目标」时可能执行；源码构建下永远不打印。",
+    "frequency": "偶尔"
+  }
+]
