@@ -955,6 +955,32 @@
     "frequency": "必然执行（Unique 分支）"
   },
   {
+    "name": "else（共享引擎构建分支）",
+    "kind": "api",
+    "line": 100,
+    "desc": "BuildEnvironment 不是 Unique 时进入，即复用已安装引擎预编译二进制的共享构建。",
+    "types": [
+      {
+        "name": "else 块范围",
+        "line": 100,
+        "desclist": [
+          "第 100~122 行整个 else 块",
+          "作用：共享构建下不能随意改编译选项，因为要复用引擎的 PCH 与二进制"
+        ]
+      },
+      {
+        "name": "第 102 行注释",
+        "line": 102,
+        "desclist": [
+          "第 102 行注释提醒：这里的任何改动都不能影响 PCH 生成",
+          "作用：解释为什么共享分支只保留极少数安全操作"
+        ]
+      }
+    ],
+    "usage": "每次构建必然二选一；安装版引擎打包时走这里。",
+    "frequency": "常用"
+  },
+  {
     "name": "if (Target.Type == TargetType.Editor)",
     "kind": "api",
     "line": 105,
@@ -979,6 +1005,87 @@
     ],
     "usage": "只在 Shared 构建分支里执行；编辑器目标进入后调用第 108 行配置插件。",
     "frequency": "常用"
+  },
+  {
+    "name": "LyraGameTarget.ConfigureGameFeaturePlugins(Target);（共享构建 + 编辑器）",
+    "kind": "api",
+    "line": 108,
+    "desc": "共享构建下只有编辑器目标允许动态开关插件，这里调用插件配置方法。",
+    "types": [
+      {
+        "name": "ConfigureGameFeaturePlugins",
+        "line": 108,
+        "desclist": [
+          "第 108 行调用，定义在第 159 行",
+          "作用：编辑器目标不走 PCH 复用路径，增删插件不会破坏共享构建"
+        ]
+      },
+      {
+        "name": "与第 97 行的区别",
+        "line": 97,
+        "desclist": [
+          "第 97 行在 Unique 分支无条件调用",
+          "第 108 行只在 Shared + Editor 时调用",
+          "作用：同一个方法被两种构建环境以不同条件调用"
+        ]
+      }
+    ],
+    "usage": "只在共享构建的编辑器目标下执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "else（共享构建 + 非编辑器目标）",
+    "kind": "api",
+    "line": 111,
+    "desc": "共享构建下不是编辑器目标时进入，这里不做任何设置，只输出一次警告。",
+    "types": [
+      {
+        "name": "else 块范围",
+        "line": 111,
+        "desclist": [
+          "第 111~121 行 else 块",
+          "作用：单体共享构建无法开关插件，因此唯一动作是第 119 行的警告"
+        ]
+      }
+    ],
+    "usage": "用安装版引擎打包 Game / Client / Server 时进入。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "if (!bHasWarnedAboutShared)",
+    "kind": "api",
+    "line": 114,
+    "desc": "判断是否还没警告过，保证同一次 UBT 进程内只打印一次。",
+    "types": [
+      {
+        "name": "bHasWarnedAboutShared",
+        "line": 114,
+        "desclist": [
+          "第 114 行读取第 37 行定义的静态布尔",
+          "作用：为 false 才进入，进入后立刻在 117 行置 true"
+        ]
+      }
+    ],
+    "usage": "只在共享构建的非编辑器目标下执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "bHasWarnedAboutShared = true;",
+    "kind": "api",
+    "line": 117,
+    "desc": "置位标志，之后同一进程内不再重复警告。",
+    "types": [
+      {
+        "name": "赋值",
+        "line": 117,
+        "desclist": [
+          "第 117 行把静态标志置为 true",
+          "作用：static 意味着第二个目标（如 Client 与 Server 同时构建）不会再刷一遍同样的警告"
+        ]
+      }
+    ],
+    "usage": "紧跟在第 114 行判断之后执行。",
+    "frequency": "偶尔"
   },
   {
     "name": "Logger.LogWarning(\"LyraGameEOS and dynamic target options are disabled when packaging from an installed version of the engine\");",
@@ -1006,5 +1113,1840 @@
     ],
     "usage": "只在「共享引擎 + 非编辑器目标」时可能执行；源码构建下永远不打印。",
     "frequency": "偶尔"
+  },
+  {
+    "name": "static public bool ShouldEnableAllGameFeaturePlugins(TargetRules Target)",
+    "kind": "method",
+    "line": 127,
+    "desc": "判断是否要编译全部 GameFeature 插件；返回 false 表示按插件浏览器里的默认规则走，这是推荐值。",
+    "types": [
+      {
+        "name": "static public",
+        "line": 127,
+        "desclist": [
+          "第 127 行修饰符 static public，注意顺序与常规 public static 相反",
+          "作用：静态公开方法，本文件第 167 行直接调用；C# 修饰符顺序不影响语义"
+        ]
+      },
+      {
+        "name": "TargetRules Target",
+        "line": 127,
+        "desclist": [
+          "第 127 行参数类型是基类 TargetRules 而非 LyraGameTarget",
+          "作用：让 Game 与 Editor 两种目标都能传进来，方法内通过 Target.Type 判断目标类型"
+        ]
+      },
+      {
+        "name": "bool 返回值",
+        "line": 127,
+        "desclist": [
+          "第 127 行返回类型 bool",
+          "作用：true = 编译全部 GameFeature 插件，false = 按插件浏览器勾选"
+        ]
+      },
+      {
+        "name": "调用点",
+        "line": 167,
+        "desclist": [
+          "第 167 行 bool bBuildAllGameFeaturePlugins = ShouldEnableAllGameFeaturePlugins(Target);",
+          "作用：ConfigureGameFeaturePlugins 一开始就调用它，结果贯穿第 240 行与第 252 行的插件判定"
+        ]
+      }
+    ],
+    "usage": "每次 ConfigureGameFeaturePlugins 都会调用一次；方法内两处 return true 默认都是注释掉的，实际永远返回 false。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (Target.Type == TargetType.Editor)",
+    "kind": "api",
+    "line": 130,
+    "desc": "编辑器目标分流，方法内留了一个可选开关：放开注释后编辑器构建会编译全部 GameFeature 插件。",
+    "types": [
+      {
+        "name": "Target.Type",
+        "line": 130,
+        "desclist": [
+          "第 130 行读取 TargetRules 的 Type 属性",
+          "作用：判断当前是不是编辑器目标，取值来自第 26 行赋值"
+        ]
+      },
+      {
+        "name": "TargetType.Editor",
+        "line": 130,
+        "desclist": [
+          "第 130 行比较的枚举成员",
+          "作用：Editor 目标的标记，只有它进入这个分支"
+        ]
+      },
+      {
+        "name": "// return true;",
+        "line": 134,
+        "desclist": [
+          "第 134 行被注释掉的 return true;",
+          "作用：放开后编辑器构建会编译全部插件，好处是不用重编译就能在编辑器里启用插件"
+        ]
+      }
+    ],
+    "usage": "编辑器目标必然进入该分支，但分支体只有注释，默认什么都不做。",
+    "frequency": "常用"
+  },
+  {
+    "name": "bool bIsBuildMachine = (Environment.GetEnvironmentVariable(\"IsBuildMachine\") == \"1\");",
+    "kind": "field",
+    "line": 138,
+    "desc": "读系统环境变量 IsBuildMachine，值等于字符串 1 时判定当前在构建机上。",
+    "types": [
+      {
+        "name": "Environment",
+        "line": 138,
+        "desclist": [
+          "第 138 行 Environment.GetEnvironmentVariable(\"IsBuildMachine\")",
+          "作用：.NET 静态类，读进程环境变量；变量不存在时返回 null，需第 7 行 using System;"
+        ]
+      },
+      {
+        "name": "IsBuildMachine",
+        "line": 138,
+        "desclist": [
+          "第 138 行读取的环境变量名",
+          "作用：CI 机器上的约定变量，只有值等于字符串 1 才判定为构建机，写 true 不算"
+        ]
+      },
+      {
+        "name": "bIsBuildMachine",
+        "line": 138,
+        "desclist": [
+          "第 138 行声明",
+          "第 140 行 if (bIsBuildMachine) 使用",
+          "作用：只在第 140 行分支里起作用"
+        ]
+      }
+    ],
+    "usage": "每次调用必然执行这一行读环境变量；普通开发机上结果为 false。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (bIsBuildMachine)",
+    "kind": "api",
+    "line": 140,
+    "desc": "构建机分流，方法内第二个可选开关：放开注释后构建机会编译全部 GameFeature 插件。",
+    "types": [
+      {
+        "name": "bIsBuildMachine",
+        "line": 140,
+        "desclist": [
+          "第 140 行条件，第 138 行定义",
+          "作用：为 true 时进入分支，分支内只有第 143 行被注释的 return true;"
+        ]
+      },
+      {
+        "name": "// return true;",
+        "line": 143,
+        "desclist": [
+          "第 143 行被注释掉的 return true;",
+          "作用：放开后 CI 打包会编译全部插件，用于自动出包时不做人工勾选"
+        ]
+      }
+    ],
+    "usage": "只有在 IsBuildMachine=1 的 CI 机器上才进入；默认分支体为空，等同于不干预。",
+    "frequency": "很少"
+  },
+  {
+    "name": "return false;",
+    "kind": "api",
+    "line": 148,
+    "desc": "默认返回值，表示按插件浏览器里设置的默认规则决定哪些插件启用。",
+    "types": [
+      {
+        "name": "return false",
+        "line": 148,
+        "desclist": [
+          "第 148 行 return false; 是方法唯一的实际返回语句",
+          "作用：让第 240 行 if (bBuildAllGameFeaturePlugins) 不成立，从而逐个插件按 uplugin 字段判定"
+        ]
+      },
+      {
+        "name": "注释说明",
+        "line": 147,
+        "desclist": [
+          "第 147 行注释：对于启动器安装版引擎，这段代码可能根本不会执行",
+          "作用：解释为什么默认值必须保守设为 false，避免共享构建下出现不一致"
+        ]
+      }
+    ],
+    "usage": "必然执行；改成 true 会让所有 GameFeature 插件无条件编译，显著增加构建时间与包体。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "private static Dictionary<string, JsonObject> AllPluginRootJsonObjectsByName = new Dictionary<string, JsonObject>();",
+    "kind": "field",
+    "line": 153,
+    "desc": "静态缓存，键是插件名，值是已解析好的 .uplugin JSON 对象，避免同一个插件被反复读磁盘。",
+    "types": [
+      {
+        "name": "private static",
+        "line": 153,
+        "desclist": [
+          "第 153 行修饰符 private static",
+          "作用：private 只允许本类内部访问；static 保证 Game 与 Editor 两个目标共用同一份缓存，第二次调用时直接命中"
+        ]
+      },
+      {
+        "name": "Dictionary<string, JsonObject>",
+        "line": 153,
+        "desclist": [
+          "第 153 行字段类型，键 string 是插件名，值 JsonObject 是解析结果",
+          "作用：用插件名做键比用完整路径更省事，因为第 203/208/347/353 行全部用 GetFileNameWithoutExtension() 取名字"
+        ]
+      },
+      {
+        "name": "AllPluginRootJsonObjectsByName",
+        "line": 153,
+        "desclist": [
+          "第 153 行声明并 new 初始化",
+          "第 203 行 TryGetValue 查询缓存",
+          "第 208 行 Add 写入缓存",
+          "作用：ConfigureGameFeaturePlugins 每次遍历插件前先查它，命中就跳过 JsonObject.Read 读盘"
+        ]
+      },
+      {
+        "name": "new Dictionary<string, JsonObject>()",
+        "line": 153,
+        "desclist": [
+          "第 153 行就地初始化，不是 null",
+          "作用：静态字段在类型初始化时执行，因此第 203 行使用时无需判空"
+        ]
+      }
+    ],
+    "usage": "每次 ConfigureGameFeaturePlugins 都会读写它；同一进程内第二次构建目标（如先 Game 后 Editor）时全部命中缓存，不再读盘。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "static public void ConfigureGameFeaturePlugins(TargetRules Target)",
+    "kind": "method",
+    "line": 159,
+    "desc": "扫描 Plugins/GameFeatures 下所有 .uplugin，逐个按字段判定启用或禁用，最终写进 Target.EnablePlugins 与 Target.DisablePlugins。",
+    "types": [
+      {
+        "name": "static public",
+        "line": 159,
+        "desclist": [
+          "第 159 行修饰符 static public",
+          "作用：静态公开方法，供 ApplySharedLyraTargetSettings 在第 97 行与第 108 行两处调用"
+        ]
+      },
+      {
+        "name": "TargetRules Target",
+        "line": 159,
+        "desclist": [
+          "第 159 行参数类型为基类 TargetRules",
+          "作用：方法内通过它读写 EnablePlugins / DisablePlugins，并读 Type、Version、ProjectFile、Logger"
+        ]
+      },
+      {
+        "name": "return void",
+        "line": 159,
+        "desclist": [
+          "第 159 行返回类型 void",
+          "作用：不返回结果，全部副作用都写在传入的 Target 对象上"
+        ]
+      },
+      {
+        "name": "调用点",
+        "line": 97,
+        "desclist": [
+          "第 97 行源码构建分支调用 LyraGameTarget.ConfigureGameFeaturePlugins(Target);",
+          "第 108 行共享构建 + 编辑器目标时调用",
+          "作用：本方法只在这两种情况下执行"
+        ]
+      }
+    ],
+    "usage": "源码构建必然执行；共享构建下只有编辑器目标执行，非编辑器目标被第 119 行的警告替代。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "ILogger Logger = Target.Logger;",
+    "kind": "api",
+    "line": 162,
+    "desc": "从目标取出 UBT 日志器存进局部变量，本方法后续所有警告与调试输出都用它。",
+    "types": [
+      {
+        "name": "ILogger",
+        "line": 162,
+        "desclist": [
+          "第 162 行局部变量类型 ILogger",
+          "作用：Microsoft.Extensions.Logging 的接口，提供 LogWarning / LogDebug 扩展方法"
+        ]
+      },
+      {
+        "name": "Target.Logger",
+        "line": 162,
+        "desclist": [
+          "第 162 行赋值右侧",
+          "作用：与第 44 行重复取一次，因为本方法是独立入口，不能假设调用方已取过"
+        ]
+      }
+    ],
+    "usage": "每次调用必然执行；第 229/274/280/291/330/341 行都用到它。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Log.TraceInformationOnce(\"Compiling GameFeaturePlugins in branch {0}\", Target.Version.BranchName);",
+    "kind": "api",
+    "line": 164,
+    "desc": "输出一次当前分支名，用于确认插件是按哪个分支规则编译的。",
+    "types": [
+      {
+        "name": "Log",
+        "line": 164,
+        "desclist": [
+          "第 164 行 Log.TraceInformationOnce(...)，EpicGames.Core 的静态日志类",
+          "作用：不依赖 Target.Logger，直接写 UBT 的普通输出通道"
+        ]
+      },
+      {
+        "name": "TraceInformationOnce",
+        "line": 164,
+        "desclist": [
+          "第 164 行调用的方法",
+          "作用：整个 UBT 进程内相同消息只打印一次，避免多目标构建时刷屏"
+        ]
+      },
+      {
+        "name": "Target.Version.BranchName",
+        "line": 164,
+        "desclist": [
+          "第 164 行占位符 {0} 的实参",
+          "作用：当前构建分支名，来源是引擎版本信息；第 270 行用它和 RestrictToBranch 做比较"
+        ]
+      }
+    ],
+    "usage": "每次编译 GameFeature 插件只打印一次；分支名异常时是排查插件的第一个线索。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "bool bBuildAllGameFeaturePlugins = ShouldEnableAllGameFeaturePlugins(Target);",
+    "kind": "field",
+    "line": 167,
+    "desc": "调用第 127 行的方法，得到是否要编译全部 GameFeature 插件的开关。",
+    "types": [
+      {
+        "name": "bBuildAllGameFeaturePlugins",
+        "line": 167,
+        "desclist": [
+          "第 167 行声明并赋初值",
+          "第 240 行决定是否直接启用",
+          "第 252 行排除「仅编辑器插件」的禁用条件",
+          "作用：默认 false，全流程只有这两处读取"
+        ]
+      },
+      {
+        "name": "ShouldEnableAllGameFeaturePlugins",
+        "line": 167,
+        "desclist": [
+          "第 167 行调用的静态方法，定义在第 127 行",
+          "作用：编辑器分支与构建机分支的 return true 默认被注释，因此实际返回 false"
+        ]
+      }
+    ],
+    "usage": "每次调用必然执行一次。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "List<FileReference> CombinedPluginList = new List<FileReference>();",
+    "kind": "field",
+    "line": 170,
+    "desc": "收集所有 GameFeature 插件的 .uplugin 文件路径，是后续遍历的总列表。",
+    "types": [
+      {
+        "name": "CombinedPluginList",
+        "line": 170,
+        "desclist": [
+          "第 170 行声明",
+          "第 178 行 AddRange 往里填",
+          "第 182 行 Count > 0 判空",
+          "第 188 行 foreach 遍历",
+          "作用：把多个根目录下枚举到的插件文件汇总成一份列表"
+        ]
+      },
+      {
+        "name": "List&lt;FileReference&gt;",
+        "line": 170,
+        "desclist": [
+          "第 170 行泛型 List，元素类型为 EpicGames.Core 的 FileReference",
+          "作用：FileReference 比裸字符串安全，自带 FullName、Exists 等能力"
+        ]
+      }
+    ],
+    "usage": "每次调用必然创建；没有插件时第 182 行判定不成立，整个配置流程直接跳过。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "List<DirectoryReference> GameFeaturePluginRoots = Unreal.GetExtensionDirs(Target.ProjectFile.Directory, Path.Combine(\"Plugins\", \"GameFeatures\"));",
+    "kind": "api",
+    "line": 173,
+    "desc": "找出所有可能的 GameFeature 插件根目录，同时支持引擎扩展目录与工程目录。",
+    "types": [
+      {
+        "name": "Unreal.GetExtensionDirs",
+        "line": 173,
+        "desclist": [
+          "第 173 行 Unreal.GetExtensionDirs(BaseDir, SubDir)，UnrealBuildBase 的静态方法",
+          "作用：按基准目录 + 子目录名，返回所有允许的位置，包含平台扩展目录与 Restricted 目录"
+        ]
+      },
+      {
+        "name": "Target.ProjectFile.Directory",
+        "line": 173,
+        "desclist": [
+          "第 173 行第一个实参",
+          "作用：当前 .uproject 所在目录，作为搜索基准；没有工程文件时此处会是空，方法返回空列表"
+        ]
+      },
+      {
+        "name": "Path.Combine(\"Plugins\", \"GameFeatures\")",
+        "line": 173,
+        "desclist": [
+          "第 173 行第二个实参",
+          "作用：跨平台拼出子目录 Plugins/GameFeatures，避免手写斜杠"
+        ]
+      },
+      {
+        "name": "GameFeaturePluginRoots",
+        "line": 173,
+        "desclist": [
+          "第 173 行声明",
+          "第 175 行 foreach 遍历",
+          "作用：可能包含多个候选根目录，逐个展开成插件文件"
+        ]
+      }
+    ],
+    "usage": "每次调用必然执行；工程里没有 Plugins/GameFeatures 目录时返回空，后续循环一次都不进。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "foreach (DirectoryReference SearchDir in GameFeaturePluginRoots)",
+    "kind": "api",
+    "line": 175,
+    "desc": "遍历每一个候选根目录，逐个枚举其中的插件文件。",
+    "types": [
+      {
+        "name": "SearchDir",
+        "line": 175,
+        "desclist": [
+          "第 175 行循环变量",
+          "第 178 行传给 PluginsBase.EnumeratePlugins(SearchDir)",
+          "作用：当前正在扫描的插件根目录"
+        ]
+      }
+    ],
+    "usage": "根目录有几个就循环几次；典型 Lyra 工程为 1 次。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "CombinedPluginList.AddRange(PluginsBase.EnumeratePlugins(SearchDir));",
+    "kind": "api",
+    "line": 178,
+    "desc": "枚举当前根目录下所有 .uplugin 文件，一次性追加进总列表。",
+    "types": [
+      {
+        "name": "PluginsBase.EnumeratePlugins",
+        "line": 178,
+        "desclist": [
+          "第 178 行 PluginsBase.EnumeratePlugins(DirectoryReference)，UnrealBuildBase 的静态方法",
+          "作用：返回该目录下所有插件描述文件的 IEnumerable，只扫一层不递归"
+        ]
+      },
+      {
+        "name": "AddRange",
+        "line": 178,
+        "desclist": [
+          "第 178 行 CombinedPluginList.AddRange(...)",
+          "作用：把 IEnumerable 一次性并入 List，避免手写 foreach"
+        ]
+      }
+    ],
+    "usage": "每个根目录执行一次；目录为空时什么也不加。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (CombinedPluginList.Count > 0)",
+    "kind": "api",
+    "line": 182,
+    "desc": "只在真的找到插件时才进入配置流程，空工程直接跳过。",
+    "types": [
+      {
+        "name": "CombinedPluginList.Count",
+        "line": 182,
+        "desclist": [
+          "第 182 行读取第 170 行列表的元素个数",
+          "作用：为 0 时跳过第 183~360 行全部逻辑"
+        ]
+      }
+    ],
+    "usage": "每次调用必然执行；未使用 GameFeature 的工程会一直走跳过分支。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Dictionary<string, List<string>> AllPluginReferencesByName = new Dictionary<string, List<string>>();",
+    "kind": "field",
+    "line": 185,
+    "desc": "记录「插件名 → 它引用的其他插件名列表」，用于后续引用关系校验。",
+    "types": [
+      {
+        "name": "AllPluginReferencesByName",
+        "line": 185,
+        "desclist": [
+          "第 185 行声明",
+          "第 315 行 ContainsKey 判断是否首次出现",
+          "第 317 行赋新列表",
+          "第 320 行 Add 记录引用",
+          "作用：方法结束时未使用，是留给调用方扩展引用校验的数据"
+        ]
+      }
+    ],
+    "usage": "有插件时必然创建；目前只写不读，属于预留结构。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "foreach (FileReference PluginFile in CombinedPluginList)",
+    "kind": "api",
+    "line": 188,
+    "desc": "逐个遍历插件描述文件，每个文件独立判定启用或禁用。",
+    "types": [
+      {
+        "name": "PluginFile",
+        "line": 188,
+        "desclist": [
+          "第 188 行循环变量",
+          "第 191 行判空与 Exists",
+          "第 203/206/208 行 GetFileNameWithoutExtension 与 Read",
+          "作用：当前处理的 .uplugin 文件，插件名全部由文件名去掉扩展名得到"
+        ]
+      }
+    ],
+    "usage": "有几个插件文件就循环几次；循环体内部对单个文件的失败做了 try 保护，不会中断整体构建。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (PluginFile != null && FileReference.Exists(PluginFile))",
+    "kind": "api",
+    "line": 191,
+    "desc": "文件非空且真实存在才处理，避免读到已删除或无效路径。",
+    "types": [
+      {
+        "name": "FileReference.Exists",
+        "line": 191,
+        "desclist": [
+          "第 191 行 FileReference.Exists(PluginFile)，EpicGames.Core 的静态方法",
+          "作用：真正去磁盘判断文件是否存在，不存在则跳过该插件且不报错"
+        ]
+      }
+    ],
+    "usage": "每个插件都要过一次；正常工程里几乎总是成立。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "bool bEnabled = false;",
+    "kind": "field",
+    "line": 194,
+    "desc": "记录该插件最终是否启用，初值 false，只有明确满足条件才会被改成 true。",
+    "types": [
+      {
+        "name": "bEnabled",
+        "line": 194,
+        "desclist": [
+          "第 194 行声明，初值 false",
+          "第 243 行在要求全编译时被置 true",
+          "第 337 行被强制禁用覆盖为 false",
+          "第 341 行参与最终日志",
+          "第 344 行 if (bEnabled) 决定加入启用列表",
+          "作用：默认不启用，符合 GameFeature 插件必须显式启用的设计"
+        ]
+      }
+    ],
+    "usage": "每个插件独立初始化一次；默认 false 是 Lyra 的重要约定。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "bool bForceDisabled = false;",
+    "kind": "field",
+    "line": 196,
+    "desc": "记录该插件是否被强制禁用，优先级高于 bEnabled。",
+    "types": [
+      {
+        "name": "bForceDisabled",
+        "line": 196,
+        "desclist": [
+          "第 196 行声明，初值 false",
+          "第 255 行 仅编辑器插件在非编辑器构建时置 true",
+          "第 273 行 分支限制不匹配时置 true",
+          "第 290 行 NeverBuild 时置 true",
+          "第 331 行 解析失败时置 true",
+          "第 335/337 行 覆盖 bEnabled 为 false",
+          "第 341 行 参与日志动作名",
+          "第 350/353 行 加入禁用列表",
+          "作用：任何一条硬性规则命中就不允许启用"
+        ]
+      }
+    ],
+    "usage": "每个插件独立初始化一次；命中任一硬性规则即置位。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "try / catch (Exception ParseException)",
+    "kind": "api",
+    "line": 198,
+    "desc": "解析 .uplugin 的整段逻辑包在 try 里，单个文件解析失败不会中断构建。",
+    "types": [
+      {
+        "name": "try",
+        "line": 198,
+        "desclist": [
+          "第 198 行 try 起始，覆盖第 199~325 行",
+          "作用：保护 JsonObject.Read 及后续字段读取，任何一种异常都被兜住"
+        ]
+      },
+      {
+        "name": "catch (Exception ParseException)",
+        "line": 327,
+        "desclist": [
+          "第 327 行 catch 捕获所有异常",
+          "第 330 行用 ParseException.Message 输出原因",
+          "第 331 行 bForceDisabled = true",
+          "作用：出错时禁用该插件并继续处理下一个，保证构建不因单个坏文件失败"
+        ]
+      }
+    ],
+    "usage": "每个插件都会经历；格式正确的 uplugin 不会进 catch。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "JsonObject RawObject;",
+    "kind": "field",
+    "line": 201,
+    "desc": "声明当前插件的 JSON 根对象变量，真正的值由缓存命中或读盘填入。",
+    "types": [
+      {
+        "name": "RawObject",
+        "line": 201,
+        "desclist": [
+          "第 201 行只声明不赋值",
+          "第 203 行作为 TryGetValue 的 out 参数被填入",
+          "第 206 行缓存未命中时由 JsonObject.Read 赋值",
+          "作用：后续 216/226/249/267/287/297 行的所有字段读取都基于它"
+        ]
+      },
+      {
+        "name": "JsonObject",
+        "line": 201,
+        "desclist": [
+          "第 201 行类型，来自 EpicGames.Core",
+          "作用：可读可写的 JSON 对象，提供 TryGetBoolField / TryGetStringField / TryGetObjectArrayField"
+        ]
+      }
+    ],
+    "usage": "每个插件执行一次；try 块内若不赋值就直接用会编译报错，所以 203/206 必有一条生效。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (!AllPluginRootJsonObjectsByName.TryGetValue(PluginFile.GetFileNameWithoutExtension(), out RawObject))",
+    "kind": "api",
+    "line": 203,
+    "desc": "先查静态缓存，命中就直接复用已解析的 JSON 对象，没命中才读磁盘。",
+    "types": [
+      {
+        "name": "AllPluginRootJsonObjectsByName",
+        "line": 203,
+        "desclist": [
+          "第 153 行声明的静态 Dictionary 缓存，键为插件名",
+          "第 203 行 TryGetValue 查询",
+          "第 208 行 Add 写入",
+          "作用：Game 与 Editor 两个目标都会调用本方法，缓存避免同一个 uplugin 被反复解析"
+        ]
+      },
+      {
+        "name": "TryGetValue",
+        "line": 203,
+        "desclist": [
+          "第 203 行 Dictionary.TryGetValue(key, out value)",
+          "作用：一次操作完成查找与取值，未命中返回 false 并把 out 置为默认值"
+        ]
+      },
+      {
+        "name": "GetFileNameWithoutExtension()",
+        "line": 203,
+        "desclist": [
+          "第 203 行 PluginFile.GetFileNameWithoutExtension()",
+          "作用：取插件名，例如 LyraExampleContent.uplugin 得到 LyraExampleContent；这是缓存键，也是写进 EnablePlugins 的名字"
+        ]
+      }
+    ],
+    "usage": "每个插件都会查询一次缓存；首次未命中走读盘，之后命中直接跳过。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "RawObject = JsonObject.Read(PluginFile);",
+    "kind": "api",
+    "line": 206,
+    "desc": "真正读取并解析 .uplugin 文件，得到 JSON 对象。",
+    "types": [
+      {
+        "name": "JsonObject.Read",
+        "line": 206,
+        "desclist": [
+          "第 206 行 JsonObject.Read(FileReference)，EpicGames.Core 的静态方法",
+          "作用：把 uplugin 文本解析成 JsonObject；文件格式错误会抛异常，由第 327 行 catch 捕获"
+        ]
+      },
+      {
+        "name": "RawObject",
+        "line": 201,
+        "desclist": [
+          "第 201 行 JsonObject RawObject; 声明",
+          "后续第 216/226/249/267/287/297 行都从它取字段",
+          "作用：当前插件的 JSON 根对象"
+        ]
+      }
+    ],
+    "usage": "缓存未命中时执行；命中时跳过，因此实际读盘次数等于不同插件个数。",
+    "frequency": "常用"
+  },
+  {
+    "name": "AllPluginRootJsonObjectsByName.Add(PluginFile.GetFileNameWithoutExtension(), RawObject);",
+    "kind": "api",
+    "line": 208,
+    "desc": "把刚解析好的 JSON 对象写进静态缓存，供后续目标复用。",
+    "types": [
+      {
+        "name": "Add",
+        "line": 208,
+        "desclist": [
+          "第 208 行 Dictionary.Add(key, value)",
+          "作用：键已存在时会抛异常，但这里由第 203 行 TryGetValue 保证只在未命中时执行，因此安全"
+        ]
+      }
+    ],
+    "usage": "只在首次解析时执行一次。",
+    "frequency": "常用"
+  },
+  {
+    "name": "bool bEnabledByDefault = false;",
+    "kind": "field",
+    "line": 214,
+    "desc": "承接 EnabledByDefault 字段的临时变量，初值 false。",
+    "types": [
+      {
+        "name": "bEnabledByDefault",
+        "line": 214,
+        "desclist": [
+          "第 214 行声明，初值 false",
+          "第 216 行作为 out 参数接收字段值",
+          "作用：只参与第 216 行的条件判断，不参与最终的启用/禁用决定"
+        ]
+      }
+    ],
+    "usage": "每个插件执行一次。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (!RawObject.TryGetBoolField(\"EnabledByDefault\", out bEnabledByDefault) || bEnabledByDefault == true)",
+    "kind": "api",
+    "line": 216,
+    "desc": "校验插件是否把 EnabledByDefault 设为 false；GameFeature 插件要求默认关闭，否则插件名会被嵌进可执行文件。",
+    "types": [
+      {
+        "name": "TryGetBoolField(\"EnabledByDefault\")",
+        "line": 216,
+        "desclist": [
+          "第 216 行读取 uplugin 的 EnabledByDefault 布尔字段",
+          "作用：没写该字段返回 false 且 out 为 false；写了 true 返回 true 且 out 为 true"
+        ]
+      },
+      {
+        "name": "bEnabledByDefault",
+        "line": 214,
+        "desclist": [
+          "第 214 行 bool bEnabledByDefault = false; 声明",
+          "第 216 行作为 out 参数接收结果",
+          "作用：承接字段值，参与条件判断"
+        ]
+      },
+      {
+        "name": "//Log.TraceWarning(...)",
+        "line": 219,
+        "desclist": [
+          "第 219 行被注释掉的警告调用",
+          "作用：Lyra 默认不报这条警告，需要排查插件时手动放开"
+        ]
+      }
+    ],
+    "usage": "每个插件都会执行；只做校验，不改 bEnabled 与 bForceDisabled，实际影响是打印警告（且默认被注释）。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "bool bExplicitlyLoaded = false;",
+    "kind": "field",
+    "line": 224,
+    "desc": "承接 ExplicitlyLoaded 字段的临时变量，初值 false。",
+    "types": [
+      {
+        "name": "bExplicitlyLoaded",
+        "line": 224,
+        "desclist": [
+          "第 224 行声明，初值 false",
+          "第 226 行作为 out 参数接收字段值",
+          "作用：只参与第 226 行的条件判断，决定是否打印第 229 行的警告"
+        ]
+      }
+    ],
+    "usage": "每个插件执行一次。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (!RawObject.TryGetBoolField(\"ExplicitlyLoaded\", out bExplicitlyLoaded) || bExplicitlyLoaded == false)",
+    "kind": "api",
+    "line": 226,
+    "desc": "校验插件是否显式设置 ExplicitlyLoaded = true，GameFeature 插件必须显式加载，未设置就告警。",
+    "types": [
+      {
+        "name": "TryGetBoolField(\"ExplicitlyLoaded\")",
+        "line": 226,
+        "desclist": [
+          "第 226 行读取 uplugin 的 ExplicitlyLoaded 布尔字段",
+          "作用：没写该字段同样返回 false，因此「不写」与「写 false」都会触发下面的警告"
+        ]
+      },
+      {
+        "name": "Logger.LogWarning",
+        "line": 229,
+        "desclist": [
+          "第 229 行 Logger.LogWarning(\"GameFeaturePlugin {0}, does not set ExplicitlyLoaded to true...\", PluginFile.GetFileNameWithoutExtension())",
+          "作用：输出黄色警告，提醒插件配置不合规；不修改 bEnabled / bForceDisabled"
+        ]
+      }
+    ],
+    "usage": "每个插件都会执行；配置不合规时打印警告，但插件仍按其他规则决定启用与否。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Logger.LogWarning(\"GameFeaturePlugin {0}, does not set ExplicitlyLoaded to true. This is required for GameFeaturePlugins.\", ...);",
+    "kind": "api",
+    "line": 229,
+    "desc": "插件没写 ExplicitlyLoaded = true 时输出警告，提示它不符合 GameFeature 插件规范。",
+    "types": [
+      {
+        "name": "LogWarning",
+        "line": 229,
+        "desclist": [
+          "第 229 行 Logger.LogWarning(...) 输出黄色警告",
+          "作用：不中断构建，只提示配置问题"
+        ]
+      },
+      {
+        "name": "GetFileNameWithoutExtension()",
+        "line": 229,
+        "desclist": [
+          "第 229 行占位符 {0} 的实参",
+          "作用：把出问题的插件名打出来，方便直接在 Plugins/GameFeatures 下定位文件"
+        ]
+      }
+    ],
+    "usage": "只在插件既没写 ExplicitlyLoaded 字段、或写了 false 时执行。",
+    "frequency": "常用"
+  },
+  {
+    "name": "//string PluginReleaseVersion;（发布版本号示例，已注释）",
+    "kind": "api",
+    "line": 233,
+    "desc": "被注释掉的扩展示例：读取工程自定义字段 MyProjectReleaseVersion，据此决定插件是否启用。",
+    "types": [
+      {
+        "name": "TryGetStringField(\"MyProjectReleaseVersion\")",
+        "line": 234,
+        "desclist": [
+          "第 234 行注释里的 RawObject.TryGetStringField(...)",
+          "作用：演示如何读取自定义字符串字段，配合第 236 行的 SomeFunctionOf 做版本比较"
+        ]
+      },
+      {
+        "name": "bBuildAllGameFeaturePlugins",
+        "line": 236,
+        "desclist": [
+          "第 236 行注释里的 || bBuildAllGameFeaturePlugins",
+          "作用：演示版本判定与「全编译」开关取或，保证构建机仍能全量编译"
+        ]
+      }
+    ],
+    "usage": "默认整段注释；项目需要按版本控制插件时放开并实现 SomeFunctionOf。",
+    "frequency": "极少"
+  },
+  {
+    "name": "if (bBuildAllGameFeaturePlugins)",
+    "kind": "api",
+    "line": 240,
+    "desc": "要求编译全部插件时，直接把当前插件标记为启用，无需再看其他启用条件。",
+    "types": [
+      {
+        "name": "bBuildAllGameFeaturePlugins",
+        "line": 167,
+        "desclist": [
+          "第 167 行 bool bBuildAllGameFeaturePlugins = ShouldEnableAllGameFeaturePlugins(Target);",
+          "第 240 行判断，第 252 行也参与判断",
+          "作用：来自第 127 行方法，默认 false；为 true 时所有插件都被启用"
+        ]
+      },
+      {
+        "name": "bEnabled = true;",
+        "line": 243,
+        "desclist": [
+          "第 243 行把第 194 行的 bEnabled 置 true",
+          "作用：跳过默认禁用状态；注意后面仍可能被 bForceDisabled 覆盖"
+        ]
+      }
+    ],
+    "usage": "默认不会进入；只有第 134 或 143 行注释被放开时才会成立。",
+    "frequency": "很少"
+  },
+  {
+    "name": "bEnabled = true;",
+    "kind": "api",
+    "line": 243,
+    "desc": "要求全编译时把当前插件标记为启用，跳过默认禁用状态。",
+    "types": [
+      {
+        "name": "bEnabled",
+        "line": 243,
+        "desclist": [
+          "第 243 行把第 194 行的变量置 true",
+          "作用：仍可能被第 337 行的强制禁用覆盖，所以它不是最终结论"
+        ]
+      }
+    ],
+    "usage": "只有 bBuildAllGameFeaturePlugins 为 true 时才执行，默认不进入。",
+    "frequency": "很少"
+  },
+  {
+    "name": "bool bEditorOnly = false;",
+    "kind": "field",
+    "line": 247,
+    "desc": "承接 EditorOnly 字段的临时变量，标记该插件是否仅编辑器可用。",
+    "types": [
+      {
+        "name": "bEditorOnly",
+        "line": 247,
+        "desclist": [
+          "第 247 行声明，初值 false",
+          "第 249 行作为 out 参数接收字段值",
+          "第 252 行参与强制禁用判断",
+          "作用：防止仅编辑器插件被编进运行时包"
+        ]
+      }
+    ],
+    "usage": "每个插件执行一次。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (RawObject.TryGetBoolField(\"EditorOnly\", out bEditorOnly))",
+    "kind": "api",
+    "line": 249,
+    "desc": "读取 EditorOnly 字段，识别只在编辑器里使用的插件，防止被编进运行时包。",
+    "types": [
+      {
+        "name": "bEditorOnly",
+        "line": 247,
+        "desclist": [
+          "第 247 行 bool bEditorOnly = false; 声明",
+          "第 249 行作为 out 接收字段值",
+          "第 252 行参与条件判断",
+          "作用：标记该插件是否仅编辑器可用"
+        ]
+      },
+      {
+        "name": "else 分支",
+        "line": 259,
+        "desclist": [
+          "第 259~262 行 未写 EditorOnly 字段时的空分支，只有一行注释说明该字段可选",
+          "作用：保持 if/else 结构完整，缺省视为非编辑器专用"
+        ]
+      }
+    ],
+    "usage": "每个插件都会执行；只有 uplugin 里写了该字段才进 if 分支。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (bEditorOnly && (Target.Type != TargetType.Editor) && !bBuildAllGameFeaturePlugins)",
+    "kind": "api",
+    "line": 252,
+    "desc": "仅编辑器插件 + 当前不是编辑器目标 + 不要求全编译，三者同时成立时强制禁用。",
+    "types": [
+      {
+        "name": "bEditorOnly",
+        "line": 252,
+        "desclist": [
+          "第 252 行条件之一，第 247 行定义",
+          "作用：限定只对标了 EditorOnly 的插件生效"
+        ]
+      },
+      {
+        "name": "Target.Type != TargetType.Editor",
+        "line": 252,
+        "desclist": [
+          "第 252 行条件之二",
+          "作用：当前编的是 Game / Client / Server 这类运行时产物"
+        ]
+      },
+      {
+        "name": "!bBuildAllGameFeaturePlugins",
+        "line": 252,
+        "desclist": [
+          "第 252 行条件之三取反",
+          "作用：如果要求全编译则不做这项禁用，交回上层规则"
+        ]
+      },
+      {
+        "name": "bForceDisabled = true;",
+        "line": 255,
+        "desclist": [
+          "第 255 行置位",
+          "作用：第 335 行会把 bEnabled 覆盖为 false，第 353 行写进 DisablePlugins"
+        ]
+      }
+    ],
+    "usage": "每个带 EditorOnly 字段的插件在非编辑器构建时都会判定一次。",
+    "frequency": "常用"
+  },
+  {
+    "name": "bForceDisabled = true;（仅编辑器插件禁用）",
+    "kind": "api",
+    "line": 255,
+    "desc": "确认是仅编辑器插件且当前编运行时目标时，把它标记为强制禁用。",
+    "types": [
+      {
+        "name": "bForceDisabled",
+        "line": 255,
+        "desclist": [
+          "第 255 行置位第 196 行的变量",
+          "第 337 行把 bEnabled 覆盖为 false",
+          "第 353 行把插件名写进 DisablePlugins",
+          "作用：确保仅编辑器插件不会进入运行时包"
+        ]
+      }
+    ],
+    "usage": "只在第 252 行三个条件同时成立时执行。",
+    "frequency": "常用"
+  },
+  {
+    "name": "else（未写 EditorOnly 字段）",
+    "kind": "api",
+    "line": 259,
+    "desc": "uplugin 里没有 EditorOnly 字段时的分支，内部只有一行注释，说明该字段可选。",
+    "types": [
+      {
+        "name": "空分支",
+        "line": 259,
+        "desclist": [
+          "第 259~262 行 else 块，第 261 行只有注释 EditorOnly 是可选字段",
+          "作用：缺省视为非编辑器专用，不做任何禁用"
+        ]
+      }
+    ],
+    "usage": "大多数插件不写 EditorOnly，会走这个分支。",
+    "frequency": "常用"
+  },
+  {
+    "name": "string RestrictToBranch;",
+    "kind": "field",
+    "line": 265,
+    "desc": "声明承接 RestrictToBranch 字段的字符串变量，表示插件允许使用的分支名。",
+    "types": [
+      {
+        "name": "RestrictToBranch",
+        "line": 265,
+        "desclist": [
+          "第 265 行只声明不赋值",
+          "第 267 行作为 out 参数被填入",
+          "第 270 行与当前分支名比较",
+          "作用：只有 uplugin 写了该字段时才有值"
+        ]
+      }
+    ],
+    "usage": "每个插件执行一次。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (RawObject.TryGetStringField(\"RestrictToBranch\", out RestrictToBranch))",
+    "kind": "api",
+    "line": 267,
+    "desc": "读取 RestrictToBranch 字段，把插件限制为只在指定分支上启用。",
+    "types": [
+      {
+        "name": "RestrictToBranch",
+        "line": 265,
+        "desclist": [
+          "第 265 行 string RestrictToBranch; 声明",
+          "第 267 行作为 out 接收字段值",
+          "第 270 行与当前分支名比较",
+          "作用：存放插件声明允许使用的分支名"
+        ]
+      },
+      {
+        "name": "TryGetStringField",
+        "line": 267,
+        "desclist": [
+          "第 267 行读取 uplugin 的字符串字段",
+          "作用：没写该字段返回 false，整个分支限制逻辑跳过，插件不受分支约束"
+        ]
+      }
+    ],
+    "usage": "每个插件都会尝试读取；只有写了 RestrictToBranch 的插件才受分支限制。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (!Target.Version.BranchName.Equals(RestrictToBranch, StringComparison.OrdinalIgnoreCase))",
+    "kind": "api",
+    "line": 270,
+    "desc": "当前分支名与限制分支名不一致时禁用插件，比较时忽略大小写。",
+    "types": [
+      {
+        "name": "Target.Version.BranchName",
+        "line": 270,
+        "desclist": [
+          "第 270 行读取当前分支名",
+          "作用：与第 164 行日志里打印的是同一个值"
+        ]
+      },
+      {
+        "name": "StringComparison.OrdinalIgnoreCase",
+        "line": 270,
+        "desclist": [
+          "第 270 行比较方式参数，System 命名空间的枚举",
+          "作用：按序数比较并忽略大小写，避免 Main 与 main 被判定为不同分支"
+        ]
+      },
+      {
+        "name": "bForceDisabled = true;",
+        "line": 273,
+        "desclist": [
+          "第 273 行分支不匹配时置位",
+          "作用：强制禁用该插件"
+        ]
+      },
+      {
+        "name": "Logger.LogDebug",
+        "line": 274,
+        "desclist": [
+          "第 274 行 输出 disabling 调试信息",
+          "第 280 行 输出 leaving enabled 调试信息",
+          "作用：记录判定过程，仅在详细日志级别可见"
+        ]
+      }
+    ],
+    "usage": "只对写了 RestrictToBranch 的插件执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "bForceDisabled = true;（分支限制不匹配）",
+    "kind": "api",
+    "line": 273,
+    "desc": "插件声明只能在其他分支使用，而当前分支不匹配时强制禁用。",
+    "types": [
+      {
+        "name": "bForceDisabled",
+        "line": 273,
+        "desclist": [
+          "第 273 行置位",
+          "第 274 行立即打印 disabling 调试日志",
+          "作用：让该插件不进入当前分支的任何构建"
+        ]
+      }
+    ],
+    "usage": "只对写了 RestrictToBranch 且与当前分支不一致的插件执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "Logger.LogDebug(\"GameFeaturePlugin {Name} was marked as restricted to other branches. Disabling.\", ...);",
+    "kind": "api",
+    "line": 274,
+    "desc": "分支限制不匹配时输出调试日志，记录本次禁用原因。",
+    "types": [
+      {
+        "name": "LogDebug",
+        "line": 274,
+        "desclist": [
+          "第 274 行 Logger.LogDebug(...)",
+          "作用：调试级日志，需详细输出开关才可见"
+        ]
+      },
+      {
+        "name": "占位符 {Name}",
+        "line": 274,
+        "desclist": [
+          "第 274 行实参为 GetFileNameWithoutExtension()",
+          "作用：日志里直接显示插件名，便于排查"
+        ]
+      }
+    ],
+    "usage": "只在第 273 行置位后紧跟执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "else（分支匹配）",
+    "kind": "api",
+    "line": 277,
+    "desc": "插件限制分支与当前分支一致时的分支，只打印一条日志，不改任何标志。",
+    "types": [
+      {
+        "name": "else 块范围",
+        "line": 277,
+        "desclist": [
+          "第 277~281 行 else 块",
+          "作用：不置 bForceDisabled，插件保持其他规则判定的结果"
+        ]
+      }
+    ],
+    "usage": "只对写了 RestrictToBranch 且与当前分支一致的插件执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "Logger.LogDebug(\"GameFeaturePlugin {Name} was marked as restricted to this branch. Leaving enabled.\", ...);",
+    "kind": "api",
+    "line": 280,
+    "desc": "分支匹配时输出调试日志，说明插件保持启用。",
+    "types": [
+      {
+        "name": "Leaving enabled",
+        "line": 280,
+        "desclist": [
+          "第 280 行日志文案 Leaving enabled",
+          "作用：注意这里只是「不干预」，并不主动把 bEnabled 置 true"
+        ]
+      }
+    ],
+    "usage": "只在第 277 行 else 分支执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "bool bNeverBuild = false;",
+    "kind": "field",
+    "line": 285,
+    "desc": "承接 NeverBuild 字段的临时变量，标记该插件是否永不参与编译。",
+    "types": [
+      {
+        "name": "bNeverBuild",
+        "line": 285,
+        "desclist": [
+          "第 285 行声明，初值 false",
+          "第 287 行作为 out 参数接收字段值",
+          "作用：与字段值同为 true 时才触发强制禁用"
+        ]
+      }
+    ],
+    "usage": "每个插件执行一次。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (RawObject.TryGetBoolField(\"NeverBuild\", out bNeverBuild) && bNeverBuild)",
+    "kind": "api",
+    "line": 287,
+    "desc": "插件标记 NeverBuild 时强制禁用，优先级高于前面所有启用判断。",
+    "types": [
+      {
+        "name": "bNeverBuild",
+        "line": 285,
+        "desclist": [
+          "第 285 行 bool bNeverBuild = false; 声明",
+          "第 287 行作为 out 接收字段值",
+          "作用：承接 NeverBuild 字段"
+        ]
+      },
+      {
+        "name": "TryGetBoolField(\"NeverBuild\") && bNeverBuild",
+        "line": 287,
+        "desclist": [
+          "第 287 行两个条件：字段存在且值为 true",
+          "作用：只写 NeverBuild 而不写 true 时不会生效"
+        ]
+      },
+      {
+        "name": "bForceDisabled = true;",
+        "line": 290,
+        "desclist": [
+          "第 290 行置位",
+          "第 291 行 Logger.LogDebug 输出 marked as NeverBuild",
+          "作用：最终在第 335 行覆盖 bEnabled 并在第 353 行写进 DisablePlugins"
+        ]
+      }
+    ],
+    "usage": "每个插件都会读一次该字段；只有显式写 NeverBuild: true 时才触发禁用。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "bForceDisabled = true;（NeverBuild）",
+    "kind": "api",
+    "line": 290,
+    "desc": "插件标记 NeverBuild 时强制禁用，优先级高于前面所有启用判断。",
+    "types": [
+      {
+        "name": "bForceDisabled",
+        "line": 290,
+        "desclist": [
+          "第 290 行置位",
+          "第 291 行紧跟一条 marked as NeverBuild 调试日志",
+          "作用：即使第 243 行已置 bEnabled = true，也会在第 337 行被推翻"
+        ]
+      }
+    ],
+    "usage": "只在 uplugin 显式写 NeverBuild: true 时执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "Logger.LogDebug(\"GameFeaturePlugin {Name} was marked as NeverBuild, disabling.\", ...);",
+    "kind": "api",
+    "line": 291,
+    "desc": "输出 NeverBuild 导致禁用的调试日志。",
+    "types": [
+      {
+        "name": "LogDebug",
+        "line": 291,
+        "desclist": [
+          "第 291 行 Logger.LogDebug(...)",
+          "作用：记录禁用原因，便于排查插件为何没进包"
+        ]
+      }
+    ],
+    "usage": "只在第 290 行置位后执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "JsonObject[] PluginReferencesArray;",
+    "kind": "field",
+    "line": 295,
+    "desc": "声明承接 Plugins 依赖数组的变量。",
+    "types": [
+      {
+        "name": "PluginReferencesArray",
+        "line": 295,
+        "desclist": [
+          "第 295 行只声明",
+          "第 297 行作为 out 参数被填入",
+          "第 300 行 foreach 遍历",
+          "作用：数组每个元素都是一个依赖插件描述对象"
+        ]
+      }
+    ],
+    "usage": "每个插件执行一次。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (RawObject.TryGetObjectArrayField(\"Plugins\", out PluginReferencesArray))",
+    "kind": "api",
+    "line": 297,
+    "desc": "读取插件自己的 Plugins 依赖数组，用于记录引用关系。",
+    "types": [
+      {
+        "name": "PluginReferencesArray",
+        "line": 295,
+        "desclist": [
+          "第 295 行 JsonObject[] PluginReferencesArray; 声明",
+          "第 297 行作为 out 接收数组",
+          "第 300 行 foreach 遍历",
+          "作用：存放该插件依赖的每个插件的描述对象"
+        ]
+      },
+      {
+        "name": "TryGetObjectArrayField",
+        "line": 297,
+        "desclist": [
+          "第 297 行读取 JSON 对象数组字段",
+          "作用：没写 Plugins 字段时返回 false，整段引用记录逻辑跳过"
+        ]
+      },
+      {
+        "name": "foreach (JsonObject ReferenceObject in PluginReferencesArray)",
+        "line": 300,
+        "desclist": [
+          "第 300 行遍历每个依赖项",
+          "第 305 行读 Enabled，第 310 行读 Name",
+          "作用：只记录启用状态的依赖，用于后续引用校验"
+        ]
+      }
+    ],
+    "usage": "只有声明了依赖的插件才进入循环。",
+    "frequency": "常用"
+  },
+  {
+    "name": "foreach (JsonObject ReferenceObject in PluginReferencesArray)",
+    "kind": "api",
+    "line": 300,
+    "desc": "遍历当前插件声明的每一个依赖项。",
+    "types": [
+      {
+        "name": "ReferenceObject",
+        "line": 300,
+        "desclist": [
+          "第 300 行循环变量",
+          "第 305 行读 Enabled，第 310 行读 Name",
+          "作用：单个依赖项的描述对象"
+        ]
+      }
+    ],
+    "usage": "依赖数组有几项就循环几次。",
+    "frequency": "常用"
+  },
+  {
+    "name": "bool bRefEnabled = false;",
+    "kind": "field",
+    "line": 303,
+    "desc": "承接依赖项 Enabled 字段的临时变量。",
+    "types": [
+      {
+        "name": "bRefEnabled",
+        "line": 303,
+        "desclist": [
+          "第 303 行声明，初值 false",
+          "第 305 行作为 out 参数接收",
+          "作用：只记录启用状态的依赖项"
+        ]
+      }
+    ],
+    "usage": "每个依赖项执行一次。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (ReferenceObject.TryGetBoolField(\"Enabled\", out bRefEnabled) && bRefEnabled == true)",
+    "kind": "api",
+    "line": 305,
+    "desc": "只记录被标记为启用的依赖项，禁用依赖不进入引用表。",
+    "types": [
+      {
+        "name": "bRefEnabled",
+        "line": 303,
+        "desclist": [
+          "第 303 行 bool bRefEnabled = false; 声明",
+          "第 305 行作为 out 接收",
+          "作用：承接依赖项的 Enabled 字段"
+        ]
+      },
+      {
+        "name": "TryGetStringField(\"Name\")",
+        "line": 310,
+        "desclist": [
+          "第 308 行 string PluginReferenceName; 声明",
+          "第 310 行读取依赖项名字",
+          "作用：拿到被引用插件的名字，下一步写进引用表"
+        ]
+      }
+    ],
+    "usage": "依赖数组有几项就判定几次。",
+    "frequency": "常用"
+  },
+  {
+    "name": "string PluginReferenceName;",
+    "kind": "field",
+    "line": 308,
+    "desc": "声明承接被引用插件名字的字符串变量。",
+    "types": [
+      {
+        "name": "PluginReferenceName",
+        "line": 308,
+        "desclist": [
+          "第 308 行只声明",
+          "第 310 行作为 out 参数被填入",
+          "第 320 行加进引用表",
+          "作用：被引用插件的名字"
+        ]
+      }
+    ],
+    "usage": "每个启用的依赖项执行一次。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (ReferenceObject.TryGetStringField(\"Name\", out PluginReferenceName))",
+    "kind": "api",
+    "line": 310,
+    "desc": "读取依赖项的 Name 字段，拿到被引用插件名。",
+    "types": [
+      {
+        "name": "TryGetStringField(\"Name\")",
+        "line": 310,
+        "desclist": [
+          "第 310 行读取依赖项的 Name 字符串字段",
+          "作用：没写 Name 的依赖项返回 false，直接跳过不记录"
+        ]
+      }
+    ],
+    "usage": "每个启用的依赖项执行一次。",
+    "frequency": "常用"
+  },
+  {
+    "name": "string ReferencerName = PluginFile.GetFileNameWithoutExtension();",
+    "kind": "field",
+    "line": 313,
+    "desc": "取当前插件名作为引用方名字。",
+    "types": [
+      {
+        "name": "ReferencerName",
+        "line": 313,
+        "desclist": [
+          "第 313 行声明并赋值",
+          "第 315 行 ContainsKey 判断，第 317/320 行写引用表",
+          "作用：引用方 = 当前正在处理的插件"
+        ]
+      },
+      {
+        "name": "GetFileNameWithoutExtension()",
+        "line": 313,
+        "desclist": [
+          "第 313 行取插件名",
+          "作用：与第 203/208/347/353 行取的是同一个名字，保证键一致"
+        ]
+      }
+    ],
+    "usage": "只在有启用依赖时才执行。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (!AllPluginReferencesByName.ContainsKey(ReferencerName))",
+    "kind": "api",
+    "line": 315,
+    "desc": "判断引用方是否第一次出现，首次需要先建空列表。",
+    "types": [
+      {
+        "name": "ContainsKey",
+        "line": 315,
+        "desclist": [
+          "第 315 行 Dictionary.ContainsKey(ReferencerName)",
+          "作用：防止第 320 行对不存在的键做索引导致异常"
+        ]
+      }
+    ],
+    "usage": "每个启用依赖执行一次。",
+    "frequency": "常用"
+  },
+  {
+    "name": "AllPluginReferencesByName[ReferencerName] = new List<string>();",
+    "kind": "api",
+    "line": 317,
+    "desc": "为首次出现的引用方初始化空依赖列表。",
+    "types": [
+      {
+        "name": "索引器赋值",
+        "line": 317,
+        "desclist": [
+          "第 317 行 AllPluginReferencesByName[ReferencerName] = new List<string>()",
+          "作用：用索引器而不是 Add，键不存在时新建，已存在时覆盖"
+        ]
+      }
+    ],
+    "usage": "只在第 315 行判定为首次时执行。",
+    "frequency": "常用"
+  },
+  {
+    "name": "AllPluginReferencesByName[ReferencerName].Add(PluginReferenceName);",
+    "kind": "api",
+    "line": 320,
+    "desc": "把「当前插件引用了哪个插件」记进引用表。",
+    "types": [
+      {
+        "name": "ReferencerName",
+        "line": 313,
+        "desclist": [
+          "第 313 行 string ReferencerName = PluginFile.GetFileNameWithoutExtension();",
+          "作用：引用方插件名，即当前正在处理的插件"
+        ]
+      },
+      {
+        "name": "ContainsKey",
+        "line": 315,
+        "desclist": [
+          "第 315 行 if (!AllPluginReferencesByName.ContainsKey(ReferencerName))",
+          "作用：首次出现的引用方要先建空列表，否则下一行索引器会抛键不存在异常"
+        ]
+      },
+      {
+        "name": "new List<string>()",
+        "line": 317,
+        "desclist": [
+          "第 317 行 AllPluginReferencesByName[ReferencerName] = new List<string>();",
+          "作用：为引用方初始化空的依赖名列表"
+        ]
+      },
+      {
+        "name": "Add",
+        "line": 320,
+        "desclist": [
+          "第 320 行把 PluginReferenceName 加进列表",
+          "作用：完成一条引用关系的记录"
+        ]
+      }
+    ],
+    "usage": "每个启用的依赖项执行一次；数据只写不读，供后续扩展引用校验。",
+    "frequency": "常用"
+  },
+  {
+    "name": "catch (Exception ParseException)",
+    "kind": "api",
+    "line": 327,
+    "desc": "捕获解析 .uplugin 过程中的任何异常，保证单个坏文件不影响整体构建。",
+    "types": [
+      {
+        "name": "Exception",
+        "line": 327,
+        "desclist": [
+          "第 327 行 catch (Exception ParseException)",
+          "作用：System 命名空间的基类异常，能兜住所有派生异常，需第 7 行 using System;"
+        ]
+      },
+      {
+        "name": "ParseException",
+        "line": 327,
+        "desclist": [
+          "第 327 行异常变量名",
+          "第 330 行用它的 Message 属性",
+          "作用：把具体错误原因写进警告日志"
+        ]
+      }
+    ],
+    "usage": "只在第 198 行 try 块内抛异常时进入。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "Logger.LogWarning(\"Failed to parse GameFeaturePlugin file {Name}, disabling. Exception: {1}\", ...)",
+    "kind": "api",
+    "line": 330,
+    "desc": "解析 uplugin 失败时输出警告并把该插件强制禁用，构建继续。",
+    "types": [
+      {
+        "name": "LogWarning",
+        "line": 330,
+        "desclist": [
+          "第 330 行 Logger.LogWarning(...) 输出黄色警告",
+          "作用：不中断构建，仅在输出里提示哪个文件坏了"
+        ]
+      },
+      {
+        "name": "ParseException.Message",
+        "line": 330,
+        "desclist": [
+          "第 330 行占位符 {1} 的实参",
+          "作用：把异常消息带进日志，便于定位到底是格式错误还是字段类型错误"
+        ]
+      },
+      {
+        "name": "bForceDisabled = true;",
+        "line": 331,
+        "desclist": [
+          "第 331 行置位",
+          "作用：保证坏插件不会进入 EnablePlugins"
+        ]
+      }
+    ],
+    "usage": "只在上方 try 块抛异常时执行；正常插件不会进这里。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "bForceDisabled = true;（解析失败）",
+    "kind": "api",
+    "line": 331,
+    "desc": "解析失败时强制禁用该插件，避免坏配置进入构建。",
+    "types": [
+      {
+        "name": "bForceDisabled",
+        "line": 331,
+        "desclist": [
+          "第 331 行置位",
+          "第 335 行判定后第 353 行写进 DisablePlugins",
+          "作用：与前面几条置位路径汇合到同一个出口"
+        ]
+      }
+    ],
+    "usage": "只在 catch 内执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "if (bForceDisabled)",
+    "kind": "api",
+    "line": 335,
+    "desc": "统一处理优先级：任何一条强制禁用规则命中，都覆盖掉启用结果。",
+    "types": [
+      {
+        "name": "bEnabled = false;",
+        "line": 337,
+        "desclist": [
+          "第 337 行在 bForceDisabled 为 true 时把 bEnabled 置回 false",
+          "作用：实现「禁用优先于启用」；即使第 243 行已置 true 也会被推翻"
+        ]
+      }
+    ],
+    "usage": "每个插件都会判定一次；绝大多数为 false，直接跳过。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "bEnabled = false;（强制禁用覆盖）",
+    "kind": "api",
+    "line": 337,
+    "desc": "被强制禁用时把启用结果覆盖为 false，体现「禁用优先」。",
+    "types": [
+      {
+        "name": "覆盖顺序",
+        "line": 337,
+        "desclist": [
+          "第 337 行在 if (bForceDisabled) 内把 bEnabled 置 false",
+          "作用：无论第 243 行是否置过 true，最终都以禁用为准"
+        ]
+      }
+    ],
+    "usage": "只在 bForceDisabled 为 true 时执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "Logger.LogDebug(\"ConfigureGameFeaturePlugins() has decided to {Action} feature {Name}\", ...)",
+    "kind": "api",
+    "line": 341,
+    "desc": "输出该插件的最终决定，动作名按 enable / disable / ignore 三态区分。",
+    "types": [
+      {
+        "name": "三元表达式",
+        "line": 341,
+        "desclist": [
+          "第 341 行 bEnabled ? \"enable\" : (bForceDisabled ? \"disable\" : \"ignore\")",
+          "作用：启用写 enable；被强制禁用写 disable；两边都不成立写 ignore，表示按插件浏览器默认规则不介入"
+        ]
+      },
+      {
+        "name": "LogDebug",
+        "line": 341,
+        "desclist": [
+          "第 341 行 Logger.LogDebug(...)",
+          "作用：调试级日志，普通构建输出里看不到，需要 -Verbose 之类开关"
+        ]
+      }
+    ],
+    "usage": "每个插件都会打印一次；是排查「插件为什么没启用」的关键日志。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (bEnabled) → Target.EnablePlugins.Add(...)",
+    "kind": "api",
+    "line": 344,
+    "desc": "最终决定启用时，把插件名写进目标的启用列表。",
+    "types": [
+      {
+        "name": "EnablePlugins",
+        "line": 347,
+        "desclist": [
+          "第 347 行 Target.EnablePlugins.Add(PluginFile.GetFileNameWithoutExtension())",
+          "作用：TargetRules 的启用列表；UBT 后续会按它把插件编进构建，优先级高于 uplugin 自身设置"
+        ]
+      },
+      {
+        "name": "else if (bForceDisabled)",
+        "line": 350,
+        "desclist": [
+          "第 350 行只在不是启用状态、但被强制禁用时进入",
+          "作用：与第 344 行互斥，保证一个插件不会被同时写进启用与禁用列表"
+        ]
+      },
+      {
+        "name": "DisablePlugins",
+        "line": 353,
+        "desclist": [
+          "第 353 行 Target.DisablePlugins.Add(PluginFile.GetFileNameWithoutExtension())",
+          "作用：TargetRules 的禁用列表；第 93 行也用同一列表禁用了 OpenImageDenoise"
+        ]
+      },
+      {
+        "name": "ignore 情况",
+        "line": 355,
+        "desclist": [
+          "第 344~354 行两个分支都不成立时，既不写 EnablePlugins 也不写 DisablePlugins",
+          "作用：插件保持插件浏览器里原有的勾选状态，UBT 不干预"
+        ]
+      }
+    ],
+    "usage": "每个插件在结束时按判定结果二选一写入；ignore 情况两个列表都不动。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Target.EnablePlugins.Add(PluginFile.GetFileNameWithoutExtension());",
+    "kind": "api",
+    "line": 347,
+    "desc": "最终决定启用时，把插件名写进目标的启用列表。",
+    "types": [
+      {
+        "name": "EnablePlugins",
+        "line": 347,
+        "desclist": [
+          "第 347 行 Target.EnablePlugins.Add(...)",
+          "作用：TargetRules 的启用列表，UBT 按它把插件编进构建"
+        ]
+      },
+      {
+        "name": "GetFileNameWithoutExtension()",
+        "line": 347,
+        "desclist": [
+          "第 347 行取的插件名",
+          "作用：与第 353 行禁用列表用的是同一套命名，必须与插件目录名一致才能被识别"
+        ]
+      }
+    ],
+    "usage": "只在 bEnabled 为 true 时执行。",
+    "frequency": "常用"
+  },
+  {
+    "name": "else if (bForceDisabled)",
+    "kind": "api",
+    "line": 350,
+    "desc": "不是启用状态、但命中强制禁用规则时进入，与启用分支互斥。",
+    "types": [
+      {
+        "name": "else if 结构",
+        "line": 350,
+        "desclist": [
+          "第 350~354 行 else if 块",
+          "作用：保证一个插件不会被同时写进启用与禁用两个列表"
+        ]
+      }
+    ],
+    "usage": "只在 bEnabled 为 false 且 bForceDisabled 为 true 时执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "Target.DisablePlugins.Add(PluginFile.GetFileNameWithoutExtension());",
+    "kind": "api",
+    "line": 353,
+    "desc": "把强制禁用的插件名写进目标的禁用列表。",
+    "types": [
+      {
+        "name": "DisablePlugins",
+        "line": 353,
+        "desclist": [
+          "第 353 行 Target.DisablePlugins.Add(...)",
+          "作用：TargetRules 的禁用列表，构建期强制关闭该插件；第 93 行也用同一列表禁用了 OpenImageDenoise"
+        ]
+      }
+    ],
+    "usage": "只在 else if (bForceDisabled) 分支执行。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "// 如果你使用发布版本号机制，可以考虑在这里做引用校验",
+    "kind": "api",
+    "line": 358,
+    "desc": "结尾的注释提示：若启用了发布版本号机制，可以在此用第 185 行的引用表做依赖版本校验。",
+    "types": [
+      {
+        "name": "AllPluginReferencesByName",
+        "line": 185,
+        "desclist": [
+          "第 185 行声明的引用表",
+          "第 320 行写入",
+          "作用：本方法内没有读取；注释建议在这里遍历它，确保早期版本插件不依赖后期内容"
+        ]
+      }
+    ],
+    "usage": "默认只是注释；放开需要自己实现校验逻辑。",
+    "frequency": "极少"
   }
 ]

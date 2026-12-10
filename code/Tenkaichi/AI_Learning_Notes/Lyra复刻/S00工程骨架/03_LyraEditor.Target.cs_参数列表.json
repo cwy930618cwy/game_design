@@ -1,0 +1,347 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 2,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "// Copyright Epic Games, Inc. All Rights Reserved.",
+    "desc": "文件第二行的 Epic 版权声明，C# 里只有 // 行注释这一种形态，内容为固定法律文本，与 LyraGame.Target.cs 逐字相同。",
+    "usage": "新建任何 UBT 脚本都原样照抄这一行，一个字都不改（含标点与大小写）；讲义里只在它正上方写中文说明，不改字符串本身。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using UnrealBuildTool;",
+    "kind": "using",
+    "line": 5,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "using UnrealBuildTool;",
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Programs\\UnrealBuildTool",
+    "srcline": 1,
+    "desc": "引入 UnrealBuildTool 命名空间，本文件用到的 TargetRules / TargetInfo / TargetType / PointerMemberBehavior 全部定义在这里，逐个见 types。",
+    "types": [
+      {
+        "name": "TargetRules",
+        "line": 10,
+        "desclist": [
+          "第 10 行 public class LyraEditorTarget : TargetRules 作基类",
+          "第 19 行 ExtraModuleNames 来自基类",
+          "第 22 行 bBuildAllModules 来自基类",
+          "第 26 行 NativePointerMemberBehaviorOverride 来自基类",
+          "第 33 行 EnablePlugins 来自基类",
+          "作用：提供 Type / ExtraModuleNames / bBuildAllModules / EnablePlugins 等全部可配置项"
+        ]
+      },
+      {
+        "name": "TargetInfo",
+        "line": 13,
+        "desclist": [
+          "第 13 行 public LyraEditorTarget(TargetInfo Target) : base(Target) 的参数类型",
+          "作用：携带命令行传入的平台、配置、架构信息，原样交给基类构造函数"
+        ]
+      },
+      {
+        "name": "TargetType",
+        "line": 16,
+        "desclist": [
+          "第 16 行 Type = TargetType.Editor; 使用枚举成员 Editor",
+          "作用：目标类型枚举，本文件只用到 Editor 这一个成员"
+        ]
+      },
+      {
+        "name": "TargetType.Editor",
+        "line": 16,
+        "desclist": [
+          "第 16 行赋值右侧的枚举成员",
+          "作用：声明本目标是编辑器目标，产物是 UnrealEditor 可执行文件；第 30 行调用的共享设置方法会读 Target.Type 判断走哪条分支"
+        ]
+      },
+      {
+        "name": "PointerMemberBehavior",
+        "line": 26,
+        "desclist": [
+          "第 26 行 PointerMemberBehavior.Disallow 使用枚举成员 Disallow",
+          "作用：指针成员检查等级枚举，成员共 3 个：Disallow 禁止、AllowSilently 允许且不提示、AllowAndLog 允许但记日志"
+        ]
+      },
+      {
+        "name": "PointerMemberBehavior.Disallow",
+        "line": 26,
+        "desclist": [
+          "第 26 行赋值右侧的枚举成员",
+          "作用：禁止 UCLASS / USTRUCT 里出现裸指针成员，强制改用 TObjectPtr 等智能指针，裸指针会直接编译报错"
+        ]
+      }
+    ],
+    "usage": "六个符号缺任一个都会报 CS0246「找不到类型」；本文件最容易被忽略的是 PointerMemberBehavior，它只在这一行出现。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using System.Collections.Generic;",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "using System.Collections.Generic;",
+    "desc": "引入泛型集合命名空间，本文件没有直接写 List 或 Dictionary，但 Lyra 原样保留这一行。",
+    "types": [
+      {
+        "name": "List",
+        "line": 19,
+        "desclist": [
+          "第 19 行 ExtraModuleNames 与第 33 行 EnablePlugins 的实际类型都是 List<string>，声明在基类 TargetRules 里",
+          "作用：本文件只调用它们的 AddRange / Add 方法，不自己声明 List 变量，所以严格来说删掉本行也能编译"
+        ]
+      }
+    ],
+    "usage": "Lyra 原样保留，照抄即可；删掉本行本文件仍能编译，但不符合一比一原则。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public class LyraEditorTarget : TargetRules",
+    "kind": "class",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "public class LyraEditorTarget : TargetRules",
+    "desc": "定义编辑器目标规则类，继承引擎基类 TargetRules，类名必须与文件名 LyraEditor.Target.cs 的前缀一致。",
+    "types": [
+      {
+        "name": "LyraEditorTarget",
+        "line": 10,
+        "desclist": [
+          "第 10 行 public class LyraEditorTarget : TargetRules 声明类名",
+          "第 13 行 public LyraEditorTarget(TargetInfo Target) 构造函数同名",
+          "作用：类名由「文件名前缀 LyraEditor + Target」拼接，UBT 靠这个命名规则找到编辑器目标入口；注意与 LyraGame.Target.cs 里的 LyraGameTarget 是两个不同的类"
+        ]
+      },
+      {
+        "name": "TargetRules",
+        "line": 10,
+        "desclist": [
+          "第 10 行冒号后面作基类",
+          "作用：所有 UBT 目标规则的基类，提供 Type / ExtraModuleNames / EnablePlugins 等可配置项"
+        ]
+      }
+    ],
+    "usage": "新建 X.Target.cs 都写 public class XTarget : TargetRules；类名与文件名前缀不一致时 UBT 报找不到目标类。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public LyraEditorTarget(TargetInfo Target) : base(Target)",
+    "kind": "constructor",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "\tpublic LyraEditorTarget(TargetInfo Target) : base(Target)",
+    "desc": "编辑器目标类的构造函数，UBT 创建编辑器目标时调用，必须把 TargetInfo 原样转交给基类 TargetRules。",
+    "types": [
+      {
+        "name": "TargetInfo",
+        "line": 13,
+        "desclist": [
+          "第 13 行参数类型 TargetInfo",
+          "作用：构建信息对象，携带命令行指定的平台、配置、架构等内容"
+        ]
+      },
+      {
+        "name": "Target",
+        "line": 13,
+        "desclist": [
+          "第 13 行形参名，仅在 base(Target) 中使用一次",
+          "作用：把构建信息原样传给基类构造函数，本身不存数据"
+        ]
+      },
+      {
+        "name": "base(Target)",
+        "line": 13,
+        "desclist": [
+          "第 13 行冒号后面的基类构造调用",
+          "作用：执行 TargetRules(TargetInfo) 初始化基类，之后 Type、ExtraModuleNames 等字段才可用"
+        ]
+      }
+    ],
+    "usage": "每个 X.Target.cs 都必须保留这一个构造函数，签名固定为 XTarget(TargetInfo Target) : base(Target)；改动会报 CS1729 或 CS7036。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Type = TargetType.Editor;",
+    "kind": "field",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "\t\tType = TargetType.Editor;",
+    "desc": "把本目标声明为编辑器目标，产物是 UnrealEditor 可执行文件，含完整编辑器 UI、资产编辑器与蓝图编译器。",
+    "types": [
+      {
+        "name": "Type",
+        "line": 16,
+        "desclist": [
+          "第 16 行 Type = TargetType.Editor; 赋值",
+          "作用：基类 TargetRules 的字段，决定本次构建的产物形态；第 30 行调用的 ApplySharedLyraTargetSettings 内部会读 Target.Type 判断是否跳过「禁用 OpenImageDenoise」等运行时专属设置"
+        ]
+      },
+      {
+        "name": "TargetType.Editor",
+        "line": 16,
+        "desclist": [
+          "第 16 行赋值右侧",
+          "作用：编辑器目标的枚举值；LyraGame.Target.cs 用的是 TargetType.Game，两者靠这一个字段区分"
+        ]
+      }
+    ],
+    "usage": "编辑器模块的 Target.cs 必然写这一行；写成 Game 会导致编辑器功能缺失，且与 LyraEditor 模块不匹配。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "ExtraModuleNames.AddRange(new string[] { \"LyraGame\", \"LyraEditor\" });",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "\t\tExtraModuleNames.AddRange(new string[] { \"LyraGame\", \"LyraEditor\" });",
+    "desc": "把本目标要编译的模块名加入列表，编辑器目标比游戏目标多一个 LyraEditor 模块。",
+    "types": [
+      {
+        "name": "ExtraModuleNames",
+        "line": 19,
+        "desclist": [
+          "第 19 行 ExtraModuleNames.AddRange(...) 调用对象",
+          "作用：基类 TargetRules 的 List<string> 字段，收集除引擎模块外要一起编译的模块名"
+        ]
+      },
+      {
+        "name": "AddRange",
+        "line": 19,
+        "desclist": [
+          "第 19 行 AddRange(new string[] { ... })",
+          "作用：List 的批量添加方法，一次性把数组里的模块名全加进去"
+        ]
+      },
+      {
+        "name": "\"LyraGame\"",
+        "line": 19,
+        "desclist": [
+          "第 19 行数组第一个元素",
+          "作用：运行时模块名，与 LyraGame.Target.cs 第 29 行写的是同一个，必须与 Source\\LyraGame\\LyraGame.Build.cs 里的模块名一致"
+        ]
+      },
+      {
+        "name": "\"LyraEditor\"",
+        "line": 19,
+        "desclist": [
+          "第 19 行数组第二个元素",
+          "作用：编辑器专属模块名，只在编辑器目标里编译；必须与 Source\\LyraEditor\\LyraEditor.Build.cs 里的模块名一致"
+        ]
+      }
+    ],
+    "usage": "第 19 行写 ExtraModuleNames.AddRange(new string[] { \"LyraGame\", \"LyraEditor\" })；与 LyraGame.Target.cs 的差别只在多这一个 LyraEditor。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (!bBuildAllModules)",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "\t\tif (!bBuildAllModules)",
+    "desc": "不是「编译全部模块」模式时才进入，用来在常规构建下收紧指针成员检查。",
+    "types": [
+      {
+        "name": "bBuildAllModules",
+        "line": 22,
+        "desclist": [
+          "第 22 行读取基类 TargetRules 的 bBuildAllModules 属性",
+          "作用：命令行 -AllModules 或 IDE 全量生成时被置 true；此时跳过第 26 行的严格检查，避免旧代码批量报错"
+        ]
+      }
+    ],
+    "usage": "第 22 行写 if (!bBuildAllModules)；常规构建必然进入，全模块构建时跳过。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "NativePointerMemberBehaviorOverride = PointerMemberBehavior.Disallow;",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "\t\t\tNativePointerMemberBehaviorOverride = PointerMemberBehavior.Disallow;",
+    "desc": "禁止 UCLASS / USTRUCT 里出现裸指针成员，强制改用 TObjectPtr / TWeakObjectPtr 等智能指针，防止 GC 悬垂引用。",
+    "types": [
+      {
+        "name": "NativePointerMemberBehaviorOverride",
+        "line": 26,
+        "desclist": [
+          "第 26 行赋值左侧",
+          "作用：基类 TargetRules 的 PointerMemberBehavior? 可空属性，值会传给 UnrealHeaderTool；只有编辑器目标才设置它"
+        ]
+      },
+      {
+        "name": "PointerMemberBehavior.Disallow",
+        "line": 26,
+        "desclist": [
+          "第 26 行赋值右侧",
+          "作用：禁止裸指针成员，UHT 直接报错；另两个成员 AllowSilently / AllowAndLog 分别表示允许不提示、允许但记日志"
+        ]
+      }
+    ],
+    "usage": "第 26 行写 NativePointerMemberBehaviorOverride = PointerMemberBehavior.Disallow；只在 !bBuildAllModules 分支里执行，是 UE5 GC 安全的关键开关。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "LyraGameTarget.ApplySharedLyraTargetSettings(this);",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "\t\tLyraGameTarget.ApplySharedLyraTargetSettings(this);",
+    "desc": "调用 LyraGame.Target.cs 里定义的静态方法，套用 Lyra 所有目标共用的编译设置。",
+    "types": [
+      {
+        "name": "LyraGameTarget",
+        "line": 30,
+        "desclist": [
+          "第 30 行调用的类名",
+          "作用：定义在 LyraGame.Target.cs 第 20 行的目标类；本文件与它同属一个 UBT 程序集，所以能直接静态调用"
+        ]
+      },
+      {
+        "name": "ApplySharedLyraTargetSettings",
+        "line": 30,
+        "desclist": [
+          "第 30 行调用的方法",
+          "作用：定义在 LyraGame.Target.cs 第 41 行，internal static void，参数类型是基类 TargetRules；内部会按 Target.Type 判断是否为编辑器并跳过运行时专属设置"
+        ]
+      },
+      {
+        "name": "this",
+        "line": 30,
+        "desclist": [
+          "第 30 行实参 this",
+          "作用：当前 LyraEditorTarget 实例，因继承 TargetRules 可直接传入"
+        ]
+      }
+    ],
+    "usage": "第 30 行写 LyraGameTarget.ApplySharedLyraTargetSettings(this)；漏掉则 BuildSettingsVersion、IncludeOrderVersion 与 GameFeature 插件逻辑全部不生效。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "EnablePlugins.Add(\"RemoteSession\");",
+    "kind": "api",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor.Target.cs",
+    "raw": "\t\tEnablePlugins.Add(\"RemoteSession\");",
+    "desc": "启用 RemoteSession 插件，配合手机 App「Unreal Remote 2」做触屏开发调试。",
+    "types": [
+      {
+        "name": "EnablePlugins",
+        "line": 33,
+        "desclist": [
+          "第 33 行 EnablePlugins.Add(...) 调用对象",
+          "作用：基类 TargetRules 的 List<string> 字段，构建期强制启用插件；优先级高于 uplugin 自身的 EnabledByDefault"
+        ]
+      },
+      {
+        "name": "\"RemoteSession\"",
+        "line": 33,
+        "desclist": [
+          "第 33 行加入的插件名",
+          "作用：引擎自带的 RemoteSession 插件名，必须与引擎 Plugins 目录下的名字一致"
+        ]
+      }
+    ],
+    "usage": "第 33 行写 EnablePlugins.Add(\"RemoteSession\")；只有编辑器目标启用它，游戏目标不需要，因此 LyraGame.Target.cs 里没有这一行。",
+    "frequency": "必然执行"
+  }
+]

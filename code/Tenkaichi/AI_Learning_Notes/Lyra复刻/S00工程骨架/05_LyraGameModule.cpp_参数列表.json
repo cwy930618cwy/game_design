@@ -1,0 +1,185 @@
+[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGameModule.cpp",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "Epic 版权声明，本文件第一行只有中文译文，与 Target.cs / Build.cs 的版权文本对应。",
+    "usage": "新建任何 UE 源文件都原样照抄这一条，一个字都不改（含标点与大小写）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Modules/ModuleManager.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGameModule.cpp",
+    "raw": "#include \"Modules/ModuleManager.h\"",
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Runtime\\Core\\Public\\Modules",
+    "srcline": 862,
+    "desc": "引入模块管理头文件，本文件用到的 FDefaultGameModuleImpl 类与 IMPLEMENT_PRIMARY_GAME_MODULE 宏都定义在这里。",
+    "types": [
+      {
+        "name": "FDefaultGameModuleImpl",
+        "line": 8,
+        "desclist": [
+          "第 8 行 class FLyraGameModule : public FDefaultGameModuleImpl 作基类",
+          "作用：游戏模块的最小默认实现，构造与析构都为空，只把 IsGameModule() 重写为返回 true，标明这是玩法模块而不是引擎模块"
+        ]
+      },
+      {
+        "name": "IMPLEMENT_PRIMARY_GAME_MODULE",
+        "line": 28,
+        "desclist": [
+          "第 28 行 IMPLEMENT_PRIMARY_GAME_MODULE(FLyraGameModule, LyraGame, \"LyraGame\"); 使用该宏",
+          "作用：把实现类 FLyraGameModule 与模块名 LyraGame 绑定，展开后生成引擎能识别的模块注册代码；整个工程只能有一个主游戏模块用它"
+        ]
+      }
+    ],
+    "usage": "第 4 行写 #include \"Modules/ModuleManager.h\"；路径是引擎公有头文件，不带 .h 之前的模块前缀会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class FLyraGameModule : public FDefaultGameModuleImpl",
+    "kind": "class",
+    "line": 8,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGameModule.cpp",
+    "raw": "class FLyraGameModule : public FDefaultGameModuleImpl",
+    "desc": "游戏主模块类，继承 FDefaultGameModuleImpl，本文件里的实现基本为空，生命周期函数按需重写。",
+    "types": [
+      {
+        "name": "FLyraGameModule",
+        "line": 8,
+        "desclist": [
+          "第 8 行 class FLyraGameModule : public FDefaultGameModuleImpl 声明类名",
+          "第 28 行 IMPLEMENT_PRIMARY_GAME_MODULE(FLyraGameModule, ...) 用它注册",
+          "作用：类名以 F 开头是 UE 的纯 C++ 类命名规范；它不参与反射，不需要 UCLASS"
+        ]
+      },
+      {
+        "name": "FDefaultGameModuleImpl",
+        "line": 8,
+        "desclist": [
+          "第 8 行冒号后面作基类",
+          "作用：引擎提供的默认模块实现，继承链为 FDefaultGameModuleImpl → FDefaultModuleImpl → IModuleInterface，除 IsGameModule() 外全部是空实现"
+        ]
+      }
+    ],
+    "usage": "第 8 行写 class FLyraGameModule : public FDefaultGameModuleImpl；类名可以随便起，但第 28 行宏里的第一个参数必须与它一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void StartupModule() override",
+    "kind": "method",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGameModule.cpp",
+    "raw": "\tvirtual void StartupModule() override",
+    "desc": "模块启动时由引擎调用，可在内部注册委托或初始化子系统；Lyra 原样保留空实现。",
+    "types": [
+      {
+        "name": "StartupModule",
+        "line": 12,
+        "desclist": [
+          "第 12 行 virtual void StartupModule() override 重写基类虚函数",
+          "第 14~16 行为函数体，只有注释，没有任何语句",
+          "作用：引擎在 LoadModule 时调用一次，是模块级初始化的标准入口；签名错误时 override 会编译报错"
+        ]
+      },
+      {
+        "name": "override",
+        "line": 12,
+        "desclist": [
+          "第 12 行关键字 override",
+          "作用：显式声明覆写基类虚函数，基类签名一旦变化会立刻编译报错，比不写更安全"
+        ]
+      }
+    ],
+    "usage": "第 12 行写 virtual void StartupModule() override；需要初始化时在函数体里加代码，Lyra 本身留空。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "virtual void ShutdownModule() override",
+    "kind": "method",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGameModule.cpp",
+    "raw": "\tvirtual void ShutdownModule() override",
+    "desc": "模块关闭时由引擎调用，与启动成对，做反向清理；Lyra 原样保留空实现。",
+    "types": [
+      {
+        "name": "ShutdownModule",
+        "line": 19,
+        "desclist": [
+          "第 19 行 virtual void ShutdownModule() override 重写基类虚函数",
+          "第 21~23 行为函数体，只有注释，没有任何语句",
+          "作用：引擎在 UnloadModule 或退出时调用一次；必须在里面撤销 StartupModule 里做过的注册，否则会留下野委托"
+        ]
+      }
+    ],
+    "usage": "第 19 行写 virtual void ShutdownModule() override；与第 12 行的 StartupModule 一一对应，Lyra 本身留空。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "};（类体结束）",
+    "kind": "class",
+    "line": 25,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGameModule.cpp",
+    "raw": "};",
+    "desc": "游戏主模块类的结束分号，C++ 里 class 定义必须用 }; 收尾，漏掉分号会报 C2628 之类的语法错误。",
+    "types": [
+      {
+        "name": "};",
+        "line": 25,
+        "desclist": [
+          "第 25 行 }; 结束第 8 行开始的 class 定义",
+          "作用：C++ 语法要求 class 定义末尾必须有分号；与前面两个函数体的 } 不同，这里是三条语句的公共收尾"
+        ]
+      }
+    ],
+    "usage": "照抄；写成 } 漏分号时编译器报「缺少 ;」并可能连带报一堆后续错误。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "IMPLEMENT_PRIMARY_GAME_MODULE(FLyraGameModule, LyraGame, \"LyraGame\");",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGameModule.cpp",
+    "raw": "IMPLEMENT_PRIMARY_GAME_MODULE(FLyraGameModule, LyraGame, \"LyraGame\");",
+    "desc": "注册主游戏模块，把实现类 FLyraGameModule 与模块名 LyraGame 绑定，整个工程只能出现一次。",
+    "types": [
+      {
+        "name": "IMPLEMENT_PRIMARY_GAME_MODULE",
+        "line": 28,
+        "desclist": [
+          "第 28 行调用的宏，定义在 ModuleManager.h 第 1100 行（非单体构建）/ 1070 行（单体构建）",
+          "作用：展开后生成 IMPLEMENT_GAME_MODULE 与签名/加密密钥/目标名注册代码，让引擎能按模块名找到实现类"
+        ]
+      },
+      {
+        "name": "FLyraGameModule",
+        "line": 28,
+        "desclist": [
+          "第 28 行第一个实参",
+          "作用：实现类名，必须与第 8 行的 class 名逐字一致，否则报未定义标识符"
+        ]
+      },
+      {
+        "name": "LyraGame（第二个实参）",
+        "line": 28,
+        "desclist": [
+          "第 28 行第二个实参，不带引号",
+          "作用：模块名标识符，会被展开成 C++ 标识符拼接；必须与 .Build.cs 的类名和 .uproject 的 Modules Name 一致"
+        ]
+      },
+      {
+        "name": "\"LyraGame\"（第三个实参）",
+        "line": 28,
+        "desclist": [
+          "第 28 行第三个实参，带引号",
+          "作用：游戏名。UE5.6 里该参数已标记 DEPRECATED_GameName，仅在单体构建时用于设置 GIsGameAgnosticExe，模块化构建下被忽略但仍必须写"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 IMPLEMENT_PRIMARY_GAME_MODULE(FLyraGameModule, LyraGame, \"LyraGame\"); 一个工程只能有一个 IMPLEMENT_PRIMARY_GAME_MODULE，其他模块用 IMPLEMENT_MODULE 或 IMPLEMENT_GAME_MODULE。",
+    "frequency": "必然有"
+  }
+]

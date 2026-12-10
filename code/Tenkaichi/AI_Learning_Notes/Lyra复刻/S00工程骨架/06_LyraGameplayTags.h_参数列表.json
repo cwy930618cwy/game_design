@@ -1,0 +1,948 @@
+[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "Epic 版权声明，本文件第一行只有中文译文，与 Target.cs / Build.cs / LyraGameModule.cpp 的版权文本对应。",
+    "usage": "新建任何 UE 源文件都原样照抄这一条，一个字都不改（含标点与大小写）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "// 英文版权行按铁律译成中文，但它本身是法律文本，不改动内容含义",
+    "kind": "comment_block",
+    "line": 2,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "// 英文版权行按铁律译成中文，但它本身是法律文本，不改动内容含义",
+    "desc": "说明性注释，解释第 1 行为什么写成中文：铁律要求英文注释一律转中文，但版权是法律文本，只能译字面不改含义。",
+    "usage": "只在这一份文件里出现，作用是给后续读者解释版权行被翻译的原因；照抄即可。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "api",
+    "line": 5,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，保证同一编译单元里只被 include 一次，防止标签重复声明。",
+    "types": [
+      {
+        "name": "#pragma once",
+        "line": 5,
+        "desclist": [
+          "第 5 行 #pragma once",
+          "作用：编译器级去重，比 #ifndef 宏保护更简洁；缺少它时多个 .cpp 同时 include 会导致 UE_DECLARE_GAMEPLAY_TAG_EXTERN 重复声明报错"
+        ]
+      }
+    ],
+    "usage": "每个 .h 的第一行（版权注释之后）都写 #pragma once；UE 的项目代码统一用它，不用 #ifndef 宏。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"NativeGameplayTags.h\"",
+    "kind": "using",
+    "line": 8,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "#include \"NativeGameplayTags.h\"",
+    "src": "D:\\\\ue5\\\\Epic Games\\\\UE_5.6\\\\Engine\\\\Source\\\\Runtime\\\\GameplayTags\\\\Public\\\\NativeGameplayTags.h",
+    "srcline": 58,
+    "desc": "引入原生游戏标签头文件，本文件用到的 FNativeGameplayTag 类与 4 个声明/定义宏都在这里，逐个见 types。",
+    "types": [
+      {
+        "name": "FNativeGameplayTag",
+        "line": 20,
+        "desclist": [
+          "第 20 行起所有 UE_DECLARE_GAMEPLAY_TAG_EXTERN(XXX) 展开后都是 extern FNativeGameplayTag XXX;",
+          "作用：C++ 原生标签类型，构造时向 GameplayTags 管理器注册自己；定义在 NativeGameplayTags.h 第 58 行，继承 FNoncopyable"
+        ]
+      },
+      {
+        "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN",
+        "line": 20,
+        "desclist": [
+          "第 20~118 行共 34 处使用该宏",
+          "作用：在头文件里声明标签，展开为 extern FNativeGameplayTag TagName;; 定义在 NativeGameplayTags.h 第 31 行，只能用于 .h",
+          "配对：本文件只声明不定义，同一组宏里 UE_DEFINE_GAMEPLAY_TAG / UE_DEFINE_GAMEPLAY_TAG_COMMENT / UE_DEFINE_GAMEPLAY_TAG_STATIC 三个用于 .cpp 里定义，本文件一个都不出现"
+        ]
+      }
+    ],
+    "usage": "第 8 行写 #include \"NativeGameplayTags.h\"；漏掉则下面所有 UE_DECLARE_GAMEPLAY_TAG_EXTERN 都报未定义标识符。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "namespace LyraGameplayTags",
+    "kind": "api",
+    "line": 11,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "namespace LyraGameplayTags",
+    "desc": "全部标签塞进这个命名空间，避免污染全局，也让「命名空间::标签名」一眼看出是标签。",
+    "types": [
+      {
+        "name": "LyraGameplayTags",
+        "line": 11,
+        "desclist": [
+          "第 11 行 namespace LyraGameplayTags 起始，第 12 行 { 开始，第 119 行 }; 结束",
+          "作用：命名空间名与文件同名；调用方写 LyraGameplayTags::InputTag_Move 就能拿到标签，与裸名 InputTag_Move 相比不会和别的模块冲突"
+        ]
+      }
+    ],
+    "usage": "第 11 行写 namespace LyraGameplayTags；.cpp 里定义标签时必须写 namespace LyraGameplayTags { ... } 包起来，否则链接报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LYRAGAME_API\tFGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString = false);",
+    "kind": "method",
+    "line": 15,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tFGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString = false);",
+    "desc": "按字符串查标签，第二个参数为 true 时允许部分匹配兜底；本文件只声明，实现放在 .cpp。",
+    "types": [
+      {
+        "name": "LYRAGAME_API",
+        "line": 15,
+        "desclist": [
+          "第 15 行以及后续 34 处标签声明前的导出宏",
+          "作用：UBT 按模块名 LyraGame 自动生成的 dllexport / dllimport 宏；它让符号能被其他模块链接，删掉后跨模块调用报 LNK2019 未解析外部符号"
+        ]
+      },
+      {
+        "name": "FGameplayTag",
+        "line": 15,
+        "desclist": [
+          "第 15 行返回类型",
+          "作用：GameplayTag 的值类型，内部只是一个 FName 加层级信息；由 GameplayTags 模块提供，本文件未直接 include 它，靠 NativeGameplayTags.h 间接带入"
+        ]
+      },
+      {
+        "name": "FindTagByString",
+        "line": 15,
+        "desclist": [
+          "第 15 行函数名",
+          "作用：静态查找函数，实现见 LyraGameplayTags.cpp；常用来把配置表里的字符串转成 FGameplayTag"
+        ]
+      },
+      {
+        "name": "TagString",
+        "line": 15,
+        "desclist": [
+          "第 15 行第一个参数 const FString& TagString",
+          "作用：要查的标签字符串，形如 Ability.ActivateFail.IsDead；用 const 引用避免拷贝"
+        ]
+      },
+      {
+        "name": "bMatchPartialString",
+        "line": 15,
+        "desclist": [
+          "第 15 行第二个参数 bool bMatchPartialString = false",
+          "作用：默认 false 表示精确匹配；为 true 时若精确找不到，会退而做部分匹配兜底，常用于容错"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 LYRAGAME_API\tFGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString = false); 调用方写 LyraGameplayTags::FindTagByString(TEXT(\"Input.Move\")) 即可。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_IsDead);",
+    "kind": "api",
+    "line": 20,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_IsDead);",
+    "desc": "技能激活失败原因：拥有者已经死亡；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Ability_ActivateFail_IsDead",
+        "line": 20,
+        "desclist": [
+          "第 20 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_IsDead);",
+          "作用：技能激活失败原因：拥有者已经死亡",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_IsDead 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 20 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_IsDead); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cooldown);",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cooldown);",
+    "desc": "技能激活失败原因：还在冷却中；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Ability_ActivateFail_Cooldown",
+        "line": 22,
+        "desclist": [
+          "第 22 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cooldown);",
+          "作用：技能激活失败原因：还在冷却中",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_Cooldown 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 22 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cooldown); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cost);",
+    "kind": "api",
+    "line": 24,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cost);",
+    "desc": "技能激活失败原因：花费（蓝量 / 耐力）检查未通过；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Ability_ActivateFail_Cost",
+        "line": 24,
+        "desclist": [
+          "第 24 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cost);",
+          "作用：技能激活失败原因：花费（蓝量 / 耐力）检查未通过",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_Cost 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 24 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cost); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsBlocked);",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsBlocked);",
+    "desc": "技能激活失败原因：被 BlockTags 挡住；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Ability_ActivateFail_TagsBlocked",
+        "line": 26,
+        "desclist": [
+          "第 26 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsBlocked);",
+          "作用：技能激活失败原因：被 BlockTags 挡住",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_TagsBlocked 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 26 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsBlocked); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsMissing);",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsMissing);",
+    "desc": "技能激活失败原因：缺少必需的 Tags；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Ability_ActivateFail_TagsMissing",
+        "line": 28,
+        "desclist": [
+          "第 28 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsMissing);",
+          "作用：技能激活失败原因：缺少必需的 Tags",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_TagsMissing 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsMissing); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Networking);",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Networking);",
+    "desc": "技能激活失败原因：网络检查未通过；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Ability_ActivateFail_Networking",
+        "line": 30,
+        "desclist": [
+          "第 30 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Networking);",
+          "作用：技能激活失败原因：网络检查未通过",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_Networking 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 30 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Networking); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_ActivationGroup);",
+    "kind": "api",
+    "line": 32,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_ActivationGroup);",
+    "desc": "技能激活失败原因：激活组（ActivationGroup）冲突；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Ability_ActivateFail_ActivationGroup",
+        "line": 32,
+        "desclist": [
+          "第 32 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_ActivationGroup);",
+          "作用：技能激活失败原因：激活组（ActivationGroup）冲突",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_ActivationGroup 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 32 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_ActivationGroup); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Behavior_SurvivesDeath);",
+    "kind": "api",
+    "line": 35,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Behavior_SurvivesDeath);",
+    "desc": "行为标签：带此标签的技能在角色死亡时不会被取消；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Ability_Behavior_SurvivesDeath",
+        "line": 35,
+        "desclist": [
+          "第 35 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Behavior_SurvivesDeath);",
+          "作用：行为标签：带此标签的技能在角色死亡时不会被取消",
+          "调用方写 LyraGameplayTags::Ability_Behavior_SurvivesDeath 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 35 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Behavior_SurvivesDeath); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Move);",
+    "kind": "api",
+    "line": 40,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Move);",
+    "desc": "增强输入的输入 ID：移动；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "InputTag_Move",
+        "line": 40,
+        "desclist": [
+          "第 40 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Move);",
+          "作用：增强输入的输入 ID：移动",
+          "调用方写 LyraGameplayTags::InputTag_Move 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 40 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Move); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Mouse);",
+    "kind": "api",
+    "line": 42,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Mouse);",
+    "desc": "增强输入的输入 ID：视角（鼠标）；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "InputTag_Look_Mouse",
+        "line": 42,
+        "desclist": [
+          "第 42 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Mouse);",
+          "作用：增强输入的输入 ID：视角（鼠标）",
+          "调用方写 LyraGameplayTags::InputTag_Look_Mouse 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 42 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Mouse); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Stick);",
+    "kind": "api",
+    "line": 44,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Stick);",
+    "desc": "增强输入的输入 ID：视角（手柄摇杆）；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "InputTag_Look_Stick",
+        "line": 44,
+        "desclist": [
+          "第 44 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Stick);",
+          "作用：增强输入的输入 ID：视角（手柄摇杆）",
+          "调用方写 LyraGameplayTags::InputTag_Look_Stick 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 44 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Stick); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Crouch);",
+    "kind": "api",
+    "line": 46,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Crouch);",
+    "desc": "增强输入的输入 ID：蹲下；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "InputTag_Crouch",
+        "line": 46,
+        "desclist": [
+          "第 46 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Crouch);",
+          "作用：增强输入的输入 ID：蹲下",
+          "调用方写 LyraGameplayTags::InputTag_Crouch 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 46 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Crouch); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_AutoRun);",
+    "kind": "api",
+    "line": 48,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_AutoRun);",
+    "desc": "增强输入的输入 ID：自动奔跑；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "InputTag_AutoRun",
+        "line": 48,
+        "desclist": [
+          "第 48 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_AutoRun);",
+          "作用：增强输入的输入 ID：自动奔跑",
+          "调用方写 LyraGameplayTags::InputTag_AutoRun 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 48 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_AutoRun); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_Spawned);",
+    "kind": "api",
+    "line": 54,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_Spawned);",
+    "desc": "初始化状态第 1 阶段：Actor / 组件刚生成，可以开始扩展；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "InitState_Spawned",
+        "line": 54,
+        "desclist": [
+          "第 54 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_Spawned);",
+          "作用：初始化状态第 1 阶段：Actor / 组件刚生成，可以开始扩展",
+          "调用方写 LyraGameplayTags::InitState_Spawned 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 54 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_Spawned); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataAvailable);",
+    "kind": "api",
+    "line": 56,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataAvailable);",
+    "desc": "初始化状态第 2 阶段：必需数据已加载 / 同步完毕，可以初始化；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "InitState_DataAvailable",
+        "line": 56,
+        "desclist": [
+          "第 56 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataAvailable);",
+          "作用：初始化状态第 2 阶段：必需数据已加载 / 同步完毕，可以初始化",
+          "调用方写 LyraGameplayTags::InitState_DataAvailable 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 56 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataAvailable); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataInitialized);",
+    "kind": "api",
+    "line": 58,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataInitialized);",
+    "desc": "初始化状态第 3 阶段：数据已初始化，但还不能完整跑玩法；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "InitState_DataInitialized",
+        "line": 58,
+        "desclist": [
+          "第 58 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataInitialized);",
+          "作用：初始化状态第 3 阶段：数据已初始化，但还不能完整跑玩法",
+          "调用方写 LyraGameplayTags::InitState_DataInitialized 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 58 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataInitialized); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_GameplayReady);",
+    "kind": "api",
+    "line": 60,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_GameplayReady);",
+    "desc": "初始化状态第 4 阶段：完全就绪，可以正式进入 gameplay；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "InitState_GameplayReady",
+        "line": 60,
+        "desclist": [
+          "第 60 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_GameplayReady);",
+          "作用：初始化状态第 4 阶段：完全就绪，可以正式进入 gameplay",
+          "调用方写 LyraGameplayTags::InitState_GameplayReady 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 60 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_GameplayReady); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Death);",
+    "kind": "api",
+    "line": 65,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Death);",
+    "desc": "GAS 玩法事件：死亡，只在服务端触发；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "GameplayEvent_Death",
+        "line": 65,
+        "desclist": [
+          "第 65 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Death);",
+          "作用：GAS 玩法事件：死亡，只在服务端触发",
+          "调用方写 LyraGameplayTags::GameplayEvent_Death 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 65 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Death); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Reset);",
+    "kind": "api",
+    "line": 67,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Reset);",
+    "desc": "GAS 玩法事件：重置，玩家重置执行后触发一次；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "GameplayEvent_Reset",
+        "line": 67,
+        "desclist": [
+          "第 67 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Reset);",
+          "作用：GAS 玩法事件：重置，玩家重置执行后触发一次",
+          "调用方写 LyraGameplayTags::GameplayEvent_Reset 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 67 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Reset); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_RequestReset);",
+    "kind": "api",
+    "line": 69,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_RequestReset);",
+    "desc": "GAS 玩法事件：请求重置，把玩家 Pawn 换成新的并放到合法出生点；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "GameplayEvent_RequestReset",
+        "line": 69,
+        "desclist": [
+          "第 69 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_RequestReset);",
+          "作用：GAS 玩法事件：请求重置，把玩家 Pawn 换成新的并放到合法出生点",
+          "调用方写 LyraGameplayTags::GameplayEvent_RequestReset 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 69 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_RequestReset); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Damage);",
+    "kind": "api",
+    "line": 74,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Damage);",
+    "desc": "SetByCaller 通道：伤害数值；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "SetByCaller_Damage",
+        "line": 74,
+        "desclist": [
+          "第 74 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Damage);",
+          "作用：SetByCaller 通道：伤害数值",
+          "调用方写 LyraGameplayTags::SetByCaller_Damage 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 74 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Damage); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Heal);",
+    "kind": "api",
+    "line": 76,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Heal);",
+    "desc": "SetByCaller 通道：治疗数值；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "SetByCaller_Heal",
+        "line": 76,
+        "desclist": [
+          "第 76 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Heal);",
+          "作用：SetByCaller 通道：治疗数值",
+          "调用方写 LyraGameplayTags::SetByCaller_Heal 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 76 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Heal); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_GodMode);",
+    "kind": "api",
+    "line": 81,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_GodMode);",
+    "desc": "作弊开关标签：无敌模式已在该拥有者身上激活；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Cheat_GodMode",
+        "line": 81,
+        "desclist": [
+          "第 81 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_GodMode);",
+          "作用：作弊开关标签：无敌模式已在该拥有者身上激活",
+          "调用方写 LyraGameplayTags::Cheat_GodMode 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 81 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_GodMode); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_UnlimitedHealth);",
+    "kind": "api",
+    "line": 83,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_UnlimitedHealth);",
+    "desc": "作弊开关标签：无限血量已在该拥有者身上激活；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Cheat_UnlimitedHealth",
+        "line": 83,
+        "desclist": [
+          "第 83 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_UnlimitedHealth);",
+          "作用：作弊开关标签：无限血量已在该拥有者身上激活",
+          "调用方写 LyraGameplayTags::Cheat_UnlimitedHealth 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 83 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_UnlimitedHealth); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Crouching);",
+    "kind": "api",
+    "line": 88,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Crouching);",
+    "desc": "角色状态：正在蹲下；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Status_Crouching",
+        "line": 88,
+        "desclist": [
+          "第 88 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Crouching);",
+          "作用：角色状态：正在蹲下",
+          "调用方写 LyraGameplayTags::Status_Crouching 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 88 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Crouching); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_AutoRunning);",
+    "kind": "api",
+    "line": 90,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_AutoRunning);",
+    "desc": "角色状态：正在自动奔跑；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Status_AutoRunning",
+        "line": 90,
+        "desclist": [
+          "第 90 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_AutoRunning);",
+          "作用：角色状态：正在自动奔跑",
+          "调用方写 LyraGameplayTags::Status_AutoRunning 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 90 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_AutoRunning); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death);",
+    "kind": "api",
+    "line": 92,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death);",
+    "desc": "角色状态：处于死亡状态，父标签，包含 Dying 与 Dead 两个子状态；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Status_Death",
+        "line": 92,
+        "desclist": [
+          "第 92 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death);",
+          "作用：角色状态：处于死亡状态，父标签，包含 Dying 与 Dead 两个子状态",
+          "调用方写 LyraGameplayTags::Status_Death 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 92 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dying);",
+    "kind": "api",
+    "line": 94,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dying);",
+    "desc": "角色状态：进入死亡流程中（倒下 / 播死亡动画）；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Status_Death_Dying",
+        "line": 94,
+        "desclist": [
+          "第 94 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dying);",
+          "作用：角色状态：进入死亡流程中（倒下 / 播死亡动画）",
+          "调用方写 LyraGameplayTags::Status_Death_Dying 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 94 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dying); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dead);",
+    "kind": "api",
+    "line": 96,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dead);",
+    "desc": "角色状态：死亡流程已结束，可以重生；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Status_Death_Dead",
+        "line": 96,
+        "desclist": [
+          "第 96 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dead);",
+          "作用：角色状态：死亡流程已结束，可以重生",
+          "调用方写 LyraGameplayTags::Status_Death_Dead 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 96 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dead); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LYRAGAME_API\textern const TMap<uint8, FGameplayTag> MovementModeTagMap;",
+    "kind": "api",
+    "line": 100,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\textern const TMap<uint8, FGameplayTag> MovementModeTagMap;",
+    "desc": "把「移动模式枚举」映射成「移动模式标签」的表，Key 用 uint8 是因为 TMap 要求可哈希，直接拿 UENUM 当 Key 会牵扯 UHT。",
+    "types": [
+      {
+        "name": "MovementModeTagMap",
+        "line": 100,
+        "desclist": [
+          "第 100 行声明",
+          "作用：extern const 表示定义在 .cpp，本文件只声明；调用方用它按 EMovementMode 查对应标签，例如 Walking → Movement.Mode.Walking"
+        ]
+      },
+      {
+        "name": "TMap<uint8, FGameplayTag>",
+        "line": 100,
+        "desclist": [
+          "第 100 行变量类型",
+          "作用：UE 的哈希表，const 修饰保证表建好后只读；Key 用 uint8 而不是 EMovementMode，避免 UHT 反射限制"
+        ]
+      }
+    ],
+    "usage": "第 100 行写 LYRAGAME_API\textern const TMap<uint8, FGameplayTag> MovementModeTagMap; 调用方写 LyraGameplayTags::MovementModeTagMap.Find((uint8)MOVE_Walking) 取标签。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LYRAGAME_API\textern const TMap<uint8, FGameplayTag> CustomMovementModeTagMap;",
+    "kind": "api",
+    "line": 102,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\textern const TMap<uint8, FGameplayTag> CustomMovementModeTagMap;",
+    "desc": "自定义移动模式的映射表，Lyra 留空，给扩展者自己填。",
+    "types": [
+      {
+        "name": "CustomMovementModeTagMap",
+        "line": 102,
+        "desclist": [
+          "第 102 行声明",
+          "作用：与 MovementModeTagMap 配对使用；引擎的 MOVE_Custom 只用一个枚举值，具体是哪种自定义模式要靠这张表区分"
+        ]
+      }
+    ],
+    "usage": "第 102 行写 LYRAGAME_API\textern const TMap<uint8, FGameplayTag> CustomMovementModeTagMap; 扩展自定义移动方式时在 .cpp 里往这张表填 Key。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Walking);",
+    "kind": "api",
+    "line": 107,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Walking);",
+    "desc": "移动模式：走路，默认角色的移动标签；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Movement_Mode_Walking",
+        "line": 107,
+        "desclist": [
+          "第 107 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Walking);",
+          "作用：移动模式：走路，默认角色的移动标签",
+          "调用方写 LyraGameplayTags::Movement_Mode_Walking 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 107 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Walking); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_NavWalking);",
+    "kind": "api",
+    "line": 109,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_NavWalking);",
+    "desc": "移动模式：导航网格走路；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Movement_Mode_NavWalking",
+        "line": 109,
+        "desclist": [
+          "第 109 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_NavWalking);",
+          "作用：移动模式：导航网格走路",
+          "调用方写 LyraGameplayTags::Movement_Mode_NavWalking 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 109 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_NavWalking); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Falling);",
+    "kind": "api",
+    "line": 111,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Falling);",
+    "desc": "移动模式：下落；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Movement_Mode_Falling",
+        "line": 111,
+        "desclist": [
+          "第 111 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Falling);",
+          "作用：移动模式：下落",
+          "调用方写 LyraGameplayTags::Movement_Mode_Falling 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 111 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Falling); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Swimming);",
+    "kind": "api",
+    "line": 113,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Swimming);",
+    "desc": "移动模式：游泳；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Movement_Mode_Swimming",
+        "line": 113,
+        "desclist": [
+          "第 113 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Swimming);",
+          "作用：移动模式：游泳",
+          "调用方写 LyraGameplayTags::Movement_Mode_Swimming 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 113 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Swimming); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Flying);",
+    "kind": "api",
+    "line": 115,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Flying);",
+    "desc": "移动模式：飞行；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Movement_Mode_Flying",
+        "line": 115,
+        "desclist": [
+          "第 115 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Flying);",
+          "作用：移动模式：飞行",
+          "调用方写 LyraGameplayTags::Movement_Mode_Flying 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 115 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Flying); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Custom);",
+    "kind": "api",
+    "line": 118,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "\tLYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Custom);",
+    "desc": "移动模式：自定义，标签本身是无效占位，真正的自定义标签要自己加进 CustomMovementModeTagMap；本行只做声明，真正的标签字符串在 LyraGameplayTags.cpp 里用 UE_DEFINE_GAMEPLAY_TAG 定义。",
+    "types": [
+      {
+        "name": "Movement_Mode_Custom",
+        "line": 118,
+        "desclist": [
+          "第 118 行 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Custom);",
+          "作用：移动模式：自定义，标签本身是无效占位，真正的自定义标签要自己加进 CustomMovementModeTagMap",
+          "调用方写 LyraGameplayTags::Movement_Mode_Custom 直接使用，无需自己拼字符串"
+        ]
+      }
+    ],
+    "usage": "第 118 行写 LYRAGAME_API\tUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Custom); 标签字符串必须与 .cpp 里 UE_DEFINE_GAMEPLAY_TAG 的第二个参数严格对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "};（命名空间结束）",
+    "kind": "api",
+    "line": 119,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.h",
+    "raw": "};",
+    "desc": "LyraGameplayTags 命名空间的结束分号，闭合第 11 行的 namespace。",
+    "types": [
+      {
+        "name": "};",
+        "line": 119,
+        "desclist": [
+          "第 119 行 }; 结束第 11 行 namespace LyraGameplayTags",
+          "作用：C++ 语法要求 namespace 定义末尾带分号；漏掉会连锁报「应输入 ;」与一堆作用域错误"
+        ]
+      }
+    ],
+    "usage": "照抄；写成一个 } 漏分号会编译失败。",
+    "frequency": "必然有"
+  }
+]

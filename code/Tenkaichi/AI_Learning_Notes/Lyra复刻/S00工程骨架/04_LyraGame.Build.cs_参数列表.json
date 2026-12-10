@@ -1,0 +1,1536 @@
+[
+  {
+    "name": "版权行（Copyright Epic Games, Inc. All Rights Reserved.）",
+    "kind": "header",
+    "line": 2,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "Epic 版权声明，本文件第一行只有中文译文，原文已在其后的注释里保留；Build.cs 与 Target.cs 的版权文本一字不差。",
+    "usage": "新建任何 UBT 脚本都原样照抄这一条，一个字都不改（含标点与大小写）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using UnrealBuildTool;",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "using UnrealBuildTool;",
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Programs\\UnrealBuildTool",
+    "srcline": 1,
+    "desc": "引入 UnrealBuildTool 命名空间，本文件用到的 ModuleRules / ReadOnlyTargetRules / PCHUsageMode 三个类型都在这里，逐个见 types。",
+    "types": [
+      {
+        "name": "ModuleRules",
+        "line": 7,
+        "desclist": [
+          "第 7 行 public class LyraGame : ModuleRules 作基类",
+          "第 15 行 PCHUsage 来自基类",
+          "第 18/29 行 PublicIncludePaths / PrivateIncludePaths 来自基类",
+          "第 38/91 行 PublicDependencyModuleNames / PrivateDependencyModuleNames 来自基类",
+          "第 150 行 DynamicallyLoadedModuleNames 来自基类",
+          "第 159 行 PublicDefinitions 来自基类",
+          "第 162/164 行 SetupGameplayDebuggerSupport / SetupIrisSupport 来自基类",
+          "作用：模块规则的基类，所有 .Build.cs 都必须继承它"
+        ]
+      },
+      {
+        "name": "ReadOnlyTargetRules",
+        "line": 11,
+        "desclist": [
+          "第 11 行 public LyraGame(ReadOnlyTargetRules Target) : base(Target) 的参数类型",
+          "第 162/164 行作为 SetupGameplayDebuggerSupport / SetupIrisSupport 的实参",
+          "作用：目标规则的只读视图，模块只能读不能改目标设置，避免模块之间互相篡改"
+        ]
+      },
+      {
+        "name": "PCHUsageMode",
+        "line": 15,
+        "desclist": [
+          "第 15 行 PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs; 使用该枚举",
+          "作用：PCH 使用模式枚举，成员有 NoPCHs / NoSharedPCHs / UseSharedPCHs / UseExplicitOrSharedPCHs / Default"
+        ]
+      },
+      {
+        "name": "PCHUsageMode.UseExplicitOrSharedPCHs",
+        "line": 15,
+        "desclist": [
+          "第 15 行赋值右侧的枚举成员",
+          "作用：优先用共享 PCH，没有共享 PCH 时退回模块自己的显式 PCH；UE5 默认值，编译最快"
+        ]
+      }
+    ],
+    "usage": "三个类型缺任一个都会报 CS0246「找不到类型」；PCHUsageMode 只在这一行出现，最容易被忽略。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public class LyraGame : ModuleRules",
+    "kind": "class",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "public class LyraGame : ModuleRules",
+    "desc": "定义 LyraGame 模块规则类，继承引擎基类 ModuleRules，类名必须与 .uproject 里 Modules 数组的 Name 字段完全一致。",
+    "types": [
+      {
+        "name": "LyraGame",
+        "line": 7,
+        "desclist": [
+          "第 7 行 public class LyraGame : ModuleRules 声明类名",
+          "第 11 行 public LyraGame(ReadOnlyTargetRules Target) 构造函数同名",
+          "作用：类名 = 模块名，UBT 靠它把 Build.cs 与 .uproject 里的 Modules 条目对应起来；写错则报「找不到模块」"
+        ]
+      },
+      {
+        "name": "ModuleRules",
+        "line": 7,
+        "desclist": [
+          "第 7 行冒号后面作基类",
+          "作用：提供 PCHUsage、各依赖列表、PublicDefinitions 与两个 Setup 方法"
+        ]
+      }
+    ],
+    "usage": "新建 X.Build.cs 都写 public class X : ModuleRules；类名少一个字都会导致 UBT 找不到模块定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public LyraGame(ReadOnlyTargetRules Target) : base(Target)",
+    "kind": "constructor",
+    "line": 11,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\tpublic LyraGame(ReadOnlyTargetRules Target) : base(Target)",
+    "desc": "模块规则构造函数，UBT 编译本模块时调用，必须把只读目标规则原样转交给基类 ModuleRules。",
+    "types": [
+      {
+        "name": "ReadOnlyTargetRules",
+        "line": 11,
+        "desclist": [
+          "第 11 行参数类型 ReadOnlyTargetRules",
+          "作用：只读的目标规则，携带平台、配置、是否编辑器等信息；模块只能读，不能改目标设置"
+        ]
+      },
+      {
+        "name": "Target",
+        "line": 11,
+        "desclist": [
+          "第 11 行形参名",
+          "第 162 行 SetupGameplayDebuggerSupport(Target) 实参",
+          "第 164 行 SetupIrisSupport(Target) 实参",
+          "作用：只读目标规则实例，除传给基类外，还被两个 Setup 方法复用"
+        ]
+      },
+      {
+        "name": "base(Target)",
+        "line": 11,
+        "desclist": [
+          "第 11 行冒号后面的基类构造调用",
+          "作用：执行 ModuleRules(ReadOnlyTargetRules) 初始化基类，基类内部会建好各个依赖列表"
+        ]
+      }
+    ],
+    "usage": "每个 X.Build.cs 都必须保留这一个构造函数，签名固定为 X(ReadOnlyTargetRules Target) : base(Target)；改成 TargetRules 会报 CS1503。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\tPCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;",
+    "desc": "指定 PCH 使用模式为「优先共享 PCH，没有则用显式 PCH」，这是 UE5 的默认值，编译最快。",
+    "types": [
+      {
+        "name": "PCHUsage",
+        "line": 15,
+        "desclist": [
+          "第 15 行赋值左侧",
+          "作用：ModuleRules 的 PCHUsageMode 属性，决定本模块怎么用预编译头"
+        ]
+      },
+      {
+        "name": "PCHUsageMode.UseExplicitOrSharedPCHs",
+        "line": 15,
+        "desclist": [
+          "第 15 行赋值右侧",
+          "作用：有共享 PCH 就用共享的，没有则退回模块自己的 PrivatePCHHeaderFile；比 NoSharedPCHs 快得多"
+        ]
+      }
+    ],
+    "usage": "每个运行时模块的第一行设置几乎都写这一句；漏写时 UBT 会用 Default，行为可能与预期不一致。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PublicIncludePaths.AddRange(...)（公共头文件搜索路径）",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\tPublicIncludePaths.AddRange(",
+    "desc": "给公共头文件加搜索路径，让其他模块可以直接写 #include \"Character/...\" 而省略模块名前缀。",
+    "types": [
+      {
+        "name": "PublicIncludePaths",
+        "line": 18,
+        "desclist": [
+          "第 18 行 PublicIncludePaths.AddRange(...) 调用对象",
+          "作用：ModuleRules 的 List<string> 字段，路径会对外暴露给依赖本模块的其他模块"
+        ]
+      },
+      {
+        "name": "AddRange",
+        "line": 18,
+        "desclist": [
+          "第 18 行 AddRange(new string[] { ... })",
+          "作用：List 的批量添加方法，实参是第 20~24 行的字符串数组"
+        ]
+      }
+    ],
+    "usage": "第 18 行写 PublicIncludePaths.AddRange(new string[] { \"LyraGame\" }); 加的是模块根目录名，不是绝对路径。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "new string[] {（PublicIncludePaths 的数组）",
+    "kind": "api",
+    "line": 20,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\t\tnew string[] {",
+    "desc": "公共头文件路径数组的起始行，数组内只有一个元素 LyraGame。",
+    "types": [
+      {
+        "name": "string[]",
+        "line": 20,
+        "desclist": [
+          "第 20 行 new string[] { 起始，第 24 行 } 结束",
+          "作用：把多个路径一次性传给 AddRange；只加一个元素时也可以直接 Add(\"LyraGame\")"
+        ]
+      }
+    ],
+    "usage": "照抄即可；数组元素之间用逗号分隔，最后一个元素后面不加逗号。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"LyraGame\"（公共头文件路径）",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\t\t\t\"LyraGame\"",
+    "desc": "公共头文件搜索路径，值为模块根目录名，对应 Source\\LyraGame\\ 这个目录。",
+    "types": [
+      {
+        "name": "LyraGame",
+        "line": 22,
+        "desclist": [
+          "第 22 行字符串元素",
+          "作用：相对 Source 目录的模块根路径；加进来之后其他模块写 #include \"Character/LyraCharacter.h\" 就能找到"
+        ]
+      }
+    ],
+    "usage": "第 22 行写 \"LyraGame\"；模块改名时这里必须同步，否则其他模块的头文件包含全部报找不到。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": ");（PublicIncludePaths 结束）",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\t);",
+    "desc": "PublicIncludePaths.AddRange 调用的收尾括号，闭合第 18 行开始的多行调用。",
+    "types": [
+      {
+        "name": "闭合语句",
+        "line": 26,
+        "desclist": [
+          "第 26 行 ); 闭合第 18 行 PublicIncludePaths.AddRange(",
+          "作用：C# 允许调用跨多行书写，缩进与左括号对齐便于阅读"
+        ]
+      }
+    ],
+    "usage": "照抄；漏掉这个分号会让整段代码编译失败。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PrivateIncludePaths.AddRange(...)（私有头文件搜索路径）",
+    "kind": "api",
+    "line": 29,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\tPrivateIncludePaths.AddRange(",
+    "desc": "给私有头文件加搜索路径，只对本模块内部生效，不对外暴露；Lyra 与 S00 都保持为空。",
+    "types": [
+      {
+        "name": "PrivateIncludePaths",
+        "line": 29,
+        "desclist": [
+          "第 29 行 PrivateIncludePaths.AddRange(...) 调用对象",
+          "作用：ModuleRules 的 List<string> 字段，路径只在编译本模块时生效"
+        ]
+      }
+    ],
+    "usage": "第 29 行写 PrivateIncludePaths.AddRange(new string[] { }); 数组留空；需要模块内私有头文件目录时再往里加。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "new string[] {（PrivateIncludePaths 的空数组）",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\t\tnew string[] {",
+    "desc": "私有头文件路径的空数组起始行，数组里没有任何元素。",
+    "types": [
+      {
+        "name": "空数组",
+        "line": 31,
+        "desclist": [
+          "第 31 行 new string[] { 起始，第 33 行 } 结束，中间无元素",
+          "作用：保持与 Lyra 原样一致；空数组等价于不加任何私有路径"
+        ]
+      }
+    ],
+    "usage": "照抄；不要删掉这段空数组，删了就不符合一比一原则。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": ");（PrivateIncludePaths 结束）",
+    "kind": "api",
+    "line": 35,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\t);",
+    "desc": "PrivateIncludePaths.AddRange 调用的收尾括号，闭合第 29 行开始的多行调用。",
+    "types": [
+      {
+        "name": "闭合语句",
+        "line": 35,
+        "desclist": [
+          "第 35 行 ); 闭合第 29 行 PrivateIncludePaths.AddRange(",
+          "作用：与第 26 行结构完全对称，只是针对私有路径"
+        ]
+      }
+    ],
+    "usage": "照抄；漏分号编译失败。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PublicDependencyModuleNames.AddRange(...)（公共依赖 22 个）",
+    "kind": "api",
+    "line": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\tPublicDependencyModuleNames.AddRange(",
+    "desc": "声明公共依赖模块，本模块公共头文件里 include 了这些模块的头文件；依赖会向下传染给所有依赖本模块的模块。",
+    "types": [
+      {
+        "name": "PublicDependencyModuleNames",
+        "line": 38,
+        "desclist": [
+          "第 38 行 PublicDependencyModuleNames.AddRange(...) 调用对象",
+          "作用：ModuleRules 的 List<string> 字段；写进这里的模块，引用本模块的模块也能直接用它们的头文件"
+        ]
+      },
+      {
+        "name": "AddRange",
+        "line": 38,
+        "desclist": [
+          "第 38 行 AddRange(new string[] { ... })",
+          "作用：批量添加第 40~86 行的 22 个模块名"
+        ]
+      }
+    ],
+    "usage": "第 38 行写 PublicDependencyModuleNames.AddRange(new string[] { ... }); 本文件共 22 个模块，最后一个 \"PropertyPath\" 后面源项目没有尾逗号。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "new string[] {（公共依赖数组）",
+    "kind": "api",
+    "line": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\t\tnew string[] {",
+    "desc": "公共依赖模块名数组的起始行，数组共 22 个元素。",
+    "types": [
+      {
+        "name": "string[]",
+        "line": 40,
+        "desclist": [
+          "第 40 行 new string[] { 起始，第 86 行 } 结束",
+          "作用：承载 22 个公共依赖模块名，逐个见后续条目"
+        ]
+      }
+    ],
+    "usage": "照抄；数组内每个模块名单独一行，便于与 Lyra 逐行对齐。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Core\"",
+    "kind": "api",
+    "line": 42,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"Core\",",
+    "desc": "最底层模块，提供 FString / TArray / TMap 等容器与数学库。",
+    "types": [
+      {
+        "name": "\"Core\"",
+        "line": 42,
+        "desclist": [
+          "第 42 行 \"Core\",",
+          "作用：最底层模块，提供 FString / TArray / TMap 等容器与数学库"
+        ]
+      }
+    ],
+    "usage": "第 42 行写 \"Core\"；任何模块的公共依赖第一条几乎都是它，删掉后连 FString 都用不了",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"CoreOnline\"",
+    "kind": "api",
+    "line": 44,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"CoreOnline\",",
+    "desc": "在线子系统公共接口，为 Lyra 的会话与在线功能提供基础类型。",
+    "types": [
+      {
+        "name": "\"CoreOnline\"",
+        "line": 44,
+        "desclist": [
+          "第 44 行 \"CoreOnline\",",
+          "作用：在线子系统公共接口，为 Lyra 的会话与在线功能提供基础类型"
+        ]
+      }
+    ],
+    "usage": "第 44 行写 \"CoreOnline\"；Lyra 的 CommonUser / OnlineSubsystem 相关代码依赖它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"CoreUObject\"",
+    "kind": "api",
+    "line": 46,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"CoreUObject\",",
+    "desc": "UObject 系统，提供 UCLASS / UPROPERTY / 反射与 GC。",
+    "types": [
+      {
+        "name": "\"CoreUObject\"",
+        "line": 46,
+        "desclist": [
+          "第 46 行 \"CoreUObject\",",
+          "作用：UObject 系统，提供 UCLASS / UPROPERTY / 反射与 GC"
+        ]
+      }
+    ],
+    "usage": "第 46 行写 \"CoreUObject\"；所有 UObject 派生类都离不开它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"ApplicationCore\"",
+    "kind": "api",
+    "line": 48,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"ApplicationCore\",",
+    "desc": "应用核心层，提供平台抽象与时间。",
+    "types": [
+      {
+        "name": "\"ApplicationCore\"",
+        "line": 48,
+        "desclist": [
+          "第 48 行 \"ApplicationCore\",",
+          "作用：应用核心层，提供平台抽象与时间"
+        ]
+      }
+    ],
+    "usage": "第 48 行写 \"ApplicationCore\"；与 Core 同层，很多引擎模块依赖它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Engine\"",
+    "kind": "api",
+    "line": 50,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"Engine\",",
+    "desc": "引擎主体，提供 AActor / UActorComponent / UWorld / 渲染 / 物理。",
+    "types": [
+      {
+        "name": "\"Engine\"",
+        "line": 50,
+        "desclist": [
+          "第 50 行 \"Engine\",",
+          "作用：引擎主体，提供 AActor / UActorComponent / UWorld / 渲染 / 物理"
+        ]
+      }
+    ],
+    "usage": "第 50 行写 \"Engine\"；写任何 Actor 或 Component 都必需",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"PhysicsCore\"",
+    "kind": "api",
+    "line": 52,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"PhysicsCore\",",
+    "desc": "物理核心，提供碰撞与物理材质。",
+    "types": [
+      {
+        "name": "\"PhysicsCore\"",
+        "line": 52,
+        "desclist": [
+          "第 52 行 \"PhysicsCore\",",
+          "作用：物理核心，提供碰撞与物理材质"
+        ]
+      }
+    ],
+    "usage": "第 52 行写 \"PhysicsCore\"；角色移动与碰撞查询用到的 EPhysicalSurface 等类型来自它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"GameplayTags\"",
+    "kind": "api",
+    "line": 54,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"GameplayTags\",",
+    "desc": "GameplayTag 系统，提供 FGameplayTag / FGameplayTagContainer 用于标签匹配。",
+    "types": [
+      {
+        "name": "\"GameplayTags\"",
+        "line": 54,
+        "desclist": [
+          "第 54 行 \"GameplayTags\",",
+          "作用：GameplayTag 系统，提供 FGameplayTag / FGameplayTagContainer 用于标签匹配"
+        ]
+      }
+    ],
+    "usage": "第 54 行写 \"GameplayTags\"；Lyra 大量用标签驱动逻辑，缺它会连锁报找不到 FGameplayTag",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"GameplayTasks\"",
+    "kind": "api",
+    "line": 56,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"GameplayTasks\",",
+    "desc": "GameplayTask 模块，提供 UAbilityTask 的基类。",
+    "types": [
+      {
+        "name": "\"GameplayTasks\"",
+        "line": 56,
+        "desclist": [
+          "第 56 行 \"GameplayTasks\",",
+          "作用：GameplayTask 模块，提供 UAbilityTask 的基类"
+        ]
+      }
+    ],
+    "usage": "第 56 行写 \"GameplayTasks\"；GAS 的能力任务全靠它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"GameplayAbilities\"",
+    "kind": "api",
+    "line": 58,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"GameplayAbilities\",",
+    "desc": "GAS 主体，提供 ASC / GameplayAbility / GameplayEffect。",
+    "types": [
+      {
+        "name": "\"GameplayAbilities\"",
+        "line": 58,
+        "desclist": [
+          "第 58 行 \"GameplayAbilities\",",
+          "作用：GAS 主体，提供 ASC / GameplayAbility / GameplayEffect"
+        ]
+      }
+    ],
+    "usage": "第 58 行写 \"GameplayAbilities\"；Lyra 的角色能力与属性系统都基于它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"AIModule\"",
+    "kind": "api",
+    "line": 60,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"AIModule\",",
+    "desc": "AI 模块，提供导航与感知。",
+    "types": [
+      {
+        "name": "\"AIModule\"",
+        "line": 60,
+        "desclist": [
+          "第 60 行 \"AIModule\",",
+          "作用：AI 模块，提供导航与感知"
+        ]
+      }
+    ],
+    "usage": "第 60 行写 \"AIModule\"；Lyra 的 AI 控制器与行为树用到的 AAIController 在这里",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"ModularGameplay\"",
+    "kind": "api",
+    "line": 62,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"ModularGameplay\",",
+    "desc": "模块化玩法基础，提供组件式 Pawn 与 GameMode 扩展点。",
+    "types": [
+      {
+        "name": "\"ModularGameplay\"",
+        "line": 62,
+        "desclist": [
+          "第 62 行 \"ModularGameplay\",",
+          "作用：模块化玩法基础，提供组件式 Pawn 与 GameMode 扩展点"
+        ]
+      }
+    ],
+    "usage": "第 62 行写 \"ModularGameplay\"；Lyra 的 UGameFrameworkComponentManager 来自它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"ModularGameplayActors\"",
+    "kind": "api",
+    "line": 64,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"ModularGameplayActors\",",
+    "desc": "模块化玩法 Actor，提供 AModularPawn / AModularCharacter 等。",
+    "types": [
+      {
+        "name": "\"ModularGameplayActors\"",
+        "line": 64,
+        "desclist": [
+          "第 64 行 \"ModularGameplayActors\",",
+          "作用：模块化玩法 Actor，提供 AModularPawn / AModularCharacter 等"
+        ]
+      }
+    ],
+    "usage": "第 64 行写 \"ModularGameplayActors\"；Lyra 的角色类继承自这里的 AModularCharacter",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"DataRegistry\"",
+    "kind": "api",
+    "line": 66,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"DataRegistry\",",
+    "desc": "数据注册表，提供按 ID 查资产的能力。",
+    "types": [
+      {
+        "name": "\"DataRegistry\"",
+        "line": 66,
+        "desclist": [
+          "第 66 行 \"DataRegistry\",",
+          "作用：数据注册表，提供按 ID 查资产的能力"
+        ]
+      }
+    ],
+    "usage": "第 66 行写 \"DataRegistry\"；Lyra 的经验与掉落配置按 ID 查表就靠它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"ReplicationGraph\"",
+    "kind": "api",
+    "line": 68,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"ReplicationGraph\",",
+    "desc": "复制图模块，提供网络复制优化。",
+    "types": [
+      {
+        "name": "\"ReplicationGraph\"",
+        "line": 68,
+        "desclist": [
+          "第 68 行 \"ReplicationGraph\",",
+          "作用：复制图模块，提供网络复制优化"
+        ]
+      }
+    ],
+    "usage": "第 68 行写 \"ReplicationGraph\"；Lyra 的专用服务器大量玩家场景依赖它降低复制开销",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"GameFeatures\"",
+    "kind": "api",
+    "line": 70,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"GameFeatures\",",
+    "desc": "GameFeature 模块，提供玩法模块化加载能力。",
+    "types": [
+      {
+        "name": "\"GameFeatures\"",
+        "line": 70,
+        "desclist": [
+          "第 70 行 \"GameFeatures\",",
+          "作用：GameFeature 模块，提供玩法模块化加载能力"
+        ]
+      }
+    ],
+    "usage": "第 70 行写 \"GameFeatures\"；与 Target.cs 里扫描 GameFeature 插件的逻辑配套",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"SignificanceManager\"",
+    "kind": "api",
+    "line": 72,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"SignificanceManager\",",
+    "desc": "重要性管理，提供远处 Actor 降频更新的能力。",
+    "types": [
+      {
+        "name": "\"SignificanceManager\"",
+        "line": 72,
+        "desclist": [
+          "第 72 行 \"SignificanceManager\",",
+          "作用：重要性管理，提供远处 Actor 降频更新的能力"
+        ]
+      }
+    ],
+    "usage": "第 72 行写 \"SignificanceManager\"；Lyra 用它按距离降低远处角色 Tick 频率",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Hotfix\"",
+    "kind": "api",
+    "line": 74,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"Hotfix\",",
+    "desc": "热修复模块，提供运行时选项与文本热更。",
+    "types": [
+      {
+        "name": "\"Hotfix\"",
+        "line": 74,
+        "desclist": [
+          "第 74 行 \"Hotfix\",",
+          "作用：热修复模块，提供运行时选项与文本热更"
+        ]
+      }
+    ],
+    "usage": "第 74 行写 \"Hotfix\"；Lyra 的 GameFeature 热更与资产修补依赖它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"CommonLoadingScreen\"",
+    "kind": "api",
+    "line": 76,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"CommonLoadingScreen\",",
+    "desc": "通用加载界面，提供 ILoadingProcessInterface。",
+    "types": [
+      {
+        "name": "\"CommonLoadingScreen\"",
+        "line": 76,
+        "desclist": [
+          "第 76 行 \"CommonLoadingScreen\",",
+          "作用：通用加载界面，提供 ILoadingProcessInterface"
+        ]
+      }
+    ],
+    "usage": "第 76 行写 \"CommonLoadingScreen\"；Lyra 的转场加载界面基于该接口",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Niagara\"",
+    "kind": "api",
+    "line": 78,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"Niagara\",",
+    "desc": "Niagara 特效系统。",
+    "types": [
+      {
+        "name": "\"Niagara\"",
+        "line": 78,
+        "desclist": [
+          "第 78 行 \"Niagara\",",
+          "作用：Niagara 特效系统"
+        ]
+      }
+    ],
+    "usage": "第 78 行写 \"Niagara\"；Lyra 的武器与命中特效使用 Niagara",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"AsyncMixin\"",
+    "kind": "api",
+    "line": 80,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"AsyncMixin\",",
+    "desc": "异步 Mixin，提供 AsyncTask 的组合工具。",
+    "types": [
+      {
+        "name": "\"AsyncMixin\"",
+        "line": 80,
+        "desclist": [
+          "第 80 行 \"AsyncMixin\",",
+          "作用：异步 Mixin，提供 AsyncTask 的组合工具"
+        ]
+      }
+    ],
+    "usage": "第 80 行写 \"AsyncMixin\"；Lyra 用它对异步任务做链式组合",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"ControlFlows\"",
+    "kind": "api",
+    "line": 82,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"ControlFlows\",",
+    "desc": "控制流模块，提供 ControlFlows 节点。",
+    "types": [
+      {
+        "name": "\"ControlFlows\"",
+        "line": 82,
+        "desclist": [
+          "第 82 行 \"ControlFlows\",",
+          "作用：控制流模块，提供 ControlFlows 节点"
+        ]
+      }
+    ],
+    "usage": "第 82 行写 \"ControlFlows\"；用于把多个异步/延迟流程串成可控序列",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"PropertyPath\"",
+    "kind": "api",
+    "line": 84,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"PropertyPath\",",
+    "desc": "属性路径模块，提供 FPropertyPath 反射访问；源项目此元素后没有尾逗号。",
+    "types": [
+      {
+        "name": "\"PropertyPath\"",
+        "line": 84,
+        "desclist": [
+          "第 84 行 \"PropertyPath\",",
+          "作用：属性路径模块，提供 FPropertyPath 反射访问；源项目此元素后没有尾逗号"
+        ]
+      }
+    ],
+    "usage": "第 84 行写 \"PropertyPath\"；注意它是公共依赖数组的最后一个元素，源项目不写尾逗号，照抄不要补",
+    "frequency": "必然执行"
+  },
+  {
+    "name": ");（公共依赖结束）",
+    "kind": "api",
+    "line": 88,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\t\t);",
+    "desc": "PublicDependencyModuleNames.AddRange 调用的收尾括号，闭合第 38 行开始的多行调用。",
+    "types": [
+      {
+        "name": "闭合语句",
+        "line": 88,
+        "desclist": [
+          "第 88 行 ); 闭合第 38 行 PublicDependencyModuleNames.AddRange(",
+          "作用：与第 40~86 行的数组一起构成一次完整调用"
+        ]
+      }
+    ],
+    "usage": "照抄；漏分号编译失败。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PrivateDependencyModuleNames.AddRange(...)（私有依赖 25 个）",
+    "kind": "api",
+    "line": 91,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\t\tPrivateDependencyModuleNames.AddRange(",
+    "desc": "声明私有依赖模块，只在本模块 .cpp 里用到，不写进公共头文件，因此不会向下传给依赖本模块的其他模块。",
+    "types": [
+      {
+        "name": "PrivateDependencyModuleNames",
+        "line": 91,
+        "desclist": [
+          "第 91 行 PrivateDependencyModuleNames.AddRange(...) 调用对象",
+          "作用：ModuleRules 的 List<string> 字段；写进这里的模块只有本模块能用"
+        ]
+      },
+      {
+        "name": "AddRange",
+        "line": 91,
+        "desclist": [
+          "第 91 行 AddRange(new string[] { ... })",
+          "作用：批量添加第 93~145 行的 25 个模块名"
+        ]
+      }
+    ],
+    "usage": "第 91 行写 PrivateDependencyModuleNames.AddRange(new string[] { ... }); 本文件共 25 个模块，最后一个 \"DTLSHandlerComponent\" 源项目带尾逗号。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "new string[] {（私有依赖数组）",
+    "kind": "api",
+    "line": 93,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\t\t\tnew string[] {",
+    "desc": "私有依赖模块名数组的起始行，数组共 25 个元素。",
+    "types": [
+      {
+        "name": "string[]",
+        "line": 93,
+        "desclist": [
+          "第 93 行 new string[] { 起始，第 145 行 } 结束",
+          "作用：承载 25 个私有依赖模块名，逐个见后续条目"
+        ]
+      }
+    ],
+    "usage": "照抄；与公共依赖一样，每个模块名单独一行。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"InputCore\"",
+    "kind": "api",
+    "line": 95,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"InputCore\",",
+    "desc": "输入核心，提供 FKey / EKeys。",
+    "types": [
+      {
+        "name": "\"InputCore\"",
+        "line": 95,
+        "desclist": [
+          "第 95 行 \"InputCore\",",
+          "作用：输入核心，提供 FKey / EKeys"
+        ]
+      }
+    ],
+    "usage": "第 95 行写 \"InputCore\"；绑定按键与输入映射都用到 EKeys",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Slate\"",
+    "kind": "api",
+    "line": 97,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"Slate\",",
+    "desc": "Slate UI 基础库。",
+    "types": [
+      {
+        "name": "\"Slate\"",
+        "line": 97,
+        "desclist": [
+          "第 97 行 \"Slate\",",
+          "作用：Slate UI 基础库"
+        ]
+      }
+    ],
+    "usage": "第 97 行写 \"Slate\"；自定义 Slate 控件与 SWidget 相关代码依赖它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"SlateCore\"",
+    "kind": "api",
+    "line": 99,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"SlateCore\",",
+    "desc": "Slate 核心，提供底层绘制与样式类型。",
+    "types": [
+      {
+        "name": "\"SlateCore\"",
+        "line": 99,
+        "desclist": [
+          "第 99 行 \"SlateCore\",",
+          "作用：Slate 核心，提供底层绘制与样式类型"
+        ]
+      }
+    ],
+    "usage": "第 99 行写 \"SlateCore\"；FSlateBrush / FSlateColor 等类型来自它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"RenderCore\"",
+    "kind": "api",
+    "line": 101,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"RenderCore\",",
+    "desc": "渲染核心，提供渲染资源相关类型。",
+    "types": [
+      {
+        "name": "\"RenderCore\"",
+        "line": 101,
+        "desclist": [
+          "第 101 行 \"RenderCore\",",
+          "作用：渲染核心，提供渲染资源相关类型"
+        ]
+      }
+    ],
+    "usage": "第 101 行写 \"RenderCore\"；操作纹理与渲染资源时需要",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"DeveloperSettings\"",
+    "kind": "api",
+    "line": 103,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"DeveloperSettings\",",
+    "desc": "开发者设置，提供 UDeveloperSettings 基类。",
+    "types": [
+      {
+        "name": "\"DeveloperSettings\"",
+        "line": 103,
+        "desclist": [
+          "第 103 行 \"DeveloperSettings\",",
+          "作用：开发者设置，提供 UDeveloperSettings 基类"
+        ]
+      }
+    ],
+    "usage": "第 103 行写 \"DeveloperSettings\"；Lyra 的 ULyraDeveloperSettings 继承自它，可在项目设置面板显示",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"EnhancedInput\"",
+    "kind": "api",
+    "line": 105,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"EnhancedInput\",",
+    "desc": "增强输入，提供 UInputAction / UInputMappingContext。",
+    "types": [
+      {
+        "name": "\"EnhancedInput\"",
+        "line": 105,
+        "desclist": [
+          "第 105 行 \"EnhancedInput\",",
+          "作用：增强输入，提供 UInputAction / UInputMappingContext"
+        ]
+      }
+    ],
+    "usage": "第 105 行写 \"EnhancedInput\"；Lyra 的输入配置全部基于增强输入系统",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"NetCore\"",
+    "kind": "api",
+    "line": 107,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"NetCore\",",
+    "desc": "网络核心，提供联机底层能力。",
+    "types": [
+      {
+        "name": "\"NetCore\"",
+        "line": 107,
+        "desclist": [
+          "第 107 行 \"NetCore\",",
+          "作用：网络核心，提供联机底层能力"
+        ]
+      }
+    ],
+    "usage": "第 107 行写 \"NetCore\"；网络连接与序列化底层类型在这里",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"RHI\"",
+    "kind": "api",
+    "line": 109,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"RHI\",",
+    "desc": "渲染硬件接口，提供 RHI 层类型。",
+    "types": [
+      {
+        "name": "\"RHI\"",
+        "line": 109,
+        "desclist": [
+          "第 109 行 \"RHI\",",
+          "作用：渲染硬件接口，提供 RHI 层类型"
+        ]
+      }
+    ],
+    "usage": "第 109 行写 \"RHI\"；直接调用渲染硬件接口时需要",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Projects\"",
+    "kind": "api",
+    "line": 111,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"Projects\",",
+    "desc": "工程与插件管理，提供 FProjectManager 与插件描述读取。",
+    "types": [
+      {
+        "name": "\"Projects\"",
+        "line": 111,
+        "desclist": [
+          "第 111 行 \"Projects\",",
+          "作用：工程与插件管理，提供 FProjectManager 与插件描述读取"
+        ]
+      }
+    ],
+    "usage": "第 111 行写 \"Projects\"；运行时枚举插件信息用到 IPluginManager",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Gauntlet\"",
+    "kind": "api",
+    "line": 113,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"Gauntlet\",",
+    "desc": "Gauntlet 自动化测试框架。",
+    "types": [
+      {
+        "name": "\"Gauntlet\"",
+        "line": 113,
+        "desclist": [
+          "第 113 行 \"Gauntlet\",",
+          "作用：Gauntlet 自动化测试框架"
+        ]
+      }
+    ],
+    "usage": "第 113 行写 \"Gauntlet\"；Lyra 的自动化测试脚本依赖它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"UMG\"",
+    "kind": "api",
+    "line": 115,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"UMG\",",
+    "desc": "UMG 模块，提供 UUserWidget 与控件。",
+    "types": [
+      {
+        "name": "\"UMG\"",
+        "line": 115,
+        "desclist": [
+          "第 115 行 \"UMG\",",
+          "作用：UMG 模块，提供 UUserWidget 与控件"
+        ]
+      }
+    ],
+    "usage": "第 115 行写 \"UMG\"；所有蓝图可视控件都基于它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"CommonUI\"",
+    "kind": "api",
+    "line": 117,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"CommonUI\",",
+    "desc": "CommonUI 控件层。",
+    "types": [
+      {
+        "name": "\"CommonUI\"",
+        "line": 117,
+        "desclist": [
+          "第 117 行 \"CommonUI\",",
+          "作用：CommonUI 控件层"
+        ]
+      }
+    ],
+    "usage": "第 117 行写 \"CommonUI\"；Lyra 的 HUD 与菜单基于 CommonUI 构建",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"CommonInput\"",
+    "kind": "api",
+    "line": 119,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"CommonInput\",",
+    "desc": "CommonInput，提供通用输入抽象。",
+    "types": [
+      {
+        "name": "\"CommonInput\"",
+        "line": 119,
+        "desclist": [
+          "第 119 行 \"CommonInput\",",
+          "作用：CommonInput，提供通用输入抽象"
+        ]
+      }
+    ],
+    "usage": "第 119 行写 \"CommonInput\"；CommonUI 的输入提示与设备切换依赖它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"GameSettings\"",
+    "kind": "api",
+    "line": 121,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"GameSettings\",",
+    "desc": "设置系统插件。",
+    "types": [
+      {
+        "name": "\"GameSettings\"",
+        "line": 121,
+        "desclist": [
+          "第 121 行 \"GameSettings\",",
+          "作用：设置系统插件"
+        ]
+      }
+    ],
+    "usage": "第 121 行写 \"GameSettings\"；Lyra 的音频/视频/按键设置界面基于它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"CommonGame\"",
+    "kind": "api",
+    "line": 123,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"CommonGame\",",
+    "desc": "通用游戏层，提供 GameInstance 与 UI 管理。",
+    "types": [
+      {
+        "name": "\"CommonGame\"",
+        "line": 123,
+        "desclist": [
+          "第 123 行 \"CommonGame\",",
+          "作用：通用游戏层，提供 GameInstance 与 UI 管理"
+        ]
+      }
+    ],
+    "usage": "第 123 行写 \"CommonGame\"；Lyra 的 ULyraGameInstance 继承自这里的基类",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"CommonUser\"",
+    "kind": "api",
+    "line": 125,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"CommonUser\",",
+    "desc": "通用用户系统，提供登录与会话。",
+    "types": [
+      {
+        "name": "\"CommonUser\"",
+        "line": 125,
+        "desclist": [
+          "第 125 行 \"CommonUser\",",
+          "作用：通用用户系统，提供登录与会话"
+        ]
+      }
+    ],
+    "usage": "第 125 行写 \"CommonUser\"；Lyra 的本地多人与账号系统依赖它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"GameSubtitles\"",
+    "kind": "api",
+    "line": 127,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"GameSubtitles\",",
+    "desc": "字幕系统。",
+    "types": [
+      {
+        "name": "\"GameSubtitles\"",
+        "line": 127,
+        "desclist": [
+          "第 127 行 \"GameSubtitles\",",
+          "作用：字幕系统"
+        ]
+      }
+    ],
+    "usage": "第 127 行写 \"GameSubtitles\"；对话框与字幕显示使用",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"GameplayMessageRuntime\"",
+    "kind": "api",
+    "line": 129,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"GameplayMessageRuntime\",",
+    "desc": "消息路由运行时，提供 GameplayMessageSubsystem。",
+    "types": [
+      {
+        "name": "\"GameplayMessageRuntime\"",
+        "line": 129,
+        "desclist": [
+          "第 129 行 \"GameplayMessageRuntime\",",
+          "作用：消息路由运行时，提供 GameplayMessageSubsystem"
+        ]
+      }
+    ],
+    "usage": "第 129 行写 \"GameplayMessageRuntime\"；Lyra 用消息子系统做模块间解耦通信",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"AudioMixer\"",
+    "kind": "api",
+    "line": 131,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"AudioMixer\",",
+    "desc": "音频混音模块。",
+    "types": [
+      {
+        "name": "\"AudioMixer\"",
+        "line": 131,
+        "desclist": [
+          "第 131 行 \"AudioMixer\",",
+          "作用：音频混音模块"
+        ]
+      }
+    ],
+    "usage": "第 131 行写 \"AudioMixer\"；音频总线与混音效果依赖它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"NetworkReplayStreaming\"",
+    "kind": "api",
+    "line": 133,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"NetworkReplayStreaming\",",
+    "desc": "网络回放流，提供录像与回放。",
+    "types": [
+      {
+        "name": "\"NetworkReplayStreaming\"",
+        "line": 133,
+        "desclist": [
+          "第 133 行 \"NetworkReplayStreaming\",",
+          "作用：网络回放流，提供录像与回放"
+        ]
+      }
+    ],
+    "usage": "第 133 行写 \"NetworkReplayStreaming\"；Lyra 的对局录像功能依赖它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"UIExtension\"",
+    "kind": "api",
+    "line": 135,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"UIExtension\",",
+    "desc": "UI 扩展点，提供 UIExtensionPointWidget。",
+    "types": [
+      {
+        "name": "\"UIExtension\"",
+        "line": 135,
+        "desclist": [
+          "第 135 行 \"UIExtension\",",
+          "作用：UI 扩展点，提供 UIExtensionPointWidget"
+        ]
+      }
+    ],
+    "usage": "第 135 行写 \"UIExtension\"；GameFeature 插件往主菜单插入按钮就靠它",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"ClientPilot\"",
+    "kind": "api",
+    "line": 137,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"ClientPilot\",",
+    "desc": "客户端试验框架。",
+    "types": [
+      {
+        "name": "\"ClientPilot\"",
+        "line": 137,
+        "desclist": [
+          "第 137 行 \"ClientPilot\",",
+          "作用：客户端试验框架"
+        ]
+      }
+    ],
+    "usage": "第 137 行写 \"ClientPilot\"；用于自动化驱动客户端做冒烟测试",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"AudioModulation\"",
+    "kind": "api",
+    "line": 139,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"AudioModulation\",",
+    "desc": "音频调制模块。",
+    "types": [
+      {
+        "name": "\"AudioModulation\"",
+        "line": 139,
+        "desclist": [
+          "第 139 行 \"AudioModulation\",",
+          "作用：音频调制模块"
+        ]
+      }
+    ],
+    "usage": "第 139 行写 \"AudioModulation\"；动态调整音量与音高使用",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"EngineSettings\"",
+    "kind": "api",
+    "line": 141,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"EngineSettings\",",
+    "desc": "引擎设置模块，提供各类 UEngine 配置类。",
+    "types": [
+      {
+        "name": "\"EngineSettings\"",
+        "line": 141,
+        "desclist": [
+          "第 141 行 \"EngineSettings\",",
+          "作用：引擎设置模块，提供各类 UEngine 配置类"
+        ]
+      }
+    ],
+    "usage": "第 141 行写 \"EngineSettings\"；读写 GameMapsSettings 等配置需要",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"DTLSHandlerComponent\"",
+    "kind": "api",
+    "line": 143,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\"DTLSHandlerComponent\",",
+    "desc": "DTLS 加密组件；源项目此处保留尾逗号。",
+    "types": [
+      {
+        "name": "\"DTLSHandlerComponent\"",
+        "line": 143,
+        "desclist": [
+          "第 143 行 \"DTLSHandlerComponent\",",
+          "作用：DTLS 加密组件；源项目此处保留尾逗号"
+        ]
+      }
+    ],
+    "usage": "第 143 行写 \"DTLSHandlerComponent\",；它是私有依赖数组最后一个元素，源项目带尾逗号，照抄不要删",
+    "frequency": "必然执行"
+  },
+  {
+    "name": ");（私有依赖结束）",
+    "kind": "api",
+    "line": 147,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\t\t);",
+    "desc": "PrivateDependencyModuleNames.AddRange 调用的收尾括号，闭合第 91 行开始的多行调用。",
+    "types": [
+      {
+        "name": "闭合语句",
+        "line": 147,
+        "desclist": [
+          "第 147 行 ); 闭合第 91 行 PrivateDependencyModuleNames.AddRange(",
+          "作用：与第 93~145 行的数组一起构成一次完整调用"
+        ]
+      }
+    ],
+    "usage": "照抄；漏分号编译失败。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "DynamicallyLoadedModuleNames.AddRange(...)（动态加载模块，空）",
+    "kind": "api",
+    "line": 150,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\t\tDynamicallyLoadedModuleNames.AddRange(",
+    "desc": "声明运行时通过 FModuleManager 动态加载的模块；Lyra 与 S00 都保持为空数组。",
+    "types": [
+      {
+        "name": "DynamicallyLoadedModuleNames",
+        "line": 150,
+        "desclist": [
+          "第 150 行 DynamicallyLoadedModuleNames.AddRange(...) 调用对象",
+          "作用：ModuleRules 的 List<string> 字段；写进这里的模块不在启动时加载，靠代码显式 LoadModule"
+        ]
+      },
+      {
+        "name": "空数组",
+        "line": 152,
+        "desclist": [
+          "第 152 行 new string[] { 起始，第 154 行 } 结束，中间无元素",
+          "作用：保持与 Lyra 原样一致；需要动态加载时再往里加模块名"
+        ]
+      }
+    ],
+    "usage": "第 150 行写 DynamicallyLoadedModuleNames.AddRange(new string[] { }); 数组留空。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "new string[] {（动态加载模块空数组）",
+    "kind": "api",
+    "line": 152,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
+    "raw": "\t\t\tnew string[] {",
+    "desc": "动态加载模块名数组的起始行，第 154 行 } 结束，中间没有任何元素。",
+    "types": [
+      {
+        "name": "空数组",
+        "line": 152,
+        "desclist": [
+          "第 152 行 new string[] { 起始，第 154 行 } 结束，中间无元素",
+          "作用：保持与 Lyra 原样一致；需要运行时 LoadModule 的模块才往这里加"
+        ]
+      }
+    ],
+    "usage": "照抄；不要删掉这段空数组，删了就不符合一比一原则。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": ");（动态加载结束）",
+    "kind": "api",
+    "line": 156,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\t\t);",
+    "desc": "DynamicallyLoadedModuleNames.AddRange 调用的收尾括号，闭合第 150 行开始的多行调用。",
+    "types": [
+      {
+        "name": "闭合语句",
+        "line": 156,
+        "desclist": [
+          "第 156 行 ); 闭合第 150 行 DynamicallyLoadedModuleNames.AddRange(",
+          "作用：与第 152~154 行的空数组一起构成一次完整调用"
+        ]
+      }
+    ],
+    "usage": "照抄；漏分号编译失败。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PublicDefinitions.Add(\"SHIPPING_DRAW_DEBUG_ERROR=1\");",
+    "kind": "api",
+    "line": 159,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\t\tPublicDefinitions.Add(\"SHIPPING_DRAW_DEBUG_ERROR=1\");",
+    "desc": "给本模块加一个公共编译宏，测试版与发行版里一旦出现 DrawDebug 调用就直接编译报错，防止调试绘制漏进包。",
+    "types": [
+      {
+        "name": "PublicDefinitions",
+        "line": 159,
+        "desclist": [
+          "第 159 行 PublicDefinitions.Add(...) 调用对象",
+          "作用：ModuleRules 的 List<string> 字段；写进这里的宏会传给本模块与依赖本模块的所有模块的编译器"
+        ]
+      },
+      {
+        "name": "SHIPPING_DRAW_DEBUG_ERROR=1",
+        "line": 159,
+        "desclist": [
+          "第 159 行加入的宏定义",
+          "作用：引擎在 DRAW_DEBUG 相关代码里检查这个宏，为 1 时在 Shipping / Test 下把 DrawDebug 变成编译错误"
+        ]
+      }
+    ],
+    "usage": "第 159 行写 PublicDefinitions.Add(\"SHIPPING_DRAW_DEBUG_ERROR=1\"); 是 Lyra 的强制约束，删掉后发行包里可能残留调试绘制。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "SetupGameplayDebuggerSupport(Target);",
+    "kind": "api",
+    "line": 162,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\t\tSetupGameplayDebuggerSupport(Target);",
+    "desc": "调用基类方法启用 GameplayDebugger 支持，编辑器里按 ' 键可打开 GAS 调试面板。",
+    "types": [
+      {
+        "name": "SetupGameplayDebuggerSupport",
+        "line": 162,
+        "desclist": [
+          "第 162 行 SetupGameplayDebuggerSupport(Target)，定义在 ModuleRules 第 1660 行",
+          "作用：方法内部按配置往 PublicDependencyModuleNames 或 PrivateDependencyModuleNames 加 GameplayDebugger（编辑器再加 GameplayDebuggerEditor）"
+        ]
+      },
+      {
+        "name": "Target",
+        "line": 162,
+        "desclist": [
+          "第 162 行传入的实参",
+          "作用：只读目标规则，方法内部用它判断当前是不是编辑器构建"
+        ]
+      }
+    ],
+    "usage": "第 162 行写 SetupGameplayDebuggerSupport(Target); 不写则编辑器里 GAS 调试面板不可用。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "SetupIrisSupport(Target);",
+    "kind": "api",
+    "line": 164,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
+    "raw": "\t\tSetupIrisSupport(Target);",
+    "desc": "调用基类方法启用 Iris 网络复制支持，Iris 是 UE5 的新一代复制系统。",
+    "types": [
+      {
+        "name": "SetupIrisSupport",
+        "line": 164,
+        "desclist": [
+          "第 164 行 SetupIrisSupport(Target)，定义在 ModuleRules 第 1703 行",
+          "作用：方法内部按是否启用 Iris 往依赖列表加 IrisCore 或 IrisStub"
+        ]
+      },
+      {
+        "name": "Target",
+        "line": 164,
+        "desclist": [
+          "第 164 行传入的实参",
+          "作用：只读目标规则，方法内部据此决定加真实 Iris 还是空实现"
+        ]
+      }
+    ],
+    "usage": "第 164 行写 SetupIrisSupport(Target); 它必须放在依赖列表之后，因为方法内部会继续往列表里追加模块。",
+    "frequency": "必然执行"
+  }
+]
