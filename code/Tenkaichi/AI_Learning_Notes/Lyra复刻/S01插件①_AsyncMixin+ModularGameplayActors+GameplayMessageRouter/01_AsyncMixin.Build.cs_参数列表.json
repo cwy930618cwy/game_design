@@ -1,0 +1,546 @@
+[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "// Copyright Epic Games, Inc. All Rights Reserved.",
+    "desc": "Epic 版权声明，C# 里只有 // 行注释这一种形态，内容为固定法律文本。",
+    "types": [
+      {
+        "name": "版权行",
+        "line": 1,
+        "desclist": [
+          "第 1 行 // Copyright Epic Games, Inc. All Rights Reserved.",
+          "作用：法律文本，一个字都不改（含标点与大小写）；讲义里只在它正上方写中文说明"
+        ]
+      }
+    ],
+    "usage": "新建任何 UBT 脚本都原样照抄这一行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "using UnrealBuildTool;",
+    "kind": "using",
+    "line": 3,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "using UnrealBuildTool;",
+    "desc": "引入 UnrealBuildTool 命名空间，本文件用到的 ModuleRules / ReadOnlyTargetRules 两个类型都在这里，逐个见 types。",
+    "types": [
+      {
+        "name": "ModuleRules",
+        "line": 5,
+        "desclist": [
+          "第 5 行 public class AsyncMixin : ModuleRules 作基类",
+          "第 9 行 PublicDependencyModuleNames 来自基类",
+          "第 18 行 PublicIncludePathModuleNames 来自基类",
+          "第 23 行 PrivateDependencyModuleNames 来自基类",
+          "作用：模块规则基类，所有 .Build.cs 都必须继承它"
+        ]
+      },
+      {
+        "name": "ReadOnlyTargetRules",
+        "line": 7,
+        "desclist": [
+          "第 7 行 public AsyncMixin(ReadOnlyTargetRules Target) : base(Target) 的参数类型",
+          "作用：目标规则的只读视图，模块只能读不能改目标设置"
+        ]
+      }
+    ],
+    "usage": "两个符号缺任一个都会报 CS0246「找不到类型」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public class AsyncMixin : ModuleRules",
+    "kind": "class",
+    "line": 5,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "public class AsyncMixin : ModuleRules",
+    "desc": "定义 AsyncMixin 模块规则类，继承 ModuleRules；类名必须与文件名前缀 AsyncMixin 一致。",
+    "types": [
+      {
+        "name": "AsyncMixin",
+        "line": 5,
+        "desclist": [
+          "第 5 行 public class AsyncMixin : ModuleRules 声明类名",
+          "第 7 行 public AsyncMixin(ReadOnlyTargetRules Target) 构造函数同名",
+          "作用：类名 = 模块名，必须与 .uplugin 的 Modules Name、Source 目录名三者一致；写错报「找不到模块」"
+        ]
+      },
+      {
+        "name": "ModuleRules",
+        "line": 5,
+        "desclist": [
+          "第 5 行冒号后面作基类",
+          "作用：提供 PCHUsage、各依赖列表等可配置项"
+        ]
+      }
+    ],
+    "usage": "第 5 行写 public class AsyncMixin : ModuleRules；类名少一个字都导致 UBT 找不到模块定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public AsyncMixin(ReadOnlyTargetRules Target) : base(Target)",
+    "kind": "constructor",
+    "line": 7,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\tpublic AsyncMixin(ReadOnlyTargetRules Target) : base(Target)",
+    "desc": "模块规则构造函数，UBT 编译本模块时调用；参数是「只读的目标规则」，模块不许改目标配置。",
+    "types": [
+      {
+        "name": "ReadOnlyTargetRules",
+        "line": 7,
+        "desclist": [
+          "第 7 行参数类型 ReadOnlyTargetRules",
+          "作用：只读目标规则，携带平台、配置、是否编辑器等信息"
+        ]
+      },
+      {
+        "name": "Target",
+        "line": 7,
+        "desclist": [
+          "第 7 行形参名，仅在 base(Target) 中使用",
+          "作用：把只读目标规则原样交给基类构造函数"
+        ]
+      },
+      {
+        "name": "base(Target)",
+        "line": 7,
+        "desclist": [
+          "第 7 行冒号后面的基类构造调用",
+          "作用：执行 ModuleRules(ReadOnlyTargetRules) 初始化基类，之后各依赖列表才可用"
+        ]
+      }
+    ],
+    "usage": "第 7 行写 public AsyncMixin(ReadOnlyTargetRules Target) : base(Target)；参数写成 TargetRules 会报 CS1503 类型不匹配。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PublicDependencyModuleNames.AddRange(",
+    "kind": "api",
+    "line": 9,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\tPublicDependencyModuleNames.AddRange(",
+    "desc": "声明公共依赖模块，本模块公共头文件里 include 了它们；依赖会向下传染给所有依赖本模块的模块。",
+    "types": [
+      {
+        "name": "PublicDependencyModuleNames",
+        "line": 9,
+        "desclist": [
+          "第 9 行调用对象",
+          "作用：ModuleRules 的 List<string> 字段；写进来的模块，引用本模块的模块也能直接用它们的头文件"
+        ]
+      },
+      {
+        "name": "AddRange",
+        "line": 9,
+        "desclist": [
+          "第 9 行 AddRange(new string[] { ... })",
+          "作用：批量添加第 12~14 行的 3 个模块名"
+        ]
+      }
+    ],
+    "usage": "第 9 行写 PublicDependencyModuleNames.AddRange(new string[] { ... }); 本文件共 3 个模块。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "new string[]",
+    "kind": "api",
+    "line": 10,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t\tnew string[]",
+    "desc": "公共依赖模块名数组的类型声明；注意本文件的花括号换到了下一行，与 LyraGame.Build.cs 的写法不同。",
+    "types": [
+      {
+        "name": "new string[]",
+        "line": 10,
+        "desclist": [
+          "第 10 行只写类型，第 11 行才是 { 数组体",
+          "作用：C# 允许类型声明与初始化花括号分行书写；Lyra 这个文件就是分行写法"
+        ]
+      }
+    ],
+    "usage": "第 10 行写 new string[]，第 11 行单独写 {；合并成一行就偏离源项目了。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "{",
+    "kind": "api",
+    "line": 11,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t\t{",
+    "desc": "公共依赖数组体的起始花括号，与第 15 行的 } 配对。",
+    "types": [
+      {
+        "name": "{",
+        "line": 11,
+        "desclist": [
+          "第 11 行 { 起始，第 15 行 } 结束",
+          "作用：数组元素边界；内部 3 个字符串逐个见下"
+        ]
+      }
+    ],
+    "usage": "照抄；这一行只有花括号。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Core\",",
+    "kind": "api",
+    "line": 12,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t\t\t\"Core\",",
+    "desc": "最底层模块，提供 FString / TArray / TSharedPtr；AsyncMixin 的异步流程全靠智能指针，所以必须有它。",
+    "types": [
+      {
+        "name": "Core",
+        "line": 12,
+        "desclist": [
+          "第 12 行 \"Core\",",
+          "作用：任何模块的公共依赖第一条几乎都是它；TSharedPtr / TSharedFromThis / TFunction 都在这里"
+        ]
+      }
+    ],
+    "usage": "第 12 行写 \"Core\",",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"CoreUObject\",",
+    "kind": "api",
+    "line": 13,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t\t\t\"CoreUObject\",",
+    "desc": "UObject 系统，提供 UObject / TSubclassOf / FPrimaryAssetId。",
+    "types": [
+      {
+        "name": "CoreUObject",
+        "line": 13,
+        "desclist": [
+          "第 13 行 \"CoreUObject\",",
+          "作用：AsyncMixin.h 第 13 行用了 TSubclassOf、第 11 行用了 FPrimaryAssetId，都来自这个模块"
+        ]
+      }
+    ],
+    "usage": "第 13 行写 \"CoreUObject\",",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Engine\",",
+    "kind": "api",
+    "line": 14,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t\t\t\"Engine\",",
+    "desc": "引擎主体模块，提供 UGameInstance / UPrimaryDataAsset / 资产加载（StreamableManager）；源项目此处带尾逗号。",
+    "types": [
+      {
+        "name": "Engine",
+        "line": 14,
+        "desclist": [
+          "第 14 行 \"Engine\",（带尾逗号）",
+          "作用：AsyncMixin.cpp 里用到的 FStreamableHandle / FStreamableManager / UPrimaryDataAsset 都来自 Engine",
+          "★ C# 允许最后一个元素带尾逗号，照抄不要删"
+        ]
+      }
+    ],
+    "usage": "第 14 行写 \"Engine\",；删掉逗号也能编译，但与源项目不一致。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t\t}",
+    "desc": "公共依赖数组体的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 15,
+        "desclist": [
+          "第 15 行 } 结束第 11 行开始的数组体",
+          "作用：数组闭合；后面紧跟第 16 行的 ) 才结束整个 AddRange 调用"
+        ]
+      }
+    ],
+    "usage": "照抄；这一行后面没有分号。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": ");",
+    "kind": "api",
+    "line": 16,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t);",
+    "desc": "PublicDependencyModuleNames.AddRange 调用的收尾括号与分号。",
+    "types": [
+      {
+        "name": ");",
+        "line": 16,
+        "desclist": [
+          "第 16 行 ); 闭合第 9 行 AddRange(",
+          "作用：C# 语句结束；漏掉分号编译失败"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PublicIncludePathModuleNames.AddRange(",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "        PublicIncludePathModuleNames.AddRange(",
+    "desc": "声明「只提供 include 路径、不提供链接依赖」的模块列表；Lyra 这里留空。注意本段使用 4 个空格缩进。",
+    "types": [
+      {
+        "name": "PublicIncludePathModuleNames",
+        "line": 18,
+        "desclist": [
+          "第 18 行调用对象",
+          "作用：ModuleRules 的 List<string> 字段；与 PublicDependencyModuleNames 的区别是只加头文件搜索路径，不加链接",
+          "使用场景：只需要对方头文件里的类型声明，不需要调用它的函数",
+          "Lyra 留空，说明 AsyncMixin 的公共头文件不需要额外模块的头文件"
+        ]
+      },
+      {
+        "name": "4 空格缩进",
+        "line": 18,
+        "desclist": [
+          "第 18~21 行整段用的是 4 个空格缩进，不是 Tab",
+          "作用：Lyra 源项目本身混用缩进，属于源项目细节，铁律要求原样保留"
+        ]
+      }
+    ],
+    "usage": "第 18 行写 4 空格 + PublicIncludePathModuleNames.AddRange(new string[] { }); 数组留空。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "new string[] {",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "            new string[] {",
+    "desc": "空数组的类型声明与起始花括号写在同一行；数组里没有任何元素。",
+    "types": [
+      {
+        "name": "new string[] {",
+        "line": 19,
+        "desclist": [
+          "第 19 行类型与花括号同行，第 20 行 } 结束",
+          "作用：空数组最紧凑的写法；与第 10~11 行那种分行写法形成对照"
+        ]
+      }
+    ],
+    "usage": "第 19 行写 new string[] {；这一行同时包含类型声明与起始花括号。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 20,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "            }",
+    "desc": "空数组体的结束花括号，紧接着第 19 行的 {。",
+    "types": [
+      {
+        "name": "}",
+        "line": 20,
+        "desclist": [
+          "第 20 行 } 结束第 19 行开始的空数组",
+          "作用：数组闭合；因为数组为空，所以 { 与 } 之间什么都没有"
+        ]
+      }
+    ],
+    "usage": "照抄；同样用 4 空格缩进。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": ");",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "        );",
+    "desc": "PublicIncludePathModuleNames.AddRange 调用的收尾括号与分号。",
+    "types": [
+      {
+        "name": ");",
+        "line": 21,
+        "desclist": [
+          "第 21 行 ); 闭合第 18 行 AddRange(",
+          "作用：与第 18 行的缩进保持一致（4 空格）"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "（两个 Tab 的空白行）",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t",
+    "desc": "第 22 行是只含两个 Tab 的空白行，没有任何可见字符；源码里它分隔了两段 AddRange 调用。",
+    "types": [
+      {
+        "name": "空白行",
+        "line": 22,
+        "desclist": [
+          "第 22 行内容为两个 Tab 字符",
+          "作用：纯排版用；敲一个空行即可，不必刻意保留 Tab",
+          "源项目细节：Lyra 原文这一行确实带两个 Tab"
+        ]
+      }
+    ],
+    "usage": "敲一个空行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "PrivateDependencyModuleNames.AddRange(",
+    "kind": "api",
+    "line": 23,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\tPrivateDependencyModuleNames.AddRange(",
+    "desc": "声明私有依赖模块，只在本模块 .cpp 里用到，不写进公共头文件；Lyra 这里留空。",
+    "types": [
+      {
+        "name": "PrivateDependencyModuleNames",
+        "line": 23,
+        "desclist": [
+          "第 23 行调用对象",
+          "作用：ModuleRules 的 List<string> 字段；写进来的模块只有本模块能用，不会向下传染"
+        ]
+      },
+      {
+        "name": "AddRange",
+        "line": 23,
+        "desclist": [
+          "第 23 行 AddRange(new string[] { })",
+          "作用：本文件实参为空数组，没有添加任何模块"
+        ]
+      }
+    ],
+    "usage": "第 23 行写 PrivateDependencyModuleNames.AddRange(new string[] { }); 空数组也必须保留这段调用。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "new string[]",
+    "kind": "api",
+    "line": 24,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t\tnew string[]",
+    "desc": "私有依赖数组的类型声明，与第 10 行写法相同（花括号在下一行）。",
+    "types": [
+      {
+        "name": "new string[]",
+        "line": 24,
+        "desclist": [
+          "第 24 行类型声明，第 25 行 { 才是数组体",
+          "作用：与第 10~11 行结构完全对应"
+        ]
+      }
+    ],
+    "usage": "第 24 行写 new string[]，第 25 行单独写 {。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "{",
+    "kind": "api",
+    "line": 25,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t\t{",
+    "desc": "私有依赖数组体的起始花括号，内部没有任何元素。",
+    "types": [
+      {
+        "name": "{",
+        "line": 25,
+        "desclist": [
+          "第 25 行 { 起始，第 26 行 } 结束，中间无元素",
+          "作用：空数组体"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t\t}",
+    "desc": "私有依赖数组体的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 26,
+        "desclist": [
+          "第 26 行 } 结束第 25 行的空数组体",
+          "作用：后面紧跟第 27 行的 ) 结束 AddRange"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": ");",
+    "kind": "api",
+    "line": 27,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t\t);",
+    "desc": "PrivateDependencyModuleNames.AddRange 调用的收尾括号与分号。",
+    "types": [
+      {
+        "name": ");",
+        "line": 27,
+        "desclist": [
+          "第 27 行 ); 闭合第 23 行 AddRange(",
+          "作用：C# 语句结束"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "\t}",
+    "desc": "构造函数体的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 28,
+        "desclist": [
+          "第 28 行 } 结束第 8 行开始的构造函数体",
+          "作用：函数体闭合；缩进一层"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 29,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Plugins\\\\AsyncMixin\\\\Source\\\\AsyncMixin.Build.cs",
+    "raw": "}",
+    "desc": "AsyncMixin 类体的结束花括号，也是文件最后一行。",
+    "types": [
+      {
+        "name": "}",
+        "line": 29,
+        "desclist": [
+          "第 29 行 } 结束第 5 行开始的 class 定义",
+          "作用：类定义闭合；不缩进，与 class 行对齐"
+        ]
+      }
+    ],
+    "usage": "照抄；这是最后一行。",
+    "frequency": "必然执行"
+  }
+]

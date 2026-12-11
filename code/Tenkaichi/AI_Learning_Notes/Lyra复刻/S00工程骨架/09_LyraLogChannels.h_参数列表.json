@@ -1,0 +1,233 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利（源为英文版权行，按铁律译成中文，但版权行本身不翻译内容）",
+    "desc": "Epic 版权声明，本文件第一行为中英对照形式；版权行是法律文本，只译说明不改内容含义。",
+    "usage": "新建任何 UE 源文件都原样照抄这一条；本文件把原文括注在括号里，属于本轮的注释写法，内容不变。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "api",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，保证同一编译单元只被 include 一次，防止日志频道重复声明报重定义。",
+    "types": [
+      {
+        "name": "#pragma once",
+        "line": 4,
+        "desclist": [
+          "第 4 行 #pragma once",
+          "作用：编译器级去重；缺它时多个 .cpp 同时 include 会报 DECLARE_LOG_CATEGORY_EXTERN 重定义"
+        ]
+      }
+    ],
+    "usage": "每个 .h 在版权注释之后紧接写 #pragma once。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Logging/LogMacros.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.h",
+    "raw": "#include \"Logging/LogMacros.h\"",
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Runtime\\Core\\Public\\Logging\\LogMacros.h",
+    "srcline": 1,
+    "desc": "引入日志宏头文件，本文件用到的 DECLARE_LOG_CATEGORY_EXTERN 宏在这里（DEFINE_LOG_CATEGORY 配对宏也在这里，供 .cpp 使用）。",
+    "types": [
+      {
+        "name": "DECLARE_LOG_CATEGORY_EXTERN",
+        "line": 15,
+        "desclist": [
+          "第 15~21 行共 4 处使用该宏",
+          "作用：在头文件里声明日志频道，展开为一个 extern 的 FLogCategory 变量；配套的 DEFINE_LOG_CATEGORY 必须在 .cpp 里出现一次"
+        ]
+      },
+      {
+        "name": "DEFINE_LOG_CATEGORY",
+        "line": 0,
+        "desclist": [
+          "本文件不使用，配对关系必须知道",
+          "作用：在 .cpp 里真正定义频道变量，定义在同头文件；头文件只声明、cpp 只定义，缺任一半都链接失败"
+        ]
+      }
+    ],
+    "usage": "第 7 行写 #include \"Logging/LogMacros.h\"；漏掉则第 15~21 行的宏全部报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject；第 25 行的函数参数只用到指针类型，不需要 include 整个 UObject 头文件。",
+    "types": [
+      {
+        "name": "class UObject;",
+        "line": 10,
+        "desclist": [
+          "第 10 行 class UObject; 前置声明",
+          "作用：告诉编译器「有这么一个类型」但不知道它的定义；因为第 25 行只用了 UObject* 指针，指针大小固定，无需完整定义",
+          "好处：避免在头文件里 include UObject.h，显著减少编译依赖与编译时间"
+        ]
+      }
+    ],
+    "usage": "第 10 行写 class UObject;；一旦函数体里要解引用 UObject 成员，就必须换成 #include \"UObject/Object.h\"。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyra, Log, All);",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.h",
+    "raw": "LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyra, Log, All);",
+    "desc": "声明日志频道 LogLyra：Lyra 通用日志，用于游戏流程 / 初始化 / 杂项。",
+    "types": [
+      {
+        "name": "LYRAGAME_API",
+        "line": 15,
+        "desclist": [
+          "第 15/17/19/21/25 行前的导出宏",
+          "作用：UBT 按模块名 LyraGame 生成的 dllexport / dllimport 宏；让频道变量与函数能被其他模块链接"
+        ]
+      },
+      {
+        "name": "DECLARE_LOG_CATEGORY_EXTERN",
+        "line": 15,
+        "desclist": [
+          "第 15 行调用的宏",
+          "作用：声明一个日志频道变量；展开为 extern struct FLogCategoryLogLyra : public FLogCategory<...> { ... } LogLyra;"
+        ]
+      },
+      {
+        "name": "LogLyra",
+        "line": 15,
+        "desclist": [
+          "第 15 行第一个实参：频道变量名",
+          "作用：调用方写 UE_LOG(LogLyra, Display, ...)；对应 .cpp 第 7 行 DEFINE_LOG_CATEGORY(LogLyra);"
+        ]
+      },
+      {
+        "name": "Log（第二个实参）",
+        "line": 15,
+        "desclist": [
+          "第 15 行第二个实参：默认详细级别",
+          "作用：编译时未指定级别时的运行时默认阈值；Log 比 Warning 详细、比 Verbose 简略"
+        ]
+      },
+      {
+        "name": "All（第三个实参）",
+        "line": 15,
+        "desclist": [
+          "第 15 行第三个实参：编译期可见级别",
+          "作用：All 表示所有级别的日志代码都参与编译（包括 VeryVerbose）；若写 NoLogging 则整个频道的日志被编译期裁掉"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyra, Log, All); 三个实参分别是频道名、默认级别、编译期级别。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyraExperience, Log, All);",
+    "kind": "api",
+    "line": 17,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.h",
+    "raw": "LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyraExperience, Log, All);",
+    "desc": "声明日志频道 LogLyraExperience：Experience 系统专用，用于加载 Experience / GameFeature 的日志。",
+    "types": [
+      {
+        "name": "LogLyraExperience",
+        "line": 17,
+        "desclist": [
+          "第 17 行频道名",
+          "作用：S08 Experience 系统里大量用它输出加载进度；对应 .cpp 第 9 行定义"
+        ]
+      }
+    ],
+    "usage": "第 17 行写 LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyraExperience, Log, All); 与第 15 行结构完全一致，只换频道名。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyraAbilitySystem, Log, All);",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.h",
+    "raw": "LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyraAbilitySystem, Log, All);",
+    "desc": "声明日志频道 LogLyraAbilitySystem：GAS 专用，用于能力授予 / GE 应用 / 属性变化。",
+    "types": [
+      {
+        "name": "LogLyraAbilitySystem",
+        "line": 19,
+        "desclist": [
+          "第 19 行频道名",
+          "作用：S10 GAS 核心阶段的调试主力频道；对应 .cpp 第 11 行定义"
+        ]
+      }
+    ],
+    "usage": "第 19 行写 LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyraAbilitySystem, Log, All);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyraTeams, Log, All);",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.h",
+    "raw": "LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyraTeams, Log, All);",
+    "desc": "声明日志频道 LogLyraTeams：队伍系统专用，用于队伍分配 / 切换。",
+    "types": [
+      {
+        "name": "LogLyraTeams",
+        "line": 21,
+        "desclist": [
+          "第 21 行频道名",
+          "作用：S09 Teams 阶段的调试频道；对应 .cpp 第 13 行定义",
+          "四个频道全部声明完后，头文件部分结束"
+        ]
+      }
+    ],
+    "usage": "第 21 行写 LYRAGAME_API DECLARE_LOG_CATEGORY_EXTERN(LogLyraTeams, Log, All);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LYRAGAME_API FString GetClientServerContextString(UObject* ContextObject = nullptr);",
+    "kind": "method",
+    "line": 25,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.h",
+    "raw": "LYRAGAME_API FString GetClientServerContextString(UObject* ContextObject = nullptr);",
+    "desc": "声明工具函数：返回「服务端 / 客户端」上下文标记字符串，用于日志前缀。",
+    "types": [
+      {
+        "name": "GetClientServerContextString",
+        "line": 25,
+        "desclist": [
+          "第 25 行函数名，实现见 LyraLogChannels.cpp 第 17 行",
+          "作用：日志里拼前缀时调用，例如 UE_LOG(LogLyra, Log, TEXT(\"%s ...\"), *GetClientServerContextString(this))"
+        ]
+      },
+      {
+        "name": "FString",
+        "line": 25,
+        "desclist": [
+          "第 25 行返回类型",
+          "作用：UE 的字符串类型，返回值形如 \"[Server]\" / \"[Client]\" / \"[]\""
+        ]
+      },
+      {
+        "name": "UObject* ContextObject = nullptr",
+        "line": 25,
+        "desclist": [
+          "第 25 行参数，默认 nullptr",
+          "作用：传 Actor 取它的 LocalRole，传 Component 取它 Owner 的 Role；不传则返回 \"[]\" 或在编辑器中返回 PIE 上下文串",
+          "★ 默认值只写在声明处；.cpp 第 17 行实现里不能再写 = nullptr"
+        ]
+      }
+    ],
+    "usage": "第 25 行写 LYRAGAME_API FString GetClientServerContextString(UObject* ContextObject = nullptr); 实现里绝对不能重复写默认值，否则报「重定义默认参数」。",
+    "frequency": "必然有"
+  }
+]

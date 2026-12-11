@@ -1,0 +1,372 @@
+﻿[
+  {
+    "name": "using UnrealBuildTool;",
+    "kind": "using",
+    "line": 2,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "using UnrealBuildTool;",
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Programs\\UnrealBuildTool",
+    "srcline": 1,
+    "desc": "引入 UnrealBuildTool 命名空间，本文件用到的 ModuleRules / ReadOnlyTargetRules / PCHUsageMode 三个类型都在这里，逐个见 types。",
+    "types": [
+      {
+        "name": "ModuleRules",
+        "line": 5,
+        "desclist": [
+          "第 5 行 public class LyraEditor : ModuleRules 作基类",
+          "第 13 行 PCHUsage 来自基类",
+          "第 16 行 PublicDependencyModuleNames 来自基类",
+          "作用：模块规则基类，提供 PCHUsage 与各依赖列表"
+        ]
+      },
+      {
+        "name": "ReadOnlyTargetRules",
+        "line": 9,
+        "desclist": [
+          "第 9 行 public LyraEditor(ReadOnlyTargetRules Target) : base(Target) 的参数类型",
+          "作用：目标规则的只读视图，模块只能读不能改目标设置"
+        ]
+      },
+      {
+        "name": "PCHUsageMode",
+        "line": 13,
+        "desclist": [
+          "第 13 行 PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs; 使用该枚举",
+          "作用：PCH 使用模式枚举，成员有 NoPCHs / NoSharedPCHs / UseSharedPCHs / UseExplicitOrSharedPCHs / Default"
+        ]
+      },
+      {
+        "name": "PCHUsageMode.UseExplicitOrSharedPCHs",
+        "line": 13,
+        "desclist": [
+          "第 13 行赋值右侧的枚举成员",
+          "作用：优先共享 PCH，没有则用模块自己的显式 PCH；UE5 默认值，编译最快"
+        ]
+      }
+    ],
+    "usage": "三个类型缺任一个都会报 CS0246「找不到类型」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public class LyraEditor : ModuleRules",
+    "kind": "class",
+    "line": 5,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "public class LyraEditor : ModuleRules",
+    "desc": "定义 LyraEditor 模块规则类，继承 ModuleRules；类名必须与文件名前缀 LyraEditor 一致（S00 占位版，只有 5 个依赖）。",
+    "types": [
+      {
+        "name": "LyraEditor",
+        "line": 5,
+        "desclist": [
+          "第 5 行 public class LyraEditor : ModuleRules 声明类名",
+          "第 9 行 public LyraEditor(ReadOnlyTargetRules Target) 构造函数同名",
+          "作用：类名 = 模块名；S00 阶段 .uproject 的 Modules 里还没有它，所以这个模块暂时不参与构建（S22 才补回）"
+        ]
+      },
+      {
+        "name": "ModuleRules",
+        "line": 5,
+        "desclist": [
+          "第 5 行冒号后面作基类",
+          "作用：提供 PCHUsage、PublicDependencyModuleNames 等可配置项"
+        ]
+      }
+    ],
+    "usage": "第 5 行写 public class LyraEditor : ModuleRules；类名与 Source 下的目录名、.uproject 里的 Modules Name 必须完全一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public LyraEditor(ReadOnlyTargetRules Target) : base(Target)",
+    "kind": "constructor",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\tpublic LyraEditor(ReadOnlyTargetRules Target) : base(Target)",
+    "desc": "模块规则构造函数，UBT 编译本模块时调用；参数是「只读的目标规则」，模块不许改目标配置。",
+    "types": [
+      {
+        "name": "ReadOnlyTargetRules",
+        "line": 9,
+        "desclist": [
+          "第 9 行参数类型 ReadOnlyTargetRules",
+          "作用：只读目标规则，携带平台、配置、是否编辑器等信息；与 Target.cs 里的 TargetInfo 不同，它已经过目标规则计算"
+        ]
+      },
+      {
+        "name": "Target",
+        "line": 9,
+        "desclist": [
+          "第 9 行形参名，仅在 base(Target) 中使用",
+          "作用：把只读目标规则原样交给基类 ModuleRules"
+        ]
+      },
+      {
+        "name": "base(Target)",
+        "line": 9,
+        "desclist": [
+          "第 9 行冒号后面的基类构造调用",
+          "作用：执行 ModuleRules(ReadOnlyTargetRules) 初始化基类，之后 PCHUsage 与依赖列表才可用"
+        ]
+      }
+    ],
+    "usage": "第 9 行写 public LyraEditor(ReadOnlyTargetRules Target) : base(Target)；参数写成 TargetRules 会报 CS1503 类型不匹配。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;",
+    "kind": "api",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\tPCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;",
+    "desc": "指定 PCH 使用模式为「优先共享 PCH，没有则用显式 PCH」，UE5 推荐值，加快编译。",
+    "types": [
+      {
+        "name": "PCHUsage",
+        "line": 13,
+        "desclist": [
+          "第 13 行赋值左侧",
+          "作用：ModuleRules 的 PCHUsageMode 属性，决定本模块怎么用预编译头"
+        ]
+      },
+      {
+        "name": "PCHUsageMode.UseExplicitOrSharedPCHs",
+        "line": 13,
+        "desclist": [
+          "第 13 行赋值右侧",
+          "作用：有共享 PCH 就用，没有则退回模块自己的 PrivatePCHHeaderFile"
+        ]
+      }
+    ],
+    "usage": "第 13 行写 PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs; 所有运行时与编辑器模块的第一行设置几乎都是它。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "PublicDependencyModuleNames.AddRange(",
+    "kind": "api",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\tPublicDependencyModuleNames.AddRange(",
+    "desc": "声明公共依赖模块，本模块头文件里 include 了它们；依赖会向下传染给依赖 LyraEditor 的模块。",
+    "types": [
+      {
+        "name": "PublicDependencyModuleNames",
+        "line": 16,
+        "desclist": [
+          "第 16 行调用对象",
+          "作用：ModuleRules 的 List<string> 字段；写进来的模块，引用本模块的模块也能直接用它们的头文件"
+        ]
+      },
+      {
+        "name": "AddRange",
+        "line": 16,
+        "desclist": [
+          "第 16 行 AddRange(new string[] { ... })",
+          "作用：批量添加第 18~30 行数组里的 5 个模块名"
+        ]
+      }
+    ],
+    "usage": "第 16 行写 PublicDependencyModuleNames.AddRange(new string[] { ... }); S00 占位版共 5 个模块。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "new string[] {",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\t\tnew string[] {",
+    "desc": "公共依赖模块名数组的起始行，数组共 5 个元素。",
+    "types": [
+      {
+        "name": "string[]",
+        "line": 18,
+        "desclist": [
+          "第 18 行 new string[] { 起始，第 30 行 } 结束",
+          "作用：承载 5 个公共依赖模块名"
+        ]
+      }
+    ],
+    "usage": "照抄；每个模块名单独一行，与源项目逐行对齐。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Core\",",
+    "kind": "api",
+    "line": 20,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\t\t\t\"Core\",",
+    "desc": "最底层模块，提供 FString / TArray / 容器与数学库。",
+    "types": [
+      {
+        "name": "Core",
+        "line": 20,
+        "desclist": [
+          "第 20 行 \"Core\",",
+          "作用：几乎任何模块的公共依赖第一条都是它；删掉后连 FString 都用不了"
+        ]
+      }
+    ],
+    "usage": "第 20 行写 \"Core\",；这是所有模块的最小公共依赖。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"CoreUObject\",",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\t\t\t\"CoreUObject\",",
+    "desc": "UObject 系统，提供 UCLASS / UPROPERTY / 反射 / GC。",
+    "types": [
+      {
+        "name": "CoreUObject",
+        "line": 22,
+        "desclist": [
+          "第 22 行 \"CoreUObject\",",
+          "作用：所有 UObject 派生类都离不开它；编辑器模块要操作 UObject，必须依赖"
+        ]
+      }
+    ],
+    "usage": "第 22 行写 \"CoreUObject\",。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"Engine\",",
+    "kind": "api",
+    "line": 24,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\t\t\t\"Engine\",",
+    "desc": "引擎主体模块，提供 AActor / UActorComponent / UWorld / 渲染 / 物理。",
+    "types": [
+      {
+        "name": "Engine",
+        "line": 24,
+        "desclist": [
+          "第 24 行 \"Engine\",",
+          "作用：编辑器模块操作世界与 Actor 时必需"
+        ]
+      }
+    ],
+    "usage": "第 24 行写 \"Engine\",。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"UnrealEd\",",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\t\t\t\"UnrealEd\",",
+    "desc": "编辑器基础设施，提供 FEdMode / 编辑器窗口基类 / 资产编辑器框架。",
+    "types": [
+      {
+        "name": "UnrealEd",
+        "line": 26,
+        "desclist": [
+          "第 26 行 \"UnrealEd\",",
+          "作用：编辑器模块的核心依赖；没有它连 GEditor 都拿不到"
+        ]
+      }
+    ],
+    "usage": "第 26 行写 \"UnrealEd\",；这是编辑器模块与运行时模块最本质的区别。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "\"LyraGame\"",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\t\t\t\"LyraGame\"",
+    "desc": "主游戏模块；编辑器模块要操作 LyraGame 里的类，所以必须依赖它。注意源项目此处不带尾逗号。",
+    "types": [
+      {
+        "name": "LyraGame",
+        "line": 28,
+        "desclist": [
+          "第 28 行 \"LyraGame\"（无尾逗号）",
+          "作用：引用主游戏模块，让编辑器工具能 include Source\\LyraGame 下的公共头文件并链接其符号",
+          "★ 源项目这里没有尾逗号，照抄不要补"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 \"LyraGame\"（末元素无逗号）；写成有逗号也能编译，但与源项目不一致。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\t\t}",
+    "desc": "公共依赖模块名数组的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 30,
+        "desclist": [
+          "第 30 行 } 结束第 18 行开始的数组",
+          "作用：C# 数组初始化的闭合；这一行后面没有分号，因为外层是方法调用 AddRange("
+        ]
+      }
+    ],
+    "usage": "照抄；注意数组的花括号后面直接跟括号层，不加分号。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": ");",
+    "kind": "api",
+    "line": 32,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t\t);",
+    "desc": "PublicDependencyModuleNames.AddRange 调用的收尾括号与分号。",
+    "types": [
+      {
+        "name": ");",
+        "line": 32,
+        "desclist": [
+          "第 32 行 ); 闭合第 16 行 AddRange(",
+          "作用：C# 语句结束；漏掉分号编译失败"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 34,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "\t}",
+    "desc": "构造函数体的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 34,
+        "desclist": [
+          "第 34 行 } 结束第 11 行开始的构造函数体",
+          "作用：函数体闭合；缩进一层（一个 Tab）"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 36,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.Build.cs",
+    "raw": "}",
+    "desc": "LyraEditor 类体的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 36,
+        "desclist": [
+          "第 36 行 } 结束第 5 行开始的 class 定义",
+          "作用：C# 类定义闭合；不缩进，与第 5 行 class 行对齐"
+        ]
+      }
+    ],
+    "usage": "照抄；这是文件最后一行。",
+    "frequency": "必然执行"
+  }
+]

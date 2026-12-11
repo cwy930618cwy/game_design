@@ -13,6 +13,7 @@
     "name": "using UnrealBuildTool;",
     "kind": "using",
     "line": 5,
+    "raw": "using UnrealBuildTool;",
     "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Programs\\UnrealBuildTool",
     "srcline": 1,
     "desc": "引入 UnrealBuildTool 命名空间，本文件用到的 TargetRules / TargetInfo / TargetType 三个类型都定义在这个命名空间下，逐个见 types。",
@@ -99,6 +100,7 @@
     "name": "using System;",
     "kind": "using",
     "line": 7,
+    "raw": "using System;",
     "desc": "引入 .NET 基础命名空间，本文件用到的 Environment / Exception / StringComparison 三个类型都在这里。",
     "types": [
       {
@@ -134,6 +136,7 @@
     "name": "using System.IO;",
     "kind": "using",
     "line": 9,
+    "raw": "using System.IO;",
     "desc": "引入 System.IO 命名空间，本文件只用到一个类型 Path。",
     "types": [
       {
@@ -152,6 +155,7 @@
     "name": "using EpicGames.Core;",
     "kind": "using",
     "line": 11,
+    "raw": "using EpicGames.Core;",
     "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Programs\\Shared\\EpicGames.Core",
     "srcline": 1,
     "desc": "引入 Epic 自己的基础库命名空间，本文件用到的 FileReference / DirectoryReference / JsonObject / Log 四个类型都在这里。",
@@ -203,6 +207,7 @@
     "name": "using System.Collections.Generic;",
     "kind": "using",
     "line": 13,
+    "raw": "using System.Collections.Generic;",
     "desc": "引入泛型集合命名空间，本文件用到的 List 与 Dictionary 都在这里。",
     "types": [
       {
@@ -233,6 +238,7 @@
     "name": "using UnrealBuildBase;",
     "kind": "using",
     "line": 15,
+    "raw": "using UnrealBuildBase;",
     "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Programs\\Shared\\EpicGames.Build",
     "srcline": 1,
     "desc": "引入 UnrealBuildBase 命名空间，本文件用到的 Unreal 与 PluginsBase 两个工具类都在这里。",
@@ -261,6 +267,7 @@
     "name": "using Microsoft.Extensions.Logging;",
     "kind": "using",
     "line": 17,
+    "raw": "using Microsoft.Extensions.Logging;",
     "desc": "引入 .NET 标准日志命名空间，本文件用到的 ILogger 接口与 LogWarning / LogDebug 扩展方法都在这里。",
     "types": [
       {
@@ -301,6 +308,7 @@
     "name": "public class LyraGameTarget : TargetRules",
     "kind": "class",
     "line": 20,
+    "raw": "public class LyraGameTarget : TargetRules",
     "desc": "定义 UBT 的目标规则类，继承引擎抽象基类 TargetRules，类名必须与文件名 LyraGame.Target.cs 的前缀一致。",
     "types": [
       {
@@ -332,6 +340,7 @@
     "name": "public LyraGameTarget(TargetInfo Target) : base(Target)",
     "kind": "constructor",
     "line": 23,
+    "raw": "\tpublic LyraGameTarget(TargetInfo Target) : base(Target)",
     "desc": "目标类构造函数，UBT 创建目标时调用，必须把 TargetInfo 原样转交给基类 TargetRules。",
     "types": [
       {
@@ -366,6 +375,7 @@
     "name": "Type = TargetType.Game;",
     "kind": "field",
     "line": 26,
+    "raw": "\t\tType = TargetType.Game;",
     "desc": "把本目标声明为游戏目标，产物是可独立运行的游戏可执行文件，不含编辑器。",
     "types": [
       {
@@ -397,6 +407,7 @@
     "name": "ExtraModuleNames.AddRange(new string[] { \"LyraGame\" });",
     "kind": "api",
     "line": 29,
+    "raw": "\t\tExtraModuleNames.AddRange(new string[] { \"LyraGame\" });",
     "desc": "把本目标要编译的模块名加入列表，这里是唯一的运行时模块 LyraGame。",
     "types": [
       {
@@ -431,6 +442,7 @@
     "name": "LyraGameTarget.ApplySharedLyraTargetSettings(this);",
     "kind": "api",
     "line": 32,
+    "raw": "\t\tLyraGameTarget.ApplySharedLyraTargetSettings(this);",
     "desc": "调用本类的静态方法套用 Lyra 所有目标共用的编译设置，把自身实例当参数传进去。",
     "types": [
       {
@@ -457,6 +469,7 @@
     "name": "private static bool bHasWarnedAboutShared = false;",
     "kind": "field",
     "line": 37,
+    "raw": "\tprivate static bool bHasWarnedAboutShared = false;",
     "desc": "静态布尔标志，记录是否已警告过「共享引擎构建下无法动态开关插件」，防止刷屏。",
     "types": [
       {
@@ -477,6 +490,7 @@
     "name": "internal static void ApplySharedLyraTargetSettings(TargetRules Target)",
     "kind": "method",
     "line": 41,
+    "raw": "\tinternal static void ApplySharedLyraTargetSettings(TargetRules Target)",
     "desc": "所有 Lyra 目标共用的设置入口，Game 与 Editor 两个 Target.cs 都调用它，集中配置编译版本、日志、ini 读取与插件开关。",
     "types": [
       {
@@ -519,6 +533,7 @@
     "name": "ILogger Logger = Target.Logger;",
     "kind": "api",
     "line": 44,
+    "raw": "\t\tILogger Logger = Target.Logger;",
     "desc": "从目标对象取出 UBT 日志器存进局部变量，供本方法后续输出警告。",
     "types": [
       {
@@ -545,6 +560,7 @@
     "name": "Target.DefaultBuildSettings = BuildSettingsVersion.V5;",
     "kind": "api",
     "line": 47,
+    "raw": "\t\tTarget.DefaultBuildSettings = BuildSettingsVersion.V5;",
     "desc": "把默认编译设置版本设为 V5，使用 UE5 推荐的警告等级与默认值。",
     "types": [
       {
@@ -571,6 +587,7 @@
     "name": "Target.IncludeOrderVersion = EngineIncludeOrderVersion.Latest;",
     "kind": "api",
     "line": 49,
+    "raw": "\t\tTarget.IncludeOrderVersion = EngineIncludeOrderVersion.Latest;",
     "desc": "把头文件包含顺序版本设为最新，避免旧版包含顺序造成的隐式依赖。",
     "types": [
       {
@@ -597,6 +614,7 @@
     "name": "bool bIsTest = Target.Configuration == UnrealTargetConfiguration.Test;",
     "kind": "field",
     "line": 52,
+    "raw": "\t\tbool bIsTest = Target.Configuration == UnrealTargetConfiguration.Test;",
     "desc": "判断当前配置是否为 Test，测试版带日志与统计但不带调试符号。",
     "types": [
       {
@@ -631,6 +649,7 @@
     "name": "bool bIsShipping = Target.Configuration == UnrealTargetConfiguration.Shipping;",
     "kind": "field",
     "line": 54,
+    "raw": "\t\tbool bIsShipping = Target.Configuration == UnrealTargetConfiguration.Shipping;",
     "desc": "判断当前配置是否为 Shipping，发行版无日志无调试、优化最高。",
     "types": [
       {
@@ -659,6 +678,7 @@
     "name": "bool bIsDedicatedServer = Target.Type == TargetType.Server;",
     "kind": "field",
     "line": 56,
+    "raw": "\t\tbool bIsDedicatedServer = Target.Type == TargetType.Server;",
     "desc": "判断当前目标是否为专用服务器，专用服务器无渲染无 UI，不需要客户端侧的证书校验。",
     "types": [
       {
@@ -678,6 +698,7 @@
     "name": "if (Target.BuildEnvironment == TargetBuildEnvironment.Unique)",
     "kind": "api",
     "line": 58,
+    "raw": "\t\tif (Target.BuildEnvironment == TargetBuildEnvironment.Unique)",
     "desc": "按构建环境分流：Unique 表示本工程独立编译引擎源码，Shared 表示复用已安装引擎的预编译二进制。",
     "types": [
       {
@@ -704,6 +725,7 @@
     "name": "Target.ShadowVariableWarningLevel = WarningLevel.Error;",
     "kind": "api",
     "line": 61,
+    "raw": "\t\t\tTarget.ShadowVariableWarningLevel = WarningLevel.Error;",
     "desc": "把变量遮蔽（shadow variable）警告提升为错误，防止 lambda 捕获同名变量埋下 bug。",
     "types": [
       {
@@ -730,6 +752,7 @@
     "name": "Target.bUseLoggingInShipping = true;",
     "kind": "api",
     "line": 64,
+    "raw": "\t\t\tTarget.bUseLoggingInShipping = true;",
     "desc": "Shipping 下也保留日志，Lyra 需要线上日志排查问题。",
     "types": [
       {
@@ -748,6 +771,7 @@
     "name": "if (bIsShipping && !bIsDedicatedServer)",
     "kind": "api",
     "line": 67,
+    "raw": "\t\t\tif (bIsShipping && !bIsDedicatedServer)",
     "desc": "进入 Shipping 且不是专用服务器时成立，即「玩家客户端」的正式包。",
     "types": [
       {
@@ -774,6 +798,7 @@
     "name": "Target.bDisableUnverifiedCertificates = true;",
     "kind": "api",
     "line": 70,
+    "raw": "\t\t\t\tTarget.bDisableUnverifiedCertificates = true;",
     "desc": "强制校验 HTTPS 证书，防止中间人攻击。",
     "types": [
       {
@@ -792,6 +817,7 @@
     "name": "//Target.GlobalDefinitions.Add(\"UE_COMMAND_LINE_USES_ALLOW_LIST=1\");",
     "kind": "api",
     "line": 73,
+    "raw": "\t\t\t\t//Target.GlobalDefinitions.Add(\"UE_COMMAND_LINE_USES_ALLOW_LIST=1\");",
     "desc": "被注释掉的示例：开启命令行白名单机制，只允许白名单内的命令行参数生效。",
     "types": [
       {
@@ -818,6 +844,7 @@
     "name": "if (bIsShipping || bIsTest)",
     "kind": "api",
     "line": 81,
+    "raw": "\t\t\tif (bIsShipping || bIsTest)",
     "desc": "进入正式打包配置（Shipping 或 Test）时成立，需要收紧 ini 读取策略。",
     "types": [
       {
@@ -844,6 +871,7 @@
     "name": "Target.bAllowGeneratedIniWhenCooked = false;",
     "kind": "api",
     "line": 84,
+    "raw": "\t\t\t\tTarget.bAllowGeneratedIniWhenCooked = false;",
     "desc": "禁止读取打包时生成的 ini，只认打包进 pak 的 ini。",
     "types": [
       {
@@ -862,6 +890,7 @@
     "name": "Target.bAllowNonUFSIniWhenCooked = false;",
     "kind": "api",
     "line": 86,
+    "raw": "\t\t\t\tTarget.bAllowNonUFSIniWhenCooked = false;",
     "desc": "禁止读取非 UFS（未打包）的 ini，保证正式包只使用 pak 内配置。",
     "types": [
       {
@@ -880,6 +909,7 @@
     "name": "if (Target.Type != TargetType.Editor)",
     "kind": "api",
     "line": 90,
+    "raw": "\t\t\tif (Target.Type != TargetType.Editor)",
     "desc": "不是编辑器目标时成立，即 Game / Client / Server 这些运行时产物。",
     "types": [
       {
@@ -906,6 +936,7 @@
     "name": "Target.DisablePlugins.Add(\"OpenImageDenoise\");",
     "kind": "api",
     "line": 93,
+    "raw": "\t\t\t\tTarget.DisablePlugins.Add(\"OpenImageDenoise\");",
     "desc": "运行时禁用 OpenImageDenoise 插件，它是出高质量截图用的路径追踪降噪器，DLL 体积很大。",
     "types": [
       {
@@ -932,6 +963,7 @@
     "name": "LyraGameTarget.ConfigureGameFeaturePlugins(Target);",
     "kind": "api",
     "line": 97,
+    "raw": "\t\t\tLyraGameTarget.ConfigureGameFeaturePlugins(Target);",
     "desc": "源码构建分支里扫描并配置 GameFeature 插件，方法定义在本文件下方第 159 行。",
     "types": [
       {
@@ -958,6 +990,7 @@
     "name": "else（共享引擎构建分支）",
     "kind": "api",
     "line": 100,
+    "raw": "\t\telse",
     "desc": "BuildEnvironment 不是 Unique 时进入，即复用已安装引擎预编译二进制的共享构建。",
     "types": [
       {
@@ -984,6 +1017,7 @@
     "name": "if (Target.Type == TargetType.Editor)",
     "kind": "api",
     "line": 105,
+    "raw": "\t\t\tif (Target.Type == TargetType.Editor)",
     "desc": "共享引擎构建下，只有编辑器目标允许动态开关插件。",
     "types": [
       {
@@ -1010,6 +1044,7 @@
     "name": "LyraGameTarget.ConfigureGameFeaturePlugins(Target);（共享构建 + 编辑器）",
     "kind": "api",
     "line": 108,
+    "raw": "\t\t\t\tLyraGameTarget.ConfigureGameFeaturePlugins(Target);",
     "desc": "共享构建下只有编辑器目标允许动态开关插件，这里调用插件配置方法。",
     "types": [
       {
@@ -1037,6 +1072,7 @@
     "name": "else（共享构建 + 非编辑器目标）",
     "kind": "api",
     "line": 111,
+    "raw": "\t\t\telse",
     "desc": "共享构建下不是编辑器目标时进入，这里不做任何设置，只输出一次警告。",
     "types": [
       {
@@ -1055,6 +1091,7 @@
     "name": "if (!bHasWarnedAboutShared)",
     "kind": "api",
     "line": 114,
+    "raw": "\t\t\t\tif (!bHasWarnedAboutShared)",
     "desc": "判断是否还没警告过，保证同一次 UBT 进程内只打印一次。",
     "types": [
       {
@@ -1073,6 +1110,7 @@
     "name": "bHasWarnedAboutShared = true;",
     "kind": "api",
     "line": 117,
+    "raw": "\t\t\t\t\tbHasWarnedAboutShared = true;",
     "desc": "置位标志，之后同一进程内不再重复警告。",
     "types": [
       {
@@ -1091,6 +1129,7 @@
     "name": "Logger.LogWarning(\"LyraGameEOS and dynamic target options are disabled when packaging from an installed version of the engine\");",
     "kind": "api",
     "line": 119,
+    "raw": "\t\t\t\t\tLogger.LogWarning(\"LyraGameEOS and dynamic target options are disabled when packaging from an installed version of the engine\");",
     "desc": "共享构建 + 非编辑器目标时输出警告：从已安装引擎打包时，LyraGameEOS 与动态目标选项会被禁用。",
     "types": [
       {
@@ -1118,6 +1157,7 @@
     "name": "static public bool ShouldEnableAllGameFeaturePlugins(TargetRules Target)",
     "kind": "method",
     "line": 127,
+    "raw": "\tstatic public bool ShouldEnableAllGameFeaturePlugins(TargetRules Target)",
     "desc": "判断是否要编译全部 GameFeature 插件；返回 false 表示按插件浏览器里的默认规则走，这是推荐值。",
     "types": [
       {
@@ -1160,6 +1200,7 @@
     "name": "if (Target.Type == TargetType.Editor)",
     "kind": "api",
     "line": 130,
+    "raw": "\t\tif (Target.Type == TargetType.Editor)",
     "desc": "编辑器目标分流，方法内留了一个可选开关：放开注释后编辑器构建会编译全部 GameFeature 插件。",
     "types": [
       {
@@ -1194,6 +1235,7 @@
     "name": "bool bIsBuildMachine = (Environment.GetEnvironmentVariable(\"IsBuildMachine\") == \"1\");",
     "kind": "field",
     "line": 138,
+    "raw": "\t\tbool bIsBuildMachine = (Environment.GetEnvironmentVariable(\"IsBuildMachine\") == \"1\");",
     "desc": "读系统环境变量 IsBuildMachine，值等于字符串 1 时判定当前在构建机上。",
     "types": [
       {
@@ -1229,6 +1271,7 @@
     "name": "if (bIsBuildMachine)",
     "kind": "api",
     "line": 140,
+    "raw": "\t\tif (bIsBuildMachine)",
     "desc": "构建机分流，方法内第二个可选开关：放开注释后构建机会编译全部 GameFeature 插件。",
     "types": [
       {
@@ -1255,6 +1298,7 @@
     "name": "return false;",
     "kind": "api",
     "line": 148,
+    "raw": "\t\treturn false;",
     "desc": "默认返回值，表示按插件浏览器里设置的默认规则决定哪些插件启用。",
     "types": [
       {
@@ -1281,6 +1325,7 @@
     "name": "private static Dictionary<string, JsonObject> AllPluginRootJsonObjectsByName = new Dictionary<string, JsonObject>();",
     "kind": "field",
     "line": 153,
+    "raw": "\tprivate static Dictionary<string, JsonObject> AllPluginRootJsonObjectsByName = new Dictionary<string, JsonObject>();",
     "desc": "静态缓存，键是插件名，值是已解析好的 .uplugin JSON 对象，避免同一个插件被反复读磁盘。",
     "types": [
       {
@@ -1325,6 +1370,7 @@
     "name": "static public void ConfigureGameFeaturePlugins(TargetRules Target)",
     "kind": "method",
     "line": 159,
+    "raw": "\tstatic public void ConfigureGameFeaturePlugins(TargetRules Target)",
     "desc": "扫描 Plugins/GameFeatures 下所有 .uplugin，逐个按字段判定启用或禁用，最终写进 Target.EnablePlugins 与 Target.DisablePlugins。",
     "types": [
       {
@@ -1368,6 +1414,7 @@
     "name": "ILogger Logger = Target.Logger;",
     "kind": "api",
     "line": 162,
+    "raw": "\t\tILogger Logger = Target.Logger;",
     "desc": "从目标取出 UBT 日志器存进局部变量，本方法后续所有警告与调试输出都用它。",
     "types": [
       {
@@ -1394,6 +1441,7 @@
     "name": "Log.TraceInformationOnce(\"Compiling GameFeaturePlugins in branch {0}\", Target.Version.BranchName);",
     "kind": "api",
     "line": 164,
+    "raw": "\t\tLog.TraceInformationOnce(\"Compiling GameFeaturePlugins in branch {0}\", Target.Version.BranchName);",
     "desc": "输出一次当前分支名，用于确认插件是按哪个分支规则编译的。",
     "types": [
       {
@@ -1428,6 +1476,7 @@
     "name": "bool bBuildAllGameFeaturePlugins = ShouldEnableAllGameFeaturePlugins(Target);",
     "kind": "field",
     "line": 167,
+    "raw": "\t\tbool bBuildAllGameFeaturePlugins = ShouldEnableAllGameFeaturePlugins(Target);",
     "desc": "调用第 127 行的方法，得到是否要编译全部 GameFeature 插件的开关。",
     "types": [
       {
@@ -1456,6 +1505,7 @@
     "name": "List<FileReference> CombinedPluginList = new List<FileReference>();",
     "kind": "field",
     "line": 170,
+    "raw": "\t\tList<FileReference> CombinedPluginList = new List<FileReference>();",
     "desc": "收集所有 GameFeature 插件的 .uplugin 文件路径，是后续遍历的总列表。",
     "types": [
       {
@@ -1485,6 +1535,7 @@
     "name": "List<DirectoryReference> GameFeaturePluginRoots = Unreal.GetExtensionDirs(Target.ProjectFile.Directory, Path.Combine(\"Plugins\", \"GameFeatures\"));",
     "kind": "api",
     "line": 173,
+    "raw": "\t\tList<DirectoryReference> GameFeaturePluginRoots = Unreal.GetExtensionDirs(Target.ProjectFile.Directory, Path.Combine(\"Plugins\", \"GameFeatures\"));",
     "desc": "找出所有可能的 GameFeature 插件根目录，同时支持引擎扩展目录与工程目录。",
     "types": [
       {
@@ -1528,6 +1579,7 @@
     "name": "foreach (DirectoryReference SearchDir in GameFeaturePluginRoots)",
     "kind": "api",
     "line": 175,
+    "raw": "\t\tforeach (DirectoryReference SearchDir in GameFeaturePluginRoots)",
     "desc": "遍历每一个候选根目录，逐个枚举其中的插件文件。",
     "types": [
       {
@@ -1547,6 +1599,7 @@
     "name": "CombinedPluginList.AddRange(PluginsBase.EnumeratePlugins(SearchDir));",
     "kind": "api",
     "line": 178,
+    "raw": "\t\t\tCombinedPluginList.AddRange(PluginsBase.EnumeratePlugins(SearchDir));",
     "desc": "枚举当前根目录下所有 .uplugin 文件，一次性追加进总列表。",
     "types": [
       {
@@ -1573,6 +1626,7 @@
     "name": "if (CombinedPluginList.Count > 0)",
     "kind": "api",
     "line": 182,
+    "raw": "\t\tif (CombinedPluginList.Count > 0)",
     "desc": "只在真的找到插件时才进入配置流程，空工程直接跳过。",
     "types": [
       {
@@ -1591,6 +1645,7 @@
     "name": "Dictionary<string, List<string>> AllPluginReferencesByName = new Dictionary<string, List<string>>();",
     "kind": "field",
     "line": 185,
+    "raw": "\t\t\tDictionary<string, List<string>> AllPluginReferencesByName = new Dictionary<string, List<string>>();",
     "desc": "记录「插件名 → 它引用的其他插件名列表」，用于后续引用关系校验。",
     "types": [
       {
@@ -1612,6 +1667,7 @@
     "name": "foreach (FileReference PluginFile in CombinedPluginList)",
     "kind": "api",
     "line": 188,
+    "raw": "\t\t\tforeach (FileReference PluginFile in CombinedPluginList)",
     "desc": "逐个遍历插件描述文件，每个文件独立判定启用或禁用。",
     "types": [
       {
@@ -1632,6 +1688,7 @@
     "name": "if (PluginFile != null && FileReference.Exists(PluginFile))",
     "kind": "api",
     "line": 191,
+    "raw": "\t\t\t\tif (PluginFile != null && FileReference.Exists(PluginFile))",
     "desc": "文件非空且真实存在才处理，避免读到已删除或无效路径。",
     "types": [
       {
@@ -1650,6 +1707,7 @@
     "name": "bool bEnabled = false;",
     "kind": "field",
     "line": 194,
+    "raw": "\t\t\t\t\tbool bEnabled = false;",
     "desc": "记录该插件最终是否启用，初值 false，只有明确满足条件才会被改成 true。",
     "types": [
       {
@@ -1672,6 +1730,7 @@
     "name": "bool bForceDisabled = false;",
     "kind": "field",
     "line": 196,
+    "raw": "\t\t\t\t\tbool bForceDisabled = false;",
     "desc": "记录该插件是否被强制禁用，优先级高于 bEnabled。",
     "types": [
       {
@@ -1697,6 +1756,7 @@
     "name": "try / catch (Exception ParseException)",
     "kind": "api",
     "line": 198,
+    "raw": "\t\t\t\t\ttry",
     "desc": "解析 .uplugin 的整段逻辑包在 try 里，单个文件解析失败不会中断构建。",
     "types": [
       {
@@ -1725,6 +1785,7 @@
     "name": "JsonObject RawObject;",
     "kind": "field",
     "line": 201,
+    "raw": "\t\t\t\t\t\tJsonObject RawObject;",
     "desc": "声明当前插件的 JSON 根对象变量，真正的值由缓存命中或读盘填入。",
     "types": [
       {
@@ -1753,6 +1814,7 @@
     "name": "if (!AllPluginRootJsonObjectsByName.TryGetValue(PluginFile.GetFileNameWithoutExtension(), out RawObject))",
     "kind": "api",
     "line": 203,
+    "raw": "\t\t\t\t\t\tif (!AllPluginRootJsonObjectsByName.TryGetValue(PluginFile.GetFileNameWithoutExtension(), out RawObject))",
     "desc": "先查静态缓存，命中就直接复用已解析的 JSON 对象，没命中才读磁盘。",
     "types": [
       {
@@ -1789,6 +1851,7 @@
     "name": "RawObject = JsonObject.Read(PluginFile);",
     "kind": "api",
     "line": 206,
+    "raw": "\t\t\t\t\t\t\tRawObject = JsonObject.Read(PluginFile);",
     "desc": "真正读取并解析 .uplugin 文件，得到 JSON 对象。",
     "types": [
       {
@@ -1816,6 +1879,7 @@
     "name": "AllPluginRootJsonObjectsByName.Add(PluginFile.GetFileNameWithoutExtension(), RawObject);",
     "kind": "api",
     "line": 208,
+    "raw": "\t\t\t\t\t\t\tAllPluginRootJsonObjectsByName.Add(PluginFile.GetFileNameWithoutExtension(), RawObject);",
     "desc": "把刚解析好的 JSON 对象写进静态缓存，供后续目标复用。",
     "types": [
       {
@@ -1834,6 +1898,7 @@
     "name": "bool bEnabledByDefault = false;",
     "kind": "field",
     "line": 214,
+    "raw": "\t\t\t\t\t\tbool bEnabledByDefault = false;",
     "desc": "承接 EnabledByDefault 字段的临时变量，初值 false。",
     "types": [
       {
@@ -1853,6 +1918,7 @@
     "name": "if (!RawObject.TryGetBoolField(\"EnabledByDefault\", out bEnabledByDefault) || bEnabledByDefault == true)",
     "kind": "api",
     "line": 216,
+    "raw": "\t\t\t\t\t\tif (!RawObject.TryGetBoolField(\"EnabledByDefault\", out bEnabledByDefault) || bEnabledByDefault == true)",
     "desc": "校验插件是否把 EnabledByDefault 设为 false；GameFeature 插件要求默认关闭，否则插件名会被嵌进可执行文件。",
     "types": [
       {
@@ -1888,6 +1954,7 @@
     "name": "bool bExplicitlyLoaded = false;",
     "kind": "field",
     "line": 224,
+    "raw": "\t\t\t\t\t\tbool bExplicitlyLoaded = false;",
     "desc": "承接 ExplicitlyLoaded 字段的临时变量，初值 false。",
     "types": [
       {
@@ -1907,6 +1974,7 @@
     "name": "if (!RawObject.TryGetBoolField(\"ExplicitlyLoaded\", out bExplicitlyLoaded) || bExplicitlyLoaded == false)",
     "kind": "api",
     "line": 226,
+    "raw": "\t\t\t\t\t\tif (!RawObject.TryGetBoolField(\"ExplicitlyLoaded\", out bExplicitlyLoaded) || bExplicitlyLoaded == false)",
     "desc": "校验插件是否显式设置 ExplicitlyLoaded = true，GameFeature 插件必须显式加载，未设置就告警。",
     "types": [
       {
@@ -1933,6 +2001,7 @@
     "name": "Logger.LogWarning(\"GameFeaturePlugin {0}, does not set ExplicitlyLoaded to true. This is required for GameFeaturePlugins.\", ...);",
     "kind": "api",
     "line": 229,
+    "raw": "\t\t\t\t\t\t\tLogger.LogWarning(\"GameFeaturePlugin {0}, does not set ExplicitlyLoaded to true. This is required for GameFeaturePlugins.\", PluginFile.GetFileNameWithoutExtension());",
     "desc": "插件没写 ExplicitlyLoaded = true 时输出警告，提示它不符合 GameFeature 插件规范。",
     "types": [
       {
@@ -1959,6 +2028,7 @@
     "name": "//string PluginReleaseVersion;（发布版本号示例，已注释）",
     "kind": "api",
     "line": 233,
+    "raw": "\t\t\t\t\t\t//string PluginReleaseVersion;",
     "desc": "被注释掉的扩展示例：读取工程自定义字段 MyProjectReleaseVersion，据此决定插件是否启用。",
     "types": [
       {
@@ -1985,6 +2055,7 @@
     "name": "if (bBuildAllGameFeaturePlugins)",
     "kind": "api",
     "line": 240,
+    "raw": "\t\t\t\t\t\tif (bBuildAllGameFeaturePlugins)",
     "desc": "要求编译全部插件时，直接把当前插件标记为启用，无需再看其他启用条件。",
     "types": [
       {
@@ -2012,6 +2083,7 @@
     "name": "bEnabled = true;",
     "kind": "api",
     "line": 243,
+    "raw": "\t\t\t\t\t\t\tbEnabled = true;",
     "desc": "要求全编译时把当前插件标记为启用，跳过默认禁用状态。",
     "types": [
       {
@@ -2030,6 +2102,7 @@
     "name": "bool bEditorOnly = false;",
     "kind": "field",
     "line": 247,
+    "raw": "\t\t\t\t\t\tbool bEditorOnly = false;",
     "desc": "承接 EditorOnly 字段的临时变量，标记该插件是否仅编辑器可用。",
     "types": [
       {
@@ -2050,6 +2123,7 @@
     "name": "if (RawObject.TryGetBoolField(\"EditorOnly\", out bEditorOnly))",
     "kind": "api",
     "line": 249,
+    "raw": "\t\t\t\t\t\tif (RawObject.TryGetBoolField(\"EditorOnly\", out bEditorOnly))",
     "desc": "读取 EditorOnly 字段，识别只在编辑器里使用的插件，防止被编进运行时包。",
     "types": [
       {
@@ -2078,6 +2152,7 @@
     "name": "if (bEditorOnly && (Target.Type != TargetType.Editor) && !bBuildAllGameFeaturePlugins)",
     "kind": "api",
     "line": 252,
+    "raw": "\t\t\t\t\t\t\tif (bEditorOnly && (Target.Type != TargetType.Editor) && !bBuildAllGameFeaturePlugins)",
     "desc": "仅编辑器插件 + 当前不是编辑器目标 + 不要求全编译，三者同时成立时强制禁用。",
     "types": [
       {
@@ -2120,6 +2195,7 @@
     "name": "bForceDisabled = true;（仅编辑器插件禁用）",
     "kind": "api",
     "line": 255,
+    "raw": "\t\t\t\t\t\t\t\tbForceDisabled = true;",
     "desc": "确认是仅编辑器插件且当前编运行时目标时，把它标记为强制禁用。",
     "types": [
       {
@@ -2140,6 +2216,7 @@
     "name": "else（未写 EditorOnly 字段）",
     "kind": "api",
     "line": 259,
+    "raw": "\t\t\t\t\t\telse",
     "desc": "uplugin 里没有 EditorOnly 字段时的分支，内部只有一行注释，说明该字段可选。",
     "types": [
       {
@@ -2158,6 +2235,7 @@
     "name": "string RestrictToBranch;",
     "kind": "field",
     "line": 265,
+    "raw": "\t\t\t\t\t\tstring RestrictToBranch;",
     "desc": "声明承接 RestrictToBranch 字段的字符串变量，表示插件允许使用的分支名。",
     "types": [
       {
@@ -2178,6 +2256,7 @@
     "name": "if (RawObject.TryGetStringField(\"RestrictToBranch\", out RestrictToBranch))",
     "kind": "api",
     "line": 267,
+    "raw": "\t\t\t\t\t\tif (RawObject.TryGetStringField(\"RestrictToBranch\", out RestrictToBranch))",
     "desc": "读取 RestrictToBranch 字段，把插件限制为只在指定分支上启用。",
     "types": [
       {
@@ -2206,6 +2285,7 @@
     "name": "if (!Target.Version.BranchName.Equals(RestrictToBranch, StringComparison.OrdinalIgnoreCase))",
     "kind": "api",
     "line": 270,
+    "raw": "\t\t\t\t\t\t\tif (!Target.Version.BranchName.Equals(RestrictToBranch, StringComparison.OrdinalIgnoreCase))",
     "desc": "当前分支名与限制分支名不一致时禁用插件，比较时忽略大小写。",
     "types": [
       {
@@ -2249,6 +2329,7 @@
     "name": "bForceDisabled = true;（分支限制不匹配）",
     "kind": "api",
     "line": 273,
+    "raw": "\t\t\t\t\t\t\t\tbForceDisabled = true;",
     "desc": "插件声明只能在其他分支使用，而当前分支不匹配时强制禁用。",
     "types": [
       {
@@ -2268,6 +2349,7 @@
     "name": "Logger.LogDebug(\"GameFeaturePlugin {Name} was marked as restricted to other branches. Disabling.\", ...);",
     "kind": "api",
     "line": 274,
+    "raw": "\t\t\t\t\t\t\t\tLogger.LogDebug(\"GameFeaturePlugin {Name} was marked as restricted to other branches. Disabling.\", PluginFile.GetFileNameWithoutExtension());",
     "desc": "分支限制不匹配时输出调试日志，记录本次禁用原因。",
     "types": [
       {
@@ -2294,6 +2376,7 @@
     "name": "else（分支匹配）",
     "kind": "api",
     "line": 277,
+    "raw": "\t\t\t\t\t\t\telse",
     "desc": "插件限制分支与当前分支一致时的分支，只打印一条日志，不改任何标志。",
     "types": [
       {
@@ -2312,6 +2395,7 @@
     "name": "Logger.LogDebug(\"GameFeaturePlugin {Name} was marked as restricted to this branch. Leaving enabled.\", ...);",
     "kind": "api",
     "line": 280,
+    "raw": "\t\t\t\t\t\t\t\tLogger.LogDebug(\"GameFeaturePlugin {Name} was marked as restricted to this branch. Leaving enabled.\", PluginFile.GetFileNameWithoutExtension());",
     "desc": "分支匹配时输出调试日志，说明插件保持启用。",
     "types": [
       {
@@ -2330,6 +2414,7 @@
     "name": "bool bNeverBuild = false;",
     "kind": "field",
     "line": 285,
+    "raw": "\t\t\t\t\t\tbool bNeverBuild = false;",
     "desc": "承接 NeverBuild 字段的临时变量，标记该插件是否永不参与编译。",
     "types": [
       {
@@ -2349,6 +2434,7 @@
     "name": "if (RawObject.TryGetBoolField(\"NeverBuild\", out bNeverBuild) && bNeverBuild)",
     "kind": "api",
     "line": 287,
+    "raw": "\t\t\t\t\t\tif (RawObject.TryGetBoolField(\"NeverBuild\", out bNeverBuild) && bNeverBuild)",
     "desc": "插件标记 NeverBuild 时强制禁用，优先级高于前面所有启用判断。",
     "types": [
       {
@@ -2385,6 +2471,7 @@
     "name": "bForceDisabled = true;（NeverBuild）",
     "kind": "api",
     "line": 290,
+    "raw": "\t\t\t\t\t\t\tbForceDisabled = true;",
     "desc": "插件标记 NeverBuild 时强制禁用，优先级高于前面所有启用判断。",
     "types": [
       {
@@ -2404,6 +2491,7 @@
     "name": "Logger.LogDebug(\"GameFeaturePlugin {Name} was marked as NeverBuild, disabling.\", ...);",
     "kind": "api",
     "line": 291,
+    "raw": "\t\t\t\t\t\t\tLogger.LogDebug(\"GameFeaturePlugin {Name} was marked as NeverBuild, disabling.\", PluginFile.GetFileNameWithoutExtension());",
     "desc": "输出 NeverBuild 导致禁用的调试日志。",
     "types": [
       {
@@ -2422,6 +2510,7 @@
     "name": "JsonObject[] PluginReferencesArray;",
     "kind": "field",
     "line": 295,
+    "raw": "\t\t\t\t\t\tJsonObject[] PluginReferencesArray;",
     "desc": "声明承接 Plugins 依赖数组的变量。",
     "types": [
       {
@@ -2442,6 +2531,7 @@
     "name": "if (RawObject.TryGetObjectArrayField(\"Plugins\", out PluginReferencesArray))",
     "kind": "api",
     "line": 297,
+    "raw": "\t\t\t\t\t\tif (RawObject.TryGetObjectArrayField(\"Plugins\", out PluginReferencesArray))",
     "desc": "读取插件自己的 Plugins 依赖数组，用于记录引用关系。",
     "types": [
       {
@@ -2479,6 +2569,7 @@
     "name": "foreach (JsonObject ReferenceObject in PluginReferencesArray)",
     "kind": "api",
     "line": 300,
+    "raw": "\t\t\t\t\t\t\tforeach (JsonObject ReferenceObject in PluginReferencesArray)",
     "desc": "遍历当前插件声明的每一个依赖项。",
     "types": [
       {
@@ -2498,6 +2589,7 @@
     "name": "bool bRefEnabled = false;",
     "kind": "field",
     "line": 303,
+    "raw": "\t\t\t\t\t\t\t\tbool bRefEnabled = false;",
     "desc": "承接依赖项 Enabled 字段的临时变量。",
     "types": [
       {
@@ -2517,6 +2609,7 @@
     "name": "if (ReferenceObject.TryGetBoolField(\"Enabled\", out bRefEnabled) && bRefEnabled == true)",
     "kind": "api",
     "line": 305,
+    "raw": "\t\t\t\t\t\t\t\tif (ReferenceObject.TryGetBoolField(\"Enabled\", out bRefEnabled) && bRefEnabled == true)",
     "desc": "只记录被标记为启用的依赖项，禁用依赖不进入引用表。",
     "types": [
       {
@@ -2545,6 +2638,7 @@
     "name": "string PluginReferenceName;",
     "kind": "field",
     "line": 308,
+    "raw": "\t\t\t\t\t\t\t\t\tstring PluginReferenceName;",
     "desc": "声明承接被引用插件名字的字符串变量。",
     "types": [
       {
@@ -2565,6 +2659,7 @@
     "name": "if (ReferenceObject.TryGetStringField(\"Name\", out PluginReferenceName))",
     "kind": "api",
     "line": 310,
+    "raw": "\t\t\t\t\t\t\t\t\tif (ReferenceObject.TryGetStringField(\"Name\", out PluginReferenceName))",
     "desc": "读取依赖项的 Name 字段，拿到被引用插件名。",
     "types": [
       {
@@ -2583,6 +2678,7 @@
     "name": "string ReferencerName = PluginFile.GetFileNameWithoutExtension();",
     "kind": "field",
     "line": 313,
+    "raw": "\t\t\t\t\t\t\t\t\t\tstring ReferencerName = PluginFile.GetFileNameWithoutExtension();",
     "desc": "取当前插件名作为引用方名字。",
     "types": [
       {
@@ -2610,6 +2706,7 @@
     "name": "if (!AllPluginReferencesByName.ContainsKey(ReferencerName))",
     "kind": "api",
     "line": 315,
+    "raw": "\t\t\t\t\t\t\t\t\t\tif (!AllPluginReferencesByName.ContainsKey(ReferencerName))",
     "desc": "判断引用方是否第一次出现，首次需要先建空列表。",
     "types": [
       {
@@ -2628,6 +2725,7 @@
     "name": "AllPluginReferencesByName[ReferencerName] = new List<string>();",
     "kind": "api",
     "line": 317,
+    "raw": "\t\t\t\t\t\t\t\t\t\t\tAllPluginReferencesByName[ReferencerName] = new List<string>();",
     "desc": "为首次出现的引用方初始化空依赖列表。",
     "types": [
       {
@@ -2646,6 +2744,7 @@
     "name": "AllPluginReferencesByName[ReferencerName].Add(PluginReferenceName);",
     "kind": "api",
     "line": 320,
+    "raw": "\t\t\t\t\t\t\t\t\t\tAllPluginReferencesByName[ReferencerName].Add(PluginReferenceName);",
     "desc": "把「当前插件引用了哪个插件」记进引用表。",
     "types": [
       {
@@ -2688,6 +2787,7 @@
     "name": "catch (Exception ParseException)",
     "kind": "api",
     "line": 327,
+    "raw": "\t\t\t\t\tcatch (Exception ParseException)",
     "desc": "捕获解析 .uplugin 过程中的任何异常，保证单个坏文件不影响整体构建。",
     "types": [
       {
@@ -2715,6 +2815,7 @@
     "name": "Logger.LogWarning(\"Failed to parse GameFeaturePlugin file {Name}, disabling. Exception: {1}\", ...)",
     "kind": "api",
     "line": 330,
+    "raw": "\t\t\t\t\t\tLogger.LogWarning(\"Failed to parse GameFeaturePlugin file {Name}, disabling. Exception: {1}\", PluginFile.GetFileNameWithoutExtension(), ParseException.Message);",
     "desc": "解析 uplugin 失败时输出警告并把该插件强制禁用，构建继续。",
     "types": [
       {
@@ -2749,6 +2850,7 @@
     "name": "bForceDisabled = true;（解析失败）",
     "kind": "api",
     "line": 331,
+    "raw": "\t\t\t\t\t\tbForceDisabled = true;",
     "desc": "解析失败时强制禁用该插件，避免坏配置进入构建。",
     "types": [
       {
@@ -2768,6 +2870,7 @@
     "name": "if (bForceDisabled)",
     "kind": "api",
     "line": 335,
+    "raw": "\t\t\t\t\tif (bForceDisabled)",
     "desc": "统一处理优先级：任何一条强制禁用规则命中，都覆盖掉启用结果。",
     "types": [
       {
@@ -2786,6 +2889,7 @@
     "name": "bEnabled = false;（强制禁用覆盖）",
     "kind": "api",
     "line": 337,
+    "raw": "\t\t\t\t\t\tbEnabled = false;",
     "desc": "被强制禁用时把启用结果覆盖为 false，体现「禁用优先」。",
     "types": [
       {
@@ -2804,6 +2908,7 @@
     "name": "Logger.LogDebug(\"ConfigureGameFeaturePlugins() has decided to {Action} feature {Name}\", ...)",
     "kind": "api",
     "line": 341,
+    "raw": "\t\t\t\t\tLogger.LogDebug(\"ConfigureGameFeaturePlugins() has decided to {Action} feature {Name}\", bEnabled ? \"enable\" : (bForceDisabled ? \"disable\" : \"ignore\"), PluginFile.GetFileNameWithoutExtension());",
     "desc": "输出该插件的最终决定，动作名按 enable / disable / ignore 三态区分。",
     "types": [
       {
@@ -2830,6 +2935,7 @@
     "name": "if (bEnabled) → Target.EnablePlugins.Add(...)",
     "kind": "api",
     "line": 344,
+    "raw": "\t\t\t\t\tif (bEnabled)",
     "desc": "最终决定启用时，把插件名写进目标的启用列表。",
     "types": [
       {
@@ -2872,6 +2978,7 @@
     "name": "Target.EnablePlugins.Add(PluginFile.GetFileNameWithoutExtension());",
     "kind": "api",
     "line": 347,
+    "raw": "\t\t\t\t\t\tTarget.EnablePlugins.Add(PluginFile.GetFileNameWithoutExtension());",
     "desc": "最终决定启用时，把插件名写进目标的启用列表。",
     "types": [
       {
@@ -2898,6 +3005,7 @@
     "name": "else if (bForceDisabled)",
     "kind": "api",
     "line": 350,
+    "raw": "\t\t\t\t\telse if (bForceDisabled)",
     "desc": "不是启用状态、但命中强制禁用规则时进入，与启用分支互斥。",
     "types": [
       {
@@ -2916,6 +3024,7 @@
     "name": "Target.DisablePlugins.Add(PluginFile.GetFileNameWithoutExtension());",
     "kind": "api",
     "line": 353,
+    "raw": "\t\t\t\t\t\tTarget.DisablePlugins.Add(PluginFile.GetFileNameWithoutExtension());",
     "desc": "把强制禁用的插件名写进目标的禁用列表。",
     "types": [
       {
@@ -2934,6 +3043,7 @@
     "name": "// 如果你使用发布版本号机制，可以考虑在这里做引用校验",
     "kind": "api",
     "line": 358,
+    "raw": "\t\t\t// 如果你使用发布版本号机制，可以考虑在这里做引用校验",
     "desc": "结尾的注释提示：若启用了发布版本号机制，可以在此用第 185 行的引用表做依赖版本校验。",
     "types": [
       {

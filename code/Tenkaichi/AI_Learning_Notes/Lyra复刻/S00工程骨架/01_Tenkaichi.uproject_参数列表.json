@@ -1,0 +1,6434 @@
+[
+  {
+    "name": "{",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "{",
+    "desc": "整个 .uproject 是一个 JSON 对象，从这一行开始；它的唯一作用是告诉引擎「这个工程叫什么、用哪个引擎版本、启用了哪些模块与插件」。",
+    "types": [
+      {
+        "name": "{}",
+        "line": 1,
+        "desclist": [
+          "第 1 行 { 是整个 JSON 对象的起始花括号",
+          "第 318 行 } 与它配对闭合"
+        ]
+      }
+    ],
+    "usage": "新建 .uproject 都从 { 开始；JSON 不允许注释、不允许尾逗号，写完必须能被 JSON 解析器读通。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"FileVersion\": 3,",
+    "kind": "api",
+    "line": 2,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\"FileVersion\": 3,",
+    "desc": ".uproject 的格式版本号，UE5 固定写 3；写错引擎不认这个工程文件。",
+    "types": [
+      {
+        "name": "FileVersion",
+        "line": 2,
+        "desclist": [
+          "第 2 行 \"FileVersion\": 3，值是整数 3",
+          "作用：告诉引擎按第 3 版 .uproject schema 解析本文件；UE4 早期是 1、2，UE5 统一 3"
+        ]
+      }
+    ],
+    "usage": "第 2 行写 \"FileVersion\": 3,；漏写或写成 \"3\"（字符串）都可能让引擎判定格式非法。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"EngineAssociation\": \"5.4\",",
+    "kind": "api",
+    "line": 3,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\"EngineAssociation\": \"5.4\",",
+    "desc": "绑定本机注册的引擎版本；双击 .uproject 时系统按这个版本号去注册表找引擎。",
+    "types": [
+      {
+        "name": "EngineAssociation",
+        "line": 3,
+        "desclist": [
+          "第 3 行 \"EngineAssociation\": \"5.4\"",
+          "作用：值必须与 Epic Games Launcher 注册的版本目录名一致（如 5.4、5.6）；写成路径则直接定位自定义引擎"
+        ]
+      }
+    ],
+    "usage": "第 3 行写 \"EngineAssociation\": \"5.4\",；与别人共享工程时这个值常常要改，改错会提示「找不到引擎」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Category\": \"Samples\",",
+    "kind": "api",
+    "line": 4,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\"Category\": \"Samples\",",
+    "desc": "启动器里的分类标签，纯展示用，不影响编译与运行。",
+    "types": [
+      {
+        "name": "Category",
+        "line": 4,
+        "desclist": [
+          "第 4 行 \"Category\": \"Samples\"",
+          "作用：只出现在工程浏览器的分类栏；照抄 Lyra 的值保持一比一"
+        ]
+      }
+    ],
+    "usage": "第 4 行写 \"Category\": \"Samples\",；随便改成 \"MyGame\" 也不会报错，但会偏离源项目。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Description\": \"\",",
+    "kind": "api",
+    "line": 5,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\"Description\": \"\",",
+    "desc": "工程描述，纯展示用；Lyra 原样留空字符串。",
+    "types": [
+      {
+        "name": "Description",
+        "line": 5,
+        "desclist": [
+          "第 5 行 \"Description\": \"\"",
+          "作用：工程浏览器选中时显示的说明文字；留空等价于不显示"
+        ]
+      }
+    ],
+    "usage": "第 5 行写 \"Description\": \"\",；不能省略这行，省略虽然合法但与源项目不一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Modules\": [",
+    "kind": "api",
+    "line": 6,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\"Modules\": [",
+    "desc": "代码模块数组的开始；每一项对应 Source\\ 下的一个目录，引擎按每一项的 Name 去找 <Name>.Build.cs。",
+    "types": [
+      {
+        "name": "Modules",
+        "line": 6,
+        "desclist": [
+          "第 6 行 \"Modules\": [ 起始，第 16 行 ] 结束",
+          "作用：S00 阶段数组里只有 LyraGame 一项；LyraEditor 模块按路线安排延后到 S22 才补回"
+        ]
+      }
+    ],
+    "usage": "第 6 行写 \"Modules\": [；数组里每个模块对象必须至少有 Name / Type / LoadingPhase 三个键。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{",
+    "kind": "api",
+    "line": 7,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "第 1 个模块对象的起始花括号，对应 LyraGame 模块。",
+    "types": [
+      {
+        "name": "{",
+        "line": 7,
+        "desclist": [
+          "第 7 行 { 起始，第 15 行 } 结束",
+          "作用：一个模块对象的边界；对象内四个键共同描述这个模块"
+        ]
+      }
+    ],
+    "usage": "照抄；模块对象内部的键顺序不影响解析，但要与源项目一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"LyraGame\",",
+    "kind": "api",
+    "line": 8,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"LyraGame\",",
+    "desc": "模块名；引擎据此去 Source\\LyraGame\\ 找 LyraGame.Build.cs，并读里面的 public class LyraGame : ModuleRules。",
+    "types": [
+      {
+        "name": "Name",
+        "line": 8,
+        "desclist": [
+          "第 8 行 \"Name\": \"LyraGame\"",
+          "作用：模块标识符，三处必须完全一致：这里、Source\\LyraGame\\LyraGame.Build.cs 的类名、LyraGameModule.cpp 里 IMPLEMENT_PRIMARY_GAME_MODULE 的第二个参数"
+        ]
+      }
+    ],
+    "usage": "第 8 行写 \"Name\": \"LyraGame\",；模块名一改，Source 下的目录名、Build.cs 类名、模块 cpp 里的宏要同时改，否则报「找不到模块」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Type\": \"Runtime\",",
+    "kind": "api",
+    "line": 9,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Type\": \"Runtime\",",
+    "desc": "模块类型：Runtime 表示运行时模块，会打包进最终游戏。",
+    "types": [
+      {
+        "name": "Type",
+        "line": 9,
+        "desclist": [
+          "第 9 行 \"Type\": \"Runtime\"",
+          "作用：可选值 Runtime / RuntimeNoCommandlet / Editor / EditorNoCommandlet / Developer / Program 等；LyraGame 必须在游戏运行时存在，所以是 Runtime"
+        ]
+      }
+    ],
+    "usage": "第 9 行写 \"Type\": \"Runtime\",；写成 Editor 会导致打包后的游戏里没有这个模块。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"LoadingPhase\": \"Default\",",
+    "kind": "api",
+    "line": 10,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"LoadingPhase\": \"Default\",",
+    "desc": "加载时机：Default 表示引擎启动到该阶段就加载本模块。",
+    "types": [
+      {
+        "name": "LoadingPhase",
+        "line": 10,
+        "desclist": [
+          "第 10 行 \"LoadingPhase\": \"Default\"",
+          "作用：可选值 EarliestPossible / PostConfigInit / PreEarlyLoadingScreen / PreLoadingScreen / PreDefault / Default / PostDefault；Default 是最常用的常规时机"
+        ]
+      }
+    ],
+    "usage": "第 10 行写 \"LoadingPhase\": \"Default\",；模块越早加载，越能拦截更早的初始化，但也越难依赖别的模块。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"AdditionalDependencies\": [",
+    "kind": "api",
+    "line": 11,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"AdditionalDependencies\": [",
+    "desc": "额外的 UHT 依赖数组；让这些模块的反射代码先于本模块生成。",
+    "types": [
+      {
+        "name": "AdditionalDependencies",
+        "line": 11,
+        "desclist": [
+          "第 11 行起始，第 14 行 ] 结束",
+          "作用：只影响 UnrealHeaderTool 的生成顺序，不产生运行时依赖；解决「用到别的模块的 UCLASS 但反射头还没生成」的编译顺序问题"
+        ]
+      }
+    ],
+    "usage": "第 11 行写 \"AdditionalDependencies\": [；本模块用到哪个模块的 UCLASS 反射类型，就往里加那个模块名。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"DeveloperSettings\",",
+    "kind": "api",
+    "line": 12,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\t\"DeveloperSettings\",",
+    "desc": "UHT 先处理 DeveloperSettings 模块，让 UDeveloperSettings 派生类的反射代码就绪。",
+    "types": [
+      {
+        "name": "DeveloperSettings",
+        "line": 12,
+        "desclist": [
+          "第 12 行 \"DeveloperSettings\"",
+          "作用：引擎的开发者设置模块，提供 UDeveloperSettings 基类；Lyra 的 ULyraDeveloperSettings 继承它，所以需要它先于本模块生成反射代码"
+        ]
+      }
+    ],
+    "usage": "第 12 行写 \"DeveloperSettings\",；注意这是 UHT 依赖，不是链接依赖 —— 真正的链接依赖写在 Build.cs 里。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Engine\"",
+    "kind": "api",
+    "line": 13,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\t\"Engine\"",
+    "desc": "UHT 先处理 Engine 模块；这是数组最后一个元素，源项目此处不带尾逗号。",
+    "types": [
+      {
+        "name": "Engine",
+        "line": 13,
+        "desclist": [
+          "第 13 行 \"Engine\"",
+          "作用：引擎主体模块，几乎所有 UCLASS 都间接依赖它的反射信息",
+          "★ 注意：源项目这里没有尾逗号，照抄不要补（JSON 允许最后一元素无逗号）"
+        ]
+      }
+    ],
+    "usage": "第 13 行写 \"Engine\"；补上逗号也不会报错，但与源项目不一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "]",
+    "kind": "api",
+    "line": 14,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t]",
+    "desc": "AdditionalDependencies 数组的结束方括号。",
+    "types": [
+      {
+        "name": "]",
+        "line": 14,
+        "desclist": [
+          "第 14 行 ] 结束第 11 行开始的数组",
+          "作用：数组闭合；注意这一行后面没有逗号，因为它后面紧跟的是对象内的下一个键（这里是对象的结束）"
+        ]
+      }
+    ],
+    "usage": "照抄；数组结束的 ] 后面是否加逗号取决于后面还有没有同级元素。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t}",
+    "desc": "LyraGame 模块对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 15,
+        "desclist": [
+          "第 15 行 } 结束第 7 行开始的模块对象",
+          "作用：对象闭合；第 16 行的 ] 才是 Modules 数组闭合，两个括号层级不同"
+        ]
+      }
+    ],
+    "usage": "照抄；漏掉会导致 JSON 结构非法，编辑器打开工程时直接报解析错误。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "]",
+    "kind": "api",
+    "line": 16,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t],",
+    "desc": "Modules 数组的结束方括号；S00 阶段数组里只有 LyraGame 一项。",
+    "types": [
+      {
+        "name": "]",
+        "line": 16,
+        "desclist": [
+          "第 16 行 ] 结束第 6 行开始的 Modules 数组",
+          "作用：S00 只有 LyraGame；S22 补回 LyraEditor 后这里会变成两项"
+        ]
+      }
+    ],
+    "usage": "照抄；S22 阶段会在此数组里追加 LyraEditor 模块对象。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Plugins\": [",
+    "kind": "api",
+    "line": 17,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\"Plugins\": [",
+    "desc": "插件数组的开始；每一项控制一个插件的启用状态，共 68 项。",
+    "types": [
+      {
+        "name": "Plugins",
+        "line": 17,
+        "desclist": [
+          "第 17 行 \"Plugins\": [ 起始，第 316 行 ] 结束",
+          "作用：数组里每个对象以 Name 开头，可选 Enabled / Optional / SupportedTargetPlatforms / PlatformAllowList"
+        ]
+      }
+    ],
+    "usage": "第 17 行写 \"Plugins\": [；插件顺序必须与 Lyra 源项目一致，因为顺序会影响加载优先级。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（ActorPalette 插件对象）",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "ActorPalette 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 18,
+        "desclist": [
+          "第 18 行 { 起始，第 21 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"ActorPalette\",",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"ActorPalette\",",
+    "desc": "Actor 调色板：编辑器里把常用 Actor 存成面板，一键拖进场景。",
+    "types": [
+      {
+        "name": "ActorPalette",
+        "line": 19,
+        "desclist": [
+          "第 19 行 \"Name\": \"ActorPalette\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 19 行写 \"Name\": \"ActorPalette\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 20,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 20,
+        "desclist": [
+          "第 20 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 20 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "ActorPalette 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 21,
+        "desclist": [
+          "第 21 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（AESGCMHandlerComponent 插件对象）",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "AESGCMHandlerComponent 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 22,
+        "desclist": [
+          "第 22 行 { 起始，第 25 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"AESGCMHandlerComponent\",",
+    "kind": "api",
+    "line": 23,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"AESGCMHandlerComponent\",",
+    "desc": "网络加密组件（AES-GCM 算法），防抓包篡改。",
+    "types": [
+      {
+        "name": "AESGCMHandlerComponent",
+        "line": 23,
+        "desclist": [
+          "第 23 行 \"Name\": \"AESGCMHandlerComponent\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 23 行写 \"Name\": \"AESGCMHandlerComponent\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 24,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 24,
+        "desclist": [
+          "第 24 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 24 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 25,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "AESGCMHandlerComponent 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 25,
+        "desclist": [
+          "第 25 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（DTLSHandlerComponent 插件对象）",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "DTLSHandlerComponent 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 26,
+        "desclist": [
+          "第 26 行 { 起始，第 29 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"DTLSHandlerComponent\",",
+    "kind": "api",
+    "line": 27,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"DTLSHandlerComponent\",",
+    "desc": "网络加密组件（DTLS 协议），用于语音 / UDP 加密。",
+    "types": [
+      {
+        "name": "DTLSHandlerComponent",
+        "line": 27,
+        "desclist": [
+          "第 27 行 \"Name\": \"DTLSHandlerComponent\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 27 行写 \"Name\": \"DTLSHandlerComponent\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 28,
+        "desclist": [
+          "第 28 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 29,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "DTLSHandlerComponent 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 29,
+        "desclist": [
+          "第 29 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameplayAbilities 插件对象）",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameplayAbilities 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 30,
+        "desclist": [
+          "第 30 行 { 起始，第 33 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameplayAbilities\",",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameplayAbilities\",",
+    "desc": "★ GAS 插件：技能、属性、GameplayEffect、GameplayCue 全在这。",
+    "types": [
+      {
+        "name": "GameplayAbilities",
+        "line": 31,
+        "desclist": [
+          "第 31 行 \"Name\": \"GameplayAbilities\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 31 行写 \"Name\": \"GameplayAbilities\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 32,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 32,
+        "desclist": [
+          "第 32 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 32 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 33,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GameplayAbilities 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 33,
+        "desclist": [
+          "第 33 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（Gauntlet 插件对象）",
+    "kind": "api",
+    "line": 34,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "Gauntlet 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 34,
+        "desclist": [
+          "第 34 行 { 起始，第 37 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"Gauntlet\",",
+    "kind": "api",
+    "line": 35,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"Gauntlet\",",
+    "desc": "自动化测试框架，CI 无人值守跑测试用。",
+    "types": [
+      {
+        "name": "Gauntlet",
+        "line": 35,
+        "desclist": [
+          "第 35 行 \"Name\": \"Gauntlet\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 35 行写 \"Name\": \"Gauntlet\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 36,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 36,
+        "desclist": [
+          "第 36 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 36 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 37,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "Gauntlet 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 37,
+        "desclist": [
+          "第 37 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（D3DExternalGPUStatistics 插件对象）",
+    "kind": "api",
+    "line": 38,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "D3DExternalGPUStatistics 插件对象的起始花括号（★ 本机没有此插件（靠 Optional 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 38,
+        "desclist": [
+          "第 38 行 { 起始，第 45 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"D3DExternalGPUStatistics\",",
+    "kind": "api",
+    "line": 39,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"D3DExternalGPUStatistics\",",
+    "desc": "D3D 外接显卡性能统计。",
+    "types": [
+      {
+        "name": "D3DExternalGPUStatistics",
+        "line": 39,
+        "desclist": [
+          "第 39 行 \"Name\": \"D3DExternalGPUStatistics\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Optional，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 39 行写 \"Name\": \"D3DExternalGPUStatistics\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true,",
+    "kind": "api",
+    "line": 40,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true,",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 40,
+        "desclist": [
+          "第 40 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 40 行写 \"Enabled\": true,；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Optional\": true,",
+    "kind": "api",
+    "line": 41,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Optional\": true,",
+    "desc": "Optional=true 是豁免开关：本机找不到这个插件也不报错，找到就用。",
+    "types": [
+      {
+        "name": "Optional",
+        "line": 41,
+        "desclist": [
+          "第 41 行 \"Optional\": true",
+          "作用：允许插件缺失；用于「有则用、无则跳过」的平台扩展插件，与 SupportedTargetPlatforms 常搭配出现"
+        ]
+      }
+    ],
+    "usage": "第 41 行写 \"Optional\": true,；去掉它而本机又缺这个插件时，构建立刻失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"SupportedTargetPlatforms\": [",
+    "kind": "api",
+    "line": 42,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"SupportedTargetPlatforms\": [",
+    "desc": "平台白名单数组的开始；只在这些平台上启用该插件。",
+    "types": [
+      {
+        "name": "SupportedTargetPlatforms",
+        "line": 42,
+        "desclist": [
+          "第 42 行起始，配套的 ] 在后续行",
+          "作用：当前构建平台不在名单里时，引擎直接跳过这个插件，不做存在性检查"
+        ]
+      }
+    ],
+    "usage": "第 42 行写 \"SupportedTargetPlatforms\": [；例如只写 \"Win64\" 就表示仅 Windows 64 位构建时启用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Win64\"",
+    "kind": "api",
+    "line": 43,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\t\"Win64\"",
+    "desc": "平台名 Win64；白名单里的一个元素。",
+    "types": [
+      {
+        "name": "Win64",
+        "line": 43,
+        "desclist": [
+          "第 43 行 \"Win64\"",
+          "作用：平台标识符，取自 UnrealTargetPlatform 枚举名"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "]",
+    "kind": "api",
+    "line": 44,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t]",
+    "desc": "平台数组的结束方括号。",
+    "types": [
+      {
+        "name": "]",
+        "line": 44,
+        "desclist": [
+          "第 44 行 ]",
+          "作用：闭合 Platforms 数组；末尾是否带逗号取决于后面还有没有同级键"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 45,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "D3DExternalGPUStatistics 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 45,
+        "desclist": [
+          "第 45 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（CommonConversation 插件对象）",
+    "kind": "api",
+    "line": 46,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "CommonConversation 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 46,
+        "desclist": [
+          "第 46 行 { 起始，第 49 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"CommonConversation\",",
+    "kind": "api",
+    "line": 47,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"CommonConversation\",",
+    "desc": "NPC 对话树系统（对话编辑器 + 运行时）。",
+    "types": [
+      {
+        "name": "CommonConversation",
+        "line": 47,
+        "desclist": [
+          "第 47 行 \"Name\": \"CommonConversation\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 47 行写 \"Name\": \"CommonConversation\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 48,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 48,
+        "desclist": [
+          "第 48 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 48 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 49,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "CommonConversation 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 49,
+        "desclist": [
+          "第 49 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameFeatures 插件对象）",
+    "kind": "api",
+    "line": 50,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameFeatures 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 50,
+        "desclist": [
+          "第 50 行 { 起始，第 53 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameFeatures\",",
+    "kind": "api",
+    "line": 51,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameFeatures\",",
+    "desc": "★ GameFeature 机制：把玩法做成可插拔功能包，运行时加载 / 卸载。",
+    "types": [
+      {
+        "name": "GameFeatures",
+        "line": 51,
+        "desclist": [
+          "第 51 行 \"Name\": \"GameFeatures\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 51 行写 \"Name\": \"GameFeatures\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 52,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 52,
+        "desclist": [
+          "第 52 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 52 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 53,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GameFeatures 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 53,
+        "desclist": [
+          "第 53 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（ModularGameplay 插件对象）",
+    "kind": "api",
+    "line": 54,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "ModularGameplay 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 54,
+        "desclist": [
+          "第 54 行 { 起始，第 57 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"ModularGameplay\",",
+    "kind": "api",
+    "line": 55,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"ModularGameplay\",",
+    "desc": "★ 模块化 Gameplay：提供 UGameFrameworkComponentManager 和初始化状态机。",
+    "types": [
+      {
+        "name": "ModularGameplay",
+        "line": 55,
+        "desclist": [
+          "第 55 行 \"Name\": \"ModularGameplay\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 55 行写 \"Name\": \"ModularGameplay\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 56,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 56,
+        "desclist": [
+          "第 56 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 56 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 57,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "ModularGameplay 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 57,
+        "desclist": [
+          "第 57 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（EnhancedInput 插件对象）",
+    "kind": "api",
+    "line": 58,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "EnhancedInput 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 58,
+        "desclist": [
+          "第 58 行 { 起始，第 61 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"EnhancedInput\",",
+    "kind": "api",
+    "line": 59,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"EnhancedInput\",",
+    "desc": "★ 增强输入系统：UInputAction / UInputMappingContext。",
+    "types": [
+      {
+        "name": "EnhancedInput",
+        "line": 59,
+        "desclist": [
+          "第 59 行 \"Name\": \"EnhancedInput\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 59 行写 \"Name\": \"EnhancedInput\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 60,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 60,
+        "desclist": [
+          "第 60 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 60 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 61,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "EnhancedInput 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 61,
+        "desclist": [
+          "第 61 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（WinDualShock 插件对象）",
+    "kind": "api",
+    "line": 62,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "WinDualShock 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 62,
+        "desclist": [
+          "第 62 行 { 起始，第 68 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"WinDualShock\",",
+    "kind": "api",
+    "line": 63,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"WinDualShock\",",
+    "desc": "PS4 / PS5 手柄支持。",
+    "types": [
+      {
+        "name": "WinDualShock",
+        "line": 63,
+        "desclist": [
+          "第 63 行 \"Name\": \"WinDualShock\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 63 行写 \"Name\": \"WinDualShock\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true,",
+    "kind": "api",
+    "line": 64,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true,",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 64,
+        "desclist": [
+          "第 64 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 64 行写 \"Enabled\": true,；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"SupportedTargetPlatforms\": [",
+    "kind": "api",
+    "line": 65,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"SupportedTargetPlatforms\": [",
+    "desc": "平台白名单数组的开始；只在这些平台上启用该插件。",
+    "types": [
+      {
+        "name": "SupportedTargetPlatforms",
+        "line": 65,
+        "desclist": [
+          "第 65 行起始，配套的 ] 在后续行",
+          "作用：当前构建平台不在名单里时，引擎直接跳过这个插件，不做存在性检查"
+        ]
+      }
+    ],
+    "usage": "第 65 行写 \"SupportedTargetPlatforms\": [；例如只写 \"Win64\" 就表示仅 Windows 64 位构建时启用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Win64\"",
+    "kind": "api",
+    "line": 66,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\t\"Win64\"",
+    "desc": "平台名 Win64；白名单里的一个元素。",
+    "types": [
+      {
+        "name": "Win64",
+        "line": 66,
+        "desclist": [
+          "第 66 行 \"Win64\"",
+          "作用：平台标识符，取自 UnrealTargetPlatform 枚举名"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "]",
+    "kind": "api",
+    "line": 67,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t]",
+    "desc": "平台数组的结束方括号。",
+    "types": [
+      {
+        "name": "]",
+        "line": 67,
+        "desclist": [
+          "第 67 行 ]",
+          "作用：闭合 Platforms 数组；末尾是否带逗号取决于后面还有没有同级键"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 68,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "WinDualShock 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 68,
+        "desclist": [
+          "第 68 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（Volumetrics 插件对象）",
+    "kind": "api",
+    "line": 69,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "Volumetrics 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 69,
+        "desclist": [
+          "第 69 行 { 起始，第 72 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"Volumetrics\",",
+    "kind": "api",
+    "line": 70,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"Volumetrics\",",
+    "desc": "体积云 / 体积雾。",
+    "types": [
+      {
+        "name": "Volumetrics",
+        "line": 70,
+        "desclist": [
+          "第 70 行 \"Name\": \"Volumetrics\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 70 行写 \"Name\": \"Volumetrics\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 71,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 71,
+        "desclist": [
+          "第 71 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 71 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 72,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "Volumetrics 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 72,
+        "desclist": [
+          "第 72 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（DataRegistry 插件对象）",
+    "kind": "api",
+    "line": 73,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "DataRegistry 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 73,
+        "desclist": [
+          "第 73 行 { 起始，第 76 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"DataRegistry\",",
+    "kind": "api",
+    "line": 74,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"DataRegistry\",",
+    "desc": "数据注册表：按 ID 查资产，Lyra 用它管理 GameplayCue 等。",
+    "types": [
+      {
+        "name": "DataRegistry",
+        "line": 74,
+        "desclist": [
+          "第 74 行 \"Name\": \"DataRegistry\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 74 行写 \"Name\": \"DataRegistry\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 75,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 75,
+        "desclist": [
+          "第 75 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 75 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 76,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "DataRegistry 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 76,
+        "desclist": [
+          "第 76 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（ReplicationGraph 插件对象）",
+    "kind": "api",
+    "line": 77,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "ReplicationGraph 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 77,
+        "desclist": [
+          "第 77 行 { 起始，第 80 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"ReplicationGraph\",",
+    "kind": "api",
+    "line": 78,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"ReplicationGraph\",",
+    "desc": "★ 网络复制图：按空间网格决定谁同步给谁，省带宽。",
+    "types": [
+      {
+        "name": "ReplicationGraph",
+        "line": 78,
+        "desclist": [
+          "第 78 行 \"Name\": \"ReplicationGraph\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 78 行写 \"Name\": \"ReplicationGraph\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 79,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 79,
+        "desclist": [
+          "第 79 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 79 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 80,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "ReplicationGraph 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 80,
+        "desclist": [
+          "第 80 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（SignificanceManager 插件对象）",
+    "kind": "api",
+    "line": 81,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "SignificanceManager 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 81,
+        "desclist": [
+          "第 81 行 { 起始，第 84 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"SignificanceManager\",",
+    "kind": "api",
+    "line": 82,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"SignificanceManager\",",
+    "desc": "重要性管理器：远处 Actor 降频更新（不跑 AI、不更新动画）。",
+    "types": [
+      {
+        "name": "SignificanceManager",
+        "line": 82,
+        "desclist": [
+          "第 82 行 \"Name\": \"SignificanceManager\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 82 行写 \"Name\": \"SignificanceManager\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 83,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 83,
+        "desclist": [
+          "第 83 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 83 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 84,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "SignificanceManager 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 84,
+        "desclist": [
+          "第 84 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（Niagara 插件对象）",
+    "kind": "api",
+    "line": 85,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "Niagara 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 85,
+        "desclist": [
+          "第 85 行 { 起始，第 88 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"Niagara\",",
+    "kind": "api",
+    "line": 86,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"Niagara\",",
+    "desc": "粒子系统（VFX）。",
+    "types": [
+      {
+        "name": "Niagara",
+        "line": 86,
+        "desclist": [
+          "第 86 行 \"Name\": \"Niagara\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 86 行写 \"Name\": \"Niagara\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 87,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 87,
+        "desclist": [
+          "第 87 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 87 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 88,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "Niagara 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 88,
+        "desclist": [
+          "第 88 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（Water 插件对象）",
+    "kind": "api",
+    "line": 89,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "Water 插件对象的起始花括号（引擎插件（★ 配错 ini 会报水体碰撞错误）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 89,
+        "desclist": [
+          "第 89 行 { 起始，第 92 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"Water\",",
+    "kind": "api",
+    "line": 90,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"Water\",",
+    "desc": "水体系统；启动时会检查 DefaultEngine.ini 里有没有 WaterBodyCollision。",
+    "types": [
+      {
+        "name": "Water",
+        "line": 90,
+        "desclist": [
+          "第 90 行 \"Name\": \"Water\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 90 行写 \"Name\": \"Water\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 91,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 91,
+        "desclist": [
+          "第 91 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 91 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 92,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "Water 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 92,
+        "desclist": [
+          "第 92 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（CommonUI 插件对象）",
+    "kind": "api",
+    "line": 93,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "CommonUI 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 93,
+        "desclist": [
+          "第 93 行 { 起始，第 96 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"CommonUI\",",
+    "kind": "api",
+    "line": 94,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"CommonUI\",",
+    "desc": "★ CommonUI 框架：手柄 / 键鼠 / 触屏统一的 UI 输入与焦点管理。",
+    "types": [
+      {
+        "name": "CommonUI",
+        "line": 94,
+        "desclist": [
+          "第 94 行 \"Name\": \"CommonUI\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 94 行写 \"Name\": \"CommonUI\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 95,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 95,
+        "desclist": [
+          "第 95 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 95 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 96,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "CommonUI 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 96,
+        "desclist": [
+          "第 96 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（ControlFlows 插件对象）",
+    "kind": "api",
+    "line": 97,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "ControlFlows 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 97,
+        "desclist": [
+          "第 97 行 { 起始，第 100 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"ControlFlows\",",
+    "kind": "api",
+    "line": 98,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"ControlFlows\",",
+    "desc": "控制流：节点图执行框架。",
+    "types": [
+      {
+        "name": "ControlFlows",
+        "line": 98,
+        "desclist": [
+          "第 98 行 \"Name\": \"ControlFlows\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 98 行写 \"Name\": \"ControlFlows\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 99,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 99,
+        "desclist": [
+          "第 99 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 99 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 100,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "ControlFlows 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 100,
+        "desclist": [
+          "第 100 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（Metasound 插件对象）",
+    "kind": "api",
+    "line": 101,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "Metasound 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 101,
+        "desclist": [
+          "第 101 行 { 起始，第 104 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"Metasound\",",
+    "kind": "api",
+    "line": 102,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"Metasound\",",
+    "desc": "新一代音频引擎（MetaSounds），替代旧 SoundCue。",
+    "types": [
+      {
+        "name": "Metasound",
+        "line": 102,
+        "desclist": [
+          "第 102 行 \"Name\": \"Metasound\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 102 行写 \"Name\": \"Metasound\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 103,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 103,
+        "desclist": [
+          "第 103 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 103 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 104,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "Metasound 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 104,
+        "desclist": [
+          "第 104 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（MagicLeap 插件对象）",
+    "kind": "api",
+    "line": 105,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "MagicLeap 插件对象的起始花括号（★ 本机没有此插件（Enabled=false 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 105,
+        "desclist": [
+          "第 105 行 { 起始，第 108 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"MagicLeap\",",
+    "kind": "api",
+    "line": 106,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"MagicLeap\",",
+    "desc": "MagicLeap AR 平台支持（UE5.4 起已从引擎移除）。",
+    "types": [
+      {
+        "name": "MagicLeap",
+        "line": 106,
+        "desclist": [
+          "第 106 行 \"Name\": \"MagicLeap\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Enabled=false，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 106 行写 \"Name\": \"MagicLeap\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 107,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 107,
+        "desclist": [
+          "第 107 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 107 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 108,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "MagicLeap 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 108,
+        "desclist": [
+          "第 108 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（MagicLeapMedia 插件对象）",
+    "kind": "api",
+    "line": 109,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "MagicLeapMedia 插件对象的起始花括号（★ 本机没有此插件（Enabled=false 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 109,
+        "desclist": [
+          "第 109 行 { 起始，第 112 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"MagicLeapMedia\",",
+    "kind": "api",
+    "line": 110,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"MagicLeapMedia\",",
+    "desc": "MagicLeap 媒体播放（已移除）。",
+    "types": [
+      {
+        "name": "MagicLeapMedia",
+        "line": 110,
+        "desclist": [
+          "第 110 行 \"Name\": \"MagicLeapMedia\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Enabled=false，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 110 行写 \"Name\": \"MagicLeapMedia\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 111,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 111,
+        "desclist": [
+          "第 111 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 111 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 112,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "MagicLeapMedia 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 112,
+        "desclist": [
+          "第 112 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（MagicLeapPassableWorld 插件对象）",
+    "kind": "api",
+    "line": 113,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "MagicLeapPassableWorld 插件对象的起始花括号（★ 本机没有此插件（Enabled=false 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 113,
+        "desclist": [
+          "第 113 行 { 起始，第 116 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"MagicLeapPassableWorld\",",
+    "kind": "api",
+    "line": 114,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"MagicLeapPassableWorld\",",
+    "desc": "MagicLeap 可通行世界（已移除）。",
+    "types": [
+      {
+        "name": "MagicLeapPassableWorld",
+        "line": 114,
+        "desclist": [
+          "第 114 行 \"Name\": \"MagicLeapPassableWorld\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Enabled=false，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 114 行写 \"Name\": \"MagicLeapPassableWorld\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 115,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 115,
+        "desclist": [
+          "第 115 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 115 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 116,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "MagicLeapPassableWorld 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 116,
+        "desclist": [
+          "第 116 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（OpenXREyeTracker 插件对象）",
+    "kind": "api",
+    "line": 117,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "OpenXREyeTracker 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 117,
+        "desclist": [
+          "第 117 行 { 起始，第 120 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"OpenXREyeTracker\",",
+    "kind": "api",
+    "line": 118,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"OpenXREyeTracker\",",
+    "desc": "OpenXR 眼动追踪。",
+    "types": [
+      {
+        "name": "OpenXREyeTracker",
+        "line": 118,
+        "desclist": [
+          "第 118 行 \"Name\": \"OpenXREyeTracker\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 118 行写 \"Name\": \"OpenXREyeTracker\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 119,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 119,
+        "desclist": [
+          "第 119 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 119 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 120,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "OpenXREyeTracker 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 120,
+        "desclist": [
+          "第 120 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（OpenXRHandTracking 插件对象）",
+    "kind": "api",
+    "line": 121,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "OpenXRHandTracking 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 121,
+        "desclist": [
+          "第 121 行 { 起始，第 124 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"OpenXRHandTracking\",",
+    "kind": "api",
+    "line": 122,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"OpenXRHandTracking\",",
+    "desc": "OpenXR 手部追踪。",
+    "types": [
+      {
+        "name": "OpenXRHandTracking",
+        "line": 122,
+        "desclist": [
+          "第 122 行 \"Name\": \"OpenXRHandTracking\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 122 行写 \"Name\": \"OpenXRHandTracking\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 123,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 123,
+        "desclist": [
+          "第 123 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 123 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 124,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "OpenXRHandTracking 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 124,
+        "desclist": [
+          "第 124 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（OpenXRHMD 插件对象）",
+    "kind": "api",
+    "line": 125,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "OpenXRHMD 插件对象的起始花括号（★ 本机没有此插件（Enabled=false 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 125,
+        "desclist": [
+          "第 125 行 { 起始，第 128 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"OpenXRHMD\",",
+    "kind": "api",
+    "line": 126,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"OpenXRHMD\",",
+    "desc": "OpenXR 头显（UE5.4 已合并进 OpenXR 主插件）。",
+    "types": [
+      {
+        "name": "OpenXRHMD",
+        "line": 126,
+        "desclist": [
+          "第 126 行 \"Name\": \"OpenXRHMD\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Enabled=false，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 126 行写 \"Name\": \"OpenXRHMD\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 127,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 127,
+        "desclist": [
+          "第 127 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 127 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 128,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "OpenXRHMD 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 128,
+        "desclist": [
+          "第 128 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（SteamVR 插件对象）",
+    "kind": "api",
+    "line": 129,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "SteamVR 插件对象的起始花括号（★ 本机没有此插件（Enabled=false 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 129,
+        "desclist": [
+          "第 129 行 { 起始，第 132 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"SteamVR\",",
+    "kind": "api",
+    "line": 130,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"SteamVR\",",
+    "desc": "SteamVR 支持（5.4 已改为可选分发）。",
+    "types": [
+      {
+        "name": "SteamVR",
+        "line": 130,
+        "desclist": [
+          "第 130 行 \"Name\": \"SteamVR\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Enabled=false，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 130 行写 \"Name\": \"SteamVR\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 131,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 131,
+        "desclist": [
+          "第 131 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 131 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 132,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "SteamVR 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 132,
+        "desclist": [
+          "第 132 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GearVR 插件对象）",
+    "kind": "api",
+    "line": 133,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GearVR 插件对象的起始花括号（★ 本机没有此插件（Enabled=false 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 133,
+        "desclist": [
+          "第 133 行 { 起始，第 136 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GearVR\",",
+    "kind": "api",
+    "line": 134,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GearVR\",",
+    "desc": "三星 GearVR 支持（已废弃）。",
+    "types": [
+      {
+        "name": "GearVR",
+        "line": 134,
+        "desclist": [
+          "第 134 行 \"Name\": \"GearVR\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Enabled=false，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 134 行写 \"Name\": \"GearVR\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 135,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 135,
+        "desclist": [
+          "第 135 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 135 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 136,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GearVR 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 136,
+        "desclist": [
+          "第 136 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（LuminPlatformFeatures 插件对象）",
+    "kind": "api",
+    "line": 137,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "LuminPlatformFeatures 插件对象的起始花括号（★ 本机没有此插件（Enabled=false 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 137,
+        "desclist": [
+          "第 137 行 { 起始，第 143 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"LuminPlatformFeatures\",",
+    "kind": "api",
+    "line": 138,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"LuminPlatformFeatures\",",
+    "desc": "MagicLeap Lumin 平台特性（已废弃）。",
+    "types": [
+      {
+        "name": "LuminPlatformFeatures",
+        "line": 138,
+        "desclist": [
+          "第 138 行 \"Name\": \"LuminPlatformFeatures\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Enabled=false，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 138 行写 \"Name\": \"LuminPlatformFeatures\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false,",
+    "kind": "api",
+    "line": 139,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false,",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 139,
+        "desclist": [
+          "第 139 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 139 行写 \"Enabled\": false,；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"SupportedTargetPlatforms\": [",
+    "kind": "api",
+    "line": 140,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"SupportedTargetPlatforms\": [",
+    "desc": "平台白名单数组的开始；只在这些平台上启用该插件。",
+    "types": [
+      {
+        "name": "SupportedTargetPlatforms",
+        "line": 140,
+        "desclist": [
+          "第 140 行起始，配套的 ] 在后续行",
+          "作用：当前构建平台不在名单里时，引擎直接跳过这个插件，不做存在性检查"
+        ]
+      }
+    ],
+    "usage": "第 140 行写 \"SupportedTargetPlatforms\": [；例如只写 \"Win64\" 就表示仅 Windows 64 位构建时启用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Lumin\"",
+    "kind": "api",
+    "line": 141,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\t\"Lumin\"",
+    "desc": "平台名 Lumin；白名单里的一个元素。",
+    "types": [
+      {
+        "name": "Lumin",
+        "line": 141,
+        "desclist": [
+          "第 141 行 \"Lumin\"",
+          "作用：平台标识符，取自 UnrealTargetPlatform 枚举名"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "]",
+    "kind": "api",
+    "line": 142,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t]",
+    "desc": "平台数组的结束方括号。",
+    "types": [
+      {
+        "name": "]",
+        "line": 142,
+        "desclist": [
+          "第 142 行 ]",
+          "作用：闭合 Platforms 数组；末尾是否带逗号取决于后面还有没有同级键"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 143,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "LuminPlatformFeatures 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 143,
+        "desclist": [
+          "第 143 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（MLSDK 插件对象）",
+    "kind": "api",
+    "line": 144,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "MLSDK 插件对象的起始花括号（★ 本机没有此插件（Enabled=false 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 144,
+        "desclist": [
+          "第 144 行 { 起始，第 147 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"MLSDK\",",
+    "kind": "api",
+    "line": 145,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"MLSDK\",",
+    "desc": "MagicLeap SDK（已移除）。",
+    "types": [
+      {
+        "name": "MLSDK",
+        "line": 145,
+        "desclist": [
+          "第 145 行 \"Name\": \"MLSDK\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Enabled=false，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 145 行写 \"Name\": \"MLSDK\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 146,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 146,
+        "desclist": [
+          "第 146 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 146 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 147,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "MLSDK 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 147,
+        "desclist": [
+          "第 147 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（OnlineFramework 插件对象）",
+    "kind": "api",
+    "line": 148,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "OnlineFramework 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 148,
+        "desclist": [
+          "第 148 行 { 起始，第 151 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"OnlineFramework\",",
+    "kind": "api",
+    "line": 149,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"OnlineFramework\",",
+    "desc": "在线框架：大厅、会话、匹配。",
+    "types": [
+      {
+        "name": "OnlineFramework",
+        "line": 149,
+        "desclist": [
+          "第 149 行 \"Name\": \"OnlineFramework\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 149 行写 \"Name\": \"OnlineFramework\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 150,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 150,
+        "desclist": [
+          "第 150 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 150 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 151,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "OnlineFramework 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 151,
+        "desclist": [
+          "第 151 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（PlayFabParty 插件对象）",
+    "kind": "api",
+    "line": 152,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "PlayFabParty 插件对象的起始花括号（★ 本机没有此插件（平台白名单豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 152,
+        "desclist": [
+          "第 152 行 { 起始，第 163 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"PlayFabParty\",",
+    "kind": "api",
+    "line": 153,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"PlayFabParty\",",
+    "desc": "PlayFab 语音 / 网络。",
+    "types": [
+      {
+        "name": "PlayFabParty",
+        "line": 153,
+        "desclist": [
+          "第 153 行 \"Name\": \"PlayFabParty\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 153 行写 \"Name\": \"PlayFabParty\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true,",
+    "kind": "api",
+    "line": 154,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true,",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 154,
+        "desclist": [
+          "第 154 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 154 行写 \"Enabled\": true,；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"PlatformAllowList\": [",
+    "kind": "api",
+    "line": 155,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"PlatformAllowList\": [",
+    "desc": "平台允许列表数组的开始；限定只在列出的平台加载该插件。",
+    "types": [
+      {
+        "name": "PlatformAllowList",
+        "line": 155,
+        "desclist": [
+          "第 155 行起始，配套的 ] 在后续行",
+          "作用：与 SupportedTargetPlatforms 类似但语义更严格，常用于主机平台限定"
+        ]
+      }
+    ],
+    "usage": "第 155 行写 \"PlatformAllowList\": [；PlayFabParty 插件用它限定只在 XB1 / XSX 生效。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"XB1\",",
+    "kind": "api",
+    "line": 156,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\t\"XB1\",",
+    "desc": "平台名 XB1；白名单里的一个元素。",
+    "types": [
+      {
+        "name": "XB1",
+        "line": 156,
+        "desclist": [
+          "第 156 行 \"XB1\",",
+          "作用：平台标识符，取自 UnrealTargetPlatform 枚举名"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"XSX\"",
+    "kind": "api",
+    "line": 157,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\t\"XSX\"",
+    "desc": "平台名 XSX；白名单里的一个元素。",
+    "types": [
+      {
+        "name": "XSX",
+        "line": 157,
+        "desclist": [
+          "第 157 行 \"XSX\"",
+          "作用：平台标识符，取自 UnrealTargetPlatform 枚举名"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "],",
+    "kind": "api",
+    "line": 158,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t],",
+    "desc": "平台数组的结束方括号。",
+    "types": [
+      {
+        "name": "]",
+        "line": 158,
+        "desclist": [
+          "第 158 行 ],",
+          "作用：闭合 Platforms 数组；末尾是否带逗号取决于后面还有没有同级键"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"SupportedTargetPlatforms\": [",
+    "kind": "api",
+    "line": 159,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"SupportedTargetPlatforms\": [",
+    "desc": "平台白名单数组的开始；只在这些平台上启用该插件。",
+    "types": [
+      {
+        "name": "SupportedTargetPlatforms",
+        "line": 159,
+        "desclist": [
+          "第 159 行起始，配套的 ] 在后续行",
+          "作用：当前构建平台不在名单里时，引擎直接跳过这个插件，不做存在性检查"
+        ]
+      }
+    ],
+    "usage": "第 159 行写 \"SupportedTargetPlatforms\": [；例如只写 \"Win64\" 就表示仅 Windows 64 位构建时启用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"XB1\",",
+    "kind": "api",
+    "line": 160,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\t\"XB1\",",
+    "desc": "平台名 XB1；白名单里的一个元素。",
+    "types": [
+      {
+        "name": "XB1",
+        "line": 160,
+        "desclist": [
+          "第 160 行 \"XB1\",",
+          "作用：平台标识符，取自 UnrealTargetPlatform 枚举名"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"XSX\"",
+    "kind": "api",
+    "line": 161,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\t\"XSX\"",
+    "desc": "平台名 XSX；白名单里的一个元素。",
+    "types": [
+      {
+        "name": "XSX",
+        "line": 161,
+        "desclist": [
+          "第 161 行 \"XSX\"",
+          "作用：平台标识符，取自 UnrealTargetPlatform 枚举名"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "]",
+    "kind": "api",
+    "line": 162,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t]",
+    "desc": "平台数组的结束方括号。",
+    "types": [
+      {
+        "name": "]",
+        "line": 162,
+        "desclist": [
+          "第 162 行 ]",
+          "作用：闭合 Platforms 数组；末尾是否带逗号取决于后面还有没有同级键"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 163,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "PlayFabParty 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 163,
+        "desclist": [
+          "第 163 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（OnlineSubsystemEOS 插件对象）",
+    "kind": "api",
+    "line": 164,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "OnlineSubsystemEOS 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 164,
+        "desclist": [
+          "第 164 行 { 起始，第 167 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"OnlineSubsystemEOS\",",
+    "kind": "api",
+    "line": 165,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"OnlineSubsystemEOS\",",
+    "desc": "Epic Online Services 旧接口（OnlineSubsystem 系列）。",
+    "types": [
+      {
+        "name": "OnlineSubsystemEOS",
+        "line": 165,
+        "desclist": [
+          "第 165 行 \"Name\": \"OnlineSubsystemEOS\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 165 行写 \"Name\": \"OnlineSubsystemEOS\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 166,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 166,
+        "desclist": [
+          "第 166 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 166 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 167,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "OnlineSubsystemEOS 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 167,
+        "desclist": [
+          "第 167 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（OnlineServicesEOS 插件对象）",
+    "kind": "api",
+    "line": 168,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "OnlineServicesEOS 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 168,
+        "desclist": [
+          "第 168 行 { 起始，第 171 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"OnlineServicesEOS\",",
+    "kind": "api",
+    "line": 169,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"OnlineServicesEOS\",",
+    "desc": "EOS 新接口（OnlineServices 系列）。",
+    "types": [
+      {
+        "name": "OnlineServicesEOS",
+        "line": 169,
+        "desclist": [
+          "第 169 行 \"Name\": \"OnlineServicesEOS\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 169 行写 \"Name\": \"OnlineServicesEOS\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 170,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 170,
+        "desclist": [
+          "第 170 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 170 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 171,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "OnlineServicesEOS 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 171,
+        "desclist": [
+          "第 171 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（OnlineServicesNull 插件对象）",
+    "kind": "api",
+    "line": 172,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "OnlineServicesNull 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 172,
+        "desclist": [
+          "第 172 行 { 起始，第 175 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"OnlineServicesNull\",",
+    "kind": "api",
+    "line": 173,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"OnlineServicesNull\",",
+    "desc": "空实现：离线测试用，不连任何在线服务。",
+    "types": [
+      {
+        "name": "OnlineServicesNull",
+        "line": 173,
+        "desclist": [
+          "第 173 行 \"Name\": \"OnlineServicesNull\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 173 行写 \"Name\": \"OnlineServicesNull\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 174,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 174,
+        "desclist": [
+          "第 174 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 174 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 175,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "OnlineServicesNull 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 175,
+        "desclist": [
+          "第 175 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（OnlineServicesOSSAdapter 插件对象）",
+    "kind": "api",
+    "line": 176,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "OnlineServicesOSSAdapter 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 176,
+        "desclist": [
+          "第 176 行 { 起始，第 179 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"OnlineServicesOSSAdapter\",",
+    "kind": "api",
+    "line": 177,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"OnlineServicesOSSAdapter\",",
+    "desc": "把旧 OSS 接口适配到新 OnlineServices。",
+    "types": [
+      {
+        "name": "OnlineServicesOSSAdapter",
+        "line": 177,
+        "desclist": [
+          "第 177 行 \"Name\": \"OnlineServicesOSSAdapter\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 177 行写 \"Name\": \"OnlineServicesOSSAdapter\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 178,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 178,
+        "desclist": [
+          "第 178 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 178 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 179,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "OnlineServicesOSSAdapter 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 179,
+        "desclist": [
+          "第 179 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（OnlineSubsystemSteam 插件对象）",
+    "kind": "api",
+    "line": 180,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "OnlineSubsystemSteam 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 180,
+        "desclist": [
+          "第 180 行 { 起始，第 183 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"OnlineSubsystemSteam\",",
+    "kind": "api",
+    "line": 181,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"OnlineSubsystemSteam\",",
+    "desc": "Steam 平台接口。",
+    "types": [
+      {
+        "name": "OnlineSubsystemSteam",
+        "line": 181,
+        "desclist": [
+          "第 181 行 \"Name\": \"OnlineSubsystemSteam\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 181 行写 \"Name\": \"OnlineSubsystemSteam\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 182,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 182,
+        "desclist": [
+          "第 182 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 182 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 183,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "OnlineSubsystemSteam 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 183,
+        "desclist": [
+          "第 183 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（SteamSockets 插件对象）",
+    "kind": "api",
+    "line": 184,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "SteamSockets 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 184,
+        "desclist": [
+          "第 184 行 { 起始，第 187 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"SteamSockets\",",
+    "kind": "api",
+    "line": 185,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"SteamSockets\",",
+    "desc": "Steam 网络套接字。",
+    "types": [
+      {
+        "name": "SteamSockets",
+        "line": 185,
+        "desclist": [
+          "第 185 行 \"Name\": \"SteamSockets\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 185 行写 \"Name\": \"SteamSockets\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 186,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 186,
+        "desclist": [
+          "第 186 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 186 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 187,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "SteamSockets 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 187,
+        "desclist": [
+          "第 187 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（CommonLoadingScreen 插件对象）",
+    "kind": "api",
+    "line": 188,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "CommonLoadingScreen 插件对象的起始花括号（工程插件（S02 建源码）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 188,
+        "desclist": [
+          "第 188 行 { 起始，第 191 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"CommonLoadingScreen\",",
+    "kind": "api",
+    "line": 189,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"CommonLoadingScreen\",",
+    "desc": "通用加载界面：ILoadingProcessInterface 与加载屏管理器；来源：Tenkaichi\\Plugins\\CommonLoadingScreen\\。",
+    "types": [
+      {
+        "name": "CommonLoadingScreen",
+        "line": 189,
+        "desclist": [
+          "第 189 行 \"Name\": \"CommonLoadingScreen\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 189 行写 \"Name\": \"CommonLoadingScreen\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 190,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 190,
+        "desclist": [
+          "第 190 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 190 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 191,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "CommonLoadingScreen 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 191,
+        "desclist": [
+          "第 191 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（ModularGameplayActors 插件对象）",
+    "kind": "api",
+    "line": 192,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "ModularGameplayActors 插件对象的起始花括号（工程插件（S01 建源码）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 192,
+        "desclist": [
+          "第 192 行 { 起始，第 195 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"ModularGameplayActors\",",
+    "kind": "api",
+    "line": 193,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"ModularGameplayActors\",",
+    "desc": "★ 模块化玩法 Actor：AModularPawn / AModularCharacter 等；来源：Tenkaichi\\Plugins\\ModularGameplayActors\\；LyraGame.Build.cs 公共依赖它，缺了主模块编不过。",
+    "types": [
+      {
+        "name": "ModularGameplayActors",
+        "line": 193,
+        "desclist": [
+          "第 193 行 \"Name\": \"ModularGameplayActors\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 193 行写 \"Name\": \"ModularGameplayActors\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 194,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 194,
+        "desclist": [
+          "第 194 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 194 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 195,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "ModularGameplayActors 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 195,
+        "desclist": [
+          "第 195 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameSettings 插件对象）",
+    "kind": "api",
+    "line": 196,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameSettings 插件对象的起始花括号（工程插件（S04 建源码）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 196,
+        "desclist": [
+          "第 196 行 { 起始，第 199 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameSettings\",",
+    "kind": "api",
+    "line": 197,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameSettings\",",
+    "desc": "设置系统：GameSetting / 设置界面框架；来源：Tenkaichi\\Plugins\\GameSettings\\。",
+    "types": [
+      {
+        "name": "GameSettings",
+        "line": 197,
+        "desclist": [
+          "第 197 行 \"Name\": \"GameSettings\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 197 行写 \"Name\": \"GameSettings\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 198,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 198,
+        "desclist": [
+          "第 198 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 198 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 199,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GameSettings 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 199,
+        "desclist": [
+          "第 199 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（CommonUser 插件对象）",
+    "kind": "api",
+    "line": 200,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "CommonUser 插件对象的起始花括号（工程插件（S02 建源码）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 200,
+        "desclist": [
+          "第 200 行 { 起始，第 203 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"CommonUser\",",
+    "kind": "api",
+    "line": 201,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"CommonUser\",",
+    "desc": "通用用户系统：登录 / 会话 / 在线服务封装；来源：Tenkaichi\\Plugins\\CommonUser\\。",
+    "types": [
+      {
+        "name": "CommonUser",
+        "line": 201,
+        "desclist": [
+          "第 201 行 \"Name\": \"CommonUser\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 201 行写 \"Name\": \"CommonUser\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 202,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 202,
+        "desclist": [
+          "第 202 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 202 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 203,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "CommonUser 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 203,
+        "desclist": [
+          "第 203 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（CommonGame 插件对象）",
+    "kind": "api",
+    "line": 204,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "CommonGame 插件对象的起始花括号（工程插件（S03 建源码）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 204,
+        "desclist": [
+          "第 204 行 { 起始，第 207 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"CommonGame\",",
+    "kind": "api",
+    "line": 205,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"CommonGame\",",
+    "desc": "通用游戏层：GameInstance / UI 策略 / UI 管理层栈；来源：Tenkaichi\\Plugins\\CommonGame\\。",
+    "types": [
+      {
+        "name": "CommonGame",
+        "line": 205,
+        "desclist": [
+          "第 205 行 \"Name\": \"CommonGame\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 205 行写 \"Name\": \"CommonGame\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 206,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 206,
+        "desclist": [
+          "第 206 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 206 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 207,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "CommonGame 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 207,
+        "desclist": [
+          "第 207 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameSubtitles 插件对象）",
+    "kind": "api",
+    "line": 208,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameSubtitles 插件对象的起始花括号（工程插件（S04 建源码）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 208,
+        "desclist": [
+          "第 208 行 { 起始，第 211 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameSubtitles\",",
+    "kind": "api",
+    "line": 209,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameSubtitles\",",
+    "desc": "字幕系统：字幕显示组件与 SSubtitleDisplay；来源：Tenkaichi\\Plugins\\GameSubtitles\\。",
+    "types": [
+      {
+        "name": "GameSubtitles",
+        "line": 209,
+        "desclist": [
+          "第 209 行 \"Name\": \"GameSubtitles\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 209 行写 \"Name\": \"GameSubtitles\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 210,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 210,
+        "desclist": [
+          "第 210 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 210 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 211,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GameSubtitles 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 211,
+        "desclist": [
+          "第 211 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（UIExtension 插件对象）",
+    "kind": "api",
+    "line": 212,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "UIExtension 插件对象的起始花括号（工程插件（S03 建源码）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 212,
+        "desclist": [
+          "第 212 行 { 起始，第 215 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"UIExtension\",",
+    "kind": "api",
+    "line": 213,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"UIExtension\",",
+    "desc": "UI 扩展点：UIExtensionPointWidget，允许玩法模块往 HUD 里插控件；来源：Tenkaichi\\Plugins\\UIExtension\\。",
+    "types": [
+      {
+        "name": "UIExtension",
+        "line": 213,
+        "desclist": [
+          "第 213 行 \"Name\": \"UIExtension\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 213 行写 \"Name\": \"UIExtension\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 214,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 214,
+        "desclist": [
+          "第 214 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 214 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 215,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "UIExtension 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 215,
+        "desclist": [
+          "第 215 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（AsyncMixin 插件对象）",
+    "kind": "api",
+    "line": 216,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "AsyncMixin 插件对象的起始花括号（工程插件（S01 建源码）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 216,
+        "desclist": [
+          "第 216 行 { 起始，第 219 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"AsyncMixin\",",
+    "kind": "api",
+    "line": 217,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"AsyncMixin\",",
+    "desc": "异步 Mixin：AsyncTask 组合工具；来源：Tenkaichi\\Plugins\\AsyncMixin\\。",
+    "types": [
+      {
+        "name": "AsyncMixin",
+        "line": 217,
+        "desclist": [
+          "第 217 行 \"Name\": \"AsyncMixin\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 217 行写 \"Name\": \"AsyncMixin\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 218,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 218,
+        "desclist": [
+          "第 218 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 218 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 219,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "AsyncMixin 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 219,
+        "desclist": [
+          "第 219 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameplayMessageRouter 插件对象）",
+    "kind": "api",
+    "line": 220,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameplayMessageRouter 插件对象的起始花括号（工程插件（S01 建源码）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 220,
+        "desclist": [
+          "第 220 行 { 起始，第 223 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameplayMessageRouter\",",
+    "kind": "api",
+    "line": 221,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameplayMessageRouter\",",
+    "desc": "★ 玩法消息路由：GameplayMessageSubsystem 与监听用的异步节点；来源：Tenkaichi\\Plugins\\GameplayMessageRouter\\。",
+    "types": [
+      {
+        "name": "GameplayMessageRouter",
+        "line": 221,
+        "desclist": [
+          "第 221 行 \"Name\": \"GameplayMessageRouter\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 221 行写 \"Name\": \"GameplayMessageRouter\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 222,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 222,
+        "desclist": [
+          "第 222 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 222 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 223,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GameplayMessageRouter 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 223,
+        "desclist": [
+          "第 223 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（AssetReferenceRestrictions 插件对象）",
+    "kind": "api",
+    "line": 224,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "AssetReferenceRestrictions 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 224,
+        "desclist": [
+          "第 224 行 { 起始，第 227 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"AssetReferenceRestrictions\",",
+    "kind": "api",
+    "line": 225,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"AssetReferenceRestrictions\",",
+    "desc": "资产引用限制规则：防止跨模块乱引用。",
+    "types": [
+      {
+        "name": "AssetReferenceRestrictions",
+        "line": 225,
+        "desclist": [
+          "第 225 行 \"Name\": \"AssetReferenceRestrictions\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 225 行写 \"Name\": \"AssetReferenceRestrictions\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 226,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 226,
+        "desclist": [
+          "第 226 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 226 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 227,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "AssetReferenceRestrictions 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 227,
+        "desclist": [
+          "第 227 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（ModelingToolsEditorMode 插件对象）",
+    "kind": "api",
+    "line": 228,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "ModelingToolsEditorMode 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 228,
+        "desclist": [
+          "第 228 行 { 起始，第 231 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"ModelingToolsEditorMode\",",
+    "kind": "api",
+    "line": 229,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"ModelingToolsEditorMode\",",
+    "desc": "建模工具编辑器模式。",
+    "types": [
+      {
+        "name": "ModelingToolsEditorMode",
+        "line": 229,
+        "desclist": [
+          "第 229 行 \"Name\": \"ModelingToolsEditorMode\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 229 行写 \"Name\": \"ModelingToolsEditorMode\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 230,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 230,
+        "desclist": [
+          "第 230 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 230 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 231,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "ModelingToolsEditorMode 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 231,
+        "desclist": [
+          "第 231 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GeometryScripting 插件对象）",
+    "kind": "api",
+    "line": 232,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GeometryScripting 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 232,
+        "desclist": [
+          "第 232 行 { 起始，第 235 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GeometryScripting\",",
+    "kind": "api",
+    "line": 233,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GeometryScripting\",",
+    "desc": "几何脚本：程序化建模。",
+    "types": [
+      {
+        "name": "GeometryScripting",
+        "line": 233,
+        "desclist": [
+          "第 233 行 \"Name\": \"GeometryScripting\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 233 行写 \"Name\": \"GeometryScripting\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 234,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 234,
+        "desclist": [
+          "第 234 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 234 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 235,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GeometryScripting 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 235,
+        "desclist": [
+          "第 235 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（AnimationLocomotionLibrary 插件对象）",
+    "kind": "api",
+    "line": 236,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "AnimationLocomotionLibrary 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 236,
+        "desclist": [
+          "第 236 行 { 起始，第 239 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"AnimationLocomotionLibrary\",",
+    "kind": "api",
+    "line": 237,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"AnimationLocomotionLibrary\",",
+    "desc": "动画移动库：步态混合。",
+    "types": [
+      {
+        "name": "AnimationLocomotionLibrary",
+        "line": 237,
+        "desclist": [
+          "第 237 行 \"Name\": \"AnimationLocomotionLibrary\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 237 行写 \"Name\": \"AnimationLocomotionLibrary\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 238,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 238,
+        "desclist": [
+          "第 238 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 238 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 239,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "AnimationLocomotionLibrary 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 239,
+        "desclist": [
+          "第 239 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（AudioModulation 插件对象）",
+    "kind": "api",
+    "line": 240,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "AudioModulation 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 240,
+        "desclist": [
+          "第 240 行 { 起始，第 243 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"AudioModulation\",",
+    "kind": "api",
+    "line": 241,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"AudioModulation\",",
+    "desc": "音频调制：参数化混音。",
+    "types": [
+      {
+        "name": "AudioModulation",
+        "line": 241,
+        "desclist": [
+          "第 241 行 \"Name\": \"AudioModulation\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 241 行写 \"Name\": \"AudioModulation\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 242,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 242,
+        "desclist": [
+          "第 242 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 242 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 243,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "AudioModulation 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 243,
+        "desclist": [
+          "第 243 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（AudioGameplayVolume 插件对象）",
+    "kind": "api",
+    "line": 244,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "AudioGameplayVolume 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 244,
+        "desclist": [
+          "第 244 行 { 起始，第 247 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"AudioGameplayVolume\",",
+    "kind": "api",
+    "line": 245,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"AudioGameplayVolume\",",
+    "desc": "音频玩法体积：区域混响。",
+    "types": [
+      {
+        "name": "AudioGameplayVolume",
+        "line": 245,
+        "desclist": [
+          "第 245 行 \"Name\": \"AudioGameplayVolume\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 245 行写 \"Name\": \"AudioGameplayVolume\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 246,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 246,
+        "desclist": [
+          "第 246 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 246 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 247,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "AudioGameplayVolume 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 247,
+        "desclist": [
+          "第 247 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（AudioGameplay 插件对象）",
+    "kind": "api",
+    "line": 248,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "AudioGameplay 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 248,
+        "desclist": [
+          "第 248 行 { 起始，第 251 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"AudioGameplay\",",
+    "kind": "api",
+    "line": 249,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"AudioGameplay\",",
+    "desc": "音频玩法组件。",
+    "types": [
+      {
+        "name": "AudioGameplay",
+        "line": 249,
+        "desclist": [
+          "第 249 行 \"Name\": \"AudioGameplay\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 249 行写 \"Name\": \"AudioGameplay\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 250,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 250,
+        "desclist": [
+          "第 250 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 250 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 251,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "AudioGameplay 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 251,
+        "desclist": [
+          "第 251 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（SoundUtilities 插件对象）",
+    "kind": "api",
+    "line": 252,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "SoundUtilities 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 252,
+        "desclist": [
+          "第 252 行 { 起始，第 255 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"SoundUtilities\",",
+    "kind": "api",
+    "line": 253,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"SoundUtilities\",",
+    "desc": "音频工具函数库。",
+    "types": [
+      {
+        "name": "SoundUtilities",
+        "line": 253,
+        "desclist": [
+          "第 253 行 \"Name\": \"SoundUtilities\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 253 行写 \"Name\": \"SoundUtilities\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 254,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 254,
+        "desclist": [
+          "第 254 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 254 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 255,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "SoundUtilities 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 255,
+        "desclist": [
+          "第 255 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（AnimationWarping 插件对象）",
+    "kind": "api",
+    "line": 256,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "AnimationWarping 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 256,
+        "desclist": [
+          "第 256 行 { 起始，第 259 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"AnimationWarping\",",
+    "kind": "api",
+    "line": 257,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"AnimationWarping\",",
+    "desc": "动画扭曲：脚部贴地、朝向修正。",
+    "types": [
+      {
+        "name": "AnimationWarping",
+        "line": 257,
+        "desclist": [
+          "第 257 行 \"Name\": \"AnimationWarping\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 257 行写 \"Name\": \"AnimationWarping\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 258,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 258,
+        "desclist": [
+          "第 258 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 258 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 259,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "AnimationWarping 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 259,
+        "desclist": [
+          "第 259 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（MovieRenderPipeline 插件对象）",
+    "kind": "api",
+    "line": 260,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "MovieRenderPipeline 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 260,
+        "desclist": [
+          "第 260 行 { 起始，第 263 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"MovieRenderPipeline\",",
+    "kind": "api",
+    "line": 261,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"MovieRenderPipeline\",",
+    "desc": "影片渲染管线：离线出片。",
+    "types": [
+      {
+        "name": "MovieRenderPipeline",
+        "line": 261,
+        "desclist": [
+          "第 261 行 \"Name\": \"MovieRenderPipeline\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 261 行写 \"Name\": \"MovieRenderPipeline\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 262,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 262,
+        "desclist": [
+          "第 262 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 262 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 263,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "MovieRenderPipeline 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 263,
+        "desclist": [
+          "第 263 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（MoviePipelineMaskRenderPass 插件对象）",
+    "kind": "api",
+    "line": 264,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "MoviePipelineMaskRenderPass 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 264,
+        "desclist": [
+          "第 264 行 { 起始，第 267 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"MoviePipelineMaskRenderPass\",",
+    "kind": "api",
+    "line": 265,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"MoviePipelineMaskRenderPass\",",
+    "desc": "影片渲染的遮罩通道。",
+    "types": [
+      {
+        "name": "MoviePipelineMaskRenderPass",
+        "line": 265,
+        "desclist": [
+          "第 265 行 \"Name\": \"MoviePipelineMaskRenderPass\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 265 行写 \"Name\": \"MoviePipelineMaskRenderPass\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 266,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 266,
+        "desclist": [
+          "第 266 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 266 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 267,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "MoviePipelineMaskRenderPass 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 267,
+        "desclist": [
+          "第 267 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（AssetSearch 插件对象）",
+    "kind": "api",
+    "line": 268,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "AssetSearch 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 268,
+        "desclist": [
+          "第 268 行 { 起始，第 271 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"AssetSearch\",",
+    "kind": "api",
+    "line": 269,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"AssetSearch\",",
+    "desc": "资产搜索。",
+    "types": [
+      {
+        "name": "AssetSearch",
+        "line": 269,
+        "desclist": [
+          "第 269 行 \"Name\": \"AssetSearch\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 269 行写 \"Name\": \"AssetSearch\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 270,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 270,
+        "desclist": [
+          "第 270 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 270 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 271,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "AssetSearch 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 271,
+        "desclist": [
+          "第 271 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameplayInsights 插件对象）",
+    "kind": "api",
+    "line": 272,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameplayInsights 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 272,
+        "desclist": [
+          "第 272 行 { 起始，第 275 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameplayInsights\",",
+    "kind": "api",
+    "line": 273,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameplayInsights\",",
+    "desc": "编辑器里可视化 GAS 运行状态（调试技能用）。",
+    "types": [
+      {
+        "name": "GameplayInsights",
+        "line": 273,
+        "desclist": [
+          "第 273 行 \"Name\": \"GameplayInsights\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 273 行写 \"Name\": \"GameplayInsights\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 274,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 274,
+        "desclist": [
+          "第 274 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 274 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 275,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GameplayInsights 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 275,
+        "desclist": [
+          "第 275 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（ResonanceAudio 插件对象）",
+    "kind": "api",
+    "line": 276,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "ResonanceAudio 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 276,
+        "desclist": [
+          "第 276 行 { 起始，第 279 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"ResonanceAudio\",",
+    "kind": "api",
+    "line": 277,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"ResonanceAudio\",",
+    "desc": "Google Resonance 空间音频。",
+    "types": [
+      {
+        "name": "ResonanceAudio",
+        "line": 277,
+        "desclist": [
+          "第 277 行 \"Name\": \"ResonanceAudio\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 277 行写 \"Name\": \"ResonanceAudio\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 278,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 278,
+        "desclist": [
+          "第 278 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 278 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 279,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "ResonanceAudio 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 279,
+        "desclist": [
+          "第 279 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（RuntimePhysXCooking 插件对象）",
+    "kind": "api",
+    "line": 280,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "RuntimePhysXCooking 插件对象的起始花括号（★ 本机没有此插件（Enabled=false 豁免）──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 280,
+        "desclist": [
+          "第 280 行 { 起始，第 283 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"RuntimePhysXCooking\",",
+    "kind": "api",
+    "line": 281,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"RuntimePhysXCooking\",",
+    "desc": "运行时 PhysX 烘焙（UE5 默认 Chaos，已移除）。",
+    "types": [
+      {
+        "name": "RuntimePhysXCooking",
+        "line": 281,
+        "desclist": [
+          "第 281 行 \"Name\": \"RuntimePhysXCooking\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机没有这个插件，但标记 Enabled=false，所以引擎不报错"
+        ]
+      }
+    ],
+    "usage": "第 281 行写 \"Name\": \"RuntimePhysXCooking\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": false",
+    "kind": "api",
+    "line": 282,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": false",
+    "desc": "禁用该插件：条目保留用于与 Lyra 对照，禁用状态下引擎压根不检查它是否存在。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 282,
+        "desclist": [
+          "第 282 行 \"Enabled\": false",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 282 行写 \"Enabled\": false；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 283,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "RuntimePhysXCooking 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 283,
+        "desclist": [
+          "第 283 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（Spatialization 插件对象）",
+    "kind": "api",
+    "line": 284,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "Spatialization 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 284,
+        "desclist": [
+          "第 284 行 { 起始，第 287 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"Spatialization\",",
+    "kind": "api",
+    "line": 285,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"Spatialization\",",
+    "desc": "空间音频。",
+    "types": [
+      {
+        "name": "Spatialization",
+        "line": 285,
+        "desclist": [
+          "第 285 行 \"Name\": \"Spatialization\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 285 行写 \"Name\": \"Spatialization\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 286,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 286,
+        "desclist": [
+          "第 286 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 286 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 287,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "Spatialization 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 287,
+        "desclist": [
+          "第 287 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（FunctionalTestingEditor 插件对象）",
+    "kind": "api",
+    "line": 288,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "FunctionalTestingEditor 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 288,
+        "desclist": [
+          "第 288 行 { 起始，第 291 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"FunctionalTestingEditor\",",
+    "kind": "api",
+    "line": 289,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"FunctionalTestingEditor\",",
+    "desc": "功能测试编辑器。",
+    "types": [
+      {
+        "name": "FunctionalTestingEditor",
+        "line": 289,
+        "desclist": [
+          "第 289 行 \"Name\": \"FunctionalTestingEditor\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 289 行写 \"Name\": \"FunctionalTestingEditor\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 290,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 290,
+        "desclist": [
+          "第 290 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 290 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 291,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "FunctionalTestingEditor 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 291,
+        "desclist": [
+          "第 291 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameplayInteractions 插件对象）",
+    "kind": "api",
+    "line": 292,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameplayInteractions 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 292,
+        "desclist": [
+          "第 292 行 { 起始，第 295 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameplayInteractions\",",
+    "kind": "api",
+    "line": 293,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameplayInteractions\",",
+    "desc": "玩法交互框架（SmartObject 交互）。",
+    "types": [
+      {
+        "name": "GameplayInteractions",
+        "line": 293,
+        "desclist": [
+          "第 293 行 \"Name\": \"GameplayInteractions\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 293 行写 \"Name\": \"GameplayInteractions\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 294,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 294,
+        "desclist": [
+          "第 294 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 294 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 295,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GameplayInteractions 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 295,
+        "desclist": [
+          "第 295 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（SmartObjects 插件对象）",
+    "kind": "api",
+    "line": 296,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "SmartObjects 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 296,
+        "desclist": [
+          "第 296 行 { 起始，第 299 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"SmartObjects\",",
+    "kind": "api",
+    "line": 297,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"SmartObjects\",",
+    "desc": "智能对象：AI 可交互点。",
+    "types": [
+      {
+        "name": "SmartObjects",
+        "line": 297,
+        "desclist": [
+          "第 297 行 \"Name\": \"SmartObjects\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 297 行写 \"Name\": \"SmartObjects\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 298,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 298,
+        "desclist": [
+          "第 298 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 298 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 299,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "SmartObjects 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 299,
+        "desclist": [
+          "第 299 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（ContextualAnimation 插件对象）",
+    "kind": "api",
+    "line": 300,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "ContextualAnimation 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 300,
+        "desclist": [
+          "第 300 行 { 起始，第 303 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"ContextualAnimation\",",
+    "kind": "api",
+    "line": 301,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"ContextualAnimation\",",
+    "desc": "情境动画：翻越、开门。",
+    "types": [
+      {
+        "name": "ContextualAnimation",
+        "line": 301,
+        "desclist": [
+          "第 301 行 \"Name\": \"ContextualAnimation\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 301 行写 \"Name\": \"ContextualAnimation\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 302,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 302,
+        "desclist": [
+          "第 302 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 302 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 303,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "ContextualAnimation 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 303,
+        "desclist": [
+          "第 303 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameplayBehaviorSmartObjects 插件对象）",
+    "kind": "api",
+    "line": 304,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameplayBehaviorSmartObjects 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 304,
+        "desclist": [
+          "第 304 行 { 起始，第 307 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameplayBehaviorSmartObjects\",",
+    "kind": "api",
+    "line": 305,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameplayBehaviorSmartObjects\",",
+    "desc": "玩法行为 + 智能对象桥接。",
+    "types": [
+      {
+        "name": "GameplayBehaviorSmartObjects",
+        "line": 305,
+        "desclist": [
+          "第 305 行 \"Name\": \"GameplayBehaviorSmartObjects\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 305 行写 \"Name\": \"GameplayBehaviorSmartObjects\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 306,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 306,
+        "desclist": [
+          "第 306 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 306 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 307,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GameplayBehaviorSmartObjects 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 307,
+        "desclist": [
+          "第 307 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameplayStateTree 插件对象）",
+    "kind": "api",
+    "line": 308,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameplayStateTree 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 308,
+        "desclist": [
+          "第 308 行 { 起始，第 311 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameplayStateTree\",",
+    "kind": "api",
+    "line": 309,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameplayStateTree\",",
+    "desc": "玩法状态树。",
+    "types": [
+      {
+        "name": "GameplayStateTree",
+        "line": 309,
+        "desclist": [
+          "第 309 行 \"Name\": \"GameplayStateTree\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 309 行写 \"Name\": \"GameplayStateTree\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 310,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 310,
+        "desclist": [
+          "第 310 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 310 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "},",
+    "kind": "api",
+    "line": 311,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t},",
+    "desc": "GameplayStateTree 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 311,
+        "desclist": [
+          "第 311 行 },",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{（GameplayBehaviors 插件对象）",
+    "kind": "api",
+    "line": 312,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t{",
+    "desc": "GameplayBehaviors 插件对象的起始花括号（引擎插件 ──）。",
+    "types": [
+      {
+        "name": "{",
+        "line": 312,
+        "desclist": [
+          "第 312 行 { 起始，第 315 行 } 结束",
+          "作用：一个插件条目的边界；条目内第一个键固定是 Name"
+        ]
+      }
+    ],
+    "usage": "照抄；每个插件条目都是「{ Name, Enabled(可选其它) }」的固定结构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Name\": \"GameplayBehaviors\",",
+    "kind": "api",
+    "line": 313,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Name\": \"GameplayBehaviors\",",
+    "desc": "玩法行为框架。",
+    "types": [
+      {
+        "name": "GameplayBehaviors",
+        "line": 313,
+        "desclist": [
+          "第 313 行 \"Name\": \"GameplayBehaviors\"",
+          "作用：插件名，必须与引擎 Plugins 目录（或工程 Plugins 目录）下的 .uplugin 文件名一致",
+          "本机存在该插件，Enabled=true 时会被真正加载"
+        ]
+      }
+    ],
+    "usage": "第 313 行写 \"Name\": \"GameplayBehaviors\",；名字写错且 Enabled=true 会报「X plugin is referenced by target but not found」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"Enabled\": true",
+    "kind": "api",
+    "line": 314,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t\t\"Enabled\": true",
+    "desc": "启用该插件：引擎加载它，代码里能直接用到它的类。",
+    "types": [
+      {
+        "name": "Enabled",
+        "line": 314,
+        "desclist": [
+          "第 314 行 \"Enabled\": true",
+          "作用：true = 必须有（缺失报错）；false = 不要（缺失无害，因此可以用来保留已废弃插件的条目）"
+        ]
+      }
+    ],
+    "usage": "第 314 行写 \"Enabled\": true；把任何一条 Enabled=false 改成 true，本机缺插件时立刻报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 315,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\t}",
+    "desc": "GameplayBehaviors 插件对象的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 315,
+        "desclist": [
+          "第 315 行 }",
+          "作用：插件条目闭合；除最后一个条目外，此处都带逗号"
+        ]
+      }
+    ],
+    "usage": "照抄；漏逗号会让 JSON 解析失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "]",
+    "kind": "api",
+    "line": 316,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t],",
+    "desc": "Plugins 数组的结束方括号，共 68 个插件条目。",
+    "types": [
+      {
+        "name": "]",
+        "line": 316,
+        "desclist": [
+          "第 316 行 ] 结束第 17 行开始的 Plugins 数组",
+          "作用：数组闭合；后面紧跟 EpicSampleNameHash 与对象结束"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "\"EpicSampleNameHash\": \"451731683\",",
+    "kind": "api",
+    "line": 317,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "\t\"EpicSampleNameHash\": \"451731683\"",
+    "desc": "Epic 示例工程的哈希标识，用于启动器识别「这是官方示例」；普通自建工程可留可删。",
+    "types": [
+      {
+        "name": "EpicSampleNameHash",
+        "line": 317,
+        "desclist": [
+          "第 317 行 \"EpicSampleNameHash\": \"451731683\"",
+          "作用：Epic 内部用于识别示例工程版本；不影响编译、不影响运行",
+          "照抄保持与 Lyra 一比一"
+        ]
+      }
+    ],
+    "usage": "第 317 行写 \"EpicSampleNameHash\": \"451731683\",；删掉也不会报错，但会偏离源项目。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 318,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Tenkaichi.uproject",
+    "raw": "}",
+    "desc": "整个 .uproject JSON 对象的结束花括号，与第 1 行配对。",
+    "types": [
+      {
+        "name": "}",
+        "line": 318,
+        "desclist": [
+          "第 318 行 } 结束第 1 行开始的 JSON 对象",
+          "作用：文件闭合；漏掉会让整个文件解析失败，编辑器无法打开工程"
+        ]
+      }
+    ],
+    "usage": "照抄；这是文件最后一行，后面不要再加内容。",
+    "frequency": "必然有"
+  }
+]

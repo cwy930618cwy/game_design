@@ -4,7 +4,7 @@
     "kind": "header",
     "line": 2,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraGame.Build.cs",
-    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "raw": "",
     "desc": "Epic 版权声明，本文件第一行只有中文译文，原文已在其后的注释里保留；Build.cs 与 Target.cs 的版权文本一字不差。",
     "usage": "新建任何 UBT 脚本都原样照抄这一条，一个字都不改（含标点与大小写）。",
     "frequency": "必然有"
@@ -358,7 +358,7 @@
     "kind": "api",
     "line": 42,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"Core\",",
+    "raw": "\t\t\t\t\"Core\",",
     "desc": "最底层模块，提供 FString / TArray / TMap 等容器与数学库。",
     "types": [
       {
@@ -378,7 +378,7 @@
     "kind": "api",
     "line": 44,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"CoreOnline\",",
+    "raw": "\t\t\t\t\"CoreOnline\",",
     "desc": "在线子系统公共接口，为 Lyra 的会话与在线功能提供基础类型。",
     "types": [
       {
@@ -398,7 +398,7 @@
     "kind": "api",
     "line": 46,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"CoreUObject\",",
+    "raw": "\t\t\t\t\"CoreUObject\",",
     "desc": "UObject 系统，提供 UCLASS / UPROPERTY / 反射与 GC。",
     "types": [
       {
@@ -418,7 +418,7 @@
     "kind": "api",
     "line": 48,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"ApplicationCore\",",
+    "raw": "\t\t\t\t\"ApplicationCore\",",
     "desc": "应用核心层，提供平台抽象与时间。",
     "types": [
       {
@@ -438,7 +438,7 @@
     "kind": "api",
     "line": 50,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"Engine\",",
+    "raw": "\t\t\t\t\"Engine\",",
     "desc": "引擎主体，提供 AActor / UActorComponent / UWorld / 渲染 / 物理。",
     "types": [
       {
@@ -458,7 +458,7 @@
     "kind": "api",
     "line": 52,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"PhysicsCore\",",
+    "raw": "\t\t\t\t\"PhysicsCore\",",
     "desc": "物理核心，提供碰撞与物理材质。",
     "types": [
       {
@@ -478,7 +478,7 @@
     "kind": "api",
     "line": 54,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"GameplayTags\",",
+    "raw": "\t\t\t\t\"GameplayTags\",",
     "desc": "GameplayTag 系统，提供 FGameplayTag / FGameplayTagContainer 用于标签匹配。",
     "types": [
       {
@@ -498,7 +498,7 @@
     "kind": "api",
     "line": 56,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"GameplayTasks\",",
+    "raw": "\t\t\t\t\"GameplayTasks\",",
     "desc": "GameplayTask 模块，提供 UAbilityTask 的基类。",
     "types": [
       {
@@ -518,7 +518,7 @@
     "kind": "api",
     "line": 58,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"GameplayAbilities\",",
+    "raw": "\t\t\t\t\"GameplayAbilities\",",
     "desc": "GAS 主体，提供 ASC / GameplayAbility / GameplayEffect。",
     "types": [
       {
@@ -538,7 +538,7 @@
     "kind": "api",
     "line": 60,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"AIModule\",",
+    "raw": "\t\t\t\t\"AIModule\",",
     "desc": "AI 模块，提供导航与感知。",
     "types": [
       {
@@ -558,7 +558,7 @@
     "kind": "api",
     "line": 62,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"ModularGameplay\",",
+    "raw": "\t\t\t\t\"ModularGameplay\",",
     "desc": "模块化玩法基础，提供组件式 Pawn 与 GameMode 扩展点。",
     "types": [
       {
@@ -578,7 +578,7 @@
     "kind": "api",
     "line": 64,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"ModularGameplayActors\",",
+    "raw": "\t\t\t\t\"ModularGameplayActors\",",
     "desc": "模块化玩法 Actor，提供 AModularPawn / AModularCharacter 等。",
     "types": [
       {
@@ -598,7 +598,7 @@
     "kind": "api",
     "line": 66,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"DataRegistry\",",
+    "raw": "\t\t\t\t\"DataRegistry\",",
     "desc": "数据注册表，提供按 ID 查资产的能力。",
     "types": [
       {
@@ -618,7 +618,7 @@
     "kind": "api",
     "line": 68,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"ReplicationGraph\",",
+    "raw": "\t\t\t\t\"ReplicationGraph\",",
     "desc": "复制图模块，提供网络复制优化。",
     "types": [
       {
@@ -638,7 +638,7 @@
     "kind": "api",
     "line": 70,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"GameFeatures\",",
+    "raw": "\t\t\t\t\"GameFeatures\",",
     "desc": "GameFeature 模块，提供玩法模块化加载能力。",
     "types": [
       {
@@ -658,7 +658,7 @@
     "kind": "api",
     "line": 72,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"SignificanceManager\",",
+    "raw": "\t\t\t\t\"SignificanceManager\",",
     "desc": "重要性管理，提供远处 Actor 降频更新的能力。",
     "types": [
       {
@@ -678,7 +678,7 @@
     "kind": "api",
     "line": 74,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"Hotfix\",",
+    "raw": "\t\t\t\t\"Hotfix\",",
     "desc": "热修复模块，提供运行时选项与文本热更。",
     "types": [
       {
@@ -698,7 +698,7 @@
     "kind": "api",
     "line": 76,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"CommonLoadingScreen\",",
+    "raw": "\t\t\t\t\"CommonLoadingScreen\",",
     "desc": "通用加载界面，提供 ILoadingProcessInterface。",
     "types": [
       {
@@ -718,7 +718,7 @@
     "kind": "api",
     "line": 78,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"Niagara\",",
+    "raw": "\t\t\t\t\"Niagara\",",
     "desc": "Niagara 特效系统。",
     "types": [
       {
@@ -738,7 +738,7 @@
     "kind": "api",
     "line": 80,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"AsyncMixin\",",
+    "raw": "\t\t\t\t\"AsyncMixin\",",
     "desc": "异步 Mixin，提供 AsyncTask 的组合工具。",
     "types": [
       {
@@ -758,7 +758,7 @@
     "kind": "api",
     "line": 82,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"ControlFlows\",",
+    "raw": "\t\t\t\t\"ControlFlows\",",
     "desc": "控制流模块，提供 ControlFlows 节点。",
     "types": [
       {
@@ -778,7 +778,7 @@
     "kind": "api",
     "line": 84,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"PropertyPath\",",
+    "raw": "\t\t\t\t\"PropertyPath\"",
     "desc": "属性路径模块，提供 FPropertyPath 反射访问；源项目此元素后没有尾逗号。",
     "types": [
       {
@@ -866,7 +866,7 @@
     "kind": "api",
     "line": 95,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"InputCore\",",
+    "raw": "\t\t\t\t\"InputCore\",",
     "desc": "输入核心，提供 FKey / EKeys。",
     "types": [
       {
@@ -886,7 +886,7 @@
     "kind": "api",
     "line": 97,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"Slate\",",
+    "raw": "\t\t\t\t\"Slate\",",
     "desc": "Slate UI 基础库。",
     "types": [
       {
@@ -906,7 +906,7 @@
     "kind": "api",
     "line": 99,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"SlateCore\",",
+    "raw": "\t\t\t\t\"SlateCore\",",
     "desc": "Slate 核心，提供底层绘制与样式类型。",
     "types": [
       {
@@ -926,7 +926,7 @@
     "kind": "api",
     "line": 101,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"RenderCore\",",
+    "raw": "\t\t\t\t\"RenderCore\",",
     "desc": "渲染核心，提供渲染资源相关类型。",
     "types": [
       {
@@ -946,7 +946,7 @@
     "kind": "api",
     "line": 103,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"DeveloperSettings\",",
+    "raw": "\t\t\t\t\"DeveloperSettings\",",
     "desc": "开发者设置，提供 UDeveloperSettings 基类。",
     "types": [
       {
@@ -966,7 +966,7 @@
     "kind": "api",
     "line": 105,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"EnhancedInput\",",
+    "raw": "\t\t\t\t\"EnhancedInput\",",
     "desc": "增强输入，提供 UInputAction / UInputMappingContext。",
     "types": [
       {
@@ -986,7 +986,7 @@
     "kind": "api",
     "line": 107,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"NetCore\",",
+    "raw": "\t\t\t\t\"NetCore\",",
     "desc": "网络核心，提供联机底层能力。",
     "types": [
       {
@@ -1006,7 +1006,7 @@
     "kind": "api",
     "line": 109,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"RHI\",",
+    "raw": "\t\t\t\t\"RHI\",",
     "desc": "渲染硬件接口，提供 RHI 层类型。",
     "types": [
       {
@@ -1026,7 +1026,7 @@
     "kind": "api",
     "line": 111,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"Projects\",",
+    "raw": "\t\t\t\t\"Projects\",",
     "desc": "工程与插件管理，提供 FProjectManager 与插件描述读取。",
     "types": [
       {
@@ -1046,7 +1046,7 @@
     "kind": "api",
     "line": 113,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"Gauntlet\",",
+    "raw": "\t\t\t\t\"Gauntlet\",",
     "desc": "Gauntlet 自动化测试框架。",
     "types": [
       {
@@ -1066,7 +1066,7 @@
     "kind": "api",
     "line": 115,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"UMG\",",
+    "raw": "\t\t\t\t\"UMG\",",
     "desc": "UMG 模块，提供 UUserWidget 与控件。",
     "types": [
       {
@@ -1086,7 +1086,7 @@
     "kind": "api",
     "line": 117,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"CommonUI\",",
+    "raw": "\t\t\t\t\"CommonUI\",",
     "desc": "CommonUI 控件层。",
     "types": [
       {
@@ -1106,7 +1106,7 @@
     "kind": "api",
     "line": 119,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"CommonInput\",",
+    "raw": "\t\t\t\t\"CommonInput\",",
     "desc": "CommonInput，提供通用输入抽象。",
     "types": [
       {
@@ -1126,7 +1126,7 @@
     "kind": "api",
     "line": 121,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"GameSettings\",",
+    "raw": "\t\t\t\t\"GameSettings\",",
     "desc": "设置系统插件。",
     "types": [
       {
@@ -1146,7 +1146,7 @@
     "kind": "api",
     "line": 123,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"CommonGame\",",
+    "raw": "\t\t\t\t\"CommonGame\",",
     "desc": "通用游戏层，提供 GameInstance 与 UI 管理。",
     "types": [
       {
@@ -1166,7 +1166,7 @@
     "kind": "api",
     "line": 125,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"CommonUser\",",
+    "raw": "\t\t\t\t\"CommonUser\",",
     "desc": "通用用户系统，提供登录与会话。",
     "types": [
       {
@@ -1186,7 +1186,7 @@
     "kind": "api",
     "line": 127,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"GameSubtitles\",",
+    "raw": "\t\t\t\t\"GameSubtitles\",",
     "desc": "字幕系统。",
     "types": [
       {
@@ -1206,7 +1206,7 @@
     "kind": "api",
     "line": 129,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"GameplayMessageRuntime\",",
+    "raw": "\t\t\t\t\"GameplayMessageRuntime\",",
     "desc": "消息路由运行时，提供 GameplayMessageSubsystem。",
     "types": [
       {
@@ -1226,7 +1226,7 @@
     "kind": "api",
     "line": 131,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"AudioMixer\",",
+    "raw": "\t\t\t\t\"AudioMixer\",",
     "desc": "音频混音模块。",
     "types": [
       {
@@ -1246,7 +1246,7 @@
     "kind": "api",
     "line": 133,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"NetworkReplayStreaming\",",
+    "raw": "\t\t\t\t\"NetworkReplayStreaming\",",
     "desc": "网络回放流，提供录像与回放。",
     "types": [
       {
@@ -1266,7 +1266,7 @@
     "kind": "api",
     "line": 135,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"UIExtension\",",
+    "raw": "\t\t\t\t\"UIExtension\",",
     "desc": "UI 扩展点，提供 UIExtensionPointWidget。",
     "types": [
       {
@@ -1286,7 +1286,7 @@
     "kind": "api",
     "line": 137,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"ClientPilot\",",
+    "raw": "\t\t\t\t\"ClientPilot\",",
     "desc": "客户端试验框架。",
     "types": [
       {
@@ -1306,7 +1306,7 @@
     "kind": "api",
     "line": 139,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"AudioModulation\",",
+    "raw": "\t\t\t\t\"AudioModulation\",",
     "desc": "音频调制模块。",
     "types": [
       {
@@ -1326,7 +1326,7 @@
     "kind": "api",
     "line": 141,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"EngineSettings\",",
+    "raw": "\t\t\t\t\"EngineSettings\",",
     "desc": "引擎设置模块，提供各类 UEngine 配置类。",
     "types": [
       {
@@ -1346,7 +1346,7 @@
     "kind": "api",
     "line": 143,
     "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGame.Build.cs",
-    "raw": "\"DTLSHandlerComponent\",",
+    "raw": "\t\t\t\t\"DTLSHandlerComponent\",",
     "desc": "DTLS 加密组件；源项目此处保留尾逗号。",
     "types": [
       {

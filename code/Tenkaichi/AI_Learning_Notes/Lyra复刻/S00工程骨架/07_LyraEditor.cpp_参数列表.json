@@ -1,0 +1,69 @@
+﻿[
+  {
+    "name": "#include \"Modules/ModuleManager.h\"",
+    "kind": "using",
+    "line": 2,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.cpp",
+    "raw": "#include \"Modules/ModuleManager.h\"",
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Runtime\\Core\\Public\\Modules\\ModuleManager.h",
+    "srcline": 854,
+    "desc": "引入模块管理头文件，本文件用到的 IMPLEMENT_MODULE 宏与 FDefaultModuleImpl 类都在这里，逐个见 types。",
+    "types": [
+      {
+        "name": "IMPLEMENT_MODULE",
+        "line": 5,
+        "desclist": [
+          "第 5 行 IMPLEMENT_MODULE(FDefaultModuleImpl, LyraEditor); 使用该宏",
+          "作用：把实现类与模块名绑定，生成引擎能识别的模块注册代码；定义在 ModuleManager.h 第 916 行（非单体）/ 925 行（单体）"
+        ]
+      },
+      {
+        "name": "FDefaultModuleImpl",
+        "line": 5,
+        "desclist": [
+          "第 5 行第一个实参",
+          "作用：引擎提供的默认模块实现，定义在 ModuleManager.h 第 854 行，继承 IModuleInterface，全部方法为空",
+          "与 FDefaultGameModuleImpl 的区别：后者重写了 IsGameModule() 返回 true，标为玩法模块；前者不标"
+        ]
+      }
+    ],
+    "usage": "第 2 行写 #include \"Modules/ModuleManager.h\"；漏掉后第 5 行的两个标识符都报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "IMPLEMENT_MODULE(FDefaultModuleImpl, LyraEditor);",
+    "kind": "api",
+    "line": 5,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraEditor\\LyraEditor.cpp",
+    "raw": "IMPLEMENT_MODULE(FDefaultModuleImpl, LyraEditor);",
+    "desc": "注册普通模块，把默认实现类 FDefaultModuleImpl 与模块名 LyraEditor 绑定；S00 占位版，S22 会换成完整的 FLyraEditorModule 实现。",
+    "types": [
+      {
+        "name": "IMPLEMENT_MODULE",
+        "line": 5,
+        "desclist": [
+          "第 5 行调用的宏",
+          "作用：展开后生成 IMPLEMENT_MODULE 的注册函数；与 IMPLEMENT_PRIMARY_GAME_MODULE 的区别是它不设 GIsGameAgnosticExe，也不注册签名与密钥"
+        ]
+      },
+      {
+        "name": "FDefaultModuleImpl",
+        "line": 5,
+        "desclist": [
+          "第 5 行第一个实参：实现类",
+          "作用：直接用引擎默认实现，不做任何初始化；S00 只需要模块能被加载，不需要任何编辑器功能"
+        ]
+      },
+      {
+        "name": "LyraEditor（第二个实参）",
+        "line": 5,
+        "desclist": [
+          "第 5 行第二个实参，不带引号",
+          "作用：模块名标识符，必须与 LyraEditor.Build.cs 的类名、.uproject 的 Modules Name 一致（S22 补回后才有意义）"
+        ]
+      }
+    ],
+    "usage": "第 5 行写 IMPLEMENT_MODULE(FDefaultModuleImpl, LyraEditor); 整个文件只有这一条可执行代码；S22 会替换为 IMPLEMENT_MODULE(FLyraEditorModule, LyraEditor)。",
+    "frequency": "必然有"
+  }
+]

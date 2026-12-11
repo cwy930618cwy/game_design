@@ -1,0 +1,527 @@
+[
+  {
+    "name": "#include \"LyraLogChannels.h\"",
+    "kind": "using",
+    "line": 2,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "#include \"LyraLogChannels.h\"",
+    "desc": "引入本模块的日志频道头文件；4 个频道的 extern 声明与 GetClientServerContextString 声明都在里面。",
+    "types": [
+      {
+        "name": "LyraLogChannels.h",
+        "line": 2,
+        "desclist": [
+          "第 2 行 #include \"LyraLogChannels.h\"",
+          "作用：本文件第 7~13 行的 DEFINE_LOG_CATEGORY 需要头文件里的 DECLARE_LOG_CATEGORY_EXTERN 配对，第 17 行的函数实现需要第 25 行的声明",
+          "缺了它则每个 DEFINE_LOG_CATEGORY 都报「未声明的标识符」"
+        ]
+      }
+    ],
+    "usage": "第 2 行写 #include \"LyraLogChannels.h\"；这是本文件第一个 include，必须排在引擎头文件之前。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameFramework/Actor.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "#include \"GameFramework/Actor.h\"",
+    "src": "D:\\ue5\\Epic Games\\UE_5.6\\Engine\\Source\\Runtime\\Engine\\Classes\\GameFramework\\Actor.h",
+    "srcline": 1,
+    "desc": "引入 Actor 头文件；Cast<AActor>、GetLocalRole()、UActorComponent 都需要它。",
+    "types": [
+      {
+        "name": "AActor",
+        "line": 23,
+        "desclist": [
+          "第 23 行 AActor* Actor = Cast<AActor>(ContextObject)",
+          "作用：Actor 基类，提供 GetLocalRole() 返回 ENetRole"
+        ]
+      },
+      {
+        "name": "UActorComponent",
+        "line": 29,
+        "desclist": [
+          "第 29 行 UActorComponent* Component = Cast<UActorComponent>(ContextObject)",
+          "作用：组件基类，提供 GetOwnerRole() 转发到 Owner Actor 的 GetLocalRole()"
+        ]
+      }
+    ],
+    "usage": "第 4 行写 #include \"GameFramework/Actor.h\"；删掉后第 23/26/29/32 行的 AActor / UActorComponent 相关代码全部报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "DEFINE_LOG_CATEGORY(LogLyra);",
+    "kind": "api",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "DEFINE_LOG_CATEGORY(LogLyra);",
+    "desc": "定义日志频道 LogLyra；与头文件第 15 行的 DECLARE_LOG_CATEGORY_EXTERN 配对，真正创建变量。",
+    "types": [
+      {
+        "name": "DEFINE_LOG_CATEGORY",
+        "line": 7,
+        "desclist": [
+          "第 7 行调用的宏",
+          "作用：展开为 FLogCategoryLogLyra 变量的定义；整个工程里每个频道只能 DEFINE 一次，多写会报重定义"
+        ]
+      },
+      {
+        "name": "LogLyra",
+        "line": 7,
+        "desclist": [
+          "第 7 行实参，频道名",
+          "作用：必须与头文件第 15 行的声明逐字一致，否则链接报未解析外部符号"
+        ]
+      }
+    ],
+    "usage": "第 7 行写 DEFINE_LOG_CATEGORY(LogLyra); 一个频道声明在 .h、定义在 .cpp，两边名字必须一致。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "DEFINE_LOG_CATEGORY(LogLyraExperience);",
+    "kind": "api",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "DEFINE_LOG_CATEGORY(LogLyraExperience);",
+    "desc": "定义日志频道 LogLyraExperience；Experience 系统专用。",
+    "types": [
+      {
+        "name": "LogLyraExperience",
+        "line": 9,
+        "desclist": [
+          "第 9 行实参",
+          "作用：与头文件第 17 行声明配对；S08 Experience 阶段的调试输出用它"
+        ]
+      }
+    ],
+    "usage": "第 9 行写 DEFINE_LOG_CATEGORY(LogLyraExperience);。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "DEFINE_LOG_CATEGORY(LogLyraAbilitySystem);",
+    "kind": "api",
+    "line": 11,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "DEFINE_LOG_CATEGORY(LogLyraAbilitySystem);",
+    "desc": "定义日志频道 LogLyraAbilitySystem；GAS 专用。",
+    "types": [
+      {
+        "name": "LogLyraAbilitySystem",
+        "line": 11,
+        "desclist": [
+          "第 11 行实参",
+          "作用：与头文件第 19 行声明配对；S10 GAS 阶段的主力调试频道"
+        ]
+      }
+    ],
+    "usage": "第 11 行写 DEFINE_LOG_CATEGORY(LogLyraAbilitySystem);。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "DEFINE_LOG_CATEGORY(LogLyraTeams);",
+    "kind": "api",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "DEFINE_LOG_CATEGORY(LogLyraTeams);",
+    "desc": "定义日志频道 LogLyraTeams；队伍系统专用。",
+    "types": [
+      {
+        "name": "LogLyraTeams",
+        "line": 13,
+        "desclist": [
+          "第 13 行实参",
+          "作用：与头文件第 21 行声明配对；S09 Teams 阶段的调试频道"
+        ]
+      }
+    ],
+    "usage": "第 13 行写 DEFINE_LOG_CATEGORY(LogLyraTeams);。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "FString GetClientServerContextString(UObject* ContextObject)",
+    "kind": "method",
+    "line": 17,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "FString GetClientServerContextString(UObject* ContextObject)",
+    "desc": "实现工具函数：根据传入对象返回「Server」/「Client」/ 编辑器上下文 / 空标记；头文件第 25 行已声明。",
+    "types": [
+      {
+        "name": "GetClientServerContextString",
+        "line": 17,
+        "desclist": [
+          "第 17 行函数定义",
+          "作用：实现必须与头文件第 25 行的签名逐字一致（返回类型 FString、参数 UObject*），但默认值不能再写"
+        ]
+      },
+      {
+        "name": "ContextObject",
+        "line": 17,
+        "desclist": [
+          "第 17 行形参，第 23/29 行被 Cast 检查",
+          "作用：调用方传入 Actor / Component / nullptr；用裸指针而非引用，因为要传给 Cast<>"
+        ]
+      }
+    ],
+    "usage": "第 17 行写 FString GetClientServerContextString(UObject* ContextObject)；写成 = nullptr 会报「重定义默认参数」。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "ENetRole Role = ROLE_None;",
+    "kind": "field",
+    "line": 20,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\tENetRole Role = ROLE_None;",
+    "desc": "局部变量：先假定没有网络角色，后续按对象类型改写。",
+    "types": [
+      {
+        "name": "ENetRole",
+        "line": 20,
+        "desclist": [
+          "第 20 行变量类型",
+          "作用：网络角色枚举，来自 Engine/EngineTypes.h；成员为 ROLE_None / ROLE_SimulatedProxy / ROLE_AutonomousProxy / ROLE_Authority"
+        ]
+      },
+      {
+        "name": "ROLE_None",
+        "line": 20,
+        "desclist": [
+          "第 20 行初值",
+          "作用：表示「还没拿到网络角色」；第 36 行用它判断是否真的取到了角色"
+        ]
+      },
+      {
+        "name": "Role",
+        "line": 20,
+        "desclist": [
+          "第 20 行声明",
+          "第 26 行由 Actor->GetLocalRole() 赋值",
+          "第 32 行由 Component->GetOwnerRole() 赋值",
+          "第 36/39 行参与判断并决定返回值"
+        ]
+      }
+    ],
+    "usage": "第 20 行写 ENetRole Role = ROLE_None; 初值必须是 ROLE_None，否则第 36 行判断永远成立。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (AActor* Actor = Cast<AActor>(ContextObject))",
+    "kind": "api",
+    "line": 23,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\tif (AActor* Actor = Cast<AActor>(ContextObject))",
+    "desc": "情况一：传进来的是 Actor，就把它的本地角色取出来。",
+    "types": [
+      {
+        "name": "Cast<AActor>",
+        "line": 23,
+        "desclist": [
+          "第 23 行 Cast<AActor>(ContextObject)",
+          "作用：UE 的类型安全转换；失败返回 nullptr，因此可以直接放进 if 条件（C++ 允许条件里声明变量并判空）"
+        ]
+      },
+      {
+        "name": "Actor",
+        "line": 23,
+        "desclist": [
+          "第 23 行条件内声明的变量，作用域仅限 if 块",
+          "第 26 行 Actor->GetLocalRole() 使用",
+          "作用：转换成功后的 Actor 指针"
+        ]
+      },
+      {
+        "name": "ContextObject",
+        "line": 23,
+        "desclist": [
+          "第 23 行被转换的对象",
+          "作用：可能是 nullptr，Cast 对 nullptr 返回 nullptr，安全"
+        ]
+      }
+    ],
+    "usage": "第 23 行写 if (AActor* Actor = Cast<AActor>(ContextObject))；这种「条件里声明 + 判空」是 UE 代码的常见写法。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Role = Actor->GetLocalRole();",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\t\tRole = Actor->GetLocalRole();",
+    "desc": "从 Actor 取本地角色：服务端是 ROLE_Authority，客户端是 AutonomousProxy / SimulatedProxy。",
+    "types": [
+      {
+        "name": "GetLocalRole",
+        "line": 26,
+        "desclist": [
+          "第 26 行 Actor->GetLocalRole()",
+          "作用：AActor 成员函数，返回本端视角下的角色；注意它取的是「本机看到的角色」，不是 GetRemoteRole"
+        ]
+      }
+    ],
+    "usage": "第 26 行写 Role = Actor->GetLocalRole(); 换成 GetRemoteRole() 判断的就是对端角色，语义完全不同。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "else if (UActorComponent* Component = Cast<UActorComponent>(ContextObject))",
+    "kind": "api",
+    "line": 29,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\telse if (UActorComponent* Component = Cast<UActorComponent>(ContextObject))",
+    "desc": "情况二：传进来的是组件，就取它 Owner 的角色。",
+    "types": [
+      {
+        "name": "Cast<UActorComponent>",
+        "line": 29,
+        "desclist": [
+          "第 29 行 Cast<UActorComponent>(ContextObject)",
+          "作用：转换为组件基类；Actor 本身不是 Component，所以两个分支互斥"
+        ]
+      },
+      {
+        "name": "Component",
+        "line": 29,
+        "desclist": [
+          "第 29 行条件内声明的变量",
+          "第 32 行 Component->GetOwnerRole() 使用",
+          "作用：转换成功后的组件指针"
+        ]
+      }
+    ],
+    "usage": "第 29 行写 else if (UActorComponent* Component = Cast<UActorComponent>(ContextObject))；因为 AActor 不继承 UActorComponent，两个 if 不会同时成立。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Role = Component->GetOwnerRole();",
+    "kind": "api",
+    "line": 32,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\t\tRole = Component->GetOwnerRole();",
+    "desc": "从组件取角色，内部转发到 Owner Actor 的 GetLocalRole。",
+    "types": [
+      {
+        "name": "GetOwnerRole",
+        "line": 32,
+        "desclist": [
+          "第 32 行 Component->GetOwnerRole()",
+          "作用：UActorComponent 成员函数，等价于 GetOwner()->GetLocalRole()；组件自己没有网络角色，角色属于 Actor"
+        ]
+      }
+    ],
+    "usage": "第 32 行写 Role = Component->GetOwnerRole(); 组件的 Owner 为空时返回 ROLE_None。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (Role != ROLE_None)",
+    "kind": "api",
+    "line": 36,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\tif (Role != ROLE_None)",
+    "desc": "拿到了角色（不是 ROLE_None）才开始判断服务端 / 客户端。",
+    "types": [
+      {
+        "name": "ROLE_None",
+        "line": 36,
+        "desclist": [
+          "第 36 行比较的枚举值",
+          "作用：为 ROLE_None 说明传入对象既不是 Actor 也不是 Component，或者是不在网络世界里的对象"
+        ]
+      }
+    ],
+    "usage": "第 36 行写 if (Role != ROLE_None)；改成 == 会把「没角色」当成「有角色」处理。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "return (Role == ROLE_Authority) ? TEXT(\"Server\") : TEXT(\"Client\");",
+    "kind": "api",
+    "line": 39,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\t\treturn (Role == ROLE_Authority) ? TEXT(\"Server\") : TEXT(\"Client\");",
+    "desc": "ROLE_Authority 就是服务端；其余（AutonomousProxy / SimulatedProxy）都是客户端。",
+    "types": [
+      {
+        "name": "ROLE_Authority",
+        "line": 39,
+        "desclist": [
+          "第 39 行比较的枚举值",
+          "作用：权威端标记，只有服务端上的 Actor 是 ROLE_Authority"
+        ]
+      },
+      {
+        "name": "三元表达式",
+        "line": 39,
+        "desclist": [
+          "第 39 行 (Role == ROLE_Authority) ? TEXT(\"Server\") : TEXT(\"Client\")",
+          "作用：条件成立返回 TEXT(\"Server\")，否则返回 TEXT(\"Client\")；FString 返回类型可直接接 const TCHAR*"
+        ]
+      },
+      {
+        "name": "TEXT(\"Server\") / TEXT(\"Client\")",
+        "line": 39,
+        "desclist": [
+          "第 39 行两个字符串字面量",
+          "作用：TEXT 宏保证宽字符，UE 的 FString 只接受 TCHAR；省略 TEXT 在非 Unicode 配置下会有编译警告",
+          "日志文案不翻译，按源项目原样保留"
+        ]
+      }
+    ],
+    "usage": "第 39 行写 return (Role == ROLE_Authority) ? TEXT(\"Server\") : TEXT(\"Client\"); 这是函数最主要的返回路径。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "else（没拿到网络角色）",
+    "kind": "api",
+    "line": 42,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraLogChannels.cpp",
+    "raw": "\telse",
+    "desc": "与第 36 行的 if 配对：没拿到网络角色时进入这里，尝试走编辑器 PIE 上下文串那条路。",
+    "types": [
+      {
+        "name": "else",
+        "line": 42,
+        "desclist": [
+          "第 42 行 else 与第 36 行 if (Role != ROLE_None) 配对",
+          "作用：进入这个分支说明对象既不是 Actor 也不是组件，或者是不在网络世界里的对象"
+        ]
+      },
+      {
+        "name": "第 44 行注释",
+        "line": 44,
+        "desclist": [
+          "第 44 行注释提示：编辑器专属代码打包后被预处理器整段剔除",
+          "作用：解释第 45 行 #if WITH_EDITOR 的存在原因"
+        ]
+      }
+    ],
+    "usage": "第 42 行写 else；分支体里只有第 45~54 行的条件编译块，打包构建下整个 else 块体为空。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "#if WITH_EDITOR",
+    "kind": "api",
+    "line": 45,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "#if WITH_EDITOR",
+    "desc": "编辑器专属代码段开始；打包后这段被预处理器整段剔除。",
+    "types": [
+      {
+        "name": "WITH_EDITOR",
+        "line": 45,
+        "desclist": [
+          "第 45 行条件宏",
+          "作用：引擎定义的编译期开关，编辑器构建为 1，打包构建为 0；为 0 时第 46~53 行完全不参与编译"
+        ]
+      }
+    ],
+    "usage": "第 45 行写 #if WITH_EDITOR；只包裹「打包后不该存在」的编辑器逻辑，例如 PIE 上下文串。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (GIsEditor)",
+    "kind": "api",
+    "line": 47,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\t\tif (GIsEditor)",
+    "desc": "判断是否处于编辑器进程；编辑器里跑游戏（PIE）时用它取更详细的上下文。",
+    "types": [
+      {
+        "name": "GIsEditor",
+        "line": 47,
+        "desclist": [
+          "第 47 行全局变量",
+          "作用：引擎定义的 bool，编辑器进程为 true；与 WITH_EDITOR 的区别是它是运行时值，而宏是编译期值"
+        ]
+      }
+    ],
+    "usage": "第 47 行写 if (GIsEditor)；只有编辑器进程里才可能为 true，打包版这段代码根本不存在。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "extern ENGINE_API FString GPlayInEditorContextString;",
+    "kind": "api",
+    "line": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\t\t\textern ENGINE_API FString GPlayInEditorContextString;",
+    "desc": "声明外部全局变量 GPlayInEditorContextString；引擎定义的 PIE 上下文串，形如 \"[Client 1]\" / \"[Server]\"。",
+    "types": [
+      {
+        "name": "GPlayInEditorContextString",
+        "line": 50,
+        "desclist": [
+          "第 50 行 extern 声明",
+          "作用：引擎在 PIE 启动时写入的字符串，例如 \"[Server]\"、\"[Client 1]\"；本文件只声明，定义在引擎里",
+          "★ 必须写 extern：不写会变成「定义」并导致链接期重复符号"
+        ]
+      },
+      {
+        "name": "ENGINE_API",
+        "line": 50,
+        "desclist": [
+          "第 50 行导出宏",
+          "作用：标记该符号由 Engine 模块导出；漏掉时链接报 LNK2019 无法解析的外部符号"
+        ]
+      }
+    ],
+    "usage": "第 50 行写 extern ENGINE_API FString GPlayInEditorContextString; 必须带 extern 与 ENGINE_API 两个限定。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "return GPlayInEditorContextString;",
+    "kind": "api",
+    "line": 52,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\t\t\treturn GPlayInEditorContextString;",
+    "desc": "编辑器里直接返回 PIE 上下文串，比 \"Client\" / \"Server\" 更精确（能区分第几个客户端）。",
+    "types": [
+      {
+        "name": "GPlayInEditorContextString",
+        "line": 52,
+        "desclist": [
+          "第 52 行返回值",
+          "作用：直接把全局串返回；它在 PIE 里形如 \"[Server]\" / \"[Client 1]\"，已自带方括号，调用方不要再加"
+        ]
+      }
+    ],
+    "usage": "第 52 行写 return GPlayInEditorContextString; 只在 WITH_EDITOR && GIsEditor 同时成立时执行。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "#endif",
+    "kind": "api",
+    "line": 54,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "#endif",
+    "desc": "编辑器专属代码段结束，与第 45 行的 #if WITH_EDITOR 配对。",
+    "types": [
+      {
+        "name": "#endif",
+        "line": 54,
+        "desclist": [
+          "第 54 行 #endif",
+          "作用：闭合第 45 行的条件编译；漏掉会报「#if 没有匹配的 #endif」"
+        ]
+      }
+    ],
+    "usage": "第 54 行写 #endif；条件编译必须成对。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "return TEXT(\"[]\");",
+    "kind": "api",
+    "line": 58,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\LyraLogChannels.cpp",
+    "raw": "\treturn TEXT(\"[]\");",
+    "desc": "兜底：既没有网络角色，也不在编辑器，就返回空标记 \"[]\"。",
+    "types": [
+      {
+        "name": "TEXT(\"[]\")",
+        "line": 58,
+        "desclist": [
+          "第 58 行返回的空标记",
+          "作用：保持调用方日志格式统一（总是带方括号），不因缺少上下文而破坏对齐"
+        ]
+      }
+    ],
+    "usage": "第 58 行写 return TEXT(\"[]\"); 这是函数的最后一条语句，所有未命中前面分支的情况都走这里。",
+    "frequency": "必然执行"
+  }
+]

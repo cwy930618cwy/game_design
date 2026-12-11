@@ -1,0 +1,2223 @@
+[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "Epic 版权声明，本文件第一行只有中文译文，与 Target.cs / Build.cs / LyraGameModule.cpp 的版权文本对应。",
+    "types": [
+      {
+        "name": "版权行",
+        "line": 1,
+        "desclist": [
+          "第 1 行 // 版权声明：Epic Games 保留所有权利",
+          "作用：法律文本，一个字都不改（含标点与大小写），后续新增的 .cpp 全部照抄这一行"
+        ]
+      }
+    ],
+    "usage": "新建任何 UE 源文件都原样照抄这一条。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraGameplayTags.h\"",
+    "kind": "using",
+    "line": 5,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "#include \"LyraGameplayTags.h\"",
+    "desc": "引入自己的头文件，35 个 extern 标签声明与 2 个 extern TMap 声明都靠它带进来。",
+    "types": [
+      {
+        "name": "LyraGameplayTags.h",
+        "line": 5,
+        "desclist": [
+          "第 5 行 #include \"LyraGameplayTags.h\"",
+          "作用：本文件所有 UE_DEFINE_GAMEPLAY_TAG_COMMENT 的第一参数标签名，其 extern 声明都在这个头文件里；",
+          "缺了它则每个定义都变成「未声明的标识符」",
+          "注意写的是双引号相对路径，本文件与头文件同目录，所以不用模块前缀"
+        ]
+      }
+    ],
+    "usage": "第 5 行写 #include \"LyraGameplayTags.h\"；这是本文件第一个 include，必须先于引擎头文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/EngineTypes.h\"",
+    "kind": "using",
+    "line": 8,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "#include \"Engine/EngineTypes.h\"",
+    "desc": "引入引擎类型头文件，EMovementMode 枚举与 MOVE_Walking 等枚举值在这里，下面的两张映射表要用。",
+    "types": [
+      {
+        "name": "EMovementMode",
+        "line": 8,
+        "desclist": [
+          "第 8 行引入，第 105 行 TMap<uint8, FGameplayTag> 的 Key 来源",
+          "作用：引擎内置的移动模式枚举，定义在 EngineTypes.h 第 967 行，底层类型是 int",
+          "成员共 6 个：MOVE_None / MOVE_Walking(973) / MOVE_NavWalking / MOVE_Falling / MOVE_Swimming / MOVE_Flying / MOVE_Custom(992)"
+        ]
+      },
+      {
+        "name": "MOVE_Walking",
+        "line": 108,
+        "desclist": [
+          "第 108 行 { MOVE_Walking, Movement_Mode_Walking } 作为 Key",
+          "作用：走路模式的枚举值，值等于 1；写进表里后，角色切到走路时能查到对应标签"
+        ]
+      }
+    ],
+    "usage": "第 8 行写 #include \"Engine/EngineTypes.h\"；删掉后第 108~118 行的 MOVE_XXX 全部报未定义标识符。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayTagsManager.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "#include \"GameplayTagsManager.h\"",
+    "desc": "引入标签管理器头文件，FindTagByString 里用到的 UGameplayTagsManager 从这里来。",
+    "types": [
+      {
+        "name": "UGameplayTagsManager",
+        "line": 131,
+        "desclist": [
+          "第 131 行 const UGameplayTagsManager& Manager = UGameplayTagsManager::Get();",
+          "作用：全局标签管理器单例类，定义在 GameplayTagsManager.h；负责所有标签的注册、查找与层级维护",
+          "Get() 是静态方法（第 337 行），返回唯一实例的引用"
+        ]
+      },
+      {
+        "name": "RequestGameplayTag",
+        "line": 133,
+        "desclist": [
+          "第 133 行 Manager.RequestGameplayTag(FName(*TagString), false);",
+          "作用：按标签名精确查标签，声明在 GameplayTagsManager.h 第 368 行；",
+          "第二个参数 ErrorIfNotFound 传 false 表示找不到时返回空标签而不报错"
+        ]
+      },
+      {
+        "name": "RequestAllGameplayTags",
+        "line": 141,
+        "desclist": [
+          "第 141 行 Manager.RequestAllGameplayTags(AllTags, true);",
+          "作用：把所有已注册标签塞进 FGameplayTagContainer，声明在第 532 行；",
+          "第二个参数 OnlyIncludeDictionaryTags 传 true 表示连只写在 ini 里的标签也一并取出"
+        ]
+      }
+    ],
+    "usage": "第 10 行写 #include \"GameplayTagsManager.h\"；删掉后第 131/133/141 行三个调用全部报未定义类型。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraLogChannels.h\"",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "#include \"LyraLogChannels.h\"",
+    "desc": "引入日志频道头文件，部分匹配成功时要打 LogLyra 日志。",
+    "types": [
+      {
+        "name": "LogLyra",
+        "line": 150,
+        "desclist": [
+          "第 150 行 UE_LOG(LogLyra, Display, TEXT(...))",
+          "作用：本工程自定义的日志频道，声明在 LyraLogChannels.h（第 09 个文件的成果），分类名是 LogLyra",
+          "缺了这个 include 会报「未声明的标识符 LogLyra」"
+        ]
+      }
+    ],
+    "usage": "第 12 行写 #include \"LyraLogChannels.h\"；必须排在 LyraGameplayTags.h 之后，因为日志频道是在模块层定义的。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "namespace LyraGameplayTags",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "namespace LyraGameplayTags",
+    "desc": "命名空间必须和头文件里的完全一致，否则 extern 声明与本文件的定义对不上，链接期报未解析外部符号。",
+    "types": [
+      {
+        "name": "LyraGameplayTags",
+        "line": 15,
+        "desclist": [
+          "第 15 行 namespace LyraGameplayTags 起始，第 16 行 { 开始，第 162 行 } 结束",
+          "作用：把 35 个标签变量、2 张 TMap、1 个函数的定义都放进这个命名空间；",
+          "命名空间不匹配时的典型症状：编译通过但链接报 LNK2019「无法解析的外部符号」"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 namespace LyraGameplayTags；命名空间名少写一个字母都会导致与头文件的 extern 对不上。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_IsDead, \"Ability.ActivateFail.IsDead\", ...);",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_IsDead, \"Ability.ActivateFail.IsDead\", \"Ability failed to activate because its owner is dead.\");",
+    "desc": "技能没放出来，因为拥有者已经死了；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 21,
+        "desclist": [
+          "第 21 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Ability_ActivateFail_IsDead(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Ability.ActivateFail.IsDead\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Ability_ActivateFail_IsDead",
+        "line": 21,
+        "desclist": [
+          "第 21 行第一个参数 Ability_ActivateFail_IsDead",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_IsDead) 声明过",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_IsDead 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Ability.ActivateFail.IsDead\"",
+        "line": 21,
+        "desclist": [
+          "第 21 行第二个参数 \"Ability.ActivateFail.IsDead\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 21 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_IsDead, \"Ability.ActivateFail.IsDead\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_Cooldown, \"Ability.ActivateFail.Cooldown\", ...);",
+    "kind": "api",
+    "line": 23,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_Cooldown, \"Ability.ActivateFail.Cooldown\", \"Ability failed to activate because it is on cool down.\");",
+    "desc": "技能没放出来，因为还在冷却中；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 23,
+        "desclist": [
+          "第 23 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Ability_ActivateFail_Cooldown(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Ability.ActivateFail.Cooldown\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Ability_ActivateFail_Cooldown",
+        "line": 23,
+        "desclist": [
+          "第 23 行第一个参数 Ability_ActivateFail_Cooldown",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cooldown) 声明过",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_Cooldown 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Ability.ActivateFail.Cooldown\"",
+        "line": 23,
+        "desclist": [
+          "第 23 行第二个参数 \"Ability.ActivateFail.Cooldown\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 23 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_Cooldown, \"Ability.ActivateFail.Cooldown\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_Cost, \"Ability.ActivateFail.Cost\", ...);",
+    "kind": "api",
+    "line": 25,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_Cost, \"Ability.ActivateFail.Cost\", \"Ability failed to activate because it did not pass the cost checks.\");",
+    "desc": "技能没放出来，因为花费检查没过；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 25,
+        "desclist": [
+          "第 25 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Ability_ActivateFail_Cost(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Ability.ActivateFail.Cost\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Ability_ActivateFail_Cost",
+        "line": 25,
+        "desclist": [
+          "第 25 行第一个参数 Ability_ActivateFail_Cost",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Cost) 声明过",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_Cost 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Ability.ActivateFail.Cost\"",
+        "line": 25,
+        "desclist": [
+          "第 25 行第二个参数 \"Ability.ActivateFail.Cost\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 25 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_Cost, \"Ability.ActivateFail.Cost\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_TagsBlocked, \"Ability.ActivateFail.TagsBlocked\", ...);",
+    "kind": "api",
+    "line": 27,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_TagsBlocked, \"Ability.ActivateFail.TagsBlocked\", \"Ability failed to activate because tags are blocking it.\");",
+    "desc": "技能没放出来，因为有 BlockTags 挡住了；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 27,
+        "desclist": [
+          "第 27 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Ability_ActivateFail_TagsBlocked(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Ability.ActivateFail.TagsBlocked\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Ability_ActivateFail_TagsBlocked",
+        "line": 27,
+        "desclist": [
+          "第 27 行第一个参数 Ability_ActivateFail_TagsBlocked",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsBlocked) 声明过",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_TagsBlocked 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Ability.ActivateFail.TagsBlocked\"",
+        "line": 27,
+        "desclist": [
+          "第 27 行第二个参数 \"Ability.ActivateFail.TagsBlocked\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 27 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_TagsBlocked, \"Ability.ActivateFail.TagsBlocked\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_TagsMissing, \"Ability.ActivateFail.TagsMissing\", ...);",
+    "kind": "api",
+    "line": 29,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_TagsMissing, \"Ability.ActivateFail.TagsMissing\", \"Ability failed to activate because tags are missing.\");",
+    "desc": "技能没放出来，因为缺少必需的 Tags；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 29,
+        "desclist": [
+          "第 29 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Ability_ActivateFail_TagsMissing(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Ability.ActivateFail.TagsMissing\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Ability_ActivateFail_TagsMissing",
+        "line": 29,
+        "desclist": [
+          "第 29 行第一个参数 Ability_ActivateFail_TagsMissing",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_TagsMissing) 声明过",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_TagsMissing 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Ability.ActivateFail.TagsMissing\"",
+        "line": 29,
+        "desclist": [
+          "第 29 行第二个参数 \"Ability.ActivateFail.TagsMissing\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 29 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_TagsMissing, \"Ability.ActivateFail.TagsMissing\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_Networking, \"Ability.ActivateFail.Networking\", ...);",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_Networking, \"Ability.ActivateFail.Networking\", \"Ability failed to activate because it did not pass the network checks.\");",
+    "desc": "技能没放出来，因为网络检查没过；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 31,
+        "desclist": [
+          "第 31 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Ability_ActivateFail_Networking(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Ability.ActivateFail.Networking\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Ability_ActivateFail_Networking",
+        "line": 31,
+        "desclist": [
+          "第 31 行第一个参数 Ability_ActivateFail_Networking",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_Networking) 声明过",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_Networking 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Ability.ActivateFail.Networking\"",
+        "line": 31,
+        "desclist": [
+          "第 31 行第二个参数 \"Ability.ActivateFail.Networking\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 31 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_Networking, \"Ability.ActivateFail.Networking\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_ActivationGroup, \"Ability.ActivateFail.ActivationGroup\", ...);",
+    "kind": "api",
+    "line": 33,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_ActivationGroup, \"Ability.ActivateFail.ActivationGroup\", \"Ability failed to activate because of its activation group.\");",
+    "desc": "技能没放出来，因为激活组冲突；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 33,
+        "desclist": [
+          "第 33 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Ability_ActivateFail_ActivationGroup(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Ability.ActivateFail.ActivationGroup\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Ability_ActivateFail_ActivationGroup",
+        "line": 33,
+        "desclist": [
+          "第 33 行第一个参数 Ability_ActivateFail_ActivationGroup",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_ActivateFail_ActivationGroup) 声明过",
+          "调用方写 LyraGameplayTags::Ability_ActivateFail_ActivationGroup 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Ability.ActivateFail.ActivationGroup\"",
+        "line": 33,
+        "desclist": [
+          "第 33 行第二个参数 \"Ability.ActivateFail.ActivationGroup\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 33 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_ActivateFail_ActivationGroup, \"Ability.ActivateFail.ActivationGroup\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Behavior_SurvivesDeath, \"Ability.Behavior.SurvivesDeath\", ...);",
+    "kind": "api",
+    "line": 36,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Behavior_SurvivesDeath, \"Ability.Behavior.SurvivesDeath\", \"An ability with this type tag should not be canceled due to death.\");",
+    "desc": "带这个标签的技能，角色死亡时不会被取消；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 36,
+        "desclist": [
+          "第 36 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Ability_Behavior_SurvivesDeath(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Ability.Behavior.SurvivesDeath\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Ability_Behavior_SurvivesDeath",
+        "line": 36,
+        "desclist": [
+          "第 36 行第一个参数 Ability_Behavior_SurvivesDeath",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Behavior_SurvivesDeath) 声明过",
+          "调用方写 LyraGameplayTags::Ability_Behavior_SurvivesDeath 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Ability.Behavior.SurvivesDeath\"",
+        "line": 36,
+        "desclist": [
+          "第 36 行第二个参数 \"Ability.Behavior.SurvivesDeath\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 36 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Behavior_SurvivesDeath, \"Ability.Behavior.SurvivesDeath\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Move, \"InputTag.Move\", ...);",
+    "kind": "api",
+    "line": 39,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Move, \"InputTag.Move\", \"Move input.\");",
+    "desc": "移动输入；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 39,
+        "desclist": [
+          "第 39 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag InputTag_Move(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"InputTag.Move\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "InputTag_Move",
+        "line": 39,
+        "desclist": [
+          "第 39 行第一个参数 InputTag_Move",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Move) 声明过",
+          "调用方写 LyraGameplayTags::InputTag_Move 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"InputTag.Move\"",
+        "line": 39,
+        "desclist": [
+          "第 39 行第二个参数 \"InputTag.Move\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 39 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Move, \"InputTag.Move\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Look_Mouse, \"InputTag.Look.Mouse\", ...);",
+    "kind": "api",
+    "line": 41,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Look_Mouse, \"InputTag.Look.Mouse\", \"Look (mouse) input.\");",
+    "desc": "视角输入（鼠标）；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 41,
+        "desclist": [
+          "第 41 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag InputTag_Look_Mouse(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"InputTag.Look.Mouse\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "InputTag_Look_Mouse",
+        "line": 41,
+        "desclist": [
+          "第 41 行第一个参数 InputTag_Look_Mouse",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Mouse) 声明过",
+          "调用方写 LyraGameplayTags::InputTag_Look_Mouse 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"InputTag.Look.Mouse\"",
+        "line": 41,
+        "desclist": [
+          "第 41 行第二个参数 \"InputTag.Look.Mouse\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 41 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Look_Mouse, \"InputTag.Look.Mouse\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Look_Stick, \"InputTag.Look.Stick\", ...);",
+    "kind": "api",
+    "line": 43,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Look_Stick, \"InputTag.Look.Stick\", \"Look (stick) input.\");",
+    "desc": "视角输入（手柄摇杆）；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 43,
+        "desclist": [
+          "第 43 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag InputTag_Look_Stick(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"InputTag.Look.Stick\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "InputTag_Look_Stick",
+        "line": 43,
+        "desclist": [
+          "第 43 行第一个参数 InputTag_Look_Stick",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look_Stick) 声明过",
+          "调用方写 LyraGameplayTags::InputTag_Look_Stick 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"InputTag.Look.Stick\"",
+        "line": 43,
+        "desclist": [
+          "第 43 行第二个参数 \"InputTag.Look.Stick\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 43 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Look_Stick, \"InputTag.Look.Stick\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Crouch, \"InputTag.Crouch\", ...);",
+    "kind": "api",
+    "line": 45,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Crouch, \"InputTag.Crouch\", \"Crouch input.\");",
+    "desc": "蹲下输入；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 45,
+        "desclist": [
+          "第 45 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag InputTag_Crouch(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"InputTag.Crouch\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "InputTag_Crouch",
+        "line": 45,
+        "desclist": [
+          "第 45 行第一个参数 InputTag_Crouch",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Crouch) 声明过",
+          "调用方写 LyraGameplayTags::InputTag_Crouch 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"InputTag.Crouch\"",
+        "line": 45,
+        "desclist": [
+          "第 45 行第二个参数 \"InputTag.Crouch\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 45 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Crouch, \"InputTag.Crouch\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_AutoRun, \"InputTag.AutoRun\", ...);",
+    "kind": "api",
+    "line": 47,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_AutoRun, \"InputTag.AutoRun\", \"Auto-run input.\");",
+    "desc": "自动奔跑输入；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 47,
+        "desclist": [
+          "第 47 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag InputTag_AutoRun(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"InputTag.AutoRun\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "InputTag_AutoRun",
+        "line": 47,
+        "desclist": [
+          "第 47 行第一个参数 InputTag_AutoRun",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_AutoRun) 声明过",
+          "调用方写 LyraGameplayTags::InputTag_AutoRun 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"InputTag.AutoRun\"",
+        "line": 47,
+        "desclist": [
+          "第 47 行第二个参数 \"InputTag.AutoRun\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 47 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_AutoRun, \"InputTag.AutoRun\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_Spawned, \"InitState.Spawned\", ...);",
+    "kind": "api",
+    "line": 50,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_Spawned, \"InitState.Spawned\", \"1: Actor/component has initially spawned and can be extended\");",
+    "desc": "第 1 阶段：Actor / 组件刚生成，可以开始扩展；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 50,
+        "desclist": [
+          "第 50 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag InitState_Spawned(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"InitState.Spawned\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "InitState_Spawned",
+        "line": 50,
+        "desclist": [
+          "第 50 行第一个参数 InitState_Spawned",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_Spawned) 声明过",
+          "调用方写 LyraGameplayTags::InitState_Spawned 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"InitState.Spawned\"",
+        "line": 50,
+        "desclist": [
+          "第 50 行第二个参数 \"InitState.Spawned\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 50 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_Spawned, \"InitState.Spawned\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_DataAvailable, \"InitState.DataAvailable\", ...);",
+    "kind": "api",
+    "line": 52,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_DataAvailable, \"InitState.DataAvailable\", \"2: All required data has been loaded/replicated and is ready for initialization\");",
+    "desc": "第 2 阶段：必需数据已加载 / 同步完成，可以初始化；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 52,
+        "desclist": [
+          "第 52 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag InitState_DataAvailable(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"InitState.DataAvailable\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "InitState_DataAvailable",
+        "line": 52,
+        "desclist": [
+          "第 52 行第一个参数 InitState_DataAvailable",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataAvailable) 声明过",
+          "调用方写 LyraGameplayTags::InitState_DataAvailable 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"InitState.DataAvailable\"",
+        "line": 52,
+        "desclist": [
+          "第 52 行第二个参数 \"InitState.DataAvailable\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 52 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_DataAvailable, \"InitState.DataAvailable\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_DataInitialized, \"InitState.DataInitialized\", ...);",
+    "kind": "api",
+    "line": 54,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_DataInitialized, \"InitState.DataInitialized\", \"3: The available data has been initialized for this actor/component, but it is not ready for full gameplay\");",
+    "desc": "第 3 阶段：数据已初始化，但还不能完整跑玩法；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 54,
+        "desclist": [
+          "第 54 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag InitState_DataInitialized(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"InitState.DataInitialized\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "InitState_DataInitialized",
+        "line": 54,
+        "desclist": [
+          "第 54 行第一个参数 InitState_DataInitialized",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_DataInitialized) 声明过",
+          "调用方写 LyraGameplayTags::InitState_DataInitialized 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"InitState.DataInitialized\"",
+        "line": 54,
+        "desclist": [
+          "第 54 行第二个参数 \"InitState.DataInitialized\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 54 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_DataInitialized, \"InitState.DataInitialized\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_GameplayReady, \"InitState.GameplayReady\", ...);",
+    "kind": "api",
+    "line": 56,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_GameplayReady, \"InitState.GameplayReady\", \"4: The actor/component is fully ready for active gameplay\");",
+    "desc": "第 4 阶段：完全就绪，可以正式进入 gameplay；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 56,
+        "desclist": [
+          "第 56 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag InitState_GameplayReady(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"InitState.GameplayReady\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "InitState_GameplayReady",
+        "line": 56,
+        "desclist": [
+          "第 56 行第一个参数 InitState_GameplayReady",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(InitState_GameplayReady) 声明过",
+          "调用方写 LyraGameplayTags::InitState_GameplayReady 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"InitState.GameplayReady\"",
+        "line": 56,
+        "desclist": [
+          "第 56 行第二个参数 \"InitState.GameplayReady\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 56 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(InitState_GameplayReady, \"InitState.GameplayReady\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayEvent_Death, \"GameplayEvent.Death\", ...);",
+    "kind": "api",
+    "line": 59,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayEvent_Death, \"GameplayEvent.Death\", \"Event that fires on death. This event only fires on the server.\");",
+    "desc": "死亡事件，只在服务端触发；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 59,
+        "desclist": [
+          "第 59 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag GameplayEvent_Death(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"GameplayEvent.Death\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "GameplayEvent_Death",
+        "line": 59,
+        "desclist": [
+          "第 59 行第一个参数 GameplayEvent_Death",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Death) 声明过",
+          "调用方写 LyraGameplayTags::GameplayEvent_Death 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"GameplayEvent.Death\"",
+        "line": 59,
+        "desclist": [
+          "第 59 行第二个参数 \"GameplayEvent.Death\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 59 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayEvent_Death, \"GameplayEvent.Death\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayEvent_Reset, \"GameplayEvent.Reset\", ...);",
+    "kind": "api",
+    "line": 61,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayEvent_Reset, \"GameplayEvent.Reset\", \"Event that fires once a player reset is executed.\");",
+    "desc": "重置事件，玩家重置执行后触发一次；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 61,
+        "desclist": [
+          "第 61 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag GameplayEvent_Reset(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"GameplayEvent.Reset\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "GameplayEvent_Reset",
+        "line": 61,
+        "desclist": [
+          "第 61 行第一个参数 GameplayEvent_Reset",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_Reset) 声明过",
+          "调用方写 LyraGameplayTags::GameplayEvent_Reset 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"GameplayEvent.Reset\"",
+        "line": 61,
+        "desclist": [
+          "第 61 行第二个参数 \"GameplayEvent.Reset\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 61 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayEvent_Reset, \"GameplayEvent.Reset\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayEvent_RequestReset, \"GameplayEvent.RequestReset\", ...);",
+    "kind": "api",
+    "line": 63,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayEvent_RequestReset, \"GameplayEvent.RequestReset\", \"Event to request a player's pawn to be instantly replaced with a new one at a valid spawn location.\");",
+    "desc": "请求重置事件，把 Pawn 立刻换成新的并放到合法出生点；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 63,
+        "desclist": [
+          "第 63 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag GameplayEvent_RequestReset(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"GameplayEvent.RequestReset\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "GameplayEvent_RequestReset",
+        "line": 63,
+        "desclist": [
+          "第 63 行第一个参数 GameplayEvent_RequestReset",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayEvent_RequestReset) 声明过",
+          "调用方写 LyraGameplayTags::GameplayEvent_RequestReset 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"GameplayEvent.RequestReset\"",
+        "line": 63,
+        "desclist": [
+          "第 63 行第二个参数 \"GameplayEvent.RequestReset\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 63 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayEvent_RequestReset, \"GameplayEvent.RequestReset\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(SetByCaller_Damage, \"SetByCaller.Damage\", ...);",
+    "kind": "api",
+    "line": 66,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(SetByCaller_Damage, \"SetByCaller.Damage\", \"SetByCaller tag used by damage gameplay effects.\");",
+    "desc": "伤害数值通道，伤害类 GE 用它携带数值；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 66,
+        "desclist": [
+          "第 66 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag SetByCaller_Damage(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"SetByCaller.Damage\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "SetByCaller_Damage",
+        "line": 66,
+        "desclist": [
+          "第 66 行第一个参数 SetByCaller_Damage",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Damage) 声明过",
+          "调用方写 LyraGameplayTags::SetByCaller_Damage 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"SetByCaller.Damage\"",
+        "line": 66,
+        "desclist": [
+          "第 66 行第二个参数 \"SetByCaller.Damage\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 66 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(SetByCaller_Damage, \"SetByCaller.Damage\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(SetByCaller_Heal, \"SetByCaller.Heal\", ...);",
+    "kind": "api",
+    "line": 68,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(SetByCaller_Heal, \"SetByCaller.Heal\", \"SetByCaller tag used by healing gameplay effects.\");",
+    "desc": "治疗数值通道，治疗类 GE 用它携带数值；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 68,
+        "desclist": [
+          "第 68 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag SetByCaller_Heal(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"SetByCaller.Heal\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "SetByCaller_Heal",
+        "line": 68,
+        "desclist": [
+          "第 68 行第一个参数 SetByCaller_Heal",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(SetByCaller_Heal) 声明过",
+          "调用方写 LyraGameplayTags::SetByCaller_Heal 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"SetByCaller.Heal\"",
+        "line": 68,
+        "desclist": [
+          "第 68 行第二个参数 \"SetByCaller.Heal\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 68 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(SetByCaller_Heal, \"SetByCaller.Heal\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Cheat_GodMode, \"Cheat.GodMode\", ...);",
+    "kind": "api",
+    "line": 71,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Cheat_GodMode, \"Cheat.GodMode\", \"GodMode cheat is active on the owner.\");",
+    "desc": "无敌模式已在拥有者身上激活；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 71,
+        "desclist": [
+          "第 71 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Cheat_GodMode(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Cheat.GodMode\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Cheat_GodMode",
+        "line": 71,
+        "desclist": [
+          "第 71 行第一个参数 Cheat_GodMode",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_GodMode) 声明过",
+          "调用方写 LyraGameplayTags::Cheat_GodMode 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Cheat.GodMode\"",
+        "line": 71,
+        "desclist": [
+          "第 71 行第二个参数 \"Cheat.GodMode\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 71 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Cheat_GodMode, \"Cheat.GodMode\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Cheat_UnlimitedHealth, \"Cheat.UnlimitedHealth\", ...);",
+    "kind": "api",
+    "line": 73,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Cheat_UnlimitedHealth, \"Cheat.UnlimitedHealth\", \"UnlimitedHealth cheat is active on the owner.\");",
+    "desc": "无限血量已在拥有者身上激活；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 73,
+        "desclist": [
+          "第 73 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Cheat_UnlimitedHealth(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Cheat.UnlimitedHealth\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Cheat_UnlimitedHealth",
+        "line": 73,
+        "desclist": [
+          "第 73 行第一个参数 Cheat_UnlimitedHealth",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cheat_UnlimitedHealth) 声明过",
+          "调用方写 LyraGameplayTags::Cheat_UnlimitedHealth 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Cheat.UnlimitedHealth\"",
+        "line": 73,
+        "desclist": [
+          "第 73 行第二个参数 \"Cheat.UnlimitedHealth\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 73 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Cheat_UnlimitedHealth, \"Cheat.UnlimitedHealth\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Crouching, \"Status.Crouching\", ...);",
+    "kind": "api",
+    "line": 76,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Crouching, \"Status.Crouching\", \"Target is crouching.\");",
+    "desc": "目标正在蹲下；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 76,
+        "desclist": [
+          "第 76 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Status_Crouching(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Status.Crouching\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Status_Crouching",
+        "line": 76,
+        "desclist": [
+          "第 76 行第一个参数 Status_Crouching",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Crouching) 声明过",
+          "调用方写 LyraGameplayTags::Status_Crouching 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Status.Crouching\"",
+        "line": 76,
+        "desclist": [
+          "第 76 行第二个参数 \"Status.Crouching\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 76 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Crouching, \"Status.Crouching\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_AutoRunning, \"Status.AutoRunning\", ...);",
+    "kind": "api",
+    "line": 78,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_AutoRunning, \"Status.AutoRunning\", \"Target is auto-running.\");",
+    "desc": "目标正在自动奔跑；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 78,
+        "desclist": [
+          "第 78 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Status_AutoRunning(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Status.AutoRunning\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Status_AutoRunning",
+        "line": 78,
+        "desclist": [
+          "第 78 行第一个参数 Status_AutoRunning",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_AutoRunning) 声明过",
+          "调用方写 LyraGameplayTags::Status_AutoRunning 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Status.AutoRunning\"",
+        "line": 78,
+        "desclist": [
+          "第 78 行第二个参数 \"Status.AutoRunning\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 78 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_AutoRunning, \"Status.AutoRunning\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Death, \"Status.Death\", ...);",
+    "kind": "api",
+    "line": 80,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Death, \"Status.Death\", \"Target has the death status.\");",
+    "desc": "目标处于死亡状态，父标签；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 80,
+        "desclist": [
+          "第 80 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Status_Death(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Status.Death\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Status_Death",
+        "line": 80,
+        "desclist": [
+          "第 80 行第一个参数 Status_Death",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death) 声明过",
+          "调用方写 LyraGameplayTags::Status_Death 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Status.Death\"",
+        "line": 80,
+        "desclist": [
+          "第 80 行第二个参数 \"Status.Death\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 80 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Death, \"Status.Death\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Death_Dying, \"Status.Death.Dying\", ...);",
+    "kind": "api",
+    "line": 82,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Death_Dying, \"Status.Death.Dying\", \"Target has begun the death process.\");",
+    "desc": "目标进入死亡流程中；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 82,
+        "desclist": [
+          "第 82 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Status_Death_Dying(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Status.Death.Dying\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Status_Death_Dying",
+        "line": 82,
+        "desclist": [
+          "第 82 行第一个参数 Status_Death_Dying",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dying) 声明过",
+          "调用方写 LyraGameplayTags::Status_Death_Dying 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Status.Death.Dying\"",
+        "line": 82,
+        "desclist": [
+          "第 82 行第二个参数 \"Status.Death.Dying\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 82 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Death_Dying, \"Status.Death.Dying\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Death_Dead, \"Status.Death.Dead\", ...);",
+    "kind": "api",
+    "line": 84,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Death_Dead, \"Status.Death.Dead\", \"Target has finished the death process.\");",
+    "desc": "目标死亡流程已结束；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 84,
+        "desclist": [
+          "第 84 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Status_Death_Dead(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Status.Death.Dead\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Status_Death_Dead",
+        "line": 84,
+        "desclist": [
+          "第 84 行第一个参数 Status_Death_Dead",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Status_Death_Dead) 声明过",
+          "调用方写 LyraGameplayTags::Status_Death_Dead 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Status.Death.Dead\"",
+        "line": 84,
+        "desclist": [
+          "第 84 行第二个参数 \"Status.Death.Dead\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 84 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Status_Death_Dead, \"Status.Death.Dead\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Walking, \"Movement.Mode.Walking\", ...);",
+    "kind": "api",
+    "line": 89,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Walking, \"Movement.Mode.Walking\", \"Default Character movement tag\");",
+    "desc": "走路，默认角色移动标签；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 89,
+        "desclist": [
+          "第 89 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Movement_Mode_Walking(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Movement.Mode.Walking\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Walking",
+        "line": 89,
+        "desclist": [
+          "第 89 行第一个参数 Movement_Mode_Walking",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Walking) 声明过",
+          "调用方写 LyraGameplayTags::Movement_Mode_Walking 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Movement.Mode.Walking\"",
+        "line": 89,
+        "desclist": [
+          "第 89 行第二个参数 \"Movement.Mode.Walking\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 89 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Walking, \"Movement.Mode.Walking\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_NavWalking, \"Movement.Mode.NavWalking\", ...);",
+    "kind": "api",
+    "line": 91,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_NavWalking, \"Movement.Mode.NavWalking\", \"Default Character movement tag\");",
+    "desc": "导航网格走路；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 91,
+        "desclist": [
+          "第 91 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Movement_Mode_NavWalking(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Movement.Mode.NavWalking\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Movement_Mode_NavWalking",
+        "line": 91,
+        "desclist": [
+          "第 91 行第一个参数 Movement_Mode_NavWalking",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_NavWalking) 声明过",
+          "调用方写 LyraGameplayTags::Movement_Mode_NavWalking 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Movement.Mode.NavWalking\"",
+        "line": 91,
+        "desclist": [
+          "第 91 行第二个参数 \"Movement.Mode.NavWalking\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 91 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_NavWalking, \"Movement.Mode.NavWalking\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Falling, \"Movement.Mode.Falling\", ...);",
+    "kind": "api",
+    "line": 93,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Falling, \"Movement.Mode.Falling\", \"Default Character movement tag\");",
+    "desc": "下落；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 93,
+        "desclist": [
+          "第 93 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Movement_Mode_Falling(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Movement.Mode.Falling\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Falling",
+        "line": 93,
+        "desclist": [
+          "第 93 行第一个参数 Movement_Mode_Falling",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Falling) 声明过",
+          "调用方写 LyraGameplayTags::Movement_Mode_Falling 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Movement.Mode.Falling\"",
+        "line": 93,
+        "desclist": [
+          "第 93 行第二个参数 \"Movement.Mode.Falling\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 93 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Falling, \"Movement.Mode.Falling\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Swimming, \"Movement.Mode.Swimming\", ...);",
+    "kind": "api",
+    "line": 95,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Swimming, \"Movement.Mode.Swimming\", \"Default Character movement tag\");",
+    "desc": "游泳；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 95,
+        "desclist": [
+          "第 95 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Movement_Mode_Swimming(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Movement.Mode.Swimming\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Swimming",
+        "line": 95,
+        "desclist": [
+          "第 95 行第一个参数 Movement_Mode_Swimming",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Swimming) 声明过",
+          "调用方写 LyraGameplayTags::Movement_Mode_Swimming 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Movement.Mode.Swimming\"",
+        "line": 95,
+        "desclist": [
+          "第 95 行第二个参数 \"Movement.Mode.Swimming\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 95 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Swimming, \"Movement.Mode.Swimming\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Flying, \"Movement.Mode.Flying\", ...);",
+    "kind": "api",
+    "line": 97,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Flying, \"Movement.Mode.Flying\", \"Default Character movement tag\");",
+    "desc": "飞行；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 97,
+        "desclist": [
+          "第 97 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Movement_Mode_Flying(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Movement.Mode.Flying\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Flying",
+        "line": 97,
+        "desclist": [
+          "第 97 行第一个参数 Movement_Mode_Flying",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Flying) 声明过",
+          "调用方写 LyraGameplayTags::Movement_Mode_Flying 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Movement.Mode.Flying\"",
+        "line": 97,
+        "desclist": [
+          "第 97 行第二个参数 \"Movement.Mode.Flying\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 97 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Flying, \"Movement.Mode.Flying\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Custom, \"Movement.Mode.Custom\", ...);",
+    "kind": "api",
+    "line": 101,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tUE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Custom, \"Movement.Mode.Custom\", \"This is invalid and should be replaced with custom tags.  See LyraGameplayTags::CustomMovementModeTagMap.\");",
+    "desc": "自定义移动模式占位标签，本身无效，真正的自定义标签要自己填进 CustomMovementModeTagMap；第一个参数是 C++ 变量名，第二个是标签路径字符串，第三个是英文说明（英文说明属标签元数据，不翻译）。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG_COMMENT",
+        "line": 101,
+        "desclist": [
+          "第 101 行调用的宏，定义在 NativeGameplayTags.h 第 36 行",
+          "作用：展开为 FNativeGameplayTag Movement_Mode_Custom(UE_PLUGIN_NAME, UE_MODULE_NAME, TEXT(\"Movement.Mode.Custom\"), TEXT(\"...\"), ...);",
+          "宏内部用 static_assert 检查当前文件必须以 .cpp 结尾，所以只能写在 .cpp 里，写进 .h 会直接编译报错"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Custom",
+        "line": 101,
+        "desclist": [
+          "第 101 行第一个参数 Movement_Mode_Custom",
+          "作用：C++ 全局变量名，头文件第 20~118 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Custom) 声明过",
+          "调用方写 LyraGameplayTags::Movement_Mode_Custom 直接拿到 FGameplayTag"
+        ]
+      },
+      {
+        "name": "\"Movement.Mode.Custom\"",
+        "line": 101,
+        "desclist": [
+          "第 101 行第二个参数 \"Movement.Mode.Custom\"",
+          "作用：标签路径字符串，用点分层；引擎按点自动建立父子层级，例如 Status.Death.Dying 的父标签是 Status.Death",
+          "第三段英文说明（不翻译）会在标签浏览器里显示"
+        ]
+      }
+    ],
+    "usage": "第 101 行写 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Custom, \"Movement.Mode.Custom\", \"<英文说明原样照抄>\"); 变量名与头文件声明必须逐字一致，路径字符串不能改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const TMap<uint8, FGameplayTag> MovementModeTagMap =",
+    "kind": "api",
+    "line": 105,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tconst TMap<uint8, FGameplayTag> MovementModeTagMap =",
+    "desc": "引擎内置移动模式到标签的映射表定义，头文件第 100 行用 extern 声明过，这里是唯一实现。",
+    "types": [
+      {
+        "name": "MovementModeTagMap",
+        "line": 105,
+        "desclist": [
+          "第 105 行定义起始，第 106 行 { 开始，第 119 行 }; 结束",
+          "作用：把 EMovementMode 的 6 个值映射到 6 个 Movement.Mode.* 标签；",
+          "角色切换移动模式时，LyraCharacter::SetMovementModeTag 用它查标签再写进 ASC（见 LyraCharacter.cpp 第 416 行）"
+        ]
+      },
+      {
+        "name": "const",
+        "line": 105,
+        "desclist": [
+          "第 105 行 const 修饰",
+          "作用：表建好后只读；extern const 与 const 配合时，头文件写 extern、本文件写 const，链接器才能正确匹配"
+        ]
+      },
+      {
+        "name": "TMap<uint8, FGameplayTag>",
+        "line": 105,
+        "desclist": [
+          "第 105 行变量类型",
+          "作用：Key 用 uint8 而不是 EMovementMode，因为 EMovementMode 是 UENUM，直接当 TMap Key 会牵扯 UHT 反射与 GetTypeHash 的实现"
+        ]
+      },
+      {
+        "name": "初始化列表",
+        "line": 106,
+        "desclist": [
+          "第 106 行 { 与第 119 行 }; 之间是初始化列表，每行一个 { Key, Value }",
+          "作用：C++11 的 initializer_list 构造，无需先 new 再 Add；6 个元素顺序与枚举声明顺序一致"
+        ]
+      }
+    ],
+    "usage": "第 105 行写 const TMap<uint8, FGameplayTag> MovementModeTagMap = { ... }; 表成员必须与标签定义在同一命名空间，否则 Value 找不到。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{ MOVE_Walking, Movement_Mode_Walking },",
+    "kind": "api",
+    "line": 108,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t{ MOVE_Walking, Movement_Mode_Walking },",
+    "desc": "走路：把 EMovementMode 的 MOVE_Walking 映射到 Movement_Mode_Walking 标签。",
+    "types": [
+      {
+        "name": "MOVE_Walking",
+        "line": 108,
+        "desclist": [
+          "第 108 行 Key 部分 MOVE_Walking",
+          "作用：枚举值，来自 Engine/EngineTypes.h；MOVE_Walking 的整型值等于 1，所以 TMap 的 Key 是 uint8 也能装下"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Walking",
+        "line": 108,
+        "desclist": [
+          "第 108 行 Value 部分 Movement_Mode_Walking",
+          "作用：第 108 行定义的标签变量，类型 FNativeGameplayTag，可隐式转成 FGameplayTag",
+          "这条映射的用途：角色进入 走路 状态时，ASC 上会挂上对应标签，GA / GE 用标签条件就能判断当前移动状态"
+        ]
+      }
+    ],
+    "usage": "第 108 行写 { MOVE_Walking, Movement_Mode_Walking },；Key 与 Value 之间固定一个逗号加空格，与 Lyra 原样保持一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{ MOVE_NavWalking, Movement_Mode_NavWalking },",
+    "kind": "api",
+    "line": 110,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t{ MOVE_NavWalking, Movement_Mode_NavWalking },",
+    "desc": "导航网格走路：把 EMovementMode 的 MOVE_NavWalking 映射到 Movement_Mode_NavWalking 标签。",
+    "types": [
+      {
+        "name": "MOVE_NavWalking",
+        "line": 110,
+        "desclist": [
+          "第 110 行 Key 部分 MOVE_NavWalking",
+          "作用：枚举值，来自 Engine/EngineTypes.h；MOVE_NavWalking 的整型值等于 2，所以 TMap 的 Key 是 uint8 也能装下"
+        ]
+      },
+      {
+        "name": "Movement_Mode_NavWalking",
+        "line": 110,
+        "desclist": [
+          "第 110 行 Value 部分 Movement_Mode_NavWalking",
+          "作用：第 110 行定义的标签变量，类型 FNativeGameplayTag，可隐式转成 FGameplayTag",
+          "这条映射的用途：角色进入 导航网格走路 状态时，ASC 上会挂上对应标签，GA / GE 用标签条件就能判断当前移动状态"
+        ]
+      }
+    ],
+    "usage": "第 110 行写 { MOVE_NavWalking, Movement_Mode_NavWalking },；Key 与 Value 之间固定一个逗号加空格，与 Lyra 原样保持一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{ MOVE_Falling, Movement_Mode_Falling },",
+    "kind": "api",
+    "line": 112,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t{ MOVE_Falling, Movement_Mode_Falling },",
+    "desc": "下落：把 EMovementMode 的 MOVE_Falling 映射到 Movement_Mode_Falling 标签。",
+    "types": [
+      {
+        "name": "MOVE_Falling",
+        "line": 112,
+        "desclist": [
+          "第 112 行 Key 部分 MOVE_Falling",
+          "作用：枚举值，来自 Engine/EngineTypes.h；MOVE_Falling 的整型值等于 3，所以 TMap 的 Key 是 uint8 也能装下"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Falling",
+        "line": 112,
+        "desclist": [
+          "第 112 行 Value 部分 Movement_Mode_Falling",
+          "作用：第 112 行定义的标签变量，类型 FNativeGameplayTag，可隐式转成 FGameplayTag",
+          "这条映射的用途：角色进入 下落 状态时，ASC 上会挂上对应标签，GA / GE 用标签条件就能判断当前移动状态"
+        ]
+      }
+    ],
+    "usage": "第 112 行写 { MOVE_Falling, Movement_Mode_Falling },；Key 与 Value 之间固定一个逗号加空格，与 Lyra 原样保持一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{ MOVE_Swimming, Movement_Mode_Swimming },",
+    "kind": "api",
+    "line": 114,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t{ MOVE_Swimming, Movement_Mode_Swimming },",
+    "desc": "游泳：把 EMovementMode 的 MOVE_Swimming 映射到 Movement_Mode_Swimming 标签。",
+    "types": [
+      {
+        "name": "MOVE_Swimming",
+        "line": 114,
+        "desclist": [
+          "第 114 行 Key 部分 MOVE_Swimming",
+          "作用：枚举值，来自 Engine/EngineTypes.h；MOVE_Swimming 的整型值等于 4，所以 TMap 的 Key 是 uint8 也能装下"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Swimming",
+        "line": 114,
+        "desclist": [
+          "第 114 行 Value 部分 Movement_Mode_Swimming",
+          "作用：第 114 行定义的标签变量，类型 FNativeGameplayTag，可隐式转成 FGameplayTag",
+          "这条映射的用途：角色进入 游泳 状态时，ASC 上会挂上对应标签，GA / GE 用标签条件就能判断当前移动状态"
+        ]
+      }
+    ],
+    "usage": "第 114 行写 { MOVE_Swimming, Movement_Mode_Swimming },；Key 与 Value 之间固定一个逗号加空格，与 Lyra 原样保持一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{ MOVE_Flying, Movement_Mode_Flying },",
+    "kind": "api",
+    "line": 116,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t{ MOVE_Flying, Movement_Mode_Flying },",
+    "desc": "飞行：把 EMovementMode 的 MOVE_Flying 映射到 Movement_Mode_Flying 标签。",
+    "types": [
+      {
+        "name": "MOVE_Flying",
+        "line": 116,
+        "desclist": [
+          "第 116 行 Key 部分 MOVE_Flying",
+          "作用：枚举值，来自 Engine/EngineTypes.h；MOVE_Flying 的整型值等于 5，所以 TMap 的 Key 是 uint8 也能装下"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Flying",
+        "line": 116,
+        "desclist": [
+          "第 116 行 Value 部分 Movement_Mode_Flying",
+          "作用：第 116 行定义的标签变量，类型 FNativeGameplayTag，可隐式转成 FGameplayTag",
+          "这条映射的用途：角色进入 飞行 状态时，ASC 上会挂上对应标签，GA / GE 用标签条件就能判断当前移动状态"
+        ]
+      }
+    ],
+    "usage": "第 116 行写 { MOVE_Flying, Movement_Mode_Flying },；Key 与 Value 之间固定一个逗号加空格，与 Lyra 原样保持一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{ MOVE_Custom, Movement_Mode_Custom },",
+    "kind": "api",
+    "line": 118,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t{ MOVE_Custom, Movement_Mode_Custom }",
+    "desc": "自定义移动模式占位：把 EMovementMode 的 MOVE_Custom 映射到 Movement_Mode_Custom 标签。",
+    "types": [
+      {
+        "name": "MOVE_Custom",
+        "line": 118,
+        "desclist": [
+          "第 118 行 Key 部分 MOVE_Custom",
+          "作用：枚举值，来自 Engine/EngineTypes.h；MOVE_Custom 的整型值等于 6，所以 TMap 的 Key 是 uint8 也能装下"
+        ]
+      },
+      {
+        "name": "Movement_Mode_Custom",
+        "line": 118,
+        "desclist": [
+          "第 118 行 Value 部分 Movement_Mode_Custom",
+          "作用：第 118 行定义的标签变量，类型 FNativeGameplayTag，可隐式转成 FGameplayTag",
+          "这条映射的用途：角色进入 自定义移动模式占位 状态时，ASC 上会挂上对应标签，GA / GE 用标签条件就能判断当前移动状态"
+        ]
+      }
+    ],
+    "usage": "第 118 行写 { MOVE_Custom, Movement_Mode_Custom },；Key 与 Value 之间固定一个逗号加空格，与 Lyra 原样保持一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "};（MovementModeTagMap 结束）",
+    "kind": "api",
+    "line": 119,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t};",
+    "desc": "MovementModeTagMap 初始化列表的结束行；注意 TMap 的元素之间用逗号，但最后一个元素后面不写逗号。",
+    "types": [
+      {
+        "name": "};",
+        "line": 119,
+        "desclist": [
+          "第 119 行 }; 结束第 105 行开始的表",
+          "作用：C++ 语法要求变量初始化末尾带分号，漏掉报「应输入 ;」"
+        ]
+      }
+    ],
+    "usage": "照抄；写成 } 漏分号会连锁报一堆错误。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const TMap<uint8, FGameplayTag> CustomMovementModeTagMap =",
+    "kind": "api",
+    "line": 122,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tconst TMap<uint8, FGameplayTag> CustomMovementModeTagMap =",
+    "desc": "自定义移动模式到标签的映射表定义，Lyra 故意留空，给扩展者自己填。",
+    "types": [
+      {
+        "name": "CustomMovementModeTagMap",
+        "line": 122,
+        "desclist": [
+          "第 122 行定义起始，第 123 行 { 开始，第 125 行 }; 结束，中间没有任何元素",
+          "作用：引擎的 MOVE_Custom 只有一个枚举值，具体是哪一种自定义移动（爬墙 / 滑翔 / 载具）要靠 CustomMovementMode 这个 uint8 区分；",
+          "这张表把 CustomMovementMode 的每个值映射到各自的标签，所以默认空表意味着「MOVE_Custom 暂时没有有效标签」"
+        ]
+      },
+      {
+        "name": "LyraCharacter.cpp 第 412 行",
+        "line": 412,
+        "desclist": [
+          "调用方：LyraGameplayTags::CustomMovementModeTagMap.Find(CustomMovementMode)",
+          "作用：只在 MovementMode == MOVE_Custom 时才查这张表，其他模式查 MovementModeTagMap"
+        ]
+      }
+    ],
+    "usage": "第 122 行写 const TMap<uint8, FGameplayTag> CustomMovementModeTagMap = { }; 扩展自定义移动时在花括号里填 { 自定义模式值, 自定义标签 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const TMap<uint8, FGameplayTag> MovementModeTagMap 的元素个数差异",
+    "kind": "api",
+    "line": 123,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t{",
+    "desc": "CustomMovementModeTagMap 的花括号起始行，内部只有一行注释，没有任何元素。",
+    "types": [
+      {
+        "name": "{",
+        "line": 123,
+        "desclist": [
+          "第 123 行 { 起始，第 125 行 }; 结束",
+          "作用：空初始化列表；TMap 允许空表，Find 时一律返回 nullptr"
+        ]
+      }
+    ],
+    "usage": "照抄；不要删掉这段空表，删了就不符合一比一原则。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "};（CustomMovementModeTagMap 结束）",
+    "kind": "api",
+    "line": 125,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t};",
+    "desc": "CustomMovementModeTagMap 初始化列表的结束行。",
+    "types": [
+      {
+        "name": "};",
+        "line": 125,
+        "desclist": [
+          "第 125 行 }; 结束第 122 行开始的空表",
+          "作用：与第 119 行结构完全对称，只是表里没有元素"
+        ]
+      }
+    ],
+    "usage": "照抄；漏分号编译失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString)",
+    "kind": "method",
+    "line": 128,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\tFGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString)",
+    "desc": "按字符串查标签的函数实现，头文件第 15 行已声明；bMatchPartialString 为 true 时允许子串兜底匹配。",
+    "types": [
+      {
+        "name": "FindTagByString",
+        "line": 128,
+        "desclist": [
+          "第 128 行函数定义，头文件第 15 行有对应声明",
+          "作用：把配置表 / 存档里存的标签字符串转成 FGameplayTag；实现必须与声明的签名逐字一致（默认参数只写在声明处，实现里不能重复写 = false）"
+        ]
+      },
+      {
+        "name": "TagString",
+        "line": 128,
+        "desclist": [
+          "第 128 行参数 const FString& TagString",
+          "作用：要查的标签字符串；用 const 引用避免拷贝"
+        ]
+      },
+      {
+        "name": "bMatchPartialString",
+        "line": 128,
+        "desclist": [
+          "第 128 行参数 bool bMatchPartialString，实现里不写默认值",
+          "作用：true 时精确查不到会退而做子串匹配兜底；C++ 规定默认参数只能在声明或定义中写一次，这里写在头文件第 15 行"
+        ]
+      }
+    ],
+    "usage": "第 128 行写 FGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString)；注意不能写成 = false，否则报「重定义默认参数」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const UGameplayTagsManager& Manager = UGameplayTagsManager::Get();",
+    "kind": "api",
+    "line": 131,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\tconst UGameplayTagsManager& Manager = UGameplayTagsManager::Get();",
+    "desc": "取全局标签管理器单例，后面所有查询都走它。",
+    "types": [
+      {
+        "name": "UGameplayTagsManager::Get",
+        "line": 131,
+        "desclist": [
+          "第 131 行 UGameplayTagsManager::Get()",
+          "作用：静态单例访问器，声明在 GameplayTagsManager.h 第 337 行，返回唯一实例的引用"
+        ]
+      },
+      {
+        "name": "Manager",
+        "line": 131,
+        "desclist": [
+          "第 131 行局部变量，const 引用",
+          "作用：用 const 引用避免拷贝；第 133 行与第 141 行都用它调方法"
+        ]
+      }
+    ],
+    "usage": "第 131 行写 const UGameplayTagsManager& Manager = UGameplayTagsManager::Get(); 每次调用只取一次，不要在两处各取一遍。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "FGameplayTag Tag = Manager.RequestGameplayTag(FName(*TagString), false);",
+    "kind": "api",
+    "line": 133,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\tFGameplayTag Tag = Manager.RequestGameplayTag(FName(*TagString), false);",
+    "desc": "先把字符串包成 FName 做精确查询，第二个参数 false 表示找不到时返回空标签而不报错。",
+    "types": [
+      {
+        "name": "RequestGameplayTag",
+        "line": 133,
+        "desclist": [
+          "第 133 行 Manager.RequestGameplayTag(FName(*TagString), false)",
+          "作用：精确查标签，声明在 GameplayTagsManager.h 第 368 行"
+        ]
+      },
+      {
+        "name": "FName(*TagString)",
+        "line": 133,
+        "desclist": [
+          "第 133 行第一个实参",
+          "作用：标签名在引擎内部是 FName，所以先把 FString 转成 FName；*TagString 取的是 const TCHAR* "
+        ]
+      },
+      {
+        "name": "false",
+        "line": 133,
+        "desclist": [
+          "第 133 行第二个实参 ErrorIfNotFound=false",
+          "作用：找不到时不打错误、不中断，直接返回无效标签，让下面的兜底分支有机会接管"
+        ]
+      },
+      {
+        "name": "Tag",
+        "line": 133,
+        "desclist": [
+          "第 133 行局部变量，第 136 行判有效、第 152 行可能被改写、第 160 行返回",
+          "作用：承载查询结果"
+        ]
+      }
+    ],
+    "usage": "第 133 行写 FGameplayTag Tag = Manager.RequestGameplayTag(FName(*TagString), false); 第二个参数写 true 会在查不到时直接报错，失去兜底意义。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (!Tag.IsValid() && bMatchPartialString)",
+    "kind": "api",
+    "line": 136,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\tif (!Tag.IsValid() && bMatchPartialString)",
+    "desc": "精确没查到、且调用方允许部分匹配时，才进入兜底分支。",
+    "types": [
+      {
+        "name": "IsValid",
+        "line": 136,
+        "desclist": [
+          "第 136 行 Tag.IsValid()",
+          "作用：FGameplayTag 的成员函数，标签名为 NAME_None 时返回 false"
+        ]
+      },
+      {
+        "name": "bMatchPartialString",
+        "line": 136,
+        "desclist": [
+          "第 136 行条件之二",
+          "作用：由调用方决定要不要兜底；默认 false 表示严格精确匹配"
+        ]
+      }
+    ],
+    "usage": "第 136 行写 if (!Tag.IsValid() && bMatchPartialString)；两个条件用 && 连接，缺任何一个都会导致兜底行为不符合预期。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "FGameplayTagContainer AllTags;",
+    "kind": "api",
+    "line": 139,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t\tFGameplayTagContainer AllTags;",
+    "desc": "准备一个容器装所有已注册标签，供下面的遍历使用。",
+    "types": [
+      {
+        "name": "FGameplayTagContainer",
+        "line": 139,
+        "desclist": [
+          "第 139 行局部变量类型",
+          "作用：标签容器，内部是 TArray<FGameplayTag> 的封装，提供 HasTag / HasAny 等层级匹配能力"
+        ]
+      },
+      {
+        "name": "AllTags",
+        "line": 139,
+        "desclist": [
+          "第 139 行声明，第 141 行作为出参、第 144 行被遍历",
+          "作用：承接全量标签；只在兜底分支里才会被填充，所以放在 if 内部声明就够"
+        ]
+      }
+    ],
+    "usage": "第 139 行写 FGameplayTagContainer AllTags; 声明在建容器之前不能省，否则第 141 行报未定义。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Manager.RequestAllGameplayTags(AllTags, true);",
+    "kind": "api",
+    "line": 141,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t\tManager.RequestAllGameplayTags(AllTags, true);",
+    "desc": "把全部标签取出来，第二个参数 true 表示连只在 ini 里登记、还没被加载的标签也一并取出。",
+    "types": [
+      {
+        "name": "RequestAllGameplayTags",
+        "line": 141,
+        "desclist": [
+          "第 141 行 Manager.RequestAllGameplayTags(AllTags, true)",
+          "作用：全量标签查询，声明在 GameplayTagsManager.h 第 532 行"
+        ]
+      },
+      {
+        "name": "AllTags",
+        "line": 141,
+        "desclist": [
+          "第 141 行第一个实参，出参",
+          "作用：结果写回这个容器"
+        ]
+      },
+      {
+        "name": "true",
+        "line": 141,
+        "desclist": [
+          "第 141 行第二个实参 OnlyIncludeDictionaryTags=true",
+          "作用：参数名与实际语义相反，传 true 表示「只包含来自配置字典的标签」，也就是把 ini 里登记的标签也算进来，覆盖面更大"
+        ]
+      }
+    ],
+    "usage": "第 141 行写 Manager.RequestAllGameplayTags(AllTags, true); 传 false 时只能拿到已加载的标签，兜底成功率会下降。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "for (const FGameplayTag& TestTag : AllTags)",
+    "kind": "api",
+    "line": 144,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t\tfor (const FGameplayTag& TestTag : AllTags)",
+    "desc": "遍历全部标签，找第一个名字里包含输入字符串的。",
+    "types": [
+      {
+        "name": "TestTag",
+        "line": 144,
+        "desclist": [
+          "第 144 行循环变量 const FGameplayTag&",
+          "作用：当前被检查的标签；用 const 引用避免每个元素拷贝一次"
+        ]
+      },
+      {
+        "name": "AllTags",
+        "line": 144,
+        "desclist": [
+          "第 144 行被遍历的容器，第 139 行声明",
+          "作用：C++11 范围 for，等价于对容器内每个元素依次执行循环体"
+        ]
+      }
+    ],
+    "usage": "第 144 行写 for (const FGameplayTag& TestTag : AllTags)；不要写成 int i 下标循环，FGameplayTagContainer 不保证可下标访问。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "if (TestTag.ToString().Contains(TagString))",
+    "kind": "api",
+    "line": 147,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t\t\tif (TestTag.ToString().Contains(TagString))",
+    "desc": "判断当前标签的完整路径里是否包含输入的字符串；Contains 是子串匹配，不是前缀匹配。",
+    "types": [
+      {
+        "name": "ToString",
+        "line": 147,
+        "desclist": [
+          "第 147 行 TestTag.ToString()",
+          "作用：把标签还原成字符串，例如 Status.Death.Dying"
+        ]
+      },
+      {
+        "name": "Contains",
+        "line": 147,
+        "desclist": [
+          "第 147 行 .Contains(TagString)",
+          "作用：FString 的子串查找，只要任一段命中就算匹配；正因为是子串匹配，输入 \"Death\" 会命中 Status.Death、Status.Death.Dying、GameplayEvent.Death 三个中的第一个"
+        ]
+      }
+    ],
+    "usage": "第 147 行写 if (TestTag.ToString().Contains(TagString))；换成 StartsWith 会变成前缀匹配，行为与 Lyra 不一致。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "UE_LOG(LogLyra, Display, TEXT(\"Could not find exact match for tag [%s] but found partial match on tag [%s].\"), *TagString, *TestTag.ToString());",
+    "kind": "api",
+    "line": 150,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t\t\t\tUE_LOG(LogLyra, Display, TEXT(\"Could not find exact match for tag [%s] but found partial match on tag [%s].\"), *TagString, *TestTag.ToString());",
+    "desc": "打一条 Display 级日志，明确告诉调用方这次是模糊匹配的结果，方便排查配置写错标签名的情况。",
+    "types": [
+      {
+        "name": "UE_LOG",
+        "line": 150,
+        "desclist": [
+          "第 150 行 UE_LOG(LogLyra, Display, TEXT(...), ...)",
+          "作用：引擎日志宏，第一个参数是频道，第二个是详细级别，第三个是格式串，之后是可变参数"
+        ]
+      },
+      {
+        "name": "LogLyra",
+        "line": 150,
+        "desclist": [
+          "第 150 行频道参数",
+          "作用：本工程自定义频道，来自第 12 行的 LyraLogChannels.h"
+        ]
+      },
+      {
+        "name": "Display",
+        "line": 150,
+        "desclist": [
+          "第 150 行详细级别",
+          "作用：默认会打印到日志与屏幕；比 Log 高一级、比 Warning 低一级"
+        ]
+      },
+      {
+        "name": "*TagString",
+        "line": 150,
+        "desclist": [
+          "第 150 行第一个格式参数",
+          "作用：FString 用 * 取内部 TCHAR*，因为 %s 期望宽字符串指针；漏掉 * 会编译报类型不匹配"
+        ]
+      },
+      {
+        "name": "*TestTag.ToString()",
+        "line": 150,
+        "desclist": [
+          "第 150 行第二个格式参数",
+          "作用：临时 FString 的 * 取指针；注意临时对象在下一条语句结束就销毁，所以只能当场用在 UE_LOG 里"
+        ]
+      }
+    ],
+    "usage": "第 150 行照抄整条 UE_LOG；Text 里的英文日志文案属运行时字符串，不翻译。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "Tag = TestTag;",
+    "kind": "api",
+    "line": 152,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t\t\t\tTag = TestTag;",
+    "desc": "用模糊匹配到的标签覆盖掉前面的无效结果。",
+    "types": [
+      {
+        "name": "Tag",
+        "line": 152,
+        "desclist": [
+          "第 152 行赋值左侧，第 133 行声明",
+          "作用：被覆盖后第 160 行返回的就是模糊匹配结果；注意只覆盖第一个命中的，不再继续找更精确的"
+        ]
+      },
+      {
+        "name": "TestTag",
+        "line": 152,
+        "desclist": [
+          "第 152 行赋值右侧",
+          "作用：当前循环命中的标签"
+        ]
+      }
+    ],
+    "usage": "第 152 行写 Tag = TestTag; 不要写 Tag == TestTag，那样是判断而不是赋值。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "break;",
+    "kind": "api",
+    "line": 154,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\t\t\t\tbreak;",
+    "desc": "只取第一个命中就跳出循环，避免同名不同层级的标签互相覆盖。",
+    "types": [
+      {
+        "name": "break",
+        "line": 154,
+        "desclist": [
+          "第 154 行 break;",
+          "作用：立即结束最近一层 for 循环；由于 AllTags 的遍历顺序依赖注册顺序，取第一个命中意味着结果是「注册最早的那个」而不是「最匹配的那个」"
+        ]
+      }
+    ],
+    "usage": "第 154 行写 break; 去掉后会继续遍历，最终结果变成「注册最晚的那个」，行为与 Lyra 不一致。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "return Tag;",
+    "kind": "api",
+    "line": 160,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t\treturn Tag;",
+    "desc": "返回查询结果，可能是有效标签，也可能是空标签（精确没查到且不允许兜底）。",
+    "types": [
+      {
+        "name": "return Tag",
+        "line": 160,
+        "desclist": [
+          "第 160 行 return Tag;",
+          "作用：唯一出口；调用方必须自己用 IsValid() 判断结果是否有效"
+        ]
+      }
+    ],
+    "usage": "第 160 行写 return Tag; 函数只有这一个 return，便于统一处理。",
+    "frequency": "必然执行"
+  },
+  {
+    "name": "}（FindTagByString 函数体结束）",
+    "kind": "api",
+    "line": 161,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\LyraGameplayTags.cpp",
+    "raw": "\t}",
+    "desc": "FindTagByString 函数体的结束花括号。",
+    "types": [
+      {
+        "name": "}",
+        "line": 161,
+        "desclist": [
+          "第 161 行 } 结束第 128 行开始的函数",
+          "作用：函数体闭合；第 162 行的 } 才是命名空间闭合，两个括号缩进不同层级"
+        ]
+      }
+    ],
+    "usage": "照抄；注意函数体缩进一层（一个 Tab），命名空间闭合不缩进。",
+    "frequency": "必然执行"
+  }
+]
