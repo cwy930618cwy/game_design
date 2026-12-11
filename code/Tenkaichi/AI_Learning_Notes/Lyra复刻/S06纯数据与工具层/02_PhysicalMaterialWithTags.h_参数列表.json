@@ -1,0 +1,510 @@
+[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "// Copyright Epic Games, Inc. All Rights Reserved.",
+    "desc": "Epic 版权声明，本文件第一行；内容为法律文本，只译说明不改内容。",
+    "types": [
+      {
+        "name": "版权行",
+        "line": 1,
+        "desclist": [
+          "第 1 行 // Copyright Epic Games, Inc. All Rights Reserved.",
+          "作用：法律文本，一个字都不改"
+        ]
+      }
+    ],
+    "usage": "新建任何 UE 源文件都原样照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "api",
+    "line": 3,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，保证同一编译单元只 include 一次，防止 UCLASS 重复定义。",
+    "types": [
+      {
+        "name": "#pragma once",
+        "line": 3,
+        "desclist": [
+          "第 3 行 #pragma once",
+          "作用：按物理路径去重；缺它时多个 .cpp 同时 include 会报 UPhysicalMaterialWithTags 重定义"
+        ]
+      }
+    ],
+    "usage": "每个 .h 在版权注释后紧接写 #pragma once。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayTagContainer.h\"",
+    "kind": "using",
+    "line": 5,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "#include \"GameplayTagContainer.h\"",
+    "src": "D:\\\\ue5\\\\Epic Games\\\\UE_5.6\\\\Engine\\\\Source\\\\Runtime\\\\GameplayTags\\\\Classes\\\\GameplayTagContainer.h",
+    "srcline": 259,
+    "desc": "引入标签容器头文件，本文件用到的 FGameplayTagContainer 定义在这里。",
+    "types": [
+      {
+        "name": "FGameplayTagContainer",
+        "line": 27,
+        "desclist": [
+          "第 27 行 FGameplayTagContainer Tags; 使用该类型",
+          "作用：GameplayTag 的容器，支持层级匹配（有父标签即算匹配）、添加 / 移除 / 查询",
+          "定义在 GameplayTagContainer.h 第 259 行（第 16 行是前置声明）"
+        ]
+      }
+    ],
+    "usage": "第 5 行写 #include \"GameplayTagContainer.h\"；删掉后第 27 行报「未定义的类型」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"PhysicalMaterials/PhysicalMaterial.h\"",
+    "kind": "using",
+    "line": 6,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "#include \"PhysicalMaterials/PhysicalMaterial.h\"",
+    "src": "D:\\\\ue5\\\\Epic Games\\\\UE_5.6\\\\Engine\\\\Source\\\\Runtime\\\\PhysicsCore\\\\Public\\\\PhysicalMaterials\\\\PhysicalMaterial.h",
+    "srcline": 103,
+    "desc": "引入物理材质基类头文件，本文件继承的 UPhysicalMaterial 定义在这里。",
+    "types": [
+      {
+        "name": "UPhysicalMaterial",
+        "line": 18,
+        "desclist": [
+          "第 18 行 class UPhysicalMaterialWithTags : public UPhysicalMaterial 作基类",
+          "作用：原生物理材质，提供 Friction / Restitution / SurfaceType 等物理参数",
+          "定义在 PhysicsCore/Public/PhysicalMaterials/PhysicalMaterial.h 第 103 行，继承 UObject",
+          "★ 注意它在 PhysicsCore 模块，不在 Engine 模块，但 Engine 模块会转发引用"
+        ]
+      }
+    ],
+    "usage": "第 6 行写 #include \"PhysicalMaterials/PhysicalMaterial.h\"；路径带子目录，漏掉 PhysicalMaterials/ 会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"PhysicalMaterialWithTags.generated.h\"",
+    "kind": "using",
+    "line": 8,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "#include \"PhysicalMaterialWithTags.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码；必须是最后一个 include，且文件名必须与 .h 同名。",
+    "types": [
+      {
+        "name": ".generated.h",
+        "line": 8,
+        "desclist": [
+          "第 8 行 #include \"PhysicalMaterialWithTags.generated.h\"",
+          "作用：UHT 编译时生成，内含 GENERATED_BODY 展开所需的全部声明",
+          "★ 三个约束：① 必须是最后一个 include ② 名字必须与本文件名一致 ③ 现在磁盘上不存在，编译后才生成",
+          "缺它时报错「GENERATED_BODY 必须配合 generated.h 使用」"
+        ]
+      }
+    ],
+    "usage": "第 8 行写 #include \"PhysicalMaterialWithTags.generated.h\"；不能手动创建这个文件，也不能改成别的名字。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 10,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject；第 23 行的 FObjectInitializer 间接依赖它，但本文件不需要完整定义。",
+    "types": [
+      {
+        "name": "class UObject;",
+        "line": 10,
+        "desclist": [
+          "第 10 行前置声明",
+          "作用：告诉编译器有这么个类型，但不引入完整定义；指针大小固定，所以够用",
+          "好处：避免 include UObject.h，显著降低编译依赖"
+        ]
+      }
+    ],
+    "usage": "第 10 行写 class UObject;；一旦在类体内解引用 UObject 成员就必须改成 include。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "/**（块注释起始）",
+    "kind": "comment_block",
+    "line": 12,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "/**",
+    "desc": "块注释起始行；这段注释原文写的是 ULyraWeaponInstance，属于源项目的复制粘贴残留。",
+    "types": [
+      {
+        "name": "/**",
+        "line": 12,
+        "desclist": [
+          "第 12 行 /** 起始，第 16 行 */ 结束",
+          "作用：Doxygen 风格块注释；★ 内容与真实类名不符，是源项目残留"
+        ]
+      }
+    ],
+    "usage": "讲义里照抄这段块注释（含错误的 ULyraWeaponInstance），并在上方加中文说明它是残留。",
+    "frequency": "必然有"
+  },
+  {
+    "name": " * ULyraWeaponInstance",
+    "kind": "comment_block",
+    "line": 13,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": " * ULyraWeaponInstance",
+    "desc": "块注释第 2 行：写的是 ULyraWeaponInstance（武器实例类），不是本类 UPhysicalMaterialWithTags。",
+    "types": [
+      {
+        "name": "ULyraWeaponInstance",
+        "line": 13,
+        "desclist": [
+          "第 13 行 原文 * ULyraWeaponInstance",
+          "作用：★ 源项目 bug —— 这段 Doxygen 注释是从武器实例类复制过来没改",
+          "铁律：源项目细节原样保留，不许「顺手修正」"
+        ]
+      }
+    ],
+    "usage": "照抄；讲义里加一行注释说明这是源项目残留。",
+    "frequency": "必然有"
+  },
+  {
+    "name": " *（空注释行）",
+    "kind": "comment_block",
+    "line": 14,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": " *",
+    "desc": "块注释的空白行，只有一个星号。",
+    "types": [
+      {
+        "name": "*",
+        "line": 14,
+        "desclist": [
+          "第 14 行 原文 * （星号后无内容）",
+          "作用：Doxygen 注释里的段落分隔"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": " * A piece of equipment representing a weapon spawned and applied to a pawn",
+    "kind": "comment_block",
+    "line": 15,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": " * A piece of equipment representing a weapon spawned and applied to a pawn",
+    "desc": "块注释第 4 行原文：一件装备，表示一把已被生成并应用到 Pawn 上的武器。",
+    "types": [
+      {
+        "name": "注释正文",
+        "line": 15,
+        "desclist": [
+          "第 15 行 原文 * A piece of equipment representing a weapon spawned and applied to a pawn",
+          "译文：一件装备，表示一把已被生成并应用到 Pawn 上的武器",
+          "★ 内容同样属于武器实例类，与物理材质无关，是残留"
+        ]
+      }
+    ],
+    "usage": "照抄英文原文（块注释属 Doxygen 文档，按铁律译为中文并在讲义里说明）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": " */（块注释结束）",
+    "kind": "comment_block",
+    "line": 16,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": " */",
+    "desc": "块注释结束行。",
+    "types": [
+      {
+        "name": "*/",
+        "line": 16,
+        "desclist": [
+          "第 16 行 */ 结束第 12 行开始的块注释",
+          "作用：块注释闭合"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UCLASS()",
+    "kind": "api",
+    "line": 17,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "UCLASS()",
+    "src": "D:\\\\ue5\\\\Epic Games\\\\UE_5.6\\\\Engine\\\\Source\\\\Runtime\\\\CoreUObject\\\\Public\\\\UObject\\\\ObjectMacros.h",
+    "srcline": 14,
+    "desc": "UHT 标记宏，声明这是一个参与反射的 UCLASS；括号空着表示使用默认设置。",
+    "types": [
+      {
+        "name": "UCLASS()",
+        "line": 17,
+        "desclist": [
+          "第 17 行 UCLASS()",
+          "作用：让 UHT 为下面的类生成 StaticClass()、属性链表、构造函数包装等反射代码",
+          "常见参数：Blueprintable / BlueprintType / Abstract / MinimalAPI / NotBlueprintable",
+          "定义在 ObjectMacros.h 第 14 行（前置声明处）"
+        ]
+      }
+    ],
+    "usage": "第 17 行写 UCLASS()；漏掉时该类无法被蓝图引用、无法序列化、无法在编辑器里创建资产。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UPhysicalMaterialWithTags : public UPhysicalMaterial",
+    "kind": "class",
+    "line": 18,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "class UPhysicalMaterialWithTags : public UPhysicalMaterial",
+    "desc": "定义带标签的物理材质类，继承 UPhysicalMaterial；这是 Lyra 对原生物理材质的数据扩展。",
+    "types": [
+      {
+        "name": "UPhysicalMaterialWithTags",
+        "line": 18,
+        "desclist": [
+          "第 18 行类名",
+          "作用：给物理材质加一个标签容器，让游戏逻辑能读「这是什么材质」",
+          "命名规范：U 前缀表示 UObject 派生类；类名与文件名一致"
+        ]
+      },
+      {
+        "name": "UPhysicalMaterial",
+        "line": 18,
+        "desclist": [
+          "第 18 行冒号后面作基类",
+          "作用：原生物理材质，提供 Friction / Restitution / SurfaceType 等参数；本类全部继承"
+        ]
+      },
+      {
+        "name": "public",
+        "line": 18,
+        "desclist": [
+          "第 18 行继承方式 public",
+          "作用：保持父类的公开接口可见；UE 里 UObject 继承基本都是 public"
+        ]
+      }
+    ],
+    "usage": "第 18 行写 class UPhysicalMaterialWithTags : public UPhysicalMaterial；继承方式写成 private 会导致父类接口不可用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "{",
+    "desc": "类体的起始花括号。",
+    "types": [
+      {
+        "name": "{",
+        "line": 19,
+        "desclist": [
+          "第 19 行 { 起始，第 28 行 }; 结束",
+          "作用：类定义边界"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 20,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码的插槽；必须是类体第一个内容，位于所有访问修饰符之前。",
+    "types": [
+      {
+        "name": "GENERATED_BODY()",
+        "line": 20,
+        "desclist": [
+          "第 20 行 GENERATED_BODY()",
+          "作用：编译时被替换成一大段反射代码（默认构造函数、静态类信息、属性注册）",
+          "★ 必须放在类体最开头，访问修饰符 public: 之前",
+          "旧式变体：GENERATED_UCLASS_BODY()（自己声明构造函数）"
+        ]
+      }
+    ],
+    "usage": "第 20 行写 GENERATED_BODY()；位置写错（例如放在 public: 之后）会报「GENERATED_BODY 必须在类体开头」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "public:",
+    "desc": "访问修饰符：以下成员对外公开。",
+    "types": [
+      {
+        "name": "public:",
+        "line": 22,
+        "desclist": [
+          "第 22 行 public:",
+          "作用：构造函数与 Tags 字段都对其他模块可见；父类接口本身也是 public"
+        ]
+      }
+    ],
+    "usage": "第 22 行写 public:；写成 private: 会让构造函数无法从外部调用，反射创建失败。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPhysicalMaterialWithTags(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());",
+    "kind": "constructor",
+    "line": 23,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "\tUPhysicalMaterialWithTags(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());",
+    "src": "D:\\\\ue5\\\\Epic Games\\\\UE_5.6\\\\Engine\\\\Source\\\\Runtime\\\\CoreUObject\\\\Public\\\\UObject\\\\UObjectGlobals.h",
+    "srcline": 1256,
+    "desc": "构造函数声明；默认参数让代码里直接 new 时也能自动拿到 FObjectInitializer。",
+    "types": [
+      {
+        "name": "UPhysicalMaterialWithTags",
+        "line": 23,
+        "desclist": [
+          "第 23 行构造函数名",
+          "作用：与类名一致；实现见 .cpp 第 7 行"
+        ]
+      },
+      {
+        "name": "FObjectInitializer",
+        "line": 23,
+        "desclist": [
+          "第 23 行参数类型 const FObjectInitializer&",
+          "作用：UObject 构造时的「装配说明书」，含 Outer / Name / Archetype / 属性覆盖值",
+          "定义在 UObjectGlobals.h 第 1256 行；Get() 静态方法在第 1510 行"
+        ]
+      },
+      {
+        "name": "= FObjectInitializer::Get()",
+        "line": 23,
+        "desclist": [
+          "第 23 行默认参数",
+          "作用：反射创建时引擎会传现成的 initializer；代码里 new 时自动用 Get() 拿临时版本",
+          "★ 默认值只能写在声明处，.cpp 实现里不能再写，否则报「重定义默认参数」"
+        ]
+      }
+    ],
+    "usage": "第 23 行写 UPhysicalMaterialWithTags(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());",
+    "frequency": "必然有"
+  },
+  {
+    "name": "// A container of gameplay tags that game code can use to reason about this physical material",
+    "kind": "comment_block",
+    "line": 25,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "\t// A container of gameplay tags that game code can use to reason about this physical material",
+    "desc": "英文注释：一个 GameplayTag 容器，游戏代码用它来判断这个物理材质。",
+    "types": [
+      {
+        "name": "注释行",
+        "line": 25,
+        "desclist": [
+          "第 25 行 原文英文注释",
+          "译文：本物理材质的标签容器；游戏代码用它判断「这是什么材质」"
+        ]
+      }
+    ],
+    "usage": "讲义里译为中文注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(EditAnywhere, BlueprintReadOnly, Category=PhysicalProperties)",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "\tUPROPERTY(EditAnywhere, BlueprintReadOnly, Category=PhysicalProperties)",
+    "desc": "声明 Tags 是反射属性：编辑器任意处可改，蓝图只读，细节面板归到 PhysicalProperties 分组。",
+    "types": [
+      {
+        "name": "UPROPERTY",
+        "line": 26,
+        "desclist": [
+          "第 26 行 UPROPERTY(...)",
+          "作用：让 UHT 把这个字段纳入反射系统 —— 可序列化、可显示在细节面板、可被蓝图访问"
+        ]
+      },
+      {
+        "name": "EditAnywhere",
+        "line": 26,
+        "desclist": [
+          "第 26 行第一个说明符",
+          "作用：编辑器任何地方都能修改（细节面板、蓝图默认值、资产实例覆盖）"
+        ]
+      },
+      {
+        "name": "BlueprintReadOnly",
+        "line": 26,
+        "desclist": [
+          "第 26 行第二个说明符",
+          "作用：蓝图里能读不能写；防止蓝图运行时改物理材质标签破坏一致性"
+        ]
+      },
+      {
+        "name": "Category=PhysicalProperties",
+        "line": 26,
+        "desclist": [
+          "第 26 行第三个说明符",
+          "作用：细节面板里的分组标题；源码写 PhysicalProperties（无空格），编辑器自动显示为「Physical Properties」"
+        ]
+      }
+    ],
+    "usage": "第 26 行写 UPROPERTY(EditAnywhere, BlueprintReadOnly, Category=PhysicalProperties)；漏掉 UPROPERTY 后该字段不参与序列化，存盘会丢。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTagContainer Tags;",
+    "kind": "field",
+    "line": 27,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "\tFGameplayTagContainer Tags;",
+    "desc": "标签容器字段；存这个物理材质拥有哪些 GameplayTag。",
+    "types": [
+      {
+        "name": "Tags",
+        "line": 27,
+        "desclist": [
+          "第 27 行字段名",
+          "作用：资产里配置 Physical.Material.Metal 之类的标签；武器命中时读它决定播哪个 GameplayCue",
+          "★ 是唯一的数据字段，本类没有其它成员"
+        ]
+      },
+      {
+        "name": "FGameplayTagContainer",
+        "line": 27,
+        "desclist": [
+          "第 27 行字段类型",
+          "作用：支持层级匹配（子标签命中父标签）、支持添加/移除/查询多个标签"
+        ]
+      }
+    ],
+    "usage": "第 27 行写 FGameplayTagContainer Tags;；类型写成 FGameplayTag（单标签）会丢失多标签能力。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "};",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.h",
+    "raw": "};",
+    "desc": "类定义结束分号；C++ 要求 class 定义末尾必须有分号。",
+    "types": [
+      {
+        "name": "};",
+        "line": 28,
+        "desclist": [
+          "第 28 行 }; 结束第 18 行开始的 class 定义",
+          "作用：C++ 语法要求；写成 } 漏分号会连锁报错"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 };",
+    "frequency": "必然有"
+  }
+]

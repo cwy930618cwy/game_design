@@ -1,0 +1,161 @@
+[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.cpp",
+    "raw": "// Copyright Epic Games, Inc. All Rights Reserved.",
+    "desc": "Epic 版权声明，本文件第一行；与 .h 逐字相同。",
+    "types": [
+      {
+        "name": "版权行",
+        "line": 1,
+        "desclist": [
+          "第 1 行 // Copyright Epic Games, Inc. All Rights Reserved.",
+          "作用：法律文本，一个字都不改"
+        ]
+      }
+    ],
+    "usage": "新建任何 UE 源文件都原样照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"PhysicalMaterialWithTags.h\"",
+    "kind": "using",
+    "line": 3,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.cpp",
+    "raw": "#include \"PhysicalMaterialWithTags.h\"",
+    "desc": "引入自己的头文件；本文件实现的类声明在里面。",
+    "types": [
+      {
+        "name": "PhysicalMaterialWithTags.h",
+        "line": 3,
+        "desclist": [
+          "第 3 行 #include \"PhysicalMaterialWithTags.h\"",
+          "作用：拿到 UPhysicalMaterialWithTags 的类声明；缺它则第 7 行的定义报「未声明的标识符」"
+        ]
+      }
+    ],
+    "usage": "第 3 行写 #include \"PhysicalMaterialWithTags.h\"；必须是本文件第一个 include。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(PhysicalMaterialWithTags)",
+    "kind": "using",
+    "line": 5,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(PhysicalMaterialWithTags)",
+    "desc": "UE5 新特性：把 UHT 为本文件生成的反射代码内联进本编译单元，替代旧的 .gen.cpp 引用。",
+    "types": [
+      {
+        "name": "UE_INLINE_GENERATED_CPP_BY_NAME",
+        "line": 5,
+        "desclist": [
+          "第 5 行调用的宏",
+          "作用：UE5 起用，把 UHT 生成的实现内联进来；好处是少一个 .cpp、增量编译更准",
+          "参数必须与头文件名完全一致（不含 .h）",
+          "旧写法（UE4）：#include \"PhysicalMaterialWithTags.gen.cpp\""
+        ]
+      }
+    ],
+    "usage": "第 5 行写 #include UE_INLINE_GENERATED_CPP_BY_NAME(PhysicalMaterialWithTags)；参数写错会报找不到生成文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPhysicalMaterialWithTags::UPhysicalMaterialWithTags(const FObjectInitializer& ObjectInitializer)",
+    "kind": "constructor",
+    "line": 7,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.cpp",
+    "raw": "UPhysicalMaterialWithTags::UPhysicalMaterialWithTags(const FObjectInitializer& ObjectInitializer)",
+    "desc": "构造函数实现；把 ObjectInitializer 原样交给父类，函数体为空。",
+    "types": [
+      {
+        "name": "UPhysicalMaterialWithTags::",
+        "line": 7,
+        "desclist": [
+          "第 7 行类名限定",
+          "作用：C++ 类外定义成员函数必须写 类名:: 前缀"
+        ]
+      },
+      {
+        "name": "ObjectInitializer",
+        "line": 7,
+        "desclist": [
+          "第 7 行参数，★ 此处不能写默认值",
+          "作用：与 .h 第 23 行的声明配对；默认参数只在声明处写一次",
+          "写成 = FObjectInitializer::Get() 会报「重定义默认参数」(C2572)"
+        ]
+      }
+    ],
+    "usage": "第 7 行写 UPhysicalMaterialWithTags::UPhysicalMaterialWithTags(const FObjectInitializer& ObjectInitializer)；不要写默认值。",
+    "frequency": "必然有"
+  },
+  {
+    "name": ": Super(ObjectInitializer)",
+    "kind": "api",
+    "line": 8,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.cpp",
+    "raw": "\t: Super(ObjectInitializer)",
+    "desc": "初始化列表：调用父类 UPhysicalMaterial 的构造函数并传入 ObjectInitializer。",
+    "types": [
+      {
+        "name": "Super",
+        "line": 8,
+        "desclist": [
+          "第 8 行 Super 宏",
+          "作用：UE 定义的宏，展开为本类的基类名（此处为 UPhysicalMaterial）；让基类改名时不用改这一行"
+        ]
+      },
+      {
+        "name": "ObjectInitializer",
+        "line": 8,
+        "desclist": [
+          "第 8 行传给父类的实参",
+          "作用：★ 必须传递 —— UObject 体系里 initializer 要沿继承链逐层上传，否则上层属性初始化会丢失"
+        ]
+      }
+    ],
+    "usage": "第 8 行写 : Super(ObjectInitializer)；不传参数会报「没有合适的默认构造函数」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{",
+    "kind": "api",
+    "line": 9,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.cpp",
+    "raw": "{",
+    "desc": "构造函数体的起始花括号。",
+    "types": [
+      {
+        "name": "{",
+        "line": 9,
+        "desclist": [
+          "第 9 行 { 起始，第 10 行 } 结束",
+          "作用：函数体边界；因为是空实现，{ } 之间无语句"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "}",
+    "kind": "api",
+    "line": 10,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\PhysicalMaterialWithTags.cpp",
+    "raw": "}",
+    "desc": "构造函数体的结束花括号；本函数是空实现。",
+    "types": [
+      {
+        "name": "}",
+        "line": 10,
+        "desclist": [
+          "第 10 行 } 结束第 9 行",
+          "作用：函数体闭合；★ 空实现是设计选择 —— 本类没有任何需要在构造时初始化的东西"
+        ]
+      }
+    ],
+    "usage": "照抄。",
+    "frequency": "必然有"
+  }
+]

@@ -1,0 +1,437 @@
+[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "// Copyright Epic Games, Inc. All Rights Reserved.",
+    "desc": "Epic 版权声明，C++ 源文件固定第一行，内容为法律文本，只译说明不改内容。",
+    "types": [
+      {
+        "name": "版权行",
+        "line": 1,
+        "desclist": [
+          "第 1 行 // Copyright Epic Games, Inc. All Rights Reserved.",
+          "作用：法律文本，一个字都不改（含标点与大小写）"
+        ]
+      }
+    ],
+    "usage": "新建任何 UE 源文件都原样照抄这一行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "api",
+    "line": 3,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，保证同一编译单元只被 include 一次，防止宏重定义。",
+    "types": [
+      {
+        "name": "#pragma once",
+        "line": 3,
+        "desclist": [
+          "第 3 行 #pragma once",
+          "作用：编译器级去重；按物理文件路径判重，比 #ifndef 三行宏保护更简洁",
+          "缺它时多个 .cpp 同时 include 本文件，若有人把 #define 改成变量定义就会报重定义"
+        ]
+      }
+    ],
+    "usage": "每个 .h 在版权注释之后紧接写 #pragma once；UE 项目统一用它，不用 #ifndef。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "（空行）",
+    "kind": "comment_block",
+    "line": 4,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "",
+    "desc": "第 4 行是空行，分隔版权注释与 #pragma once 之后的内容。",
+    "types": [
+      {
+        "name": "空行",
+        "line": 4,
+        "desclist": [
+          "第 4 行内容为空",
+          "作用：纯排版；与源项目保持一致"
+        ]
+      }
+    ],
+    "usage": "敲一个空行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "（空行）",
+    "kind": "comment_block",
+    "line": 5,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "",
+    "desc": "第 5 行是第二个空行；源项目在这里连留两行空行，紧接着就是块注释。",
+    "types": [
+      {
+        "name": "空行",
+        "line": 5,
+        "desclist": [
+          "第 5 行内容为空",
+          "作用：与第 4 行一起形成「两行空行」的间隔；Lyra 原文如此，照抄"
+        ]
+      }
+    ],
+    "usage": "敲一个空行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "/**（块注释起始）",
+    "kind": "comment_block",
+    "line": 6,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "/**",
+    "desc": "块注释的起始行；原文是一条英文块注释，讲「改本文件必须同步改 DefaultEngine.ini」。",
+    "types": [
+      {
+        "name": "/**",
+        "line": 6,
+        "desclist": [
+          "第 6 行 /** 块注释起始，第 9 行 **/ 结束",
+          "作用：多行块注释；按铁律英文一律改中文，讲义里压成 3 行 // 注释",
+          "★ 不能删：它承载「C++ 宏与 ini 通道名必须同步」这个关键约束"
+        ]
+      }
+    ],
+    "usage": "讲义里写成 // 开头的连续 3 行中文注释，不抄 /** **/ 形态。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "* when you modify this, please note that this information can be saved with instances",
+    "kind": "comment_block",
+    "line": 7,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": " * when you modify this, please note that this information can be saved with instances",
+    "desc": "块注释第 1 行原文：修改本文件时请注意，这些信息会随实例一起保存。",
+    "types": [
+      {
+        "name": "块注释第 1 行",
+        "line": 7,
+        "desclist": [
+          "第 7 行 原文 * when you modify this, please note that this information can be saved with instances",
+          "作用：提醒「碰撞通道编号会被序列化进资产实例」，改动会影响已保存的资产",
+          "译文：修改本文件时请注意，这些信息会随实例一起保存"
+        ]
+      }
+    ],
+    "usage": "讲义里译为中文注释，不抄英文原文。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "* also DefaultEngine.ini [/Script/Engine.CollisionProfile] should match with this list",
+    "kind": "comment_block",
+    "line": 8,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": " * also DefaultEngine.ini [/Script/Engine.CollisionProfile] should match with this list",
+    "desc": "块注释第 2 行原文：同时 DefaultEngine.ini 的 [/Script/Engine.CollisionProfile] 段应与本表一致。",
+    "types": [
+      {
+        "name": "块注释第 2 行",
+        "line": 8,
+        "desclist": [
+          "第 8 行 原文 * also DefaultEngine.ini [/Script/Engine.CollisionProfile] should match with this list",
+          "作用：这是本文件最重要的约束——C++ 宏与 ini 里的通道名必须一一对应",
+          "两侧不一致时不报错，但编辑器碰撞面板显示名对不上，射线用错通道",
+          "译文：同时 DefaultEngine.ini 的 [/Script/Engine.CollisionProfile] 段应与本表一致"
+        ]
+      }
+    ],
+    "usage": "讲义里译为中文注释，不抄英文原文。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "**/（块注释结束）",
+    "kind": "comment_block",
+    "line": 9,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": " **/",
+    "desc": "块注释的结束行。",
+    "types": [
+      {
+        "name": "**/",
+        "line": 9,
+        "desclist": [
+          "第 9 行 **/ 结束第 6 行开始的块注释",
+          "作用：块注释闭合；讲义里改为 // 形式后不需要这一行"
+        ]
+      }
+    ],
+    "usage": "讲义里不需要这一行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "// Trace against Actors/Components which provide interactions.",
+    "kind": "comment_block",
+    "line": 11,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "// Trace against Actors/Components which provide interactions.",
+    "desc": "英文注释：对提供交互功能的 Actor / 组件做射线检测。",
+    "types": [
+      {
+        "name": "注释行",
+        "line": 11,
+        "desclist": [
+          "第 11 行 原文英文注释",
+          "作用：解释第 12 行宏的用途",
+          "译文：交互检测通道；用于检测可交互的 Actor / 组件"
+        ]
+      }
+    ],
+    "usage": "讲义里译为中文注释，不抄英文原文。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#define Lyra_TraceChannel_Interaction",
+    "kind": "api",
+    "line": 12,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "#define Lyra_TraceChannel_Interaction\t\t\t\t\tECC_GameTraceChannel1",
+    "desc": "把引擎的 ECC_GameTraceChannel1 起别名 Lyra_TraceChannel_Interaction，用于交互射线检测。",
+    "types": [
+      {
+        "name": "Lyra_TraceChannel_Interaction",
+        "line": 12,
+        "desclist": [
+          "第 12 行宏名",
+          "作用：交互模块做射线检测时用它当 TraceChannel；对应 DefaultEngine.ini 里名为 Lyra_TraceChannel_Interaction 的通道"
+        ]
+      },
+      {
+        "name": "ECC_GameTraceChannel1",
+        "line": 12,
+        "desclist": [
+          "第 12 行宏值，来自 EngineTypes.h 第 1069 行",
+          "作用：引擎预留的第 1 号自定义碰撞通道枚举值；enum ECollisionChannel 定义在 EngineTypes.h 第 1048 行"
+        ]
+      },
+      {
+        "name": "对齐 Tab",
+        "line": 12,
+        "desclist": [
+          "第 12 行宏名与值之间有 5 个 Tab",
+          "作用：让四个宏的值对齐到同一列；源项目细节，建议照抄"
+        ]
+      }
+    ],
+    "usage": "第 12 行写 #define Lyra_TraceChannel_Interaction + Tab 对齐 + ECC_GameTraceChannel1。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "// Trace used by weapons, will hit physics assets instead of capsules",
+    "kind": "comment_block",
+    "line": 14,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "// Trace used by weapons, will hit physics assets instead of capsules",
+    "desc": "英文注释：武器用这个通道，打物理资产而不是胶囊体。",
+    "types": [
+      {
+        "name": "注释行",
+        "line": 14,
+        "desclist": [
+          "第 14 行 原文英文注释",
+          "作用：说明第 15 行通道打的是物理资产（骨骼体精确碰撞）",
+          "译文：武器通道；打物理资产而不是胶囊体（精确骨骼体判定）"
+        ]
+      }
+    ],
+    "usage": "讲义里译为中文注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#define Lyra_TraceChannel_Weapon",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "#define Lyra_TraceChannel_Weapon\t\t\t\t\t\tECC_GameTraceChannel2",
+    "desc": "把 ECC_GameTraceChannel2 起别名 Lyra_TraceChannel_Weapon，武器射线打物理资产（精确判定）。",
+    "types": [
+      {
+        "name": "Lyra_TraceChannel_Weapon",
+        "line": 15,
+        "desclist": [
+          "第 15 行宏名",
+          "作用：客户端做精确命中表现时用它；打的是物理资产（每个骨骼体独立碰撞）"
+        ]
+      },
+      {
+        "name": "ECC_GameTraceChannel2",
+        "line": 15,
+        "desclist": [
+          "第 15 行宏值，来自 EngineTypes.h（ECC_GameTraceChannel1 后一个成员）",
+          "作用：第 2 号自定义碰撞通道"
+        ]
+      },
+      {
+        "name": "对齐 Tab",
+        "line": 15,
+        "desclist": [
+          "第 15 行宏名与值之间有 6 个 Tab（宏名比第 12 行短一个字符，所以多一个 Tab）",
+          "作用：与其它三个宏的值列对齐"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 #define Lyra_TraceChannel_Weapon + 6 个 Tab + ECC_GameTraceChannel2。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "// Trace used by by weapons, will hit pawn capsules instead of physics assets",
+    "kind": "comment_block",
+    "line": 17,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "// Trace used by by weapons, will hit pawn capsules instead of physics assets",
+    "desc": "英文注释：武器用这个通道，打 Pawn 胶囊体而不是物理资产。注意原文有笔误 by by。",
+    "types": [
+      {
+        "name": "注释行",
+        "line": 17,
+        "desclist": [
+          "第 17 行 原文英文注释，含笔误 used by by",
+          "作用：说明第 18 行通道打的是胶囊体（快速粗略判定）",
+          "★ 笔误 by by 属源项目细节，铁律要求原样保留（译文里按「打胶囊体」表达即可）"
+        ]
+      }
+    ],
+    "usage": "讲义里译为中文注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#define Lyra_TraceChannel_Weapon_Capsule",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "#define Lyra_TraceChannel_Weapon_Capsule\t\t\t\tECC_GameTraceChannel3",
+    "desc": "把 ECC_GameTraceChannel3 起别名 Lyra_TraceChannel_Weapon_Capsule，武器射线打胶囊体（快速判定）。",
+    "types": [
+      {
+        "name": "Lyra_TraceChannel_Weapon_Capsule",
+        "line": 18,
+        "desclist": [
+          "第 18 行宏名",
+          "作用：服务器端做快速命中校验时用它；打的是 Pawn 胶囊体，比物理资产快但精度低"
+        ]
+      },
+      {
+        "name": "ECC_GameTraceChannel3",
+        "line": 18,
+        "desclist": [
+          "第 18 行宏值",
+          "作用：第 3 号自定义碰撞通道"
+        ]
+      },
+      {
+        "name": "对齐 Tab",
+        "line": 18,
+        "desclist": [
+          "第 18 行宏名与值之间有 4 个 Tab（宏名最长，Tab 最少）",
+          "作用：与其它三个宏的值列对齐"
+        ]
+      }
+    ],
+    "usage": "第 18 行写 #define Lyra_TraceChannel_Weapon_Capsule + 4 个 Tab + ECC_GameTraceChannel3。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "// Trace used by by weapons, will trace through multiple pawns rather than stopping on the first hit",
+    "kind": "comment_block",
+    "line": 20,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "// Trace used by by weapons, will trace through multiple pawns rather than stopping on the first hit",
+    "desc": "英文注释：武器用这个通道，会穿透多个 Pawn 而不在第一个命中处停止。原文同样有 by by 笔误。",
+    "types": [
+      {
+        "name": "注释行",
+        "line": 20,
+        "desclist": [
+          "第 20 行 原文英文注释，含笔误 by by",
+          "作用：说明第 21 行通道用于穿透判定（狙击枪 / 穿透弹）",
+          "★ 笔误属源项目细节，原样保留"
+        ]
+      }
+    ],
+    "usage": "讲义里译为中文注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#define Lyra_TraceChannel_Weapon_Multi",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "#define Lyra_TraceChannel_Weapon_Multi\t\t\t\t\tECC_GameTraceChannel4",
+    "desc": "把 ECC_GameTraceChannel4 起别名 Lyra_TraceChannel_Weapon_Multi，武器射线穿透多个 Pawn。",
+    "types": [
+      {
+        "name": "Lyra_TraceChannel_Weapon_Multi",
+        "line": 21,
+        "desclist": [
+          "第 21 行宏名",
+          "作用：需要一枪打穿多个目标时用它；配合 bReturnPhysicalMaterial / MultiTrace 使用"
+        ]
+      },
+      {
+        "name": "ECC_GameTraceChannel4",
+        "line": 21,
+        "desclist": [
+          "第 21 行宏值，来自 EngineTypes.h 第 1072 行",
+          "作用：第 4 号自定义碰撞通道"
+        ]
+      },
+      {
+        "name": "对齐 Tab",
+        "line": 21,
+        "desclist": [
+          "第 21 行宏名与值之间有 5 个 Tab",
+          "作用：与其它三个宏的值列对齐"
+        ]
+      }
+    ],
+    "usage": "第 21 行写 #define Lyra_TraceChannel_Weapon_Multi + 5 个 Tab + ECC_GameTraceChannel4。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "// Allocated to aim assist by the ShooterCore game feature",
+    "kind": "comment_block",
+    "line": 23,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "// Allocated to aim assist by the ShooterCore game feature",
+    "desc": "英文注释：通道 5 已被 ShooterCore 这个 GameFeature 插件占用（用于瞄准辅助）。",
+    "types": [
+      {
+        "name": "注释行",
+        "line": 23,
+        "desclist": [
+          "第 23 行 原文英文注释",
+          "作用：说明第 24 行的注释占位；提醒后来者不要重复分配 5 号通道",
+          "译文：通道 5 由 ShooterCore 这个 GameFeature 插件占用（本项目主模块不使用）"
+        ]
+      }
+    ],
+    "usage": "讲义里译为中文注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "// ECC_GameTraceChannel5",
+    "kind": "comment_block",
+    "line": 24,
+    "path": "E:\\\\ue5\\\\game_design\\\\code\\\\Tenkaichi\\\\Source\\\\LyraGame\\\\Physics\\\\LyraCollisionChannels.h",
+    "raw": "// ECC_GameTraceChannel5",
+    "desc": "被注释掉的占位行：声明 5 号通道已被 ShooterCore 占用，主模块不定义宏。",
+    "types": [
+      {
+        "name": "// ECC_GameTraceChannel5",
+        "line": 24,
+        "desclist": [
+          "第 24 行是被注释掉的代码",
+          "作用：占位标记，避免以后重复分配 5 号通道",
+          "★ 这是「被注释掉的代码」，按铁律**必须抄**（不是删掉）"
+        ]
+      }
+    ],
+    "usage": "第 24 行写 // ECC_GameTraceChannel5（含注释符号）。",
+    "frequency": "必然有"
+  }
+]

@@ -1,0 +1,6 @@
+#progma once
+
+#define Lyra_TraceChannel_Interaction  ECC_GameTraceChannel1
+#define Lyra_TraceChannel_Weapon  ECC_GameTraceChannel2
+#define Lyra_TraceChannel_Weapon_Capsule  ECC_GameTraceChannel3
+#define Lyra_TraceChannel_Weapon_Multi  ECC_GameTraceChannel4
