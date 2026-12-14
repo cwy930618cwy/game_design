@@ -46,11 +46,8 @@ class ULyraSystemStatics : public UBlueprintFunctionLibrary
 
 public:
 
-	/**
-	 * Returns the soft object reference associated with a Primary Asset Id, this works even if the asset is not loaded
-	 */
-	// 把主资产 ID 转成软引用路径；★ 即使资产没加载也能返回路径
-	// ★ DeterminutesOutputType=ExpectedAssetType 让蓝图返回引脚自动变成 TSoftObjectPtr<ExpectedAssetType>
+	// 把主资产 ID 转成软引用路径；★ 即使资产没加载也能返回路径（源码英文块注释压成单行中文）
+	// ★ DeterminesOutputType=ExpectedAssetType 让蓝图返回引脚自动变成 TSoftObjectPtr<ExpectedAssetType>
 	// ★ BlueprintPure 表示这是纯函数，没有执行引脚
 	UFUNCTION(BlueprintPure, Category = "AssetManager", meta=(DeterminesOutputType=ExpectedAssetType))
 	static TSoftObjectPtr<UObject> GetTypedSoftObjectReferenceFromPrimaryAssetId(FPrimaryAssetId PrimaryAssetId, TSubclassOf<UObject> ExpectedAssetType);
@@ -179,24 +176,21 @@ void ULyraSystemStatics::PlayNextGame(const UObject* WorldContextObject)
 
 // 只有编辑器构建才有 PIE（Play In Editor）环境，所以下面这段要包在条件编译里
 #if WITH_EDITOR
-	// To transition during PIE we need to strip the PIE prefix from maps.
 	// 在 PIE 下跳图要先把 PIE 前缀从地图名上剥掉，否则会跳到一个不存在的地图
 	LastURL.Map = UWorld::StripPIEPrefixFromPackageName(LastURL.Map, WorldContext.World()->StreamingLevelsPrefix);
 // 结束编辑器专用分支
 #endif
 
-	// Add seamless travel option as we want to keep clients connected. This will fall back to hard travel if seamless is disabled
 	// 加上「无缝跳图」选项，客户端能保持连接；如果项目禁用了无缝跳图，引擎会自动退回普通跳图
 	LastURL.AddOption(TEXT("SeamlessTravel"));
 
 	// 局部变量：把 FURL 转成字符串（ServerTravel 要字符串）
 	FString URL = LastURL.ToString();
-	// If we don't remove the host/port info the server travel will fail.
 	// 必须去掉 host:port 前缀，否则 ServerTravel 会失败
 	URL.RemoveFromStart(LastURL.GetHostPortString());
 	
-	// 局部常量：用相对跳图（不覆盖整个 URL）
-	const bool bAbsolute = false; // we want to use TRAVEL_Relative
+	// 局部常量：用相对跳图（不覆盖整个 URL，对应源码 TRAVEL_Relative 意图）
+	const bool bAbsolute = false;
 	// 局部常量：跳图时不通知游戏代码（跳过 NotifyGameChanged）
 	const bool bShouldSkipGameNotify = false;
 	// 执行服务器跳图
@@ -479,8 +473,9 @@ TargetActor->GetComponents(ComponentClass, /*out*/ Components, bIncludeChildActo
 
 | 检查项 | 正确结果 |
 |---|---|
-| `.h` 行数 | 代码 49 行 / 含注释 71 行 |
-| `.cpp` 行数 | 代码 112 行 / 含注释 166 行 |
+| `.h` 代码行数 | 49 行（含注释行数随中文化浮动，**只比代码行**） |
+| `.cpp` 代码行数 | 112 行（含注释行数随中文化浮动，**只比代码行**） |
+| 注释全中文 | 零英文注释、零行尾注释（源码英文注释已压成上方单行中文） |
 | `.h` 第 15 行 | `template <typename T> class TSubclassOf;`（**模板前置声明**） |
 | `.h` 第 9 行 | 有 `#include "UObject/SoftObjectPtr.h"`（**必须 include，不能只前置声明**） |
 | `.h` 共 7 个 `UFUNCTION` | 第 42 / 46 / 50 / 55 / 59 / 63 / 69 行 |

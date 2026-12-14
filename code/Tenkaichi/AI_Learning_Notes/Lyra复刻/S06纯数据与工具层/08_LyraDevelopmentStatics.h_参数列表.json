@@ -1,0 +1,384 @@
+[
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，按物理路径去重，防止 ULyraDevelopmentStatics 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once；漏掉后多个 .cpp 同时 include 本文件会报 class 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Kismet/BlueprintFunctionLibrary.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "#include \"Kismet/BlueprintFunctionLibrary.h\"",
+    "desc": "引入蓝图函数库基类头文件，UBlueprintFunctionLibrary 的定义来自这里。",
+    "types": [
+      {
+        "name": "UBlueprintFunctionLibrary",
+        "line": 28,
+        "desclist": [
+          "第 28 行 class ULyraDevelopmentStatics : public UBlueprintFunctionLibrary 的基类",
+          "它是什么：UE 给纯静态工具函数集合准备的基类，继承链 UBlueprintFunctionLibrary → UObject",
+          "里面有什么（本文件一个都不用）：没有数据成员，能力来自 UHT 扫描子类 static UFUNCTION 并暴露给蓝图",
+          "为什么用这个类型：只有它子类里的 static UFUNCTION 才会出现在蓝图节点列表"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"Kismet/BlueprintFunctionLibrary.h\"；漏掉时第 28 行报 C2504「基类未定义」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Templates/SubclassOf.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "#include \"Templates/SubclassOf.h\"",
+    "desc": "引入类硬引用模板头文件，TSubclassOf 的定义来自这里；第 56 行按值返回 TSubclassOf<DesiredClass>，必须完整定义。",
+    "types": [
+      {
+        "name": "TSubclassOf<DesiredClass>",
+        "line": 56,
+        "desclist": [
+          "第 56 行 static TSubclassOf<DesiredClass> FindClassByShortName(...) 的返回类型",
+          "它是什么：UClass* 的类型安全包装模板，内部存 UClass* 并对模板参数做派生性检查",
+          "里面有什么：TObjectPtr<UClass> ClassPtr；模板参数为 UObject 子类",
+          "为什么用这个类型：模板重载要按调用方指定的 DesiredClass 收窄返回类型，蓝图/调用方拿到后可直接当该类的子类用"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"Templates/SubclassOf.h\"；漏掉时第 56 行报 C2079「TSubclassOf 使用了未定义类型」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraDevelopmentStatics.generated.h\"",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "#include \"LyraDevelopmentStatics.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，且名字必须与 .h 同名。",
+    "usage": "第 12 行写 #include \"LyraDevelopmentStatics.generated.h\"，排在所有 include 之后；漏掉时第 31 行 GENERATED_BODY() 报必须配合 generated.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UClass;",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "class UClass;",
+    "desc": "前置声明 UClass，让第 49/52 行的返回类型与形参能写出类型。",
+    "types": [
+      {
+        "name": "UClass",
+        "line": 49,
+        "desclist": [
+          "它是什么：描述一个 UObject 类的元数据对象，继承链 UClass → UObject → UObjectBaseUtility → UObjectBase",
+          "里面有什么：ClassDefaultObject（CDO）、SuperStruct（父类）、Children（子类链表）、ClassFlags；本文件用它的 StaticClass / IsChildOf / GetName",
+          "第 49 行：static UWorld* FindPlayInEditorAuthorityWorld() 不直接用；第 52 行 UClass* DesiredBaseClass 形参；第 65 行 FindBlueprintClass 第二形参；第 42 行 DesiredClass::StaticClass()",
+          "为什么用这个类型：查类函数的输入输出都是类元数据，用 UClass* 才能调 IsChildOf 做派生性校验"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 class UClass;；本文件只在指针/返回类型位置用它，前置声明够，不需要 include。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 17,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject；源项目保留了这一行但本文件没有直接使用，照抄保留。",
+    "types": [
+      {
+        "name": "UObject",
+        "line": 17,
+        "desclist": [
+          "第 17 行前置声明本身，本文件没有任何一行直接写出 UObject 类型",
+          "它是什么：UE 所有反射对象的根基类，继承链 UObject → UObjectBaseUtility → UObjectBase",
+          "里面有什么：UClass* 指向自身类、对象标志、名字与 Outer 链；本文件不取用任何成员",
+          "为什么保留这一行：源项目原文如此，铁律要求照抄，不许以「没用到」为由删掉"
+        ]
+      }
+    ],
+    "usage": "第 17 行原样写 class UObject;，即使本文件没有用到也保留。",
+    "frequency": "很少"
+  },
+  {
+    "name": "class UWorld;",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "class UWorld;",
+    "desc": "前置声明 UWorld，让第 49 行的返回类型 UWorld* 能写出。",
+    "types": [
+      {
+        "name": "UWorld",
+        "line": 49,
+        "desclist": [
+          "第 49 行 static UWorld* FindPlayInEditorAuthorityWorld() 的返回类型",
+          "它是什么：一个游戏世界实例，继承链 UWorld → UObject；持有 Actor 列表、WorldContext、NetMode",
+          "里面有什么（本文件在 .cpp 里用到）：GetNetMode() 返回网络模式、WorldType 判断是不是 PIE、StreamingLevelsPrefix",
+          "为什么用这个类型：函数要返回「找到的那个世界」，调用方拿着 UWorld* 才能在它上面跑作弊"
+        ]
+      }
+    ],
+    "usage": "第 19 行写 class UWorld;；返回类型是 UWorld* 指针，前置声明够，不需要 include。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FAssetData;",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "struct FAssetData;",
+    "desc": "前置声明 FAssetData，让第 63/65 行的 TArray<FAssetData> 与私有函数形参能写出。",
+    "types": [
+      {
+        "name": "FAssetData",
+        "line": 63,
+        "desclist": [
+          "第 63 行 static TArray<FAssetData> GetAllBlueprints() 的返回元素类型；第 65 行 FindBlueprintClass 内部循环也用",
+          "它是什么：AssetRegistry 里一条资产记录的轻量描述（不是加载后的对象）",
+          "里面有什么：AssetName、ObjectPath、AssetClassPath、PackageName；本文件 .cpp 用 AssetName.ToString() / GetObjectPathString() / GetAsset()",
+          "为什么用这个类型：要在全部蓝图里按名字找类，先拿 FAssetData 列表再按需 GetAsset()，避免一次加载所有蓝图"
+        ]
+      }
+    ],
+    "usage": "第 21 行写 struct FAssetData;；本文件只声明 TArray<FAssetData> 函数签名，前置声明够。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FFrame;",
+    "kind": "api",
+    "line": 23,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "struct FFrame;",
+    "desc": "前置声明 FFrame，UHT 展开本文件三个 UFUNCTION 时生成的 thunk 函数签名要用它。",
+    "types": [
+      {
+        "name": "FFrame",
+        "line": 23,
+        "desclist": [
+          "它是什么：蓝图虚拟机执行一帧的栈帧结构（含字节码指针、局部变量栈、Object）；不是 UObject",
+          "里面有什么：Code（当前字节码）、Locals（局部变量内存）、Node（当前 K2Node）、Object（调用对象）；本文件不直接取用任何成员",
+          "第 23 行前置声明供 UHT 生成的 thunk 函数使用；对应第 35/40/45 行三个 UFUNCTION",
+          "为什么用这个类型：UHT 生成的每个 UFUNCTION 都带 FFrame& 形参，头文件必须让这个名字可见才能编过"
+        ]
+      }
+    ],
+    "usage": "第 23 行写 struct FFrame;；虽然源码里看不到使用，但删掉后 UHT 生成的代码会报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UCLASS()",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "UCLASS()",
+    "desc": "标记下一个类是反射类，空括号表示不额外加说明符。",
+    "usage": "第 26 行写 UCLASS()，紧跟第 28 行 class 声明；漏掉后第 31 行 GENERATED_BODY() 报缺少反射标记。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraDevelopmentStatics",
+    "kind": "class",
+    "line": 28,
+    "endLine": 66,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "class ULyraDevelopmentStatics : public UBlueprintFunctionLibrary",
+    "desc": "开发工具函数库类，五个公开静态函数 + 两个私有辅助函数，整块从 UCLASS 到类尾括号。",
+    "types": [
+      {
+        "name": "UBlueprintFunctionLibrary",
+        "line": 28,
+        "desclist": [
+          "第 28 行的基类，定义来自第 7 行 include 的 Kismet/BlueprintFunctionLibrary.h",
+          "它是什么：UE 给静态工具函数集合准备的基类，继承链 UBlueprintFunctionLibrary → UObject",
+          "里面有什么：没有数据成员；能力来自 UHT 扫描子类 static UFUNCTION",
+          "为什么用这个类型：本类五个函数都是静态工具，要暴露给蓝图就必须继承它"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 class ULyraDevelopmentStatics : public UBlueprintFunctionLibrary，第 29~66 行是类体；类尾 }; 由本条 endLine=66 覆盖，不单独建条目。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "GENERATED_BODY()",
+    "desc": "UHT 生成的样板宏，展开出反射所需的构造函数与 StaticClass 声明。",
+    "usage": "第 31 行原样写 GENERATED_BODY()；必须配合第 12 行 generated.h 和第 26 行 UCLASS()。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "field",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "public:",
+    "desc": "访问说明符，从这一行到 private: 之间的成员全部公开。",
+    "usage": "第 33 行写 public:；五个静态函数要能从外部与蓝图调用，必须公开。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UFUNCTION(BlueprintCallable, Category=\"Lyra\")",
+    "kind": "api",
+    "line": 35,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "UFUNCTION(BlueprintCallable, Category=\"Lyra\")",
+    "desc": "反射标记：ShouldSkipDirectlyToGameplay 暴露给蓝图；注意等号两边无空格（源码如此）。",
+    "usage": "第 35 行原样写 UFUNCTION(BlueprintCallable, Category=\"Lyra\")，紧接第 36 行函数声明；Category 的空格写法照抄，别自作主张统一格式。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ShouldSkipDirectlyToGameplay",
+    "kind": "method",
+    "line": 36,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "static bool ShouldSkipDirectlyToGameplay();",
+    "desc": "公开静态函数声明：游戏逻辑是否跳过热身直接进玩法；实现在 .cpp 第 28 行。",
+    "usage": "第 36 行写 static bool ShouldSkipDirectlyToGameplay(); 蓝图里直接拖 Get 节点调用，返回 true 表示跳过。",
+    "frequency": "常用"
+  },
+  {
+    "name": "UFUNCTION(BlueprintCallable, Category = \"Lyra\", meta=(ExpandBoolAsExecs=\"ReturnValue\"))",
+    "kind": "api",
+    "line": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "UFUNCTION(BlueprintCallable, Category = \"Lyra\", meta=(ExpandBoolAsExecs=\"ReturnValue\"))",
+    "desc": "反射标记：暴露给蓝图，并把 bool 返回值展开成 True/False 两个执行引脚。",
+    "types": [
+      {
+        "name": "ExpandBoolAsExecs",
+        "line": 40,
+        "desclist": [
+          "它是什么：UFUNCTION 的 meta 说明符，把 bool 返回引脚换成两个执行引脚",
+          "里面有什么：只接受一个形参名，这里填 ReturnValue（即函数返回值）",
+          "第 40 行作用于第 41 行 ShouldLoadCosmeticBackgrounds，蓝图里连 True/False 两条流程",
+          "为什么用这个类型：调用方要的是「加载/不加载」两条分支流程，不是拿一个 bool 再自己 Branch"
+        ]
+      }
+    ],
+    "usage": "第 40 行原样写 meta=(ExpandBoolAsExecs=\"ReturnValue\")；字符串必须是返回值名，写错 UHT 不展开引脚。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "ShouldLoadCosmeticBackgrounds",
+    "kind": "method",
+    "line": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "static bool ShouldLoadCosmeticBackgrounds();",
+    "desc": "公开静态函数声明：是否加载装饰背景；实现在 .cpp 第 45 行。",
+    "usage": "第 41 行写 static bool ShouldLoadCosmeticBackgrounds(); 蓝图里节点直接分出 True/False 两个执行引脚。",
+    "frequency": "常用"
+  },
+  {
+    "name": "UFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "kind": "api",
+    "line": 45,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "UFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "desc": "反射标记：CanPlayerBotsAttack 暴露给蓝图；与第 40 行不同，没有 ExpandBoolAsExecs。",
+    "usage": "第 45 行原样写 UFUNCTION(BlueprintCallable, Category = \"Lyra\")；这里等号两边有空格，与第 35 行不同，照抄各自原样。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "CanPlayerBotsAttack",
+    "kind": "method",
+    "line": 46,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "static bool CanPlayerBotsAttack();",
+    "desc": "公开静态函数声明：玩家机器人能否攻击；实现在 .cpp 第 62 行。",
+    "usage": "第 46 行写 static bool CanPlayerBotsAttack(); 返回 true 表示允许机器人攻击。",
+    "frequency": "常用"
+  },
+  {
+    "name": "FindPlayInEditorAuthorityWorld",
+    "kind": "method",
+    "line": 49,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "static UWorld* FindPlayInEditorAuthorityWorld();",
+    "desc": "公开静态方法（非 UFUNCTION）：找 PIE 里该跑服务端作弊的世界；实现在 .cpp 第 80 行。",
+    "usage": "第 49 行写 static UWorld* FindPlayInEditorAuthorityWorld(); 只在 C++ 里调（如 cheat 管理器），蓝图看不到。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "FindClassByShortName",
+    "kind": "method",
+    "line": 52,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "static UClass* FindClassByShortName(const FString& SearchToken, UClass* DesiredBaseClass, bool bLogFailures = true);",
+    "desc": "公开静态方法（非 UFUNCTION）：按短名查类，先查原生类再查蓝图；实现在 .cpp 第 192 行。",
+    "usage": "第 52 行写 static UClass* FindClassByShortName(const FString& SearchToken, UClass* DesiredBaseClass, bool bLogFailures = true); 实参例：FindClassByShortName(TEXT(\"BP_MyWeapon\"), UWeaponInstance::StaticClass())。",
+    "frequency": "常用"
+  },
+  {
+    "name": "template <typename DesiredClass>",
+    "kind": "api",
+    "line": 55,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "template <typename DesiredClass>",
+    "desc": "模板头，声明下面 FindClassByShortName 是模板重载；调用方指定期望类，返回类型自动收窄。",
+    "usage": "第 55 行写 template <typename DesiredClass>，紧跟第 56 行模板函数；漏掉后第 56 行报 DesiredClass 未声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FindClassByShortName<DesiredClass>",
+    "kind": "method",
+    "line": 56,
+    "endLine": 59,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "static TSubclassOf<DesiredClass> FindClassByShortName(const FString& SearchToken, bool bLogFailures = true)",
+    "desc": "模板重载：用 DesiredClass::StaticClass() 当基类，转调第 52 行非模板版本；整块含函数体括号用 endLine 覆盖。",
+    "types": [
+      {
+        "name": "TSubclassOf<DesiredClass>",
+        "line": 56,
+        "desclist": [
+          "第 56 行的返回类型，由第 55 行模板参数决定",
+          "它是什么：UClass* 的类型安全包装，内部存 UClass* 并做派生性检查",
+          "里面有什么：TObjectPtr<UClass> ClassPtr；第 58 行直接 return 非模板版本结果（UClass* 隐式转 TSubclassOf）",
+          "为什么用这个类型：调用方写 FindClassByShortName<ULyraWeaponInstance>(...) 就能直接拿到 TSubclassOf<ULyraWeaponInstance>，不用自己 Cast"
+        ]
+      }
+    ],
+    "usage": "第 56~59 行整块照抄；调用例：TSubclassOf<ULyraPawnData> C = FindClassByShortName<ULyraPawnData>(TEXT(\"BP_MyData\"))。",
+    "frequency": "常用"
+  },
+  {
+    "name": "private:",
+    "kind": "field",
+    "line": 61,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "private:",
+    "desc": "访问说明符，下面两个辅助函数只在本类内部用（实际被同文件的模板/非模板函数调用）。",
+    "usage": "第 61 行写 private:；GetAllBlueprints 与 FindBlueprintClass 是查类流程的内部步骤，不对外暴露。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GetAllBlueprints",
+    "kind": "method",
+    "line": 63,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "static TArray<FAssetData> GetAllBlueprints();",
+    "desc": "私有静态函数声明：用 AssetRegistry 取全部蓝图资产；实现在 .cpp 第 132 行。",
+    "usage": "第 63 行写 static TArray<FAssetData> GetAllBlueprints(); 只在 FindBlueprintClass 里调，外部不可见。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "FindBlueprintClass",
+    "kind": "method",
+    "line": 65,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.h",
+    "raw": "static UClass* FindBlueprintClass(const FString& TargetNameRaw, UClass* DesiredBaseClass);",
+    "desc": "私有静态函数声明：在全部蓝图里按名字找生成类并校验基类；实现在 .cpp 第 156 行。",
+    "usage": "第 65 行写 static UClass* FindBlueprintClass(const FString& TargetNameRaw, UClass* DesiredBaseClass); 第二个实参必须非 nullptr（调用方第 195 行 check 过）。",
+    "frequency": "偶尔"
+  }
+]

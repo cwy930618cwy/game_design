@@ -3,7 +3,7 @@
 > **依据**：`E:\ue5\LyraStarterGame\Source\LyraGame\`（实查 **43 个文件 / 2205 行**，分布于 `Physics` / `System` / `Character` / `Messages` / `AbilitySystem` / `Interaction` / `Teams` / `Camera` / `Cosmetics` / `Performance` / `UI`）
 > **你新建目录**：`Source\LyraGame\{Physics, System, Character, Messages, AbilitySystem, Interaction, Teams, Camera, Cosmetics, Performance, UI}`
 > **阶段目标**：**主模块首次可编译** —— S00 建的 `LyraGame` 空模块，加上 S06 这 43 个文件后，第一次能真正编过。
-> **本轮进度**：28 轮中 **已发 6 轮**（01~06），剩 22 轮。
+> **本轮进度**：28 轮中 **已发 8 轮**（01~08），剩 20 轮。
 
 ---
 
@@ -41,7 +41,7 @@ S06 铺基础设施：
 | 03 | `System\GameplayTagStack.h/.cpp` | 122 + 135 | GameplayTags | ✅ 已发 + 已还原 |
 | 04 | `System\LyraGameData.h/.cpp` | 42 + 15 | GameplayAbilities | ✅ 已发 + 已还原 |
 | 05 | `Character\LyraPawnData.h/.cpp` | 52 + 14 | 6 个前置声明 | ✅ 已发 + 已还原 |
-| 06 | `System\LyraActorUtilities.h/.cpp` | 43 + 41 | BlueprintFunctionLibrary | ✅ 已发 |
+| 06 | `System\LyraActorUtilities.h/.cpp` | 43 + 41 | BlueprintFunctionLibrary | ✅ 已发 + 已还原 |
 
 **这一组的特点**：全部是「结构体 / 枚举 / 蓝图函数库」，没有任何引擎子系统的运行时依赖。敲完 6 轮就能把 `LyraGame` 模块从 0 条 include 变成 12 条 include。
 
@@ -51,8 +51,8 @@ S06 铺基础设施：
 
 | 轮 | 文件 | 行数 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 07 | `System\LyraSystemStatics.h/.cpp` | 49 + 112 | AssetManager / MeshComponent / LyraLogChannels | ⬜ |
-| 08 | `System\LyraDevelopmentStatics.h/.cpp` | 53 + 200 | AssetRegistry / LyraDeveloperSettings | ⬜ |
+| 07 | `System\LyraSystemStatics.h/.cpp` | 49 + 112 | AssetManager / MeshComponent / LyraLogChannels | ✅ 已发 + 已还原（临时注释 4 处，见临时注释清单） |
+| 08 | `System\LyraDevelopmentStatics.h/.cpp` | 53 + 200 | AssetRegistry / LyraDeveloperSettings | ✅ 已发 8 轮三件套，等用户敲 |
 
 **这一组的特点**：
 - 都是 `UBlueprintFunctionLibrary` 子类，但比 06 号复杂得多 —— 09 号开始用**模板方法**（`FindClassByShortName<T>`），10 号开始用 **AssetRegistry 遍历全工程蓝图**。
@@ -227,12 +227,12 @@ S06 铺基础设施：
 | 组 | 轮次 | 文件数 | 状态 |
 |---|---|---|---|
 | ① 零依赖类型 | 01~06 | 11 | ✅ **6/6 轮已发**（01~06 全部还原并 `diff=0` 通过） |
-| ② 工具函数 | 07~08 | 4 | ⬜ 0/2 轮 |
+| ② 工具函数 | 07~08 | 4 | ✅ **2/2 轮已发**（07 已敲含临时注释；08 讲义三件套已发） |
 | ③ 消息系统 | 09~13 | 9 | ⬜ 0/5 轮 |
 | ④ GAS 前置接口 | 14~16 | 5 | ⬜ 0/3 轮 |
 | ⑤ 交互接口 | 17~21 | 5 | ⬜ 0/5 轮 |
 | ⑥ 零散类型 | 22~28 | 9 | ⬜ 0/7 轮 |
-| **合计** | **28 轮** | **43 个文件** | **6/28 轮已完成** |
+| **合计** | **28 轮** | **43 个文件** | **8/28 轮已发** |
 
 ---
 
@@ -246,6 +246,8 @@ S06 铺基础设施：
 | 04 | `04_LyraGameData_总md.md` | `04_LyraGameData复制文件.md` | `.h_参数列表.json` + `.cpp_参数列表.json` |
 | 05 | `05_LyraPawnData_总md.md` | `05_LyraPawnData复制文件.md` | `.h_参数列表.json` + `.cpp_参数列表.json` |
 | 06 | `06_LyraActorUtilities_总md.md` | `06_LyraActorUtilities复制文件.md` | `.h_参数列表.json` + `.cpp_参数列表.json` |
+| 07 | `07_LyraSystemStatics_总md.md` | `07_LyraSystemStatics复制文件.md` | `.h_参数列表.json` + `.cpp_参数列表.json` |
+| 08 | `08_LyraDevelopmentStatics_总md.md` | `08_LyraDevelopmentStatics复制文件.md` | `.h_参数列表.json` + `.cpp_参数列表.json` |
 
 ---
 
@@ -254,8 +256,8 @@ S06 铺基础设施：
 - `E:\ue5\LyraStarterGame\Source\LyraGame\`（实查 43 个文件 / 2205 行）
 - 各文件 include 关系实查（见各组内详表）
 - `01_复刻路线总纲.md:417-451`（S06 原始 28 条清单）
-- 用户 2026-12-14 15:xx 完成 01~06 六轮还原
+- 用户 2026-12-14 完成 01~07 七轮还原（工程实查 `.h` 9 / `.cpp` 10，含 S00 残留）；07 有 4 处临时注释见 `编译通过临时注释\临时注释清单.md`
 
 ---
 
-**下一步**：第 7 轮 `Source\LyraGame\System\LyraSystemStatics.h` + `.cpp`（49 + 112 行，蓝图函数库 + 模板 + AssetManager）。
+**下一步**：用户敲完第 8 轮后验收 → 第 9 轮 `Source\LyraGame\Messages\LyraVerbMessage.h`（39 行，`USTRUCT` 消息契约，S06 组③ 消息系统开头）。第 8 轮 `.cpp` 悬空 include `LyraDeveloperSettings.h`（S21 才建），编译不过属预期。

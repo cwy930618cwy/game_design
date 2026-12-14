@@ -1,0 +1,2368 @@
+[
+  {
+    "name": "#include \"LyraDevelopmentStatics.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"LyraDevelopmentStatics.h\"",
+    "desc": "引入本文件对应的头文件，拿 ULyraDevelopmentStatics 的类声明、五个公开静态函数签名与两个私有函数签名。",
+    "types": [
+      {
+        "name": "ULyraDevelopmentStatics",
+        "line": 28,
+        "desclist": [
+          "第 28/45/62/80/132/156/192 行七个函数定义的类前缀，都写成 ULyraDevelopmentStatics::",
+          "它是什么：开发工具函数库类，继承链 ULyraDevelopmentStatics → UBlueprintFunctionLibrary → UObject",
+          "里面有什么：五个公开静态函数（ShouldXxx 三个、FindPlayInEditorAuthorityWorld、FindClassByShortName 含模板重载）+ 两个私有静态函数（GetAllBlueprints、FindBlueprintClass），零数据成员",
+          "为什么用这个类型：本文件是它的实现文件，所有函数定义都要带这个类名前缀，否则链接器找不到声明"
+        ]
+      },
+      {
+        "name": "TArray<FAssetData>",
+        "line": 141,
+        "desclist": [
+          "第 132 行 GetAllBlueprints 返回类型、第 141/164 行局部变量类型",
+          "它是什么：UE 的动态数组容器，TArray 是模板，FAssetData 是元素类型",
+          "里面有什么：连续内存块存 FAssetData 元素、数组长度、容量；本文件用 Add 间接填充、范围 for 遍历",
+          "为什么用这个类型：AssetRegistry 的 GetAssets 接口要求输出参数就是 TArray<FAssetData>，必须匹配"
+        ]
+      },
+      {
+        "name": "UClass*",
+        "line": 156,
+        "desclist": [
+          "第 156/192 行函数返回类型、第 178/181/257/265 行的结果变量与校验",
+          "它是什么：描述一个 UObject 类的元数据对象，继承链 UClass → UObject → UObjectBaseUtility → UObjectBase",
+          "里面有什么：ClassDefaultObject（CDO）、SuperStruct、Children 链表、ClassFlags；本文件用它的 StaticClass / IsChildOf / GetName / GetPathName",
+          "为什么用这个类型：查类函数的输入输出都是类元数据，要调 IsChildOf 做派生性校验只能用 UClass*"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraDevelopmentStatics.h\"，必须是第一个 include；漏掉后第 28 行起所有定义报「缺少函数声明」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"AssetRegistry/ARFilter.h\"",
+    "kind": "using",
+    "line": 6,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"AssetRegistry/ARFilter.h\"",
+    "desc": "引入资产过滤器头文件，本文件第 143 行声明 FARFilter Filter 才用到它。",
+    "types": [
+      {
+        "name": "FARFilter",
+        "line": 143,
+        "desclist": [
+          "第 143 行 FARFilter Filter; 声明局部变量，第 145/147 行设置它的两个字段，第 149 行传给 GetAssets",
+          "它是什么：AssetRegistry 的查询条件结构，普通 struct 不是 UObject",
+          "里面有什么（本文件用到）：ClassPaths（类路径集合）、bRecursivePaths（是否递归子目录）；还有 PackagePaths、PackageNames 等本文件没用",
+          "为什么用这个类型：要在全部资产里只挑出蓝图，必须用它声明查询条件"
+        ]
+      }
+    ],
+    "usage": "第 6 行原样写 #include \"AssetRegistry/ARFilter.h\"；漏掉时第 143 行报 FARFilter 未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"AssetRegistry/AssetData.h\"",
+    "kind": "using",
+    "line": 8,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"AssetRegistry/AssetData.h\"",
+    "desc": "引入资产数据完整定义；.h 里第 21 行只前置声明了 FAssetData，本文件要取它的成员必须 include 完整版。",
+    "types": [
+      {
+        "name": "FAssetData",
+        "line": 169,
+        "desclist": [
+          "第 141/164 行 TArray 的元素类型、第 166 行范围 for 的循环变量、第 169 行取两个名字成员",
+          "它是什么：AssetRegistry 里一条资产记录的轻量描述，普通 struct 不是加载后的 UObject",
+          "里面有什么（本文件用到）：AssetName（资产短名）、ObjectPath（完整对象路径）、GetAsset()（真正加载对象）；还有 AssetClassPath、PackageName 本文件没用",
+          "为什么用这个类型：先拿轻量列表按名字筛选，命中后再 GetAsset() 加载，避免一次性加载全部蓝图"
+        ]
+      }
+    ],
+    "usage": "第 8 行原样写 #include \"AssetRegistry/AssetData.h\"；漏掉时第 169 行 AssetName.ToString() 报「不完整类型」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Development/LyraDeveloperSettings.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"Development/LyraDeveloperSettings.h\"",
+    "desc": "★ 引入开发者设置类，本文件三个 ShouldXxx 函数全靠它读配置开关；该文件 S21 才建，本行悬空是路线刻意安排。",
+    "types": [
+      {
+        "name": "ULyraDeveloperSettings",
+        "line": 36,
+        "desclist": [
+          "第 36/53/70 行 GetDefault<ULyraDeveloperSettings>() 取它的 CDO 再读三个 bool",
+          "它是什么：UE 开发者设置类，继承链 ULyraDeveloperSettings → UDeveloperSettings → UObject",
+          "里面有什么（本文件用到）：bTestFullGameFlowInPIE、bSkipLoadingCosmeticBackgroundsInPIE、bAllowPlayerBotsToAttack 三个 bool 配置字段",
+          "为什么用这个类型：三个 PIE 行为开关统一放在这个类里，改设置就能控制游戏行为，不用改代码"
+        ]
+      },
+      {
+        "name": "GetDefault<T>()",
+        "line": 36,
+        "desclist": [
+          "第 36/53/70 行各调一次，模板实参都是 ULyraDeveloperSettings",
+          "它是什么：UE 的模板函数，返回指定 UCLASS 的类默认对象（CDO）指针",
+          "里面有什么：返回的是该类的单例默认实例，字段值与编辑器配置面板里的一致",
+          "为什么用这个类型：只需读配置值不需要实例对象，GetDefault 是最直接的入口"
+        ]
+      }
+    ],
+    "usage": "第 10 行原样写 #include \"Development/LyraDeveloperSettings.h\"；当前编译不过属预期，S21 建完该文件即可消除，别注释掉。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/Blueprint.h\"",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"Engine/Blueprint.h\"",
+    "desc": "引入蓝图类完整定义，本文件第 172 行 Cast<UBlueprint>、第 175 行取 GeneratedClass 用到。",
+    "types": [
+      {
+        "name": "UBlueprint",
+        "line": 172,
+        "desclist": [
+          "第 172 行 Cast<UBlueprint>(AssetData.GetAsset()) 转型目标、第 175 行取它的 GeneratedClass 成员",
+          "它是什么：编辑器里一个蓝图资产的 UObject 表示，继承链 UBlueprint → UObject",
+          "里面有什么（本文件用到）：GeneratedClass（蓝图编译生成的 UClass）；还有 ParentClass、SimpleConstructionScript 本文件没用",
+          "为什么用这个类型：AssetRegistry 找到的是资产数据，要拿到蓝图生成的类必须先转成 UBlueprint"
+        ]
+      }
+    ],
+    "usage": "第 12 行原样写 #include \"Engine/Blueprint.h\"；漏掉时第 172 行 Cast<UBlueprint> 报未定义类型。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/Engine.h\"",
+    "kind": "using",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"Engine/Engine.h\"",
+    "desc": "引入引擎单例头文件，本文件第 19/33/50/67 行的 GIsEditor、第 83/90 行的 GEngine 都来自这里。",
+    "types": [
+      {
+        "name": "GEngine",
+        "line": 83,
+        "desclist": [
+          "第 83 行 check(GEngine)、第 90 行 GEngine->GetWorldContexts()",
+          "它是什么：UEngine 全局单例指针，游戏运行时唯一的引擎实例",
+          "里面有什么（本文件用到）：GetWorldContexts() 返回当前所有世界上下文；还有 Tick、GetWorld 等本文件没用",
+          "为什么用这个类型：要遍历当前所有 PIE 世界，入口就是引擎单例"
+        ]
+      },
+      {
+        "name": "GIsEditor",
+        "line": 33,
+        "desclist": [
+          "第 19/33/50/67 行四个 #if WITH_EDITOR 块里的 if (GIsEditor)",
+          "它是什么：引擎全局 bool，标记当前进程是否运行在编辑器（含 PIE）",
+          "里面有什么：只有 true/false 一个值，打包后恒为 false",
+          "为什么用这个类型：三个配置开关只在编辑器里生效，运行时要用固定默认值"
+        ]
+      }
+    ],
+    "usage": "第 14 行原样写 #include \"Engine/Engine.h\"；漏掉时第 19 行 GIsEditor、第 83 行 GEngine 报未声明标识符。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"AssetRegistry/AssetRegistryModule.h\"",
+    "kind": "using",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"AssetRegistry/AssetRegistryModule.h\"",
+    "desc": "引入资产注册表模块头文件，本文件第 135 行声明 FAssetRegistryModule 引用、第 149 行调 GetAssets 用到。",
+    "types": [
+      {
+        "name": "FAssetRegistryModule",
+        "line": 135,
+        "desclist": [
+          "第 135 行 LoadModuleChecked<FAssetRegistryModule> 返回引用、第 149 行 .Get().GetAssets() 取注册表",
+          "它是什么：AssetRegistry 模块的封装类，继承链 FAssetRegistryModule → IModuleInterface",
+          "里面有什么（本文件用到）：Get() 返回 IAssetRegistry&（真正执行查询的对象）；模块生命周期方法本文件没用",
+          "为什么用这个类型：AssetRegistry 是引擎模块，必须先 LoadModuleChecked 拿到模块实例才能查询资产"
+        ]
+      }
+    ],
+    "usage": "第 16 行原样写 #include \"AssetRegistry/AssetRegistryModule.h\"；漏掉时第 135 行报 FAssetRegistryModule 未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/World.h\"",
+    "kind": "using",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"Engine/World.h\"",
+    "desc": "引入世界类完整定义，本文件第 57 行 FWorldContext、第 59 行 EWorldType::PIE、第 115 行 GetNetMode() 用到。",
+    "types": [
+      {
+        "name": "FWorldContext",
+        "line": 90,
+        "desclist": [
+          "第 57/90 行范围 for 的循环变量类型，第 59/63/61 行取它的 WorldType / RunAsDedicated / World()",
+          "它是什么：引擎记录一个运行世界上下文信息的结构，普通 struct",
+          "里面有什么（本文件用到）：WorldType（世界类型）、RunAsDedicated（是否专用服务器）、World()（取 UWorld*）；还有 LastURL、OwningGameInstance 本文件没用",
+          "为什么用这个类型：GEngine->GetWorldContexts() 返回的就是它，要判断哪一个是 PIE 服务端世界只能从它取字段"
+        ]
+      },
+      {
+        "name": "EWorldType::PIE",
+        "line": 93,
+        "desclist": [
+          "第 93 行 if (WorldContext.WorldType == EWorldType::PIE) 的比较目标",
+          "它是什么：EWorldType 枚举的一个值，标记「在编辑器里运行的世界」",
+          "里面有什么：同枚举还有 Game / Editor / PreviewGame 等；本文件只判断 PIE 这一种",
+          "为什么用这个类型：FindPlayInEditorAuthorityWorld 只在 PIE 世界里找作弊目标，其它类型要过滤掉"
+        ]
+      }
+    ],
+    "usage": "第 18 行原样写 #include \"Engine/World.h\"；漏掉时第 90 行遍历世界上下文报未定义类型。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Misc/PackageName.h\"",
+    "kind": "using",
+    "line": 20,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"Misc/PackageName.h\"",
+    "desc": "引入包名工具头文件，本文件第 208/214/226 行用 FPackageName 的静态方法清洗并校验搜索词。",
+    "types": [
+      {
+        "name": "FPackageName::IsShortPackageName",
+        "line": 208,
+        "desclist": [
+          "第 208 行 else if (!FPackageName::IsShortPackageName(TargetName)) 判断搜索词是不是短包名",
+          "它是什么：FPackageName 的静态工具函数，输入 FString 返回 bool",
+          "里面有什么：判断逻辑是「不含点号、不含斜杠」；本文件只接收返回值",
+          "为什么用这个类型：短包名（BP_MyWeapon）和完整路径（type'path'）走不同清洗分支，必须先区分"
+        ]
+      },
+      {
+        "name": "FPackageName::ExportTextPathToObjectPath",
+        "line": 214,
+        "desclist": [
+          "第 214 行把 type'path' 文本形式转成纯对象路径",
+          "它是什么：FPackageName 的静态工具函数，输入 FString 返回 FString",
+          "里面有什么：去掉 type'...' 包装；没有引号时原样返回",
+          "为什么用这个类型：作弊控制台输入可能带 type'...' 包装，要先还原成纯路径才能拆分包名"
+        ]
+      },
+      {
+        "name": "FPackageName::IsValidLongPackageName",
+        "line": 226,
+        "desclist": [
+          "第 226 行校验拆分出的 PackageName 是否合法长包名",
+          "它是什么：FPackageName 的静态工具函数，三个参数（包名、是否含只读根、失败原因）返回 bool",
+          "里面有什么：bIncludeReadOnlyRoots 允许 /Engine 与 /Script 这类只读根；Reason 接收失败文本",
+          "为什么用这个类型：路径写法可能有非法字符，查类前先校验避免引擎内部断言"
+        ]
+      }
+    ],
+    "usage": "第 20 行原样写 #include \"Misc/PackageName.h\"；漏掉时第 208 行 IsShortPackageName 报未声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Modules/ModuleManager.h\"",
+    "kind": "using",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include \"Modules/ModuleManager.h\"",
+    "desc": "引入模块管理头文件，本文件第 135 行用 FModuleManager::LoadModuleChecked 加载 AssetRegistry 模块。",
+    "types": [
+      {
+        "name": "FModuleManager::LoadModuleChecked<T>",
+        "line": 135,
+        "desclist": [
+          "第 135 行 FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT(\"AssetRegistry\"))",
+          "它是什么：模块管理器的静态模板函数，输入模块名字符串返回该模块实例引用",
+          "里面有什么：模块不存在时会断言失败（Checked 的含义），返回类型由模板参数决定",
+          "为什么用这个类型：AssetRegistry 不是默认加载的模块，要用它显式加载并保证拿到有效实例"
+        ]
+      }
+    ],
+    "usage": "第 22 行原样写 #include \"Modules/ModuleManager.h\"；漏掉时第 135 行报未声明标识符。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraDevelopmentStatics)",
+    "kind": "api",
+    "line": 25,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraDevelopmentStatics)",
+    "desc": "UE 的内联 UHT 反射代码宏，把 generated.cpp 内容直接编进本翻译单元，参数必须是去掉 .h 的文件名。",
+    "types": [
+      {
+        "name": "UE_INLINE_GENERATED_CPP_BY_NAME",
+        "line": 25,
+        "desclist": [
+          "第 25 行唯一一次使用，实参 LyraDevelopmentStatics 必须与 .h 文件名一致",
+          "它是什么：UE 定义的预处理器宏，展开成 #include \"LyraDevelopmentStatics.generated.cpp\"",
+          "里面有什么：宏内部用参数拼出 generated.cpp 文件名；没有运行时对象",
+          "为什么用这个类型：本类有 GENERATED_BODY()，UHT 生成的实现需要被编进某个 .cpp，这里就是那个位置"
+        ]
+      }
+    ],
+    "usage": "第 25 行原样写，参数 LyraDevelopmentStatics 大小写必须与 .h 文件名一致；写错报找不到 generated.cpp。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ShouldSkipDirectlyToGameplay",
+    "kind": "method",
+    "line": 28,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "bool ULyraDevelopmentStatics::ShouldSkipDirectlyToGameplay()",
+    "desc": "函数定义：编辑器里读 bTestFullGameFlowInPIE 取反（测完整流程→不跳过），非编辑器恒返回 false。",
+    "types": [
+      {
+        "name": "bool",
+        "line": 28,
+        "desclist": [
+          "第 28 行返回类型，第 36/41 行两处 return",
+          "它是什么：C++ 原生 bool 类型，true 表示跳过热身直接进玩法",
+          "里面有什么：只有 true/false 两值；本函数第 36 行返回配置的否定，第 41 行兜底 false",
+          "为什么用这个类型：调用方只需一个开关决定是否跳过，不需要传额外数据"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 bool ULyraDevelopmentStatics::ShouldSkipDirectlyToGameplay()，与 .h 第 36 行声明逐字一致。",
+    "frequency": "常用"
+  },
+  {
+    "name": "#if WITH_EDITOR",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#if WITH_EDITOR",
+    "desc": "条件编译开关：只有编辑器构建才编译到 #endif 之间的配置读取，打包版整块跳过。",
+    "types": [
+      {
+        "name": "WITH_EDITOR",
+        "line": 31,
+        "desclist": [
+          "第 31/48/65/88 行四处 #if WITH_EDITOR，分别配第 39/56/73/125 行 #endif",
+          "它是什么：UBT 在编译期定义的宏，编辑器目标为 1，打包目标为 0",
+          "里面有什么：不是变量、没有运行时值，纯粹决定哪些代码进入编译",
+          "为什么用这个类型：ULyraDeveloperSettings 是编辑器专用类，打包版没有它，必须用宏隔离"
+        ]
+      }
+    ],
+    "usage": "第 31 行写 #if WITH_EDITOR，与第 39 行 #endif 成对；漏掉 #endif 报预处理错误。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GIsEditor",
+    "kind": "field",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (GIsEditor)",
+    "desc": "引擎全局 bool：当前进程是不是编辑器（含 PIE）；决定要不要读开发者设置。",
+    "types": [
+      {
+        "name": "GIsEditor",
+        "line": 33,
+        "desclist": [
+          "第 19/33/50/67 行四处 if (GIsEditor)，声明来自第 14 行 Engine/Engine.h",
+          "它是什么：引擎定义的全局 bool 变量",
+          "里面有什么：编辑器进程为 true，独立打包运行为 false",
+          "为什么用这个类型：WITH_EDITOR 只保证「编译进了编辑器代码」，GIsEditor 进一步判断「当前真的在编辑器里跑」，两者缺一不可"
+        ]
+      }
+    ],
+    "usage": "第 33 行写 if (GIsEditor)，与第 31 行 #if WITH_EDITOR 嵌套使用；只有两者都满足才读配置。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GetDefault<ULyraDeveloperSettings>()->bTestFullGameFlowInPIE",
+    "kind": "api",
+    "line": 36,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return !GetDefault<ULyraDeveloperSettings>()->bTestFullGameFlowInPIE;",
+    "desc": "取开发者设置的 CDO，读 bTestFullGameFlowInPIE 并取反：开启完整流程测试→返回 false（不跳过）。",
+    "types": [
+      {
+        "name": "bTestFullGameFlowInPIE",
+        "line": 36,
+        "desclist": [
+          "第 36 行唯一一次使用，作为取反对象",
+          "它是什么：ULyraDeveloperSettings 的 bool 配置字段",
+          "里面有什么：true 表示 PIE 里跑完整流程（热身、等待玩家），false 表示可以跳过",
+          "为什么用这个类型：函数名是 ShouldSkipDirectlyToGameplay（是否跳过），而配置项语义相反（是否测完整），所以要取反"
+        ]
+      }
+    ],
+    "usage": "第 36 行原样写 return !GetDefault<ULyraDeveloperSettings>()->bTestFullGameFlowInPIE;，别漏前面的 !。",
+    "frequency": "常用"
+  },
+  {
+    "name": "#endif",
+    "kind": "api",
+    "line": 39,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#endif",
+    "desc": "结束第 31 行的 #if WITH_EDITOR 块；#endif 之后的代码在打包版也会编译。",
+    "types": [
+      {
+        "name": "#endif",
+        "line": 39,
+        "desclist": [
+          "第 39/56/73/125 行各一个，分别闭合第 31/48/65/88 行的 #if",
+          "它是什么：C 预处理器的条件编译结束标记",
+          "里面有什么：不带参数，只负责闭合最近的 #if",
+          "为什么用这个类型：每个 #if 必须配对 #endif，否则预处理器报错"
+        ]
+      }
+    ],
+    "usage": "第 39 行原样写 #endif，与第 31 行 #if WITH_EDITOR 配对。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return false",
+    "kind": "field",
+    "line": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return false;",
+    "desc": "兜底返回值：非编辑器构建或 GIsEditor 为假时，不跳过热身，恒返回 false。",
+    "types": [
+      {
+        "name": "false",
+        "line": 41,
+        "desclist": [
+          "第 41 行唯一一次作为返回值",
+          "它是什么：C++ 布尔字面量",
+          "里面有什么：对应 ShouldSkipDirectlyToGameplay 的「不跳过」语义",
+          "为什么用这个类型：打包版游戏没有开发者设置，必须给一个确定行为（走完整流程）"
+        ]
+      }
+    ],
+    "usage": "第 41 行原样写 return false;，位置在 #endif 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ShouldLoadCosmeticBackgrounds",
+    "kind": "method",
+    "line": 45,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "bool ULyraDevelopmentStatics::ShouldLoadCosmeticBackgrounds()",
+    "desc": "函数定义：编辑器里读 bSkipLoadingCosmeticBackgroundsInPIE 取反，非编辑器恒返回 true（默认加载装饰背景）。",
+    "types": [
+      {
+        "name": "bool",
+        "line": 45,
+        "desclist": [
+          "第 45 行返回类型，第 53/58 行两处 return",
+          "它是什么：C++ 原生 bool，true 表示加载装饰背景",
+          "里面有什么：第 53 行返回配置的否定，第 58 行兜底 true",
+          "为什么用这个类型：.h 第 40 行用 ExpandBoolAsExecs 把它拆成两个执行引脚，所以返回值必须是 bool"
+        ]
+      }
+    ],
+    "usage": "第 45 行写 bool ULyraDevelopmentStatics::ShouldLoadCosmeticBackgrounds()，与 .h 第 41 行声明一致。",
+    "frequency": "常用"
+  },
+  {
+    "name": "#if WITH_EDITOR",
+    "kind": "api",
+    "line": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#if WITH_EDITOR",
+    "desc": "条件编译开关：只在编辑器构建里读装饰背景配置，打包版跳过整块。",
+    "types": [
+      {
+        "name": "WITH_EDITOR",
+        "line": 48,
+        "desclist": [
+          "第 48 行 #if，配第 56 行 #endif；这是本文件第二处",
+          "它是什么：UBT 编译期定义的宏，编辑器目标为 1",
+          "里面有什么：无运行时值，只决定代码是否进入编译",
+          "为什么用这个类型：配置类 ULyraDeveloperSettings 在打包版不存在，必须隔离"
+        ]
+      }
+    ],
+    "usage": "第 48 行写 #if WITH_EDITOR，与第 56 行 #endif 成对；别和第一处（第 31 行）混淆。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GIsEditor",
+    "kind": "field",
+    "line": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (GIsEditor)",
+    "desc": "引擎全局 bool：判断是否编辑器环境，决定是否读取装饰背景配置。",
+    "types": [
+      {
+        "name": "GIsEditor",
+        "line": 50,
+        "desclist": [
+          "第 50 行 if (GIsEditor)，声明来自第 14 行 Engine/Engine.h",
+          "它是什么：引擎全局 bool 变量",
+          "里面有什么：编辑器进程 true，打包运行 false",
+          "为什么用这个类型：与第 48 行 WITH_EDITOR 双重保险，确保只在编辑器 PIE 里读配置"
+        ]
+      }
+    ],
+    "usage": "第 50 行写 if (GIsEditor)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GetDefault<ULyraDeveloperSettings>()->bSkipLoadingCosmeticBackgroundsInPIE",
+    "kind": "api",
+    "line": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return !GetDefault<ULyraDeveloperSettings>()->bSkipLoadingCosmeticBackgroundsInPIE;",
+    "desc": "取 CDO 的跳过开关并取反：配置为 true（跳过）→ 返回 false（要加载）。",
+    "types": [
+      {
+        "name": "bSkipLoadingCosmeticBackgroundsInPIE",
+        "line": 53,
+        "desclist": [
+          "第 53 行唯一一次使用，作为取反对象",
+          "它是什么：ULyraDeveloperSettings 的 bool 配置字段",
+          "里面有什么：true 表示 PIE 里跳过装饰背景加载（加快启动），false 表示加载",
+          "为什么用这个类型：函数名 ShouldLoadCosmeticBackgrounds（是否加载）与配置语义相反（是否跳过），所以要取反"
+        ]
+      }
+    ],
+    "usage": "第 53 行原样写 return !GetDefault<ULyraDeveloperSettings>()->bSkipLoadingCosmeticBackgroundsInPIE;。",
+    "frequency": "常用"
+  },
+  {
+    "name": "#endif",
+    "kind": "api",
+    "line": 56,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#endif",
+    "desc": "结束第 48 行的条件编译块。",
+    "types": [
+      {
+        "name": "#endif",
+        "line": 56,
+        "desclist": [
+          "第 56 行闭合第 48 行的 #if WITH_EDITOR",
+          "它是什么：C 预处理器的条件编译结束标记",
+          "里面有什么：不带参数，闭合最近的 #if",
+          "为什么用这个类型：#if 必须配对 #endif"
+        ]
+      }
+    ],
+    "usage": "第 56 行原样写 #endif。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return true",
+    "kind": "field",
+    "line": 58,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return true;",
+    "desc": "兜底返回值：非编辑器构建默认加载装饰背景，恒返回 true。",
+    "types": [
+      {
+        "name": "true",
+        "line": 58,
+        "desclist": [
+          "第 58 行唯一一次作为返回值",
+          "它是什么：C++ 布尔字面量",
+          "里面有什么：对应 ShouldLoadCosmeticBackgrounds 的「加载」语义",
+          "为什么用这个类型：打包版没有开发者设置，给确定行为（加载）"
+        ]
+      }
+    ],
+    "usage": "第 58 行原样写 return true;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "CanPlayerBotsAttack",
+    "kind": "method",
+    "line": 62,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "bool ULyraDevelopmentStatics::CanPlayerBotsAttack()",
+    "desc": "函数定义：编辑器里直接读 bAllowPlayerBotsToAttack（三个开关里唯一不取反的），非编辑器恒返回 true。",
+    "types": [
+      {
+        "name": "bool",
+        "line": 62,
+        "desclist": [
+          "第 62 行返回类型，第 70/75 行两处 return",
+          "它是什么：C++ 原生 bool，true 表示允许机器人攻击",
+          "里面有什么：第 70 行原样返回配置值，第 75 行兜底 true",
+          "为什么用这个类型：函数名与配置字段语义一致（都问能不能攻击），所以不需要取反"
+        ]
+      }
+    ],
+    "usage": "第 62 行写 bool ULyraDevelopmentStatics::CanPlayerBotsAttack()，与 .h 第 46 行声明一致。",
+    "frequency": "常用"
+  },
+  {
+    "name": "#if WITH_EDITOR",
+    "kind": "api",
+    "line": 65,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#if WITH_EDITOR",
+    "desc": "条件编译开关：只在编辑器构建里读机器人攻击配置，打包版跳过整块。",
+    "types": [
+      {
+        "name": "WITH_EDITOR",
+        "line": 65,
+        "desclist": [
+          "第 65 行 #if，配第 73 行 #endif；这是本文件第三处",
+          "它是什么：UBT 编译期定义的宏，编辑器目标为 1",
+          "里面有什么：无运行时值，只决定代码是否进入编译",
+          "为什么用这个类型：配置类只在编辑器构建存在，必须隔离"
+        ]
+      }
+    ],
+    "usage": "第 65 行写 #if WITH_EDITOR，与第 73 行 #endif 成对。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GIsEditor",
+    "kind": "field",
+    "line": 67,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (GIsEditor)",
+    "desc": "引擎全局 bool：判断是否编辑器环境，决定是否读取机器人攻击配置。",
+    "types": [
+      {
+        "name": "GIsEditor",
+        "line": 67,
+        "desclist": [
+          "第 67 行 if (GIsEditor)，声明来自第 14 行 Engine/Engine.h",
+          "它是什么：引擎全局 bool 变量",
+          "里面有什么：编辑器进程 true，打包运行 false",
+          "为什么用这个类型：与前两处一样做双重保险，只在编辑器 PIE 里读配置"
+        ]
+      }
+    ],
+    "usage": "第 67 行写 if (GIsEditor)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GetDefault<ULyraDeveloperSettings>()->bAllowPlayerBotsToAttack",
+    "kind": "api",
+    "line": 70,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return GetDefault<ULyraDeveloperSettings>()->bAllowPlayerBotsToAttack;",
+    "desc": "取 CDO 的机器人攻击开关，直接返回（本文件三个 ShouldXxx 里唯一不取反的一处）。",
+    "types": [
+      {
+        "name": "bAllowPlayerBotsToAttack",
+        "line": 70,
+        "desclist": [
+          "第 70 行唯一一次使用，直接作为返回值",
+          "它是什么：ULyraDeveloperSettings 的 bool 配置字段",
+          "里面有什么：true 表示允许玩家机器人攻击，false 表示禁止",
+          "为什么用这个类型：函数名 CanPlayerBotsAttack 与字段语义一致，原样返回即可，不加 !"
+        ]
+      }
+    ],
+    "usage": "第 70 行原样写 return GetDefault<ULyraDeveloperSettings>()->bAllowPlayerBotsToAttack;，别照搬前两处的 !。",
+    "frequency": "常用"
+  },
+  {
+    "name": "#endif",
+    "kind": "api",
+    "line": 73,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#endif",
+    "desc": "结束第 65 行的条件编译块。",
+    "types": [
+      {
+        "name": "#endif",
+        "line": 73,
+        "desclist": [
+          "第 73 行闭合第 65 行的 #if WITH_EDITOR",
+          "它是什么：C 预处理器的条件编译结束标记",
+          "里面有什么：不带参数，闭合最近的 #if",
+          "为什么用这个类型：#if 必须配对 #endif"
+        ]
+      }
+    ],
+    "usage": "第 73 行原样写 #endif。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return true",
+    "kind": "field",
+    "line": 75,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return true;",
+    "desc": "兜底返回值：非编辑器构建默认允许机器人攻击，恒返回 true。",
+    "types": [
+      {
+        "name": "true",
+        "line": 75,
+        "desclist": [
+          "第 75 行唯一一次作为返回值",
+          "它是什么：C++ 布尔字面量",
+          "里面有什么：对应 CanPlayerBotsAttack 的「允许」语义",
+          "为什么用这个类型：打包版没有开发者设置，给确定行为（允许）"
+        ]
+      }
+    ],
+    "usage": "第 75 行原样写 return true;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FindPlayInEditorAuthorityWorld",
+    "kind": "method",
+    "line": 80,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "UWorld* ULyraDevelopmentStatics::FindPlayInEditorAuthorityWorld()",
+    "desc": "函数定义：遍历 PIE 世界，优先选专用服务器世界作为跑作弊的目标（非 UFUNCTION，只在 C++ 调）。",
+    "types": [
+      {
+        "name": "UWorld*",
+        "line": 80,
+        "desclist": [
+          "第 80 行返回类型、第 86 行局部变量、第 96 行循环内取出的 TestWorld",
+          "它是什么：一个游戏世界实例，继承链 UWorld → UObject",
+          "里面有什么（本文件用到）：GetNetMode() 网络模式；通过 FWorldContext 间接取 WorldType / RunAsDedicated",
+          "为什么用这个类型：函数要给「跑作弊的世界」，作弊是在世界里生成 Actor，必须拿到 UWorld* 才能操作"
+        ]
+      }
+    ],
+    "usage": "第 80 行写 UWorld* ULyraDevelopmentStatics::FindPlayInEditorAuthorityWorld()，与 .h 第 49 行声明一致。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "check(GEngine)",
+    "kind": "api",
+    "line": 83,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "check(GEngine);",
+    "desc": "断言引擎单例存在，为下面第 90 行遍历世界上下文提供前提；开发构建里为假会中断。",
+    "types": [
+      {
+        "name": "check",
+        "line": 83,
+        "desclist": [
+          "第 83 行 check(GEngine)，第 195 行还有 check(DesiredBaseClass)",
+          "它是什么：UE 的断言宏，表达式为假时在编辑器里中断并打调用栈",
+          "里面有什么：接收任意可转 bool 的表达式；Shipping 构建里被剔除",
+          "为什么用这个类型：下面要解引用 GEngine->GetWorldContexts()，先断言非空避免崩溃在更难定位的地方"
+        ]
+      },
+      {
+        "name": "GEngine",
+        "line": 83,
+        "desclist": [
+          "第 83 行断言对象、第 90 行取世界上下文列表",
+          "它是什么：UEngine 全局单例指针，运行时唯一的引擎实例",
+          "里面有什么（本文件用到）：GetWorldContexts()；本函数不取其它成员",
+          "为什么用这个类型：要遍历当前所有 PIE 世界，入口只能是引擎单例"
+        ]
+      }
+    ],
+    "usage": "第 83 行原样写 check(GEngine);，声明来自第 14 行 Engine/Engine.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UWorld* ServerWorld = nullptr",
+    "kind": "field",
+    "line": 86,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "UWorld* ServerWorld = nullptr;",
+    "desc": "局部变量：候选服务端世界，初值空；第 102/109 行被赋值，第 118/128 行返回。",
+    "types": [
+      {
+        "name": "UWorld*",
+        "line": 86,
+        "desclist": [
+          "第 86 行声明并初始化为 nullptr，第 102/109 行赋值，第 118/128 行返回",
+          "它是什么：指向游戏世界实例的指针",
+          "里面有什么：nullptr 表示还没找到候选；非空表示已锁定一个 PIE 世界",
+          "为什么用这个类型：要在多个候选里挑一个，需要一个变量保存当前最优结果"
+        ]
+      }
+    ],
+    "usage": "第 86 行写 UWorld* ServerWorld = nullptr;，初值必须是 nullptr，否则第 106 行的判空逻辑失效。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#if WITH_EDITOR",
+    "kind": "api",
+    "line": 88,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#if WITH_EDITOR",
+    "desc": "条件编译开关：PIE 世界只在编辑器里存在，整段遍历在打包版不编译。",
+    "types": [
+      {
+        "name": "WITH_EDITOR",
+        "line": 88,
+        "desclist": [
+          "第 88 行 #if，配第 125 行 #endif；这是本文件第四处也是最长的一处",
+          "它是什么：UBT 编译期定义的宏，编辑器目标为 1",
+          "里面有什么：无运行时值，只决定代码是否进入编译",
+          "为什么用这个类型：EWorldType::PIE 只在编辑器构建有意义，且打包版没有 PIE 世界可遍历"
+        ]
+      }
+    ],
+    "usage": "第 88 行写 #if WITH_EDITOR，与第 125 行 #endif 成对。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GEngine->GetWorldContexts()",
+    "kind": "api",
+    "line": 90,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "for (const FWorldContext& WorldContext : GEngine->GetWorldContexts())",
+    "desc": "范围 for：遍历引擎当前所有世界上下文，逐个判断是不是合适的 PIE 服务端世界。",
+    "types": [
+      {
+        "name": "FWorldContext",
+        "line": 90,
+        "desclist": [
+          "第 90 行范围 for 的循环变量类型，第 93/96/99/115 行取它的字段",
+          "它是什么：引擎记录一个运行世界上下文信息的结构",
+          "里面有什么（本文件用到）：WorldType、RunAsDedicated、World()；还有 LastURL 等本文件没用",
+          "为什么用这个类型：GetWorldContexts() 返回的就是它，判断世界类型与角色必须从这里取"
+        ]
+      },
+      {
+        "name": "const FWorldContext&",
+        "line": 90,
+        "desclist": [
+          "第 90 行循环变量声明成 const 引用",
+          "它是什么：对 FWorldContext 的常量引用",
+          "里面有什么：只读访问原对象，不拷贝",
+          "为什么用这个类型：遍历时只读取字段不修改，const 引用避免复制整个上下文结构"
+        ]
+      }
+    ],
+    "usage": "第 90 行原样写 for (const FWorldContext& WorldContext : GEngine->GetWorldContexts())。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "WorldContext.WorldType == EWorldType::PIE",
+    "kind": "field",
+    "line": 93,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (WorldContext.WorldType == EWorldType::PIE)",
+    "desc": "过滤：只处理 PIE 类型的世界，忽略编辑器预览世界和普通游戏世界。",
+    "types": [
+      {
+        "name": "EWorldType::PIE",
+        "line": 93,
+        "desclist": [
+          "第 93 行唯一一次比较",
+          "它是什么：EWorldType 枚举值，标记在编辑器里运行的世界",
+          "里面有什么：同枚举还有 Game / Editor / PreviewGame 等，本文件只认 PIE",
+          "为什么用这个类型：函数名带 InEditor，目标就是编辑器 PIE 世界，其它类型不算候选"
+        ]
+      }
+    ],
+    "usage": "第 93 行原样写 if (WorldContext.WorldType == EWorldType::PIE)，EWorldType 定义来自第 18 行 Engine/World.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "WorldContext.World()",
+    "kind": "api",
+    "line": 96,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (UWorld* TestWorld = WorldContext.World())",
+    "desc": "取上下文里的世界指针，if 内声明同时判空；世界为空则跳过这个上下文。",
+    "types": [
+      {
+        "name": "TestWorld",
+        "line": 96,
+        "desclist": [
+          "第 96 行声明，第 99/102/109/115 行读取，第 115 行取 NetMode 比较",
+          "它是什么：FWorldContext::World() 返回的 UWorld* 局部变量",
+          "里面有什么：非空指向一个真实世界；本文件读它的 GetNetMode()",
+          "为什么用这个类型：后面所有判断（是否专用服、NetMode 比较）都针对这个世界，必须先取出来"
+        ]
+      }
+    ],
+    "usage": "第 96 行原样写 if (UWorld* TestWorld = WorldContext.World())，把声明和判空合在一行是源项目写法。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "WorldContext.RunAsDedicated",
+    "kind": "field",
+    "line": 99,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (WorldContext.RunAsDedicated)",
+    "desc": "判断是否专用服务器世界；是的话就是最理想候选，直接选中并跳出循环。",
+    "types": [
+      {
+        "name": "RunAsDedicated",
+        "line": 99,
+        "desclist": [
+          "第 99 行唯一一次判断",
+          "它是什么：FWorldContext 的 bool 字段，标记这个世界是否以专用服务器模式运行",
+          "里面有什么：true 表示专用服（最适合跑服务端作弊），false 表示监听服或单机",
+          "为什么用这个类型：服务端作弊要在有权限的世界跑，专用服权限最完整，所以优先选它"
+        ]
+      }
+    ],
+    "usage": "第 99 行原样写 if (WorldContext.RunAsDedicated)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ServerWorld = TestWorld",
+    "kind": "field",
+    "line": 102,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "ServerWorld = TestWorld;",
+    "desc": "把专用服务器世界记为最终候选；紧接第 103 行 break，不再比较其他世界。",
+    "types": [
+      {
+        "name": "ServerWorld",
+        "line": 102,
+        "desclist": [
+          "第 102 行被赋值为 TestWorld（专用服），第 109 行赋值为第一个候选",
+          "它是什么：第 86 行声明的 UWorld* 局部变量",
+          "里面有什么：保存当前最优候选世界指针",
+          "为什么用这个类型：专用服是最高优先级，赋值后直接 break 是最快路径"
+        ]
+      }
+    ],
+    "usage": "第 102 行原样写 ServerWorld = TestWorld;，紧接第 103 行 break;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "break",
+    "kind": "api",
+    "line": 103,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "break;",
+    "desc": "找到专用服务器世界后跳出第 90 行的 for 循环，不再比较其他世界。",
+    "types": [
+      {
+        "name": "break",
+        "line": 103,
+        "desclist": [
+          "第 103 行唯一一次 break，跳出第 90 行的范围 for",
+          "它是什么：C++ 循环控制语句",
+          "里面有什么：无参数，直接退出最近的循环",
+          "为什么用这个类型：专用服已是最好结果，继续遍历没有意义，提前结束"
+        ]
+      }
+    ],
+    "usage": "第 103 行原样写 break;，只能跳出一层循环（这里就是第 90 行的 for）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "else if (ServerWorld == nullptr)",
+    "kind": "field",
+    "line": 106,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "else if (ServerWorld == nullptr)",
+    "desc": "非专用服务器且还没有候选时，把当前世界记为第一个候选（监听服或单机）。",
+    "types": [
+      {
+        "name": "ServerWorld == nullptr",
+        "line": 106,
+        "desclist": [
+          "第 106 行判断，依赖第 86 行的初值 nullptr",
+          "它是什么：指针判空表达式",
+          "里面有什么：true 表示还没找到任何候选",
+          "为什么用这个类型：没有专用服时至少要有一个兜底世界，第一个遇到的就是兜底"
+        ]
+      }
+    ],
+    "usage": "第 106 行原样写 else if (ServerWorld == nullptr)，与第 99 行 if、第 112 行 else 构成三段分支。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ServerWorld = TestWorld",
+    "kind": "field",
+    "line": 109,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "ServerWorld = TestWorld;",
+    "desc": "记下第一个候选世界（监听服或普通 PIE），后续世界若有更优会再比较。",
+    "types": [
+      {
+        "name": "ServerWorld",
+        "line": 109,
+        "desclist": [
+          "第 109 行赋值（第一候选），第 102 行赋值（专用服）",
+          "它是什么：第 86 行声明的 UWorld* 局部变量",
+          "里面有什么：保存当前候选世界指针",
+          "为什么用这个类型：先占一个候选，后面第 115 行才有比较基准"
+        ]
+      }
+    ],
+    "usage": "第 109 行原样写 ServerWorld = TestWorld;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "else",
+    "kind": "field",
+    "line": 112,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "else",
+    "desc": "已有候选且当前世界不是专用服务器时，进入「谁更好」的比较分支。",
+    "types": [
+      {
+        "name": "else",
+        "line": 112,
+        "desclist": [
+          "第 112 行 else，属于第 99/106/112 三段分支的最后一段",
+          "它是什么：C++ 分支控制关键字",
+          "里面有什么：当 RunAsDedicated 为假且 ServerWorld 非空时进入",
+          "为什么用这个类型：两个条件都不满足时，说明已有一个候选且当前世界也是候选，需要比较"
+        ]
+      }
+    ],
+    "usage": "第 112 行原样写 else，与第 99 行 if、第 106 行 else if 配对。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TestWorld->GetNetMode() < ServerWorld->GetNetMode()",
+    "kind": "api",
+    "line": 115,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (TestWorld->GetNetMode() < ServerWorld->GetNetMode())",
+    "desc": "比较网络模式数值：NM_DedicatedServer < NM_ListenServer < NM_Standalone，数值小者更靠近服务端。",
+    "types": [
+      {
+        "name": "GetNetMode",
+        "line": 115,
+        "desclist": [
+          "第 115 行对 TestWorld 和 ServerWorld 各调一次",
+          "它是什么：UWorld 成员函数，返回 ENetMode 枚举值",
+          "里面有什么：NM_Standalone / NM_DedicatedServer / NM_ListenServer / NM_Client；枚举数值越小越靠服务端",
+          "为什么用这个类型：要把监听服换成更靠近服务端的世界，比较 NetMode 是最直接的判据"
+        ]
+      },
+      {
+        "name": "ENetMode",
+        "line": 115,
+        "desclist": [
+          "第 115 行两处 GetNetMode() 的返回类型，用于 < 比较",
+          "它是什么：UWorld 的网络模式枚举",
+          "里面有什么：DedicatedServer=0、ListenServer=1 等，本文件只比大小不关心具体名字",
+          "为什么用这个类型：枚举底层是整数，可以直接用 < 比较服务端优先级"
+        ]
+      }
+    ],
+    "usage": "第 115 行原样写 if (TestWorld->GetNetMode() < ServerWorld->GetNetMode())。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return ServerWorld",
+    "kind": "field",
+    "line": 118,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return ServerWorld;",
+    "desc": "★ 源项目在这里返回的是旧候选 ServerWorld（不是更优的 TestWorld）；照抄保留，别「修正」。",
+    "types": [
+      {
+        "name": "ServerWorld",
+        "line": 118,
+        "desclist": [
+          "第 118 行作为返回值，是第 86 行声明的变量",
+          "它是什么：UWorld* 局部变量，当前保存的是旧候选世界",
+          "里面有什么：此时已被第 109 行赋值为第一个候选；这里返回它而不是刚比较出的 TestWorld",
+          "为什么用这个类型：源项目行为如此，铁律要求逐字照抄，不许按逻辑直觉改"
+        ]
+      }
+    ],
+    "usage": "第 118 行原样写 return ServerWorld;，与第 128 行同名返回的区别是位置（这里在比较分支内）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#endif",
+    "kind": "api",
+    "line": 125,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "#endif",
+    "desc": "结束第 88 行的条件编译块，闭合整段 PIE 世界遍历。",
+    "types": [
+      {
+        "name": "#endif",
+        "line": 125,
+        "desclist": [
+          "第 125 行闭合第 88 行的 #if WITH_EDITOR",
+          "它是什么：C 预处理器的条件编译结束标记",
+          "里面有什么：不带参数，闭合最近的 #if",
+          "为什么用这个类型：#if 必须配对 #endif"
+        ]
+      }
+    ],
+    "usage": "第 125 行原样写 #endif。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return ServerWorld",
+    "kind": "field",
+    "line": 128,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return ServerWorld;",
+    "desc": "返回找到的候选世界；编辑器外（#if 整块不编译）走到这里时始终是 nullptr。",
+    "types": [
+      {
+        "name": "ServerWorld",
+        "line": 128,
+        "desclist": [
+          "第 128 行作为返回值，是第 86 行声明并初始化的变量",
+          "它是什么：UWorld* 局部变量",
+          "里面有什么：编辑器里为找到的候选，编辑器外保持第 86 行的 nullptr",
+          "为什么用这个类型：函数签名要求返回 UWorld*，没找到就返回空让调用方判断"
+        ]
+      }
+    ],
+    "usage": "第 128 行原样写 return ServerWorld;，位于第 125 行 #endif 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GetAllBlueprints",
+    "kind": "method",
+    "line": 132,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "TArray<FAssetData> ULyraDevelopmentStatics::GetAllBlueprints()",
+    "desc": "函数定义（私有）：用 AssetRegistry 查询并取出全部蓝图资产的 FAssetData 列表。",
+    "types": [
+      {
+        "name": "TArray<FAssetData>",
+        "line": 132,
+        "desclist": [
+          "第 132 行返回类型，第 152 行返回第 141 行声明的局部变量",
+          "它是什么：UE 动态数组模板，元素是 FAssetData",
+          "里面有什么：由第 149 行 GetAssets 填充，返回时按值拷贝（数组内部做移动优化）",
+          "为什么用这个类型：AssetRegistry 的查询接口输出参数固定是 TArray<FAssetData>"
+        ]
+      }
+    ],
+    "usage": "第 132 行写 TArray<FAssetData> ULyraDevelopmentStatics::GetAllBlueprints()，与 .h 第 63 行声明一致。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT(\"AssetRegistry\"))",
+    "kind": "api",
+    "line": 135,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "FAssetRegistryModule& AssetRegistryModule = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT(\"AssetRegistry\"));",
+    "desc": "加载并校验 AssetRegistry 模块，拿到模块引用；模块不存在会断言，为下面查询资产提供入口。",
+    "types": [
+      {
+        "name": "FAssetRegistryModule&",
+        "line": 135,
+        "desclist": [
+          "第 135 行声明引用变量，第 149 行通过 .Get().GetAssets() 调用",
+          "它是什么：AssetRegistry 模块封装类的引用",
+          "里面有什么（本文件用到）：Get() 返回 IAssetRegistry&；模块生命周期方法本文件没用",
+          "为什么用这个类型：必须持有模块实例引用才能取到注册表对象执行查询"
+        ]
+      },
+      {
+        "name": "TEXT(\"AssetRegistry\")",
+        "line": 135,
+        "desclist": [
+          "第 135 行作为 LoadModuleChecked 的模块名实参",
+          "它是什么：UE 的宽字符字符串宏，把字面量转成 TCHAR*",
+          "里面有什么：内容就是模块名 AssetRegistry，必须与 .uplugin 里声明的一致",
+          "为什么用这个类型：UE 的模块名参数是 TCHAR*，普通 char* 字面量传不进去"
+        ]
+      }
+    ],
+    "usage": "第 135 行原样写，模板参数 FAssetRegistryModule 与实参 TEXT(\"AssetRegistry\") 都要照抄，字符串不翻译。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FName PluginAssetPath",
+    "kind": "field",
+    "line": 138,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "FName PluginAssetPath;",
+    "desc": "★ 源项目声明了这个局部变量但从未使用，照抄保留，不许以「死变量」为由删除。",
+    "types": [
+      {
+        "name": "FName",
+        "line": 138,
+        "desclist": [
+          "第 138 行唯一一次出现，声明后没有任何读写",
+          "它是什么：UE 的 interned 字符串类型，大小写不敏感，比较是整数比较",
+          "里面有什么：内部存一个索引到全局名称表；本文件没有给它赋值",
+          "为什么用这个类型：源项目原文如此（可能是早期代码残留），铁律要求照抄，编译器警告属预期"
+        ]
+      }
+    ],
+    "usage": "第 138 行原样写 FName PluginAssetPath;，编译器可能报未使用警告，属预期别删。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TArray<FAssetData> BlueprintList",
+    "kind": "field",
+    "line": 141,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "TArray<FAssetData> BlueprintList;",
+    "desc": "局部变量：存放 AssetRegistry 查询命中的资产数据；第 149 行被填充，第 152 行返回。",
+    "types": [
+      {
+        "name": "TArray<FAssetData>",
+        "line": 141,
+        "desclist": [
+          "第 141 行声明，第 149 行作为 GetAssets 的输出参数被填充，第 152 行返回",
+          "它是什么：UE 动态数组，元素是 FAssetData",
+          "里面有什么：连续内存存资产记录；初值为空数组",
+          "为什么用这个类型：GetAssets 第二个参数要求 TArray<FAssetData>&，必须提供这个类型的变量"
+        ]
+      }
+    ],
+    "usage": "第 141 行写 TArray<FAssetData> BlueprintList;，不要初始化，GetAssets 会往里填。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FARFilter Filter",
+    "kind": "field",
+    "line": 143,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "FARFilter Filter;",
+    "desc": "局部变量：资产过滤器，第 145/147 行设置类路径与递归标志，第 149 行传给 GetAssets。",
+    "types": [
+      {
+        "name": "FARFilter",
+        "line": 143,
+        "desclist": [
+          "第 143 行声明，第 145/147 行设置两个字段，第 149 行作为查询条件传入",
+          "它是什么：AssetRegistry 的查询条件结构",
+          "里面有什么（本文件用到）：ClassPaths、bRecursivePaths；其它字段保持默认",
+          "为什么用这个类型：要限定只查 UBlueprint 且递归子目录，必须用过滤器表达条件"
+        ]
+      }
+    ],
+    "usage": "第 143 行写 FARFilter Filter;，定义来自第 6 行 ARFilter.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Filter.ClassPaths.Add(UBlueprint::StaticClass()->GetClassPathName())",
+    "kind": "api",
+    "line": 145,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "Filter.ClassPaths.Add(UBlueprint::StaticClass()->GetClassPathName());",
+    "desc": "过滤器设置：只收 UBlueprint 类；ClassPaths（复数）是 5.4 专有写法，别按 5.5+ 文档改。",
+    "types": [
+      {
+        "name": "ClassPaths",
+        "line": 145,
+        "desclist": [
+          "第 145 行往 Filter 的 ClassPaths 添加一个类路径",
+          "它是什么：FARFilter 的数组成员，存 FTopLevelAssetPath 集合",
+          "里面有什么：每个元素是一个类的路径名；本文件只加 UBlueprint 一个",
+          "为什么用这个类型：5.4 的 AssetRegistry 用 ClassPaths 过滤类，命名是复数且元素是资产路径"
+        ]
+      },
+      {
+        "name": "UBlueprint::StaticClass()",
+        "line": 145,
+        "desclist": [
+          "第 145 行取 UBlueprint 的 UClass 元数据再取类路径",
+          "它是什么：UObject 派生类的静态函数，返回该类的 UClass*",
+          "里面有什么：UClass 里含类路径信息，GetClassPathName() 取出来作为过滤值",
+          "为什么用这个类型：过滤器要的是类路径而不是类对象本身，StaticClass 是拿到它的标准入口"
+        ]
+      }
+    ],
+    "usage": "第 145 行原样写 Filter.ClassPaths.Add(UBlueprint::StaticClass()->GetClassPathName());，ClassPaths 别改成 ClassPath。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Filter.bRecursivePaths = true",
+    "kind": "field",
+    "line": 147,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "Filter.bRecursivePaths = true;",
+    "desc": "过滤器设置：递归搜索所有子目录，不限顶层路径。",
+    "types": [
+      {
+        "name": "bRecursivePaths",
+        "line": 147,
+        "desclist": [
+          "第 147 行唯一一次赋值",
+          "它是什么：FARFilter 的 bool 字段",
+          "里面有什么：true 表示连子目录一起搜，false 只搜指定路径",
+          "为什么用这个类型：蓝图可能分散在 /Game 的任意子目录，必须递归才能全部找到"
+        ]
+      }
+    ],
+    "usage": "第 147 行原样写 Filter.bRecursivePaths = true;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "AssetRegistryModule.Get().GetAssets(Filter, BlueprintList)",
+    "kind": "api",
+    "line": 149,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "AssetRegistryModule.Get().GetAssets(Filter, BlueprintList);",
+    "desc": "执行查询：按 Filter 条件取全部蓝图，结果填进 BlueprintList（输出参数）。",
+    "types": [
+      {
+        "name": "IAssetRegistry::GetAssets",
+        "line": 149,
+        "desclist": [
+          "第 149 行唯一一次调用，参数是 Filter 与 BlueprintList",
+          "它是什么：AssetRegistry 接口的查询函数，第一个参数是 FARFilter，第二个是输出数组",
+          "里面有什么：返回 void，直接把命中结果写进第二个参数",
+          "为什么用这个类型：这是从注册表取资产的唯一入口，过滤条件与结果容器都通过参数传"
+        ]
+      }
+    ],
+    "usage": "第 149 行原样写 AssetRegistryModule.Get().GetAssets(Filter, BlueprintList);，BlueprintList 会被原地填充。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return BlueprintList",
+    "kind": "field",
+    "line": 152,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return BlueprintList;",
+    "desc": "返回查到的全部蓝图资产列表给第 164 行的 FindBlueprintClass 使用。",
+    "types": [
+      {
+        "name": "BlueprintList",
+        "line": 152,
+        "desclist": [
+          "第 152 行作为返回值，是第 141 行声明、第 149 行填充的局部变量",
+          "它是什么：TArray<FAssetData> 局部变量",
+          "里面有什么：全部蓝图资产的轻量描述列表",
+          "为什么用这个类型：调用方要遍历所有蓝图按名字找类，需要整个列表"
+        ]
+      }
+    ],
+    "usage": "第 152 行原样写 return BlueprintList;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FindBlueprintClass",
+    "kind": "method",
+    "line": 156,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "UClass* ULyraDevelopmentStatics::FindBlueprintClass(const FString& TargetNameRaw, UClass* DesiredBaseClass)",
+    "desc": "函数定义（私有）：在全部蓝图里按名字找生成类，并校验是否为 DesiredBaseClass 的子类。",
+    "types": [
+      {
+        "name": "DesiredBaseClass",
+        "line": 156,
+        "desclist": [
+          "第 156 行形参，第 178 行传给 IsChildOf 做校验",
+          "它是什么：UClass* 指针，调用方期望的基类",
+          "里面有什么：必须是非空（调用方第 195 行 check 过）；本函数不修改它",
+          "为什么用这个类型：同名蓝图可能继承自别的类，要用基类约束筛掉不合格的"
+        ]
+      },
+      {
+        "name": "const FString&",
+        "line": 156,
+        "desclist": [
+          "第 156 行第一个形参 TargetNameRaw 的类型",
+          "它是什么：对 FString 的常量引用",
+          "里面有什么：调用方传进来的原始类名字符串（可能带 _C 后缀）",
+          "为什么用这个类型：只读不修改原字符串，const 引用避免拷贝"
+        ]
+      }
+    ],
+    "usage": "第 156 行写 UClass* ULyraDevelopmentStatics::FindBlueprintClass(const FString& TargetNameRaw, UClass* DesiredBaseClass)，与 .h 第 65 行声明一致。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "FString TargetName = TargetNameRaw",
+    "kind": "field",
+    "line": 159,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "FString TargetName = TargetNameRaw;",
+    "desc": "局部变量：拷贝目标名，下一行要去掉 _C 后缀，不改原参数。",
+    "types": [
+      {
+        "name": "FString",
+        "line": 159,
+        "desclist": [
+          "第 159 行声明 TargetName，第 161 行去后缀、第 169 行比较",
+          "它是什么：UE 的动态字符串类",
+          "里面有什么：字符缓冲区与长度；这里是从 TargetNameRaw 拷贝的一份",
+          "为什么用这个类型：形参是 const 引用不能改，需要一个可修改的副本做清洗"
+        ]
+      }
+    ],
+    "usage": "第 159 行写 FString TargetName = TargetNameRaw;，别直接用形参（它是 const）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TargetName.RemoveFromEnd(TEXT(\"_C\"), ESearchCase::CaseSensitive)",
+    "kind": "api",
+    "line": 161,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "TargetName.RemoveFromEnd(TEXT(\"_C\"), ESearchCase::CaseSensitive);",
+    "desc": "去掉蓝图生成类常见的 _C 后缀；大小写敏感，避免把小写 _c 也误删。",
+    "types": [
+      {
+        "name": "RemoveFromEnd",
+        "line": 161,
+        "desclist": [
+          "第 161 行唯一一次调用，直接修改 TargetName",
+          "它是什么：FString 成员函数，从字符串末尾移除指定子串",
+          "里面有什么：两个参数——要移除的后缀、大小写比较方式；返回 void",
+          "为什么用这个类型：蓝图类路径常带 _C 后缀，而资产名不带，要统一形式才能匹配"
+        ]
+      },
+      {
+        "name": "ESearchCase::CaseSensitive",
+        "line": 161,
+        "desclist": [
+          "第 161 行第二个实参",
+          "它是什么：ESearchCase 枚举值，要求大小写敏感比较",
+          "里面还有：IgnoreCase（忽略大小写），本文件不用",
+          "为什么用这个类型：蓝图后缀固定是大写 _C，敏感匹配避免误删其它内容"
+        ]
+      }
+    ],
+    "usage": "第 161 行原样写 TargetName.RemoveFromEnd(TEXT(\"_C\"), ESearchCase::CaseSensitive);，字符串不翻译。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TArray<FAssetData> BlueprintList = ULyraDevelopmentStatics::GetAllBlueprints()",
+    "kind": "api",
+    "line": 164,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "TArray<FAssetData> BlueprintList = ULyraDevelopmentStatics::GetAllBlueprints();",
+    "desc": "调第 132 行私有函数拿到全部蓝图资产，准备逐个比对名字。",
+    "types": [
+      {
+        "name": "GetAllBlueprints",
+        "line": 164,
+        "desclist": [
+          "第 164 行唯一一次调用（除第 132 行定义本身）",
+          "它是什么：本类的私有静态函数，返回 TArray<FAssetData>",
+          "里面有什么：内部加载 AssetRegistry 模块查询全部蓝图；本调用点只接收结果",
+          "为什么用这个类型：查类需要先拿到候选资产列表，这个函数封装了注册表查询细节"
+        ]
+      }
+    ],
+    "usage": "第 164 行原样写 TArray<FAssetData> BlueprintList = ULyraDevelopmentStatics::GetAllBlueprints();，用类名前缀限定调用私有成员。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "for (const FAssetData& AssetData : BlueprintList)",
+    "kind": "api",
+    "line": 166,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "for (const FAssetData& AssetData : BlueprintList)",
+    "desc": "范围 for：遍历全部蓝图资产，const 引用避免拷贝每个 FAssetData。",
+    "types": [
+      {
+        "name": "const FAssetData&",
+        "line": 166,
+        "desclist": [
+          "第 166 行循环变量，第 169 行取它的两个名字成员",
+          "它是什么：对 FAssetData 的常量引用",
+          "里面有什么：只读访问资产记录；本循环不修改资产",
+          "为什么用这个类型：FAssetData 含多个字符串，按值拷贝代价高，const 引用零拷贝"
+        ]
+      }
+    ],
+    "usage": "第 166 行原样写 for (const FAssetData& AssetData : BlueprintList)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "AssetData.AssetName.ToString() == TargetName || AssetData.GetObjectPathString() == TargetName",
+    "kind": "api",
+    "line": 169,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if ((AssetData.AssetName.ToString() == TargetName) || (AssetData.GetObjectPathString() == TargetName))",
+    "desc": "名字匹配：资产短名或完整对象路径任一等于目标名即命中，两个条件用 || 连接。",
+    "types": [
+      {
+        "name": "AssetName",
+        "line": 169,
+        "desclist": [
+          "第 169 行 AssetData.AssetName.ToString()",
+          "它是什么：FAssetData 的 FName 字段，表示资产短名（如 BP_MyWeapon）",
+          "里面有什么：一个 FName；ToString() 转成 FString 才能和 TargetName 比较",
+          "为什么用这个类型：作弊控制台常输入短名，要先按短名匹配"
+        ]
+      },
+      {
+        "name": "GetObjectPathString",
+        "line": 169,
+        "desclist": [
+          "第 169 行 AssetData.GetObjectPathString()",
+          "它是什么：FAssetData 的成员函数，返回完整对象路径字符串",
+          "里面有什么：形如 /Game/Weapons/BP_MyWeapon.BP_MyWeapon 的路径",
+          "为什么用这个类型：用户也可能输入完整路径，两个条件合起来覆盖两种输入形式"
+        ]
+      }
+    ],
+    "usage": "第 169 行原样写 if ((AssetData.AssetName.ToString() == TargetName) || (AssetData.GetObjectPathString() == TargetName))。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Cast<UBlueprint>(AssetData.GetAsset())",
+    "kind": "api",
+    "line": 172,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (UBlueprint* BP = Cast<UBlueprint>(AssetData.GetAsset()))",
+    "desc": "加载资产对象并转型为 UBlueprint；不是蓝图则转型失败返回空，if 判空跳过。",
+    "types": [
+      {
+        "name": "GetAsset",
+        "line": 172,
+        "desclist": [
+          "第 172 行 AssetData.GetAsset() 作为 Cast 的输入",
+          "它是什么：FAssetData 的成员函数，真正把资产加载成 UObject*",
+          "里面有什么：返回加载后的 UObject 指针；加载失败返回空",
+          "为什么用这个类型：FAssetData 只是轻量描述，要拿生成类必须加载成真实对象"
+        ]
+      },
+      {
+        "name": "Cast<UBlueprint>",
+        "line": 172,
+        "desclist": [
+          "第 172 行把 GetAsset() 的结果转成 UBlueprint*，if 内声明 BP",
+          "它是什么：UE 的安全转型模板，失败返回 nullptr",
+          "里面有什么：运行时检查对象类型；不像 C 风格强转那样崩溃",
+          "为什么用这个类型：资产可能是任意类型，要用安全转型确认它确实是蓝图"
+        ]
+      }
+    ],
+    "usage": "第 172 行原样写 if (UBlueprint* BP = Cast<UBlueprint>(AssetData.GetAsset()))。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "BP->GeneratedClass",
+    "kind": "field",
+    "line": 175,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (UClass* GeneratedClass = BP->GeneratedClass)",
+    "desc": "取蓝图编译生成的 UClass；空则跳过这个蓝图。",
+    "types": [
+      {
+        "name": "GeneratedClass",
+        "line": 175,
+        "desclist": [
+          "第 175 行从 BP 取成员，第 178/180 行接着校验并返回",
+          "它是什么：UBlueprint 的 UClass* 成员，指向蓝图编译生成的那个类",
+          "里面有什么：可能为 nullptr（蓝图还没成功编译）",
+          "为什么用这个类型：要找的类就是蓝图生成类，拿到它才能做 IsChildOf 校验和返回"
+        ]
+      }
+    ],
+    "usage": "第 175 行原样写 if (UClass* GeneratedClass = BP->GeneratedClass)，成员定义来自第 12 行 Blueprint.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GeneratedClass->IsChildOf(DesiredBaseClass)",
+    "kind": "api",
+    "line": 178,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (GeneratedClass->IsChildOf(DesiredBaseClass))",
+    "desc": "校验：生成的类必须是目标基类的子类，防止同名但类型不对的蓝图混入。",
+    "types": [
+      {
+        "name": "IsChildOf",
+        "line": 178,
+        "desclist": [
+          "第 178 行在 FindBlueprintClass 里用一次，第 257 行在 FindClassByShortName 里再用一次",
+          "它是什么：UClass 成员函数，判断当前类是否是指定类的子类（含自身）",
+          "里面有什么：参数是 UClass* 基类，返回 bool",
+          "为什么用这个类型：仅凭名字匹配不够，必须确认类型符合要求才能作为结果返回"
+        ]
+      }
+    ],
+    "usage": "第 178 行原样写 if (GeneratedClass->IsChildOf(DesiredBaseClass))。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return GeneratedClass",
+    "kind": "field",
+    "line": 180,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return GeneratedClass;",
+    "desc": "找到符合名字与基类两个条件的蓝图生成类，返回它。",
+    "types": [
+      {
+        "name": "GeneratedClass",
+        "line": 180,
+        "desclist": [
+          "第 180 行作为返回值，是第 175 行从 BP 取出的 UClass*",
+          "它是什么：蓝图生成类的 UClass*",
+          "里面有什么：已通过第 178 行 IsChildOf 校验",
+          "为什么用这个类型：函数签名要求返回 UClass*，这个就是命中的结果"
+        ]
+      }
+    ],
+    "usage": "第 180 行原样写 return GeneratedClass;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return nullptr",
+    "kind": "field",
+    "line": 188,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return nullptr;",
+    "desc": "遍历完所有蓝图都没命中，返回空指针表示「没找到」。",
+    "types": [
+      {
+        "name": "nullptr",
+        "line": 188,
+        "desclist": [
+          "第 188 行唯一一次作为返回值",
+          "它是什么：C++ 空指针字面量，可转任何指针类型",
+          "里面有什么：这里转成 UClass* 空指针",
+          "为什么用这个类型：函数返回 UClass*，没找到时必须给一个可判空的返回值"
+        ]
+      }
+    ],
+    "usage": "第 188 行原样写 return nullptr;，调用方第 248 行会判空后走下一步。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FindClassByShortName",
+    "kind": "method",
+    "line": 192,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "UClass* ULyraDevelopmentStatics::FindClassByShortName(const FString& SearchToken, UClass* DesiredBaseClass, bool bLogFailures)",
+    "desc": "函数定义：按短名查类的主流程——名字清洗 → 原生查类 → 蓝图兜底 → 类型校验，本文件最重的一个函数。",
+    "types": [
+      {
+        "name": "SearchToken",
+        "line": 192,
+        "desclist": [
+          "第 192 行第一个形参，第 198 行拷进 TargetName，第 275 行日志里原样打出来",
+          "它是什么：const FString&，作弊控制台输入的类名字符串",
+          "里面有什么：可能是短名（BP_X）、type'path' 形式或非法输入；本函数不修改原值",
+          "为什么用这个类型：输入形式多样，需要保留原词用于日志，清洗在副本上做"
+        ]
+      },
+      {
+        "name": "bLogFailures",
+        "line": 192,
+        "desclist": [
+          "第 192 行第三个形参，默认 true（.h 第 52 行）；第 260/272 行两处判断",
+          "它是什么：bool 开关，控制失败时要不要打日志",
+          "里面有什么：true 打警告，false 静默失败",
+          "为什么用这个类型：有些调用是「试探性查找」，失败属正常不应刷屏，需要调用方控制"
+        ]
+      }
+    ],
+    "usage": "第 192 行写 UClass* ULyraDevelopmentStatics::FindClassByShortName(const FString& SearchToken, UClass* DesiredBaseClass, bool bLogFailures)，与 .h 第 52 行声明一致。",
+    "frequency": "常用"
+  },
+  {
+    "name": "check(DesiredBaseClass)",
+    "kind": "api",
+    "line": 195,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "check(DesiredBaseClass);",
+    "desc": "断言目标基类非空，下面所有 IsChildOf 都以它为基准，空指针会导致比较无意义。",
+    "types": [
+      {
+        "name": "check",
+        "line": 195,
+        "desclist": [
+          "第 195 行断言 DesiredBaseClass，与第 83 行 check(GEngine) 是同一宏的第二次使用",
+          "它是什么：UE 断言宏，条件为假时中断",
+          "里面有什么：接收可转 bool 的表达式；Shipping 构建剔除",
+          "为什么用这个类型：IsChildOf(nullptr) 会导致后续逻辑错误，提前断言把问题暴露在入口"
+        ]
+      }
+    ],
+    "usage": "第 195 行原样写 check(DesiredBaseClass);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FString TargetName = SearchToken",
+    "kind": "field",
+    "line": 198,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "FString TargetName = SearchToken;",
+    "desc": "局部变量：拷贝搜索词到可修改的副本，下面要做路径清洗，不改原参数。",
+    "types": [
+      {
+        "name": "FString",
+        "line": 198,
+        "desclist": [
+          "第 198 行声明，第 203/208/211/214/219 行做各种清洗与校验",
+          "它是什么：UE 动态字符串类",
+          "里面有什么：从 SearchToken 拷贝来的字符缓冲区；后续会被改写",
+          "为什么用这个类型：SearchToken 是 const 引用不能改，清洗必须在副本上进行"
+        ]
+      }
+    ],
+    "usage": "第 198 行写 FString TargetName = SearchToken;，别直接用形参。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bool bIsValidClassName = true",
+    "kind": "field",
+    "line": 201,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "bool bIsValidClassName = true;",
+    "desc": "局部标志：记录搜索词是否合法类名，初值 true，下面三个分支可能置 false，第 241 行据此决定是否查类。",
+    "types": [
+      {
+        "name": "bool",
+        "line": 201,
+        "desclist": [
+          "第 201 行初始化为 true，第 205/228/234 行三处置 false，第 241 行读取",
+          "它是什么：C++ 布尔标志变量",
+          "里面有什么：true 表示名字合法可查，false 表示非法直接跳过查类",
+          "为什么用这个类型：三种非法情形分散在不同分支，用一个汇总标志比每个分支直接 return 更清晰"
+        ]
+      }
+    ],
+    "usage": "第 201 行写 bool bIsValidClassName = true;，初值必须是 true（先假定合法）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TargetName.IsEmpty() || TargetName.Contains(TEXT(\" \"))",
+    "kind": "api",
+    "line": 203,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (TargetName.IsEmpty() || TargetName.Contains(TEXT(\" \")))",
+    "desc": "合法性检查一：空串或含空格的类名直接判非法（作弊控制台可能输入带空格的整句话）。",
+    "types": [
+      {
+        "name": "IsEmpty",
+        "line": 203,
+        "desclist": [
+          "第 203 行第一个条件",
+          "它是什么：FString 成员函数，判断字符串长度是否为 0",
+          "里面有什么：返回 bool；无参数",
+          "为什么用这个类型：空串查类没有意义，先挡掉避免后续 FPackageName 断言"
+        ]
+      },
+      {
+        "name": "Contains",
+        "line": 203,
+        "desclist": [
+          "第 203 行第二个条件查空格，第 211 行再次调用查点号",
+          "它是什么：FString 成员函数，判断子串是否存在",
+          "里面有什么：参数是 FString 子串，返回 bool；这里查的是 TEXT(\" \") 空格",
+          "为什么用这个类型：类名不含空格，含空格说明输入不是合法类名"
+        ]
+      }
+    ],
+    "usage": "第 203 行原样写 if (TargetName.IsEmpty() || TargetName.Contains(TEXT(\" \")))，两个字符串都不翻译。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bIsValidClassName = false",
+    "kind": "field",
+    "line": 205,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "bIsValidClassName = false;",
+    "desc": "空串/含空格分支：把合法性标志置假，后面会跳过查类。",
+    "types": [
+      {
+        "name": "bIsValidClassName",
+        "line": 205,
+        "desclist": [
+          "第 205 行第一次置 false（另有第 228/234 行）",
+          "它是什么：第 201 行声明的 bool 标志",
+          "里面有什么：false 表示这个名字不能用于查类",
+          "为什么用这个类型：用标志汇总而非立即 return，让三种非法情形走同一出口"
+        ]
+      }
+    ],
+    "usage": "第 205 行原样写 bIsValidClassName = false;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FPackageName::IsShortPackageName(TargetName)",
+    "kind": "api",
+    "line": 208,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "else if (!FPackageName::IsShortPackageName(TargetName))",
+    "desc": "合法性检查二：不是短包名（含点号或路径）时进入完整路径校验分支；短包名则直接放行。",
+    "types": [
+      {
+        "name": "IsShortPackageName",
+        "line": 208,
+        "desclist": [
+          "第 208 行唯一一次调用，前面加 ! 取反",
+          "它是什么：FPackageName 静态函数，输入 FString 返回 bool",
+          "里面有什么：判断规则是不含点号、不含路径分隔符",
+          "为什么用这个类型：短名和完整路径走不同清洗流程，必须先把两者分开"
+        ]
+      }
+    ],
+    "usage": "第 208 行原样写 else if (!FPackageName::IsShortPackageName(TargetName))，注意前面的 !。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TargetName.Contains(TEXT(\".\"))",
+    "kind": "api",
+    "line": 211,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (TargetName.Contains(TEXT(\".\")))",
+    "desc": "非短包名里再看有没有点号：有点号按 type'path' 处理，没有则判非法。",
+    "types": [
+      {
+        "name": "Contains",
+        "line": 211,
+        "desclist": [
+          "第 211 行查点号，与第 203 行查空格是同一成员函数的第二次使用",
+          "它是什么：FString 成员函数，判断子串是否存在",
+          "里面有什么：这里查的是 TEXT(\".\") 点号",
+          "为什么用这个类型：点号是对象路径的分隔符，有点号才可能是完整路径写法"
+        ]
+      }
+    ],
+    "usage": "第 211 行原样写 if (TargetName.Contains(TEXT(\".\")))。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FPackageName::ExportTextPathToObjectPath",
+    "kind": "api",
+    "line": 214,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "TargetName = FPackageName::ExportTextPathToObjectPath(TargetName);",
+    "desc": "把 type'path' 文本形式转成纯对象路径；没有引号包裹时原样返回。",
+    "types": [
+      {
+        "name": "ExportTextPathToObjectPath",
+        "line": 214,
+        "desclist": [
+          "第 214 行唯一一次调用，结果覆盖 TargetName",
+          "它是什么：FPackageName 静态函数，输入 FString 返回 FString",
+          "里面有什么：去掉 type'...' 包装；没有引号则原样返回",
+          "为什么用这个类型：作弊控制台可能输入 UE 文本引用格式，必须先还原成纯路径才能拆包名"
+        ]
+      }
+    ],
+    "usage": "第 214 行原样写 TargetName = FPackageName::ExportTextPathToObjectPath(TargetName);。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "FString PackageName",
+    "kind": "field",
+    "line": 217,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "FString PackageName;",
+    "desc": "局部变量：接收第 219 行 Split 拆出的包名部分，第 226 行做合法性校验。",
+    "types": [
+      {
+        "name": "FString",
+        "line": 217,
+        "desclist": [
+          "第 217 行声明，第 219 行作为输出参数被填充，第 226 行传给 IsValidLongPackageName",
+          "它是什么：UE 动态字符串类",
+          "里面有什么：拆分后的包名，如 /Game/Weapons/BP_MyWeapon",
+          "为什么用这个类型：Split 要求 FString* 输出参数，必须提供变量接收"
+        ]
+      }
+    ],
+    "usage": "第 217 行写 FString PackageName;，不要初始化，Split 会填。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FString ObjectName",
+    "kind": "field",
+    "line": 218,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "FString ObjectName;",
+    "desc": "局部变量：接收第 219 行 Split 拆出的对象名部分；拆出来后本函数没再用，照抄保留。",
+    "types": [
+      {
+        "name": "FString",
+        "line": 218,
+        "desclist": [
+          "第 218 行声明，第 219 行作为输出参数被填充，之后没有读取",
+          "它是什么：UE 动态字符串类",
+          "里面有什么：拆分后的对象名；本函数只关心包名合法性，对象名是顺带拆出的",
+          "为什么用这个类型：Split 必须给两个输出参数，第二个就是这个变量，不能省"
+        ]
+      }
+    ],
+    "usage": "第 218 行写 FString ObjectName;，即使后面不用也必须声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TargetName.Split(TEXT(\".\"), &PackageName, &ObjectName)",
+    "kind": "api",
+    "line": 219,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "TargetName.Split(TEXT(\".\"), &PackageName, &ObjectName);",
+    "desc": "按点号把对象路径拆成包名与对象名，结果分别写进第 217/218 行的两个局部变量。",
+    "types": [
+      {
+        "name": "Split",
+        "line": 219,
+        "desclist": [
+          "第 219 行唯一一次调用",
+          "它是什么：FString 成员函数，按指定分隔符拆分字符串",
+          "里面有什么：三个参数——分隔符、左半部分输出指针、右半部分输出指针；返回 bool 表示是否拆成功（这里没接收返回值）",
+          "为什么用这个类型：IsValidLongPackageName 只校验包名部分，必须先从完整路径里拆出来"
+        ]
+      }
+    ],
+    "usage": "第 219 行原样写 TargetName.Split(TEXT(\".\"), &PackageName, &ObjectName);，两个 & 别漏。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const bool bIncludeReadOnlyRoots = true",
+    "kind": "field",
+    "line": 222,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "const bool bIncludeReadOnlyRoots = true;",
+    "desc": "局部常量：包名校验时允许只读根（如 /Engine、/Script），作为第 226 行的第二个实参。",
+    "types": [
+      {
+        "name": "bool",
+        "line": 222,
+        "desclist": [
+          "第 222 行声明为 const，第 226 行作为实参传入",
+          "它是什么：C++ 布尔常量",
+          "里面有什么：true 表示允许只读根目录名",
+          "为什么用这个类型：引擎自带类在 /Script 等只读根下，不允许的话会误判非法"
+        ]
+      }
+    ],
+    "usage": "第 222 行原样写 const bool bIncludeReadOnlyRoots = true;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FText Reason",
+    "kind": "field",
+    "line": 224,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "FText Reason;",
+    "desc": "局部变量：接收第 226 行包名校验失败的原因文本（本函数没用它，但接口要求传）。",
+    "types": [
+      {
+        "name": "FText",
+        "line": 224,
+        "desclist": [
+          "第 224 行声明，第 226 行作为第三个输出参数传入",
+          "它是什么：UE 的本地化文本类",
+          "里面有什么：校验失败时的原因描述；本函数传了但不读取",
+          "为什么用这个类型：IsValidLongPackageName 的第三个参数是 FText*，必须提供变量"
+        ]
+      }
+    ],
+    "usage": "第 224 行写 FText Reason;，作为第 226 行的输出参数。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FPackageName::IsValidLongPackageName(PackageName, bIncludeReadOnlyRoots, &Reason)",
+    "kind": "api",
+    "line": 226,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (!FPackageName::IsValidLongPackageName(PackageName, bIncludeReadOnlyRoots, &Reason))",
+    "desc": "校验拆分出的包名是否合法长包名；不合法则把 bIsValidClassName 置假。",
+    "types": [
+      {
+        "name": "IsValidLongPackageName",
+        "line": 226,
+        "desclist": [
+          "第 226 行唯一一次调用，三个实参分别是包名、只读根开关、原因输出",
+          "它是什么：FPackageName 静态函数，返回 bool",
+          "里面有什么：检查包名格式（以 / 开头、无非法字符等）；失败原因写进第三个参数",
+          "为什么用这个类型：查类前先校验，避免把畸形路径交给引擎内部导致断言"
+        ]
+      }
+    ],
+    "usage": "第 226 行原样写 if (!FPackageName::IsValidLongPackageName(PackageName, bIncludeReadOnlyRoots, &Reason))，注意前面的 !。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bIsValidClassName = false",
+    "kind": "field",
+    "line": 228,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "bIsValidClassName = false;",
+    "desc": "包名不合法分支：把合法性标志置假。",
+    "types": [
+      {
+        "name": "bIsValidClassName",
+        "line": 228,
+        "desclist": [
+          "第 228 行第二次置 false（另有第 205/234 行）",
+          "它是什么：第 201 行声明的 bool 标志",
+          "里面有什么：false 表示路径写法非法",
+          "为什么用这个类型：与另外两处非法情形汇合到同一个标志，第 241 行统一判断"
+        ]
+      }
+    ],
+    "usage": "第 228 行原样写 bIsValidClassName = false;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "else",
+    "kind": "field",
+    "line": 232,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "else",
+    "desc": "不是短包名也不含点号 → 判非法分支（既不是短名也不是路径，无法处理）。",
+    "types": [
+      {
+        "name": "else",
+        "line": 232,
+        "desclist": [
+          "第 232 行 else，与第 211 行 if (TargetName.Contains(TEXT(\".\"))) 配对",
+          "它是什么：C++ 分支控制关键字",
+          "里面有什么：当非短包名且不含点号时进入",
+          "为什么用这个类型：这种输入既不是短名也不是完整路径，只能判非法"
+        ]
+      }
+    ],
+    "usage": "第 232 行原样写 else，与第 211 行 if 配对。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bIsValidClassName = false",
+    "kind": "field",
+    "line": 234,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "bIsValidClassName = false;",
+    "desc": "非法路径写法分支：把合法性标志置假（第三处也是最后一处置假）。",
+    "types": [
+      {
+        "name": "bIsValidClassName",
+        "line": 234,
+        "desclist": [
+          "第 234 行第三次置 false（另有第 205/228 行）",
+          "它是什么：第 201 行声明的 bool 标志",
+          "里面有什么：false 表示名字无法识别",
+          "为什么用这个类型：三种非法情形都汇聚到这个标志，第 241 行一处判断即可"
+        ]
+      }
+    ],
+    "usage": "第 234 行原样写 bIsValidClassName = false;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UClass* ResultClass = nullptr",
+    "kind": "field",
+    "line": 239,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "UClass* ResultClass = nullptr;",
+    "desc": "局部变量：最终查到的类，初值空；第 244/250 行可能被赋值，第 280 行返回。",
+    "types": [
+      {
+        "name": "UClass*",
+        "line": 239,
+        "desclist": [
+          "第 239 行声明并初始化为 nullptr，第 244/250 行赋值，第 248/254 行判空，第 280 行返回",
+          "它是什么：UClass 元数据对象指针",
+          "里面有什么：nullptr 表示还没查到；非空表示已有候选（还需类型校验）",
+          "为什么用这个类型：函数返回 UClass*，需要变量贯穿整个查类流程"
+        ]
+      }
+    ],
+    "usage": "第 239 行写 UClass* ResultClass = nullptr;，初值必须是 nullptr。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (bIsValidClassName)",
+    "kind": "field",
+    "line": 241,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (bIsValidClassName)",
+    "desc": "只有名字合法才去做原生类查找；非法时直接跳过，ResultClass 保持 nullptr。",
+    "types": [
+      {
+        "name": "bIsValidClassName",
+        "line": 241,
+        "desclist": [
+          "第 241 行读取第 201 行声明、第 205/228/234 行可能置 false 的标志",
+          "它是什么：C++ 布尔标志",
+          "里面有什么：true 表示名字合法，可以执行第 244 行查类",
+          "为什么用这个类型：把三处非法检查汇总到一个判断点，避免重复代码"
+        ]
+      }
+    ],
+    "usage": "第 241 行原样写 if (bIsValidClassName)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UClass::TryFindTypeSlow<UClass>(TargetName)",
+    "kind": "api",
+    "line": 244,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "ResultClass = UClass::TryFindTypeSlow<UClass>(TargetName);",
+    "desc": "按名字全局慢速查找已加载的 UClass，不需要知道包名；查不到返回空。",
+    "types": [
+      {
+        "name": "TryFindTypeSlow<T>",
+        "line": 244,
+        "desclist": [
+          "第 244 行唯一一次调用，模板实参 UClass，输入 TargetName",
+          "它是什么：UClass 的静态模板函数，按名字在所有已加载类型里查找",
+          "里面有什么：返回匹配的类型指针（这里转为 UClass*）；遍历所有类型所以叫 Slow",
+          "为什么用这个类型：作弊控制台只给一个短名，不知道包名，只能全局慢查"
+        ]
+      }
+    ],
+    "usage": "第 244 行原样写 ResultClass = UClass::TryFindTypeSlow<UClass>(TargetName);。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (ResultClass == nullptr)",
+    "kind": "field",
+    "line": 248,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (ResultClass == nullptr)",
+    "desc": "原生查类没结果，进入蓝图兜底（蓝图类未加载时 TryFindTypeSlow 找不到）。",
+    "types": [
+      {
+        "name": "ResultClass == nullptr",
+        "line": 248,
+        "desclist": [
+          "第 248 行判空，依赖第 239 行初值与第 244 行可能的赋值",
+          "它是什么：指针判空表达式",
+          "里面有什么：true 表示原生类型里没找到，要去蓝图里找",
+          "为什么用这个类型：蓝图生成的类可能还没加载，原生查找覆盖不到，必须兜底"
+        ]
+      }
+    ],
+    "usage": "第 248 行原样写 if (ResultClass == nullptr)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FindBlueprintClass(TargetName, DesiredBaseClass)",
+    "kind": "api",
+    "line": 250,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "ResultClass = FindBlueprintClass(TargetName, DesiredBaseClass);",
+    "desc": "调第 156 行私有函数，在全部蓝图里按名字找生成类作为兜底结果。",
+    "types": [
+      {
+        "name": "FindBlueprintClass",
+        "line": 250,
+        "desclist": [
+          "第 250 行唯一一次调用（除第 156 行定义本身）",
+          "它是什么：本类私有静态函数，输入名字与目标基类，返回 UClass*",
+          "里面有什么：内部走 GetAllBlueprints → 逐个名字匹配 → IsChildOf 校验",
+          "为什么用这个类型：原生查类失败后的第二道防线，专门找蓝图类"
+        ]
+      }
+    ],
+    "usage": "第 250 行原样写 ResultClass = FindBlueprintClass(TargetName, DesiredBaseClass);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (ResultClass != nullptr)",
+    "kind": "field",
+    "line": 254,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (ResultClass != nullptr)",
+    "desc": "查到类了，进入最终的类型校验分支；与第 269 行 else（没查到）配对。",
+    "types": [
+      {
+        "name": "ResultClass != nullptr",
+        "line": 254,
+        "desclist": [
+          "第 254 行判非空，第 269 行是它的 else 分支",
+          "它是什么：指针判空表达式",
+          "里面有什么：true 表示已有候选，还要验证类型是否符合期望",
+          "为什么用这个类型：找到的不一定是 DesiredBaseClass 的子类，校验通过才能返回"
+        ]
+      }
+    ],
+    "usage": "第 254 行原样写 if (ResultClass != nullptr)，与第 269 行 else 配对。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ResultClass->IsChildOf(DesiredBaseClass)",
+    "kind": "api",
+    "line": 257,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (!ResultClass->IsChildOf(DesiredBaseClass))",
+    "desc": "最终校验：找到的类不是目标基类子类则作废并打日志；与第 178 行是同一 API 的第二次使用。",
+    "types": [
+      {
+        "name": "IsChildOf",
+        "line": 257,
+        "desclist": [
+          "第 257 行第二次使用（第一次在第 178 行）",
+          "它是什么：UClass 成员函数，判断当前类是否是指定基类的子类",
+          "里面有什么：参数 DesiredBaseClass，返回 bool；前面加 ! 表示「不是子类」",
+          "为什么用这个类型：按名字找到的类可能继承自别的体系，必须校验类型后才能安全使用"
+        ]
+      }
+    ],
+    "usage": "第 257 行原样写 if (!ResultClass->IsChildOf(DesiredBaseClass))，注意前面的 !。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (bLogFailures)",
+    "kind": "field",
+    "line": 260,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (bLogFailures)",
+    "desc": "调用方是否允许打日志；false 时静默把 ResultClass 置空，不刷屏。",
+    "types": [
+      {
+        "name": "bLogFailures",
+        "line": 260,
+        "desclist": [
+          "第 260 行第一次判断（第二次在第 272 行）",
+          "它是什么：第 192 行第三个形参，bool 开关，默认 true",
+          "里面有什么：true 执行第 263 行 UE_LOG，false 跳过",
+          "为什么用这个类型：试探性查找失败属正常，调用方可传 false 避免日志噪声"
+        ]
+      }
+    ],
+    "usage": "第 260 行原样写 if (bLogFailures)，与第 272 行是同一形参的第二次使用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_LOG(LogConsoleResponse, Warning, TEXT(\"Found an asset %s but it wasn't of type %s\"), ...)",
+    "kind": "api",
+    "line": 263,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "UE_LOG(LogConsoleResponse, Warning, TEXT(\"Found an asset %s but it wasn't of type %s\"), *ResultClass->GetPathName(), *DesiredBaseClass->GetName());",
+    "desc": "类型不符时打警告，两个 %s 依次填找到类的路径与基类名字；字符串字面量保留英文原文，不翻译。",
+    "types": [
+      {
+        "name": "LogConsoleResponse",
+        "line": 263,
+        "desclist": [
+          "第 263/275 行两处 UE_LOG 的日志类别",
+          "它是什么：UE 引擎内置的日志类别，专用于控制台命令响应",
+          "里面有什么：类别名、详细级别、输出目标；本文件只用它打 Warning",
+          "为什么用这个类型：这是 cheat 控制台触发的查找，日志要打到控制台响应通道才符合语义"
+        ]
+      },
+      {
+        "name": "GetPathName",
+        "line": 263,
+        "desclist": [
+          "第 263 行第一个 %s 的实参 *ResultClass->GetPathName()",
+          "它是什么：UObject 成员函数，返回对象的完整路径字符串",
+          "里面有什么：返回 FString，前面加 * 转成 TCHAR* 给 %s",
+          "为什么用这个类型：要告诉用户「找到的是哪个类」，路径比短名更有辨识度"
+        ]
+      },
+      {
+        "name": "GetName",
+        "line": 263,
+        "desclist": [
+          "第 263 行第二个 %s 的实参 *DesiredBaseClass->GetName()，第 275 行也有",
+          "它是什么：UObject 成员函数，返回对象短名",
+          "里面有什么：返回 FString，前面加 * 转成 TCHAR*",
+          "为什么用这个类型：要告诉用户「期望的是哪个基类」，短名足够"
+        ]
+      }
+    ],
+    "usage": "第 263 行原样写整行，两个 %s 顺序不能换，字符串不翻译。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "ResultClass = nullptr",
+    "kind": "field",
+    "line": 265,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "ResultClass = nullptr;",
+    "desc": "类型不符校验失败：把结果清空，等同于没找到（第 280 行会返回空）。",
+    "types": [
+      {
+        "name": "ResultClass",
+        "line": 265,
+        "desclist": [
+          "第 265 行被赋值为 nullptr，是第 239 行声明的变量",
+          "它是什么：UClass* 局部变量",
+          "里面有什么：清空后表示为不可用结果",
+          "为什么用这个类型：类型校验没过就不能返回这个类，清空是唯一正确做法"
+        ]
+      }
+    ],
+    "usage": "第 265 行原样写 ResultClass = nullptr;，在第 260/263 行的日志块之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "else",
+    "kind": "field",
+    "line": 269,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "else",
+    "desc": "完全没查到类时的分支（与第 254 行 if (ResultClass != nullptr) 配对）。",
+    "types": [
+      {
+        "name": "else",
+        "line": 269,
+        "desclist": [
+          "第 269 行 else，配第 254 行的判非空",
+          "它是什么：C++ 分支控制关键字",
+          "里面有什么：ResultClass 为 nullptr 时进入（原生和蓝图都没找到）",
+          "为什么用这个类型：查不到也要给调用方反馈，这里的反馈是打日志"
+        ]
+      }
+    ],
+    "usage": "第 269 行原样写 else，与第 254 行 if 配对。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (bLogFailures)",
+    "kind": "field",
+    "line": 272,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "if (bLogFailures)",
+    "desc": "没查到类时是否允许打日志；这是 bLogFailures 形参的第二次也是最后一次使用。",
+    "types": [
+      {
+        "name": "bLogFailures",
+        "line": 272,
+        "desclist": [
+          "第 272 行第二次判断（第一次在第 260 行）",
+          "它是什么：第 192 行第三个形参，bool 开关",
+          "里面有什么：true 执行第 275 行 UE_LOG",
+          "为什么用这个类型：两种失败情形（类型不符、完全没找到）都受同一个开关控制"
+        ]
+      }
+    ],
+    "usage": "第 272 行原样写 if (bLogFailures)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_LOG(LogConsoleResponse, Warning, TEXT(\"Failed to find class of type %s named %s\"), ...)",
+    "kind": "api",
+    "line": 275,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "UE_LOG(LogConsoleResponse, Warning, TEXT(\"Failed to find class of type %s named %s\"), *DesiredBaseClass->GetName(), *SearchToken);",
+    "desc": "没查到类时打警告，两个 %s 依次填基类名字与原始搜索词；字符串字面量保留英文原文，不翻译。",
+    "types": [
+      {
+        "name": "LogConsoleResponse",
+        "line": 275,
+        "desclist": [
+          "第 275 行 UE_LOG 的日志类别，与第 263 行相同",
+          "它是什么：UE 内置控制台响应日志类别",
+          "里面有什么：本文件只用它打 Warning",
+          "为什么用这个类型：保持两处失败日志走同一输出通道，便于排查"
+        ]
+      },
+      {
+        "name": "SearchToken",
+        "line": 275,
+        "desclist": [
+          "第 275 行第二个 %s 的实参 *SearchToken",
+          "它是什么：第 192 行第一个形参（原始输入字符串）",
+          "里面有什么：未被清洗的原词，比 TargetName 更能反映用户输入",
+          "为什么用这个类型：日志要显示用户真正输入了什么，而不是清洗后的内部值"
+        ]
+      }
+    ],
+    "usage": "第 275 行原样写整行，两个 %s 顺序不能换，字符串不翻译。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "return ResultClass",
+    "kind": "field",
+    "line": 280,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraDevelopmentStatics.cpp",
+    "raw": "return ResultClass;",
+    "desc": "返回查到的类（经类型校验通过）或 nullptr（没找到/类型不符）。",
+    "types": [
+      {
+        "name": "ResultClass",
+        "line": 280,
+        "desclist": [
+          "第 280 行作为返回值，是第 239 行声明、第 244/250/265 行改写的变量",
+          "它是什么：UClass* 局部变量",
+          "里面有什么：非空表示校验通过的类，空表示失败",
+          "为什么用这个类型：函数签名第 192 行要求返回 UClass*，调用方按空不空判断成功与否"
+        ]
+      }
+    ],
+    "usage": "第 280 行原样写 return ResultClass;，调用方拿到后应判空再用。",
+    "frequency": "必然有"
+  }
+]
