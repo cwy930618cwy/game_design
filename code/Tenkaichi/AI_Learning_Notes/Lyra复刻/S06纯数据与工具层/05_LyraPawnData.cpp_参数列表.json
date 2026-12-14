@@ -1,0 +1,127 @@
+﻿[
+  {
+    "name": "#include \"LyraPawnData.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Character\\LyraPawnData.cpp",
+    "raw": "#include \"LyraPawnData.h\"",
+    "desc": "引入自己的头文件，把 ULyraPawnData 的类声明与五个 UPROPERTY 字段带进来。",
+    "types": [
+      {
+        "name": "ULyraPawnData",
+        "line": 10,
+        "desclist": [
+          "第 10 行 ULyraPawnData::ULyraPawnData(const FObjectInitializer&) 的类名",
+          "作用：拿到头文件第 37~69 行的类定义，.cpp 才能给构造函数下定义、才能给三个字段赋值",
+          "顺带带进 UPrimaryDataAsset 与 UObject 的完整继承链"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraPawnData.h\"；漏掉时第 10 行报 C2653「不是类或命名空间」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraPawnData)",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Character\\LyraPawnData.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraPawnData)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；UE5 新特性，参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 7 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraPawnData)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraPawnData::ULyraPawnData(const FObjectInitializer& ObjectInitializer)",
+    "kind": "method",
+    "line": 10,
+    "endLine": 20,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Character\\LyraPawnData.cpp",
+    "raw": "ULyraPawnData::ULyraPawnData(const FObjectInitializer& ObjectInitializer)",
+    "desc": "构造函数定义，第 10~20 行；把 ObjectInitializer 交给父类，再把三个字段显式置空。",
+    "types": [
+      {
+        "name": "ObjectInitializer",
+        "line": 10,
+        "desclist": [
+          "第 10 行形参，类型 const FObjectInitializer&",
+          "头文件第 45 行声明时没有给默认实参，所以这里也不写",
+          "第 12 行 : Super(ObjectInitializer) 把它交给父类 UPrimaryDataAsset"
+        ]
+      },
+      {
+        "name": ": Super(ObjectInitializer)",
+        "line": 12,
+        "desclist": [
+          "第 12 行成员初始化列表，Super 是 UE 宏，等价于基类名 UPrimaryDataAsset",
+          "作用：initializer 必须沿继承链逐层上传，否则 UPrimaryDataAsset → UDataAsset → UObject 这几层的属性初始化会丢失",
+          "第 13~20 行函数体里只放三个字段置空，没有别的东西"
+        ]
+      }
+    ],
+    "usage": "第 10 行照抄整行，第 12 行写一个 Tab 再写 : Super(ObjectInitializer)，第 13 行 {、第 20 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "PawnClass = nullptr;",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Character\\LyraPawnData.cpp",
+    "raw": "\tPawnClass = nullptr;",
+    "desc": "把 PawnClass 显式置为空类引用，表示「还没配要生成哪个类」。",
+    "types": [
+      {
+        "name": "PawnClass",
+        "line": 15,
+        "desclist": [
+          "第 15 行赋值的成员，类型 TSubclassOf<APawn>，头文件第 52 行声明",
+          "作用：TSubclassOf 虽然默认构造就是空，但 Lyra 习惯显式写出初始状态，让人一眼看到「未配置」",
+          "为空时调用方应判 Get() 是否为 nullptr，或直接依赖 TSubclassOf 的 bool 转换"
+        ]
+      }
+    ],
+    "usage": "第 15 行写一个 Tab 再写 PawnClass = nullptr;；构造函数里只有三个这样的赋值，不要「补全」成五个。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "InputConfig = nullptr;",
+    "kind": "api",
+    "line": 17,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Character\\LyraPawnData.cpp",
+    "raw": "\tInputConfig = nullptr;",
+    "desc": "把 InputConfig 显式置空；AI 控制的 Pawn 本来就不需要输入配置。",
+    "types": [
+      {
+        "name": "InputConfig",
+        "line": 17,
+        "desclist": [
+          "第 17 行赋值的成员，类型 TObjectPtr<ULyraInputConfig>，头文件第 64 行声明",
+          "作用：留空时 S13 的输入组件跳过绑定，不会崩",
+          "TObjectPtr 默认构造即为空，这里显式写只是保持风格统一"
+        ]
+      }
+    ],
+    "usage": "第 17 行写一个 Tab 再写 InputConfig = nullptr;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "DefaultCameraMode = nullptr;",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Character\\LyraPawnData.cpp",
+    "raw": "\tDefaultCameraMode = nullptr;",
+    "desc": "把 DefaultCameraMode 显式置空；留空时相机组件会回退到默认第三人称模式。",
+    "types": [
+      {
+        "name": "DefaultCameraMode",
+        "line": 19,
+        "desclist": [
+          "第 19 行赋值的成员，类型 TSubclassOf<ULyraCameraMode>，头文件第 68 行声明",
+          "作用：S14 的相机组件在 SetCameraMode 前会检查是否为空，为空则用类默认值",
+          "与第 15 行的 PawnClass 同为 TSubclassOf，置空写法一致"
+        ]
+      }
+    ],
+    "usage": "第 19 行写一个 Tab 再写 DefaultCameraMode = nullptr;；这是构造函数里最后一条语句。",
+    "frequency": "必然有"
+  }
+]

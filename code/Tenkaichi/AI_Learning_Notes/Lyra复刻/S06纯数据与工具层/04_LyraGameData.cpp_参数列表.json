@@ -1,0 +1,138 @@
+[
+  {
+    "name": "#include \"LyraGameData.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.cpp",
+    "raw": "#include \"LyraGameData.h\"",
+    "desc": "引入自己的头文件，把 ULyraGameData 的类声明与 Get() 声明带进来。",
+    "types": [
+      {
+        "name": "ULyraGameData",
+        "line": 12,
+        "desclist": [
+          "第 12 行 ULyraGameData::ULyraGameData() 的类名",
+          "第 17 行 const ULyraGameData& ULyraGameData::ULyraGameData::Get() 也用它",
+          "作用：拿到头文件第 28~54 行的类定义，.cpp 才能给出两个函数的实现"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraGameData.h\"；漏掉时第 12 行报 C2653「不是类或命名空间」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraAssetManager.h\"",
+    "kind": "using",
+    "line": 6,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.cpp",
+    "raw": "#include \"LyraAssetManager.h\"",
+    "desc": "引入资产管理器头文件，ULyraAssetManager 来自这里；该文件本轮还不存在，照写，下一轮才建。",
+    "types": [
+      {
+        "name": "ULyraAssetManager",
+        "line": 19,
+        "desclist": [
+          "第 19 行 ULyraAssetManager::Get().GetGameData() 的两处调用",
+          "它是什么：ULyraAssetManager 是 UAssetManager 的项目子类，负责按 PrimaryAssetId 加载与缓存全局资产，继承链 ULyraAssetManager → UAssetManager → UObject",
+          "里面有什么（本文件只用到两处）：静态 Get() 返回单例引用、GetGameData() 返回缓存的 const ULyraGameData&；另有 GetAssetManager()、LoadPrimaryAsset、GetPrimaryAssetPath 等",
+          "为什么用这个类型：全局只有一份游戏数据，需要有人负责加载并持有它，引擎提供的 UAssetManager 就是干这个的，项目再继承一层加上 GetGameData()"
+        ]
+      }
+    ],
+    "usage": "第 6 行原样写 #include \"LyraAssetManager.h\"；这一轮该文件还没建，编译会在这一行报找不到头文件，属预期，下一轮建完即通。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraGameData)",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraGameData)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；UE5 新特性，参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 9 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraGameData)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraGameData::ULyraGameData()",
+    "kind": "method",
+    "line": 12,
+    "endLine": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.cpp",
+    "raw": "ULyraGameData::ULyraGameData()",
+    "desc": "构造函数定义，第 12~14 行；空实现，三个 TSoftClassPtr 成员由默认构造自行置为空软引用。",
+    "types": [
+      {
+        "name": "ULyraGameData",
+        "line": 12,
+        "desclist": [
+          "第 12 行类名::类名 的形式，左边是作用域、右边是构造函数名",
+          "对应头文件第 36 行的声明 ULyraGameData();",
+          "作用：让 UObject 系统在加载资产时能构造出这份数据"
+        ]
+      }
+    ],
+    "usage": "第 12 行照抄整行，第 13 行 {、第 14 行 }；函数体里什么都不写。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const ULyraGameData& ULyraGameData::ULyraGameData::Get()",
+    "kind": "method",
+    "line": 17,
+    "endLine": 20,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.cpp",
+    "raw": "const ULyraGameData& ULyraGameData::ULyraGameData::Get()",
+    "desc": "实现头文件第 39 行声明的静态 Get()，第 17~20 行；转发给 ULyraAssetManager 取全局那一份。★ 类名写了两遍是 Epic 的笔误，铁律要求照抄。",
+    "types": [
+      {
+        "name": "ULyraGameData::ULyraGameData::Get",
+        "line": 17,
+        "desclist": [
+          "第 17 行冒号后面是作用域 ULyraGameData::，紧接着 ULyraGameData::Get() 又多写了一遍类名",
+          "能编译的原因：ULyraGameData::ULyraGameData 是「注入类名」（injected-class-name），在类作用域内类名本身可当类型名，所以等价于 ULyraGameData::",
+          "正确写法本该是 const ULyraGameData& ULyraGameData::Get()，但源项目就是这么写的，不许修正"
+        ]
+      },
+      {
+        "name": "const ULyraGameData&",
+        "line": 17,
+        "desclist": [
+          "第 17 行返回类型，必须与头文件第 39 行完全一致",
+          "作用：返回常量引用，调用方拿不到可写引用"
+        ]
+      }
+    ],
+    "usage": "第 17 行照抄整行（类名两遍），第 18 行 {、第 20 行 }；写成一遍类名会与源项目产生差异，验收必挂。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return ULyraAssetManager::Get().GetGameData();",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.cpp",
+    "raw": "\treturn ULyraAssetManager::Get().GetGameData();",
+    "desc": "一行两跳：先取资产管理器单例，再取它持有的游戏数据并原样返回。",
+    "types": [
+      {
+        "name": "ULyraAssetManager::Get()",
+        "line": 19,
+        "desclist": [
+          "第 19 行第一段调用，静态函数无参",
+          "作用：返回资产管理器单例（ULyraAssetManager&），内部等价于 GEngine->GetEngineSubsystem 那套单例取法",
+          "下一轮的 LyraAssetManager.h 里定义它"
+        ]
+      },
+      {
+        "name": "GetGameData()",
+        "line": 19,
+        "desclist": [
+          "第 19 行第二段调用，成员函数无参",
+          "作用于 Get() 返回的资产管理器实例",
+          "作用：返回它内部缓存的 const ULyraGameData&，与本函数的返回类型完全对齐，所以能直接 return",
+          "实现里会做一次 LoadPrimaryAsset 之类的懒加载，第一次调用时把资产拉起来"
+        ]
+      }
+    ],
+    "usage": "第 19 行写一个 Tab 再写 return ULyraAssetManager::Get().GetGameData();；两段调用之间的点不能省。",
+    "frequency": "必然有"
+  }
+]

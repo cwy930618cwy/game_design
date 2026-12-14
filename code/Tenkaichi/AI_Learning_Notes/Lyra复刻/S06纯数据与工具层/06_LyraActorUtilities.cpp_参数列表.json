@@ -1,0 +1,434 @@
+﻿[
+  {
+    "name": "#include \"LyraActorUtilities.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "#include \"LyraActorUtilities.h\"",
+    "desc": "引入自己的头文件，把 ULyraActorUtilities 的类声明、EBlueprintExposedNetMode 枚举与 SwitchOnNetMode 声明带进来。",
+    "types": [
+      {
+        "name": "ULyraActorUtilities",
+        "line": 13,
+        "desclist": [
+          "第 13 行 EBlueprintExposedNetMode ULyraActorUtilities::SwitchOnNetMode(...) 的类名",
+          "作用：拿到头文件第 47~61 行的类定义，.cpp 才能给出静态函数的实现"
+        ]
+      },
+      {
+        "name": "EBlueprintExposedNetMode",
+        "line": 13,
+        "desclist": [
+          "第 13 行返回类型，头文件第 20 行定义",
+          "第 44/47/50/53/59 行 return 语句里的枚举值都靠它",
+          "作用：把引擎的 ENetMode 翻译成蓝图可见的类型"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraActorUtilities.h\"；漏掉时第 13 行报 C2653「不是类或命名空间」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameFramework/Actor.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "#include \"GameFramework/Actor.h\"",
+    "desc": "引入 Actor.h，AActor 与它带的 UActorComponent 完整定义都在这里；第 22/30 行的 Cast 与第 25/33 行的 GetNetMode 都依赖它。",
+    "types": [
+      {
+        "name": "AActor",
+        "line": 30,
+        "desclist": [
+          "第 30 行 Cast<const AActor>(WorldContextObject) 的转型目标",
+          "第 33 行 Actor->GetNetMode() 调用的成员函数",
+          "它是什么：引擎里所有可放入关卡的实体基类，继承链 AActor → UObject",
+          "里面有什么（本文件只用到一样）：GetNetMode() —— 返回本 Actor 所处的 ENetMode；另有 GetWorld()、GetInstigator()、GetOwner()、RootComponent、BeginPlay() / Tick() 等",
+          "为什么用它：Actor 是最常见的「世界上下文」，蓝图里传 Actor 进来必然走这一支"
+        ]
+      },
+      {
+        "name": "UActorComponent",
+        "line": 22,
+        "desclist": [
+          "第 22 行 Cast<const UActorComponent>(WorldContextObject) 的转型目标",
+          "第 25 行 Component->GetNetMode() 调用的成员函数",
+          "它是什么：附在 Actor 上的功能组件，继承链 UActorComponent → UObject（注意：它不继承 AActor，二者是并列关系）",
+          "里面有什么（本文件只用到一样）：GetNetMode() —— 内部转发给 Owner 的 GetNetMode()；另有 GetOwner()、RegisterComponent()、TickComponent()、bAutoActivate 等",
+          "为什么先判 Component 再判 Actor：两者无继承关系，顺序无所谓；Lyra 这里先 Component 是因为常见调用方是组件自己"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"GameFramework/Actor.h\"；漏掉时第 22 行 Cast<const UActorComponent> 报 C2065「UActorComponent 未定义」，第 30 行同样报 AActor 未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraActorUtilities)",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraActorUtilities)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；UE5 新特性，参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 10 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraActorUtilities)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "EBlueprintExposedNetMode ULyraActorUtilities::SwitchOnNetMode(const UObject* WorldContextObject)",
+    "kind": "method",
+    "line": 13,
+    "endLine": 61,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "EBlueprintExposedNetMode ULyraActorUtilities::SwitchOnNetMode(const UObject* WorldContextObject)",
+    "desc": "实现头文件第 60 行声明的静态函数，第 13~61 行；沿 Outer 链找 Actor 或 Component 取网络模式，再翻译成蓝图枚举。",
+    "types": [
+      {
+        "name": "SwitchOnNetMode",
+        "line": 13,
+        "desclist": [
+          "第 13 行类名::函数名 的形式，对应头文件第 60 行的声明",
+          "函数体分两段：第 19~37 行找对象取 NetMode，第 40~60 行 switch 翻译成枚举",
+          "没有 static 关键字：定义处不再重复写，只有声明处写"
+        ]
+      },
+      {
+        "name": "WorldContextObject",
+        "line": 13,
+        "desclist": [
+          "第 13 行形参，类型 const UObject*",
+          "第 19 行作为 for 初始值、第 22/30 行作为 Cast 实参（★ 源项目 bug：这里本该是 TestObject）",
+          "作用：调用方传进来的 Actor / Component，函数从它出发找网络模式"
+        ]
+      }
+    ],
+    "usage": "第 13 行照抄整行；第 14 行 {、第 61 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "ENetMode NetMode = NM_Standalone;",
+    "kind": "api",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\tENetMode NetMode = NM_Standalone;",
+    "desc": "局部变量：先按单机兜底，循环里找到 Actor / Component 再覆盖它。",
+    "types": [
+      {
+        "name": "ENetMode",
+        "line": 16,
+        "desclist": [
+          "第 16 行类型，引擎自带的网络模式枚举，定义在 Engine/EngineBaseTypes.h",
+          "它是什么：普通 enum（非 enum class），值为 NM_Standalone / NM_DedicatedServer / NM_ListenServer / NM_Client",
+          "为什么本文件要用它再翻译一次：它没有 UENUM() 标记，蓝图看不到，所以函数内部用它、对外返回 EBlueprintExposedNetMode",
+          "第 40 行 switch (NetMode) 用它做分支"
+        ]
+      },
+      {
+        "name": "NetMode",
+        "line": 16,
+        "desclist": [
+          "第 16 行局部变量名",
+          "第 25/33 行被 Component->GetNetMode() 与 Actor->GetNetMode() 赋值",
+          "第 40 行 switch 的判据",
+          "为什么初值是 NM_Standalone 而不是 0：语义清晰，且循环找不到对象时兜底行为明确"
+        ]
+      },
+      {
+        "name": "NM_Standalone",
+        "line": 16,
+        "desclist": [
+          "第 16 行初始值，值为 0",
+          "含义：单机模式",
+          "与枚举成员 EBlueprintExposedNetMode::Standalone 一一对应，第 47 行 case NM_Standalone 翻译成它"
+        ]
+      }
+    ],
+    "usage": "第 16 行写一个 Tab 再写 ENetMode NetMode = NM_Standalone;；不要写成 EBlueprintExposedNetMode，内部分支必须用引擎原始枚举。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "for (const UObject* TestObject = WorldContextObject; TestObject != nullptr; TestObject = TestObject->GetOuter())",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\tfor (const UObject* TestObject = WorldContextObject; TestObject != nullptr; TestObject = TestObject->GetOuter())",
+    "desc": "沿 Outer 链一路往上爬的循环，意图是找一个能拿到网络模式的对象；★ 但循环体里 Cast 用的是 WorldContextObject（源项目 bug），照抄。",
+    "types": [
+      {
+        "name": "TestObject",
+        "line": 19,
+        "desclist": [
+          "第 19 行循环变量，类型 const UObject*",
+          "初值 WorldContextObject，每轮 TestObject = TestObject->GetOuter() 往上爬一层",
+          "★ 循环体里第 22/30 行本该用它做 Cast 实参，源项目写成了 WorldContextObject",
+          "后果：循环只有第一轮有效，后续每轮对同一个对象做同样的 Cast；因为第一轮通常就 break，日常使用看不出问题"
+        ]
+      },
+      {
+        "name": "GetOuter",
+        "line": 19,
+        "desclist": [
+          "第 19 行 TestObject->GetOuter() 调用的成员函数，UObject 的方法",
+          "作用：返回「创建了当前对象的那一层」，形成 Outer 链",
+          "典型链条：UActorComponent → AActor → ULevel → UWorld",
+          "为什么沿 Outer 爬：调用方可能传 Component 的内层对象，真正能拿 NetMode 的在外层"
+        ]
+      }
+    ],
+    "usage": "第 19 行照抄整行（三个分句都不能省）；★ Cast 的实参是 WorldContextObject 不是 TestObject，这是源项目笔误，不许修正。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (const UActorComponent* Component = Cast<const UActorComponent>(WorldContextObject))",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\t\tif (const UActorComponent* Component = Cast<const UActorComponent>(WorldContextObject))",
+    "desc": "先按 ActorComponent 尝试转型，成功就用它的网络模式；★ 实参是 WorldContextObject，源项目 bug 照抄。",
+    "types": [
+      {
+        "name": "Cast",
+        "line": 22,
+        "desclist": [
+          "第 22/30 行调用的 UE 转型模板",
+          "作用：运行时安全转型，失败返回 nullptr；内部用 UClass 元信息判断，比 dynamic_cast 快很多",
+          "与 static_cast 的区别：static_cast 不做运行时检查，转错就是未定义行为；Cast 失败返回 nullptr，可以放在 if 条件里",
+          "为什么写 const UActorComponent*：形参是 const UObject*，只能转成 const 版本，否则编译器报丢弃 const 限定符"
+        ]
+      },
+      {
+        "name": "Component",
+        "line": 22,
+        "desclist": [
+          "第 22 行 if 条件里声明的局部指针，作用域仅限 if 块（C++17 if-init 风格）",
+          "第 25 行 Component->GetNetMode() 用的就是它",
+          "非空即表示转型成功，所以可以直接当 bool 用"
+        ]
+      }
+    ],
+    "usage": "第 22 行写两个 Tab 再照抄整行；★ 括号里是 WorldContextObject（源项目 bug），不是 TestObject。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "NetMode = Component->GetNetMode();",
+    "kind": "api",
+    "line": 25,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\t\t\tNetMode = Component->GetNetMode();",
+    "desc": "从组件取网络模式写进局部变量；组件本身没有 NetDriver，内部会转发给它的 Owner。",
+    "types": [
+      {
+        "name": "UActorComponent::GetNetMode",
+        "line": 25,
+        "desclist": [
+          "第 25 行调用的成员函数，无参，返回 ENetMode",
+          "作用：UActorComponent 自身不持有网络连接，内部实现是 return GetOwner() ? GetOwner()->GetNetMode() : NM_Standalone;",
+          "为什么组件也有这个方法：让调用方不必先判 Owner 是否为空"
+        ]
+      }
+    ],
+    "usage": "第 25 行写三个 Tab 再写 NetMode = Component->GetNetMode();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "break;",
+    "kind": "api",
+    "line": 27,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\t\t\tbreak;",
+    "desc": "找到对象拿到网络模式后立刻跳出 for 循环，不再往上爬 Outer。",
+    "usage": "第 27 行写三个 Tab 再写 break;；第 35 行是 else if 分支里的同一个 break。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "else if (const AActor* Actor = Cast<const AActor>(WorldContextObject))",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\t\telse if (const AActor* Actor = Cast<const AActor>(WorldContextObject))",
+    "desc": "组件转型失败后再按 Actor 尝试；★ 实参同样是 WorldContextObject（源项目 bug），照抄。",
+    "types": [
+      {
+        "name": "Actor",
+        "line": 30,
+        "desclist": [
+          "第 30 行 else if 条件里声明的局部指针",
+          "第 33 行 Actor->GetNetMode() 用的就是它",
+          "为什么放 else if 而不是并列 if：一个对象不可能同时是 Component 和 Actor（两者无继承关系），互斥写法更省一次 Cast"
+        ]
+      }
+    ],
+    "usage": "第 30 行写两个 Tab 再照抄整行；★ 括号里是 WorldContextObject，不是 TestObject。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "NetMode = Actor->GetNetMode();",
+    "kind": "api",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\t\t\tNetMode = Actor->GetNetMode();",
+    "desc": "从 Actor 取网络模式写进局部变量；Actor 的 GetNetMode 会去查它所在 World 的 NetDriver。",
+    "types": [
+      {
+        "name": "AActor::GetNetMode",
+        "line": 33,
+        "desclist": [
+          "第 33 行调用的成员函数，无参，返回 ENetMode",
+          "作用：AActor 版本真正去查 World->GetNetMode()，World 再从 NetDriver 判断是单机 / 专用服务器 / 监听服务器 / 客户端",
+          "对已销毁或不在 World 里的 Actor，返回 NM_Standalone"
+        ]
+      }
+    ],
+    "usage": "第 33 行写三个 Tab 再写 NetMode = Actor->GetNetMode();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "break;",
+    "kind": "api",
+    "line": 35,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\t\t\tbreak;",
+    "desc": "Actor 分支拿到网络模式后跳出循环，与第 27 行对称。",
+    "usage": "第 35 行写三个 Tab 再写 break;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "switch (NetMode)",
+    "kind": "api",
+    "line": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\tswitch (NetMode)",
+    "desc": "把引擎的 ENetMode 翻译成蓝图可见的 EBlueprintExposedNetMode，第 40~60 行。",
+    "types": [
+      {
+        "name": "switch",
+        "line": 40,
+        "desclist": [
+          "第 40 行 switch (NetMode) 的判据是局部变量 ENetMode",
+          "作用：枚举到枚举的一一映射，比 if-else 链更直观",
+          "第 41 行 {、第 60 行 } 包住 5 个分支（4 个 case + 1 个 default）"
+        ]
+      }
+    ],
+    "usage": "第 40 行写一个 Tab 再写 switch (NetMode)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "case NM_Client:",
+    "kind": "api",
+    "line": 43,
+    "endLine": 44,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\tcase NM_Client:",
+    "desc": "网络客户端分支：返回 EBlueprintExposedNetMode::Client，对应蓝图上的 Client 执行引脚。",
+    "types": [
+      {
+        "name": "NM_Client",
+        "line": 43,
+        "desclist": [
+          "第 43 行 case 标签，引擎 ENetMode 的客户端值",
+          "值是 3（ENetMode 里最大），所以「NetMode < NM_Client」就是判「是不是某种服务器」",
+          "第 44 行 return EBlueprintExposedNetMode::Client; 结束本分支"
+        ]
+      }
+    ],
+    "usage": "第 43 行写一个 Tab 再写 case NM_Client:，第 44 行写两个 Tab 再写 return EBlueprintExposedNetMode::Client;；★ 注意顺序与第 43 行是 Client 在前，与枚举声明顺序不同（源项目原文如此）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "case NM_Standalone:",
+    "kind": "api",
+    "line": 46,
+    "endLine": 47,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\tcase NM_Standalone:",
+    "desc": "单机分支：返回 EBlueprintExposedNetMode::Standalone。",
+    "types": [
+      {
+        "name": "NM_Standalone",
+        "line": 46,
+        "desclist": [
+          "第 46 行 case 标签，引擎 ENetMode 的单机值，值为 0",
+          "第 47 行 return EBlueprintExposedNetMode::Standalone;",
+          "第 16 行的初值也是它，所以循环找不到对象时走这一支"
+        ]
+      }
+    ],
+    "usage": "第 46 行写一个 Tab 再写 case NM_Standalone:，第 47 行写两个 Tab 再写 return EBlueprintExposedNetMode::Standalone;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "case NM_DedicatedServer:",
+    "kind": "api",
+    "line": 49,
+    "endLine": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\tcase NM_DedicatedServer:",
+    "desc": "专用服务器分支：返回 EBlueprintExposedNetMode::DedicatedServer。",
+    "types": [
+      {
+        "name": "NM_DedicatedServer",
+        "line": 49,
+        "desclist": [
+          "第 49 行 case 标签，引擎 ENetMode 的专用服务器值",
+          "第 50 行 return EBlueprintExposedNetMode::DedicatedServer;",
+          "语义：没有任何本地玩家的纯服务器，常见于专用机房托管"
+        ]
+      }
+    ],
+    "usage": "第 49 行写一个 Tab 再写 case NM_DedicatedServer:，第 50 行写两个 Tab 再写 return EBlueprintExposedNetMode::DedicatedServer;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "case NM_ListenServer:",
+    "kind": "api",
+    "line": 52,
+    "endLine": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\tcase NM_ListenServer:",
+    "desc": "监听服务器分支：返回 EBlueprintExposedNetMode::ListenServer。",
+    "types": [
+      {
+        "name": "NM_ListenServer",
+        "line": 52,
+        "desclist": [
+          "第 52 行 case 标签，引擎 ENetMode 的监听服务器值",
+          "第 53 行 return EBlueprintExposedNetMode::ListenServer;",
+          "语义：既是服务器又有本地玩家，本机玩家在玩的同时对外提供服务"
+        ]
+      }
+    ],
+    "usage": "第 52 行写一个 Tab 再写 case NM_ListenServer:，第 53 行写两个 Tab 再写 return EBlueprintExposedNetMode::ListenServer;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "default:",
+    "kind": "api",
+    "line": 55,
+    "endLine": 59,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.cpp",
+    "raw": "\tdefault:",
+    "desc": "兜底分支：四个 case 都没命中时断言并返回单机，保证函数总有返回值。",
+    "types": [
+      {
+        "name": "ensure",
+        "line": 57,
+        "desclist": [
+          "第 57 行 ensure(false) 调用的断言宏",
+          "作用：条件为 false 时在开发版触发断点并打调用栈，Shipping 包里只打日志不崩",
+          "与 check() 的区别：check 在 Shipping 里被编译掉什么都不剩，ensure 还在",
+          "为什么这里用 ensure 不用 check：这是「不该发生但发生了也要继续跑」的分支"
+        ]
+      },
+      {
+        "name": "兜底 return",
+        "line": 59,
+        "desclist": [
+          "第 59 行 return EBlueprintExposedNetMode::Standalone;",
+          "作用：保证函数在所有路径上都有返回值，避免编译器警告 C4715「不是所有控件路径都返回值」",
+          "语义上等价于「不认识就当成单机」"
+        ]
+      }
+    ],
+    "usage": "第 55 行写一个 Tab 再写 default:，第 57 行写两个 Tab 再写 ensure(false);，第 59 行写两个 Tab 再写 return EBlueprintExposedNetMode::Standalone;。",
+    "frequency": "必然有"
+  }
+]

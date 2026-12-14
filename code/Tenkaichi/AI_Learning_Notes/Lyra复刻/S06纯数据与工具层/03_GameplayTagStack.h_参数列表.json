@@ -1,0 +1,1007 @@
+[
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，按物理路径去重，防止 FGameplayTagStack 与 FGameplayTagStackContainer 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once；漏掉后多个 .cpp 同时 include 本文件会报 struct 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayTagContainer.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "#include \"GameplayTagContainer.h\"",
+    "desc": "引入 GameplayTags 模块的标签头文件，FGameplayTag 的定义来自这里。",
+    "types": [
+      {
+        "name": "FGameplayTag",
+        "line": 51,
+        "desclist": [
+          "第 51 行成员 FGameplayTag Tag; 记录本条目属于哪个标签",
+          "第 34 行带参构造 FGameplayTagStack(FGameplayTag InTag, int32 InStackCount) 的形参类型",
+          "第 75 行 AddStack、第 78 行 RemoveStack、第 81 行 GetStackCount、第 87 行 ContainsTag 的形参类型",
+          "第 110 行 TMap<FGameplayTag, int32> TagToCountMap; 的键类型",
+          "作用：一个 FName 加层级信息，支持 IsValid() 判空与父子标签匹配"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"GameplayTagContainer.h\"；漏掉时第 51 行的 FGameplayTag 报 C2065 未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Net/Serialization/FastArraySerializer.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "#include \"Net/Serialization/FastArraySerializer.h\"",
+    "desc": "引入快速数组增量复制头文件，两个 FastArray 基类与 TArrayView 都在这里。",
+    "types": [
+      {
+        "name": "FFastArraySerializerItem",
+        "line": 23,
+        "desclist": [
+          "第 23 行 struct FGameplayTagStack : public FFastArraySerializerItem 的基类",
+          "提供 ReplicationID 与 ReplicationKey，框架据此判断某条是新增、改值还是删除",
+          "作用：不继承它，第 101 行的 FastArrayDeltaSerialize 模板无法实例化"
+        ]
+      },
+      {
+        "name": "FFastArraySerializer",
+        "line": 61,
+        "desclist": [
+          "第 61 行 struct FGameplayTagStackContainer : public FFastArraySerializer 的基类",
+          "提供 cpp 第 48/56/96 行调用的 MarkItemDirty 与第 88 行调用的 MarkArrayDirty",
+          "作用：容器靠它把「哪几条变了」告诉网络层"
+        ]
+      },
+      {
+        "name": "TArrayView<int32>",
+        "line": 93,
+        "desclist": [
+          "第 93 行 PreReplicatedRemove(const TArrayView<int32> RemovedIndices, int32 FinalSize)",
+          "第 94 行 PostReplicatedAdd(const TArrayView<int32> AddedIndices, int32 FinalSize)",
+          "第 95 行 PostReplicatedChange(const TArrayView<int32> ChangedIndices, int32 FinalSize)",
+          "作用：引擎传进来的下标列表视图，只读不拥有数据，cpp 里用 for (int32 Index : RemovedIndices) 遍历"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"Net/Serialization/FastArraySerializer.h\"；漏掉时第 23/61 行两个基类与第 93~95 行的 TArrayView 全部报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayTagStack.generated.h\"",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "#include \"GameplayTagStack.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；三个约束：必须是最后一个 include、名字与本 .h 同名、磁盘上此刻不存在。",
+    "usage": "第 12 行写 #include \"GameplayTagStack.generated.h\"，紧跟第 9 行之后；漏掉时第 26/64 行的 GENERATED_BODY() 会报必须配合 generated.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FGameplayTagStackContainer;",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "struct FGameplayTagStackContainer;",
+    "desc": "前置声明容器结构体 FGameplayTagStackContainer，让第 47 行的 friend 声明能提前认识这个名字；它的完整定义要到第 61~111 行才出现，所以必须先声明一次。",
+    "types": [
+      {
+        "name": "FGameplayTagStackContainer",
+        "line": 15,
+        "desclist": [
+          "它是什么：标签层数容器，继承 FFastArraySerializer，对外提供 AddStack / RemoveStack / GetStackCount / ContainsTag 四个接口",
+          "里面有什么（完整定义见第 61~111 行）：TArray<FGameplayTagStack> Stacks（被网络复制的那份数据）、TMap<FGameplayTag, int32> TagToCountMap（本地 O(1) 查询表）、三个复制回调、NetDeltaSerialize",
+          "第 47 行 friend FGameplayTagStackContainer; 用它 —— friend 语句只需要类型名，不需要成员布局",
+          "第 101 行 FastArrayDeltaSerialize<FGameplayTagStack, FGameplayTagStackContainer> 的第二个模板参数也用它",
+          "第 116 行 TStructOpsTypeTraits<FGameplayTagStackContainer> 全特化同样用它"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 struct FGameplayTagStackContainer;（注意是 struct 不是 class，末尾有分号）；去掉它第 47 行 friend 声明立刻报 C2653。这行是为解决「第 47 行先引用、第 61 行后才定义」的顺序问题，与 include 无关。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FNetDeltaSerializeInfo;",
+    "kind": "api",
+    "line": 17,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "struct FNetDeltaSerializeInfo;",
+    "desc": "前置声明网络增量序列化的上下文结构体 FNetDeltaSerializeInfo；第 99 行的 NetDeltaSerialize 只取它的引用并原样转发，从不访问它的成员，所以不需要完整定义。",
+    "types": [
+      {
+        "name": "FNetDeltaSerializeInfo",
+        "line": 17,
+        "desclist": [
+          "它是什么：引擎在每次网络复制时临时构造的上下文篮子，继承链上是普通 C++ struct，定义在 Net/Core/NetDeltaSerializeInfo 相关头里",
+          "里面有什么（本文件一个都不直接碰）：DeltaParms（FNetDeltaSerializeParams：含 PackageMap、Connection、OwningObject、NetVersion 等网络环境句柄）、Parms（FNetDeltaSerializeParams 的具体序列化参数，含 bOutHasMoreUnmapped、Struct、StructName）、OldState / NewState（前后两次快照）、ShadowState、Writer（FNetBitWriter* 出站位流）、Reader（FNetBitReader* 入站位流）、World、bIsWriting、bIsReading",
+          "第 99 行 bool NetDeltaSerialize(FNetDeltaSerializeInfo& DeltaParms) 只把它当引用形参接住",
+          "第 101 行把 DeltaParms 原样作为第二个实参转发给 FastArrayDeltaSerialize —— 这正是「只需要引用、不需要成员」的典型场景",
+          "为什么用引用而不是值：这个结构体体积大且带指针成员，按值拷贝既费时又可能破坏位流状态；传引用让引擎与本类共享同一份上下文"
+        ]
+      }
+    ],
+    "usage": "第 17 行写 struct FNetDeltaSerializeInfo;（末尾分号）；去掉它第 99 行 bool NetDeltaSerialize(FNetDeltaSerializeInfo& DeltaParms) 报 C2065「未声明的标识符」。注意它是 struct 不是 class，与第 15 行同款写法。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "USTRUCT(BlueprintType)",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "USTRUCT(BlueprintType)",
+    "desc": "把紧随其后的 FGameplayTagStack 声明为参与反射的 USTRUCT，并允许蓝图把它当变量类型。",
+    "types": [
+      {
+        "name": "USTRUCT",
+        "line": 21,
+        "desclist": [
+          "第 21 行修饰第 23 行的 struct FGameplayTagStack",
+          "作用：让 UHT 生成反射信息，使它可当 UPROPERTY 类型、可放进 TArray、可被网络复制",
+          "与 UCLASS 的区别：没有 StaticClass()，不能继承普通 C++ 类"
+        ]
+      },
+      {
+        "name": "BlueprintType",
+        "line": 21,
+        "desclist": [
+          "第 21 行括号里的说明符",
+          "作用：蓝图里能把它当变量类型用；不写则蓝图看不到这个结构体"
+        ]
+      }
+    ],
+    "usage": "第 21 行写 USTRUCT(BlueprintType)，第 23 行的 struct 声明必须紧跟其后，中间不能插别的声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FGameplayTagStack : public FFastArraySerializerItem",
+    "kind": "class",
+    "line": 23,
+    "endLine": 56,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "struct FGameplayTagStack : public FFastArraySerializerItem",
+    "desc": "定义单条「标签 + 层数」记录，整块第 23~56 行；继承 FFastArraySerializerItem 才能被快速数组增量复制。",
+    "types": [
+      {
+        "name": "FGameplayTagStack",
+        "line": 23,
+        "desclist": [
+          "一个标签配一个层数的最小单元，容器把多条这样的记录放进 Stacks",
+          "第 29 行默认构造与第 34 行带参构造都是它的构造函数",
+          "第 101 行作为 FastArrayDeltaSerialize 的第一个模板参数"
+        ]
+      },
+      {
+        "name": "FFastArraySerializerItem",
+        "line": 23,
+        "desclist": [
+          "第 23 行继承它，拿走 ReplicationID / ReplicationKey 两个记账字段",
+          "作用：网络层靠这两个字段区分某条是新增、改值还是删除"
+        ]
+      }
+    ],
+    "usage": "第 23 行写 struct FGameplayTagStack : public FFastArraySerializerItem，第 24 行写 {，第 56 行用 }; 收尾（struct 末尾分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "FGameplayTagStack 的 UHT 生成代码插槽，必须是结构体里的第一件事。",
+    "types": [
+      {
+        "name": "GENERATED_BODY",
+        "line": 26,
+        "desclist": [
+          "第 26 行写一个 Tab 再写 GENERATED_BODY()",
+          "展开后是构造函数声明、静态结构信息与属性注册代码",
+          "作用：放到 private: 或成员之后会直接编译报错"
+        ]
+      }
+    ],
+    "usage": "第 26 行写 GENERATED_BODY()（前面一个 Tab）；第 64 行容器版写法完全相同。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTagStack()",
+    "kind": "constructor",
+    "line": 29,
+    "endLine": 30,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tFGameplayTagStack()",
+    "desc": "默认构造函数，函数体写成第 30 行的同一行空体；TArray 扩容与网络反序列化都要求元素能默认构造。",
+    "types": [
+      {
+        "name": "FGameplayTagStack",
+        "line": 29,
+        "desclist": [
+          "第 29 行签名，第 30 行紧跟同一行的空体",
+          "作用：让 TArray<FGameplayTagStack> 能扩缩容，让反序列化能先建空对象再填字段",
+          "两个成员各自带默认值（Tag 默认空标签、StackCount = 0），所以函数体不用写东西"
+        ]
+      }
+    ],
+    "usage": "第 29 行写 FGameplayTagStack()，第 30 行写空体收尾；不要改成带参构造那样的多行形式。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTagStack(FGameplayTag InTag, int32 InStackCount)",
+    "kind": "constructor",
+    "line": 34,
+    "endLine": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tFGameplayTagStack(FGameplayTag InTag, int32 InStackCount)",
+    "desc": "带参构造函数，用成员初始化列表把两个形参直接灌进 Tag 与 StackCount，函数体为空。",
+    "types": [
+      {
+        "name": "InTag",
+        "line": 34,
+        "desclist": [
+          "第 34 行第一个形参，第 36 行 : Tag(InTag) 把它交给成员 Tag",
+          "In 前缀是 UE 习惯，用来与同名成员 Tag 区分"
+        ]
+      },
+      {
+        "name": "InStackCount",
+        "line": 34,
+        "desclist": [
+          "第 34 行第二个形参，第 38 行 , StackCount(InStackCount) 交给成员 StackCount",
+          "与成员 StackCount 区分，避免同名遮蔽"
+        ]
+      }
+    ],
+    "usage": "第 34 行写 FGameplayTagStack(FGameplayTag InTag, int32 InStackCount)；调用方写 Stacks.Emplace_GetRef(Tag, StackCount)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": ": Tag(InTag)",
+    "kind": "api",
+    "line": 36,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\t\t: Tag(InTag)",
+    "desc": "成员初始化列表的第一项，以冒号开头，用 InTag 直接构造成员 Tag。",
+    "usage": "第 36 行写两个 Tab 再写 : Tag(InTag)；直接构造比「先默认构造再赋值」少一次开销。",
+    "frequency": "必然有"
+  },
+  {
+    "name": ", StackCount(InStackCount)",
+    "kind": "api",
+    "line": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\t\t, StackCount(InStackCount)",
+    "desc": "成员初始化列表的第二项，以逗号开头并与上一项对齐（UE 代码风格），用 InStackCount 构造成员 StackCount。",
+    "usage": "第 38 行写两个 Tab 再写 , StackCount(InStackCount)；初始化顺序按成员声明顺序，与列表里的书写顺序无关。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FString GetDebugString() const;",
+    "kind": "method",
+    "line": 43,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tFString GetDebugString() const;",
+    "desc": "声明返回可读调试串的函数，形如 Status.Burningx3；本文件只有声明，实现在 GameplayTagStack.cpp 第 16~19 行。",
+    "types": [
+      {
+        "name": "GetDebugString",
+        "line": 43,
+        "desclist": [
+          "第 43 行只给声明，末尾带分号",
+          "cpp 第 16~19 行实现为 return FString::Printf(TEXT(\"%sx%d\"), *Tag.ToString(), StackCount);"
+        ]
+      },
+      {
+        "name": "const",
+        "line": 43,
+        "desclist": [
+          "第 43 行末尾的 const：承诺不改成员，const 对象也能调",
+          "cpp 第 16 行的实现必须同样带 const，否则签名不匹配链接失败"
+        ]
+      }
+    ],
+    "usage": "第 43 行写 FString GetDebugString() const;；调用方写 UE_LOG(LogTemp, Log, TEXT(\"%s\"), *Stack.GetDebugString());",
+    "frequency": "常用"
+  },
+  {
+    "name": "private:",
+    "kind": "api",
+    "line": 45,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "private:",
+    "desc": "访问修饰符 private，把 Tag 与 StackCount 藏起来，外部只能通过容器的 GetStackCount / ContainsTag 查询。",
+    "usage": "第 45 行写 private:；若改成 public，外部能直接改层数，绕过容器的 TagToCountMap 同步，网络数据与本地查询表会脱节。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "friend FGameplayTagStackContainer;",
+    "kind": "api",
+    "line": 47,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tfriend FGameplayTagStackContainer;",
+    "desc": "友元声明：授权容器直接读写本结构体的私有成员，因为容器要改层数后再 MarkItemDirty。",
+    "types": [
+      {
+        "name": "friend",
+        "line": 47,
+        "desclist": [
+          "第 47 行写 friend FGameplayTagStackContainer;",
+          "作用：让容器能直接写 Stack.StackCount = NewCount（cpp 第 44/94 行）并读 Stack.Tag",
+          "不用 getter 的原因：getter 只给 const 引用，改不了值",
+          "缺它时报 C2248「无法访问 private 成员」"
+        ]
+      }
+    ],
+    "usage": "第 47 行写一个 Tab 再写 friend FGameplayTagStackContainer;，位置在 private: 之后、两个 UPROPERTY 之前。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY()",
+    "kind": "api",
+    "line": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tUPROPERTY()",
+    "desc": "把紧跟其后的 Tag 纳入反射系统，参与序列化与网络复制。",
+    "types": [
+      {
+        "name": "UPROPERTY",
+        "line": 50,
+        "desclist": [
+          "第 50 行写空括号，表示全部用默认设置（不进编辑器、不给蓝图）",
+          "作用：只有标了 UPROPERTY 的成员才会被网络复制；Tag 与 StackCount 必须都标",
+          "漏掉时同步过去的层数会找不到对应标签"
+        ]
+      }
+    ],
+    "usage": "第 50 行写一个 Tab 再写 UPROPERTY()，第 51 行紧跟成员声明，中间不能插空行或别的声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTag Tag;",
+    "kind": "field",
+    "line": 51,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tFGameplayTag Tag;",
+    "desc": "成员：本条目所属的标签，容器按它查重。",
+    "types": [
+      {
+        "name": "Tag",
+        "line": 51,
+        "desclist": [
+          "第 36 行 : Tag(InTag) 初始化它",
+          "cpp 第 40/80 行 if (Stack.Tag == Tag) 与传入标签比较",
+          "cpp 第 109 行 const FGameplayTag Tag = Stacks[Index].Tag; 读出标签去删映射表",
+          "作用：标识这条层数记录属于哪个标签，默认构造是空标签、IsValid() 为 false"
+        ]
+      }
+    ],
+    "usage": "第 51 行写一个 Tab 再写 FGameplayTag Tag;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY()",
+    "kind": "api",
+    "line": 54,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tUPROPERTY()",
+    "desc": "把紧跟其后的 StackCount 也纳入反射系统，让层数与标签一起被复制。",
+    "types": [
+      {
+        "name": "UPROPERTY",
+        "line": 54,
+        "desclist": [
+          "第 54 行与第 50 行成对出现，少了这一条层数不会被同步",
+          "作用：保证网络同步后「标签 + 层数」是同一时刻的一致快照"
+        ]
+      }
+    ],
+    "usage": "第 54 行写一个 Tab 再写 UPROPERTY()，第 55 行紧跟 int32 StackCount = 0;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "int32 StackCount = 0;",
+    "kind": "field",
+    "line": 55,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tint32 StackCount = 0;",
+    "desc": "成员：本标签的层数，行内初始值 0。",
+    "types": [
+      {
+        "name": "StackCount",
+        "line": 55,
+        "desclist": [
+          "第 38 行 , StackCount(InStackCount) 初始化它",
+          "cpp 第 44 行 Stack.StackCount = NewCount 累加、第 94 行同样写法扣减",
+          "cpp 第 18 行 FString::Printf 的 %d 打印它",
+          "cpp 第 122/133 行把它写进 TagToCountMap"
+        ]
+      },
+      {
+        "name": "= 0",
+        "line": 55,
+        "desclist": [
+          "第 55 行行内初始值，保证默认构造后是 0 而不是随机值",
+          "作用：避免未初始化数值进入网络复制"
+        ]
+      }
+    ],
+    "usage": "第 55 行写一个 Tab 再写 int32 StackCount = 0;（行内初始值不能省）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "USTRUCT(BlueprintType)",
+    "kind": "api",
+    "line": 59,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "USTRUCT(BlueprintType)",
+    "desc": "把容器也声明为反射 USTRUCT，使它能作为 UPROPERTY 成员挂在组件上被整体复制。",
+    "types": [
+      {
+        "name": "USTRUCT",
+        "line": 59,
+        "desclist": [
+          "第 59 行修饰第 61 行的 struct FGameplayTagStackContainer",
+          "作用：容器要能被 UPROPERTY 标记并复制，必须先成为反射类型"
+        ]
+      }
+    ],
+    "usage": "第 59 行写 USTRUCT(BlueprintType)，第 61 行的 struct 声明紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FGameplayTagStackContainer : public FFastArraySerializer",
+    "kind": "class",
+    "line": 61,
+    "endLine": 111,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "struct FGameplayTagStackContainer : public FFastArraySerializer",
+    "desc": "定义标签层数容器，整块第 61~111 行；继承 FFastArraySerializer 才有增量复制能力与三个回调契约。",
+    "types": [
+      {
+        "name": "FGameplayTagStackContainer",
+        "line": 61,
+        "desclist": [
+          "对外只暴露 AddStack / RemoveStack / GetStackCount / ContainsTag 四个接口",
+          "内部同时维护被复制的 Stacks 与本地查询表 TagToCountMap 两份数据",
+          "第 15 行已前置声明，第 47 行被 friend 引用"
+        ]
+      },
+      {
+        "name": "FFastArraySerializer",
+        "line": 61,
+        "desclist": [
+          "第 61 行基类，提供 MarkItemDirty(431) / MarkArrayDirty(447) / FastArrayDeltaSerialize(484)",
+          "作用：把「哪几条变了」翻译成网络增量包"
+        ]
+      }
+    ],
+    "usage": "第 61 行写 struct FGameplayTagStackContainer : public FFastArraySerializer，第 62 行写 {，第 111 行用 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 64,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "容器的 UHT 生成代码插槽，同样必须放在结构体最开头。",
+    "types": [
+      {
+        "name": "GENERATED_BODY",
+        "line": 64,
+        "desclist": [
+          "第 64 行写一个 Tab 再写 GENERATED_BODY()",
+          "作用：展开出容器自己的反射信息与属性注册代码，与第 26 行的条目互不影响"
+        ]
+      }
+    ],
+    "usage": "第 64 行写 GENERATED_BODY()；两个 USTRUCT 各写一次，缺一个对应结构体就没有反射信息。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTagStackContainer()",
+    "kind": "constructor",
+    "line": 67,
+    "endLine": 71,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tFGameplayTagStackContainer()",
+    "desc": "默认构造函数，空实现；第 69 行那行被注释掉的初始化列表是源项目原文，照抄保留，不删也不取消注释。",
+    "types": [
+      {
+        "name": "FGameplayTagStackContainer",
+        "line": 67,
+        "desclist": [
+          "第 67 行声明，第 70~71 行是空函数体",
+          "第 69 行是以 // 开头的 : Owner(nullptr)，属于源项目遗留代码",
+          "作用：让容器能被默认构造，方便作为 UPROPERTY 成员与 UObject 反序列化"
+        ]
+      }
+    ],
+    "usage": "第 67 行写 FGameplayTagStackContainer()，第 69 行照抄那行注释，第 70 行 {、第 71 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 73,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "public:",
+    "desc": "访问修饰符 public，容器对外接口从这里开始。",
+    "usage": "第 73 行写 public:；AddStack / RemoveStack / GetStackCount / ContainsTag / 三个回调 / NetDeltaSerialize 都要能被外部与引擎调用，写成 private 会导致引擎调不到 NetDeltaSerialize、网络复制直接失效。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void AddStack(FGameplayTag Tag, int32 StackCount);",
+    "kind": "method",
+    "line": 75,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tvoid AddStack(FGameplayTag Tag, int32 StackCount);",
+    "desc": "声明给标签加层；标签无效时打警告返回，StackCount 小于 1 时什么都不做，实现在 GameplayTagStack.cpp 第 25~60 行。",
+    "types": [
+      {
+        "name": "AddStack",
+        "line": 75,
+        "desclist": [
+          "第 75 行只给声明，末尾带分号",
+          "cpp 第 25~60 行实现：已有同标签就累加并 MarkItemDirty，没有就 Emplace_GetRef 新建",
+          "作用：容器唯一的加层入口，保证 Stacks 与 TagToCountMap 同步"
+        ]
+      },
+      {
+        "name": "Tag",
+        "line": 75,
+        "desclist": [
+          "第 75 行第一个形参",
+          "cpp 第 28 行 if (!Tag.IsValid()) 判空，无效时 FFrame::KismetExecutionMessage 打警告并 return"
+        ]
+      },
+      {
+        "name": "StackCount",
+        "line": 75,
+        "desclist": [
+          "第 75 行第二个形参，要加多少层",
+          "cpp 第 35 行 if (StackCount > 0) 才真正处理，0 或负数直接跳过"
+        ]
+      }
+    ],
+    "usage": "第 75 行写 void AddStack(FGameplayTag Tag, int32 StackCount);；调用方写 Container.AddStack(FGameplayTag::RequestGameplayTag(TEXT(\"Status.Burning\")), 3);",
+    "frequency": "常用"
+  },
+  {
+    "name": "void RemoveStack(FGameplayTag Tag, int32 StackCount);",
+    "kind": "method",
+    "line": 78,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tvoid RemoveStack(FGameplayTag Tag, int32 StackCount);",
+    "desc": "声明扣层；剩余层数不足以扣时整条删除并 MarkArrayDirty，否则只改数值并 MarkItemDirty，实现在 cpp 第 63~102 行。",
+    "types": [
+      {
+        "name": "RemoveStack",
+        "line": 78,
+        "desclist": [
+          "第 78 行只给声明，末尾带分号",
+          "cpp 第 77 行用 CreateIterator 遍历，因为可能要删元素",
+          "cpp 第 83 行 Stack.StackCount <= StackCount 走 It.RemoveCurrent() + TagToCountMap.Remove + MarkArrayDirty",
+          "作用：容器唯一的减层入口；删元素时改结构、只改数值时改条目"
+        ]
+      },
+      {
+        "name": "StackCount",
+        "line": 78,
+        "desclist": [
+          "第 78 行第二个形参，要扣多少层",
+          "cpp 第 74 行 if (StackCount > 0) 才处理；第 83 行用它判断是否整条删掉"
+        ]
+      }
+    ],
+    "usage": "第 78 行写 void RemoveStack(FGameplayTag Tag, int32 StackCount);；调用方写 Container.RemoveStack(Tag, 1);",
+    "frequency": "常用"
+  },
+  {
+    "name": "int32 GetStackCount(FGameplayTag Tag) const",
+    "kind": "method",
+    "line": 81,
+    "endLine": 84,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tint32 GetStackCount(FGameplayTag Tag) const",
+    "desc": "内联查层数，第 81~84 行；走本地映射表而不是遍历 Stacks，O(1)，标签不存在返回 0。",
+    "types": [
+      {
+        "name": "GetStackCount",
+        "line": 81,
+        "desclist": [
+          "第 81 行签名与 const，第 82~84 行是本文件内的内联实现",
+          "作用：这正是容器要额外维护 TagToCountMap 的原因，避免每次查询都线性扫 Stacks"
+        ]
+      }
+    ],
+    "usage": "第 81 行写 int32 GetStackCount(FGameplayTag Tag) const；调用方写 int32 Count = Container.GetStackCount(Tag);",
+    "frequency": "常用"
+  },
+  {
+    "name": "return TagToCountMap.FindRef(Tag);",
+    "kind": "api",
+    "line": 83,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\t\treturn TagToCountMap.FindRef(Tag);",
+    "desc": "用 FindRef 查映射表，命中返回层数、未命中返回 int32 默认值 0，省掉判空。",
+    "types": [
+      {
+        "name": "FindRef",
+        "line": 83,
+        "desclist": [
+          "第 83 行 return TagToCountMap.FindRef(Tag);",
+          "TMap 查找；找不到时返回值类型的默认构造，对 int32 就是 0",
+          "与 Find 的区别：Find 返回指针（找不到为 nullptr），FindRef 直接返回值"
+        ]
+      }
+    ],
+    "usage": "第 83 行写两个 Tab 再写 return TagToCountMap.FindRef(Tag);。",
+    "frequency": "常用"
+  },
+  {
+    "name": "bool ContainsTag(FGameplayTag Tag) const",
+    "kind": "method",
+    "line": 87,
+    "endLine": 90,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tbool ContainsTag(FGameplayTag Tag) const",
+    "desc": "内联判存在，第 87~90 行；映射表里有这个键就返回 true，O(1) 且不取值。",
+    "types": [
+      {
+        "name": "ContainsTag",
+        "line": 87,
+        "desclist": [
+          "第 87 行签名与 const，第 88~90 行是本文件内的内联实现",
+          "作用：比 GetStackCount(Tag) > 0 少一次取值，语义更直接"
+        ]
+      }
+    ],
+    "usage": "第 87 行写 bool ContainsTag(FGameplayTag Tag) const；调用方写 if (Container.ContainsTag(Tag)) { ... }",
+    "frequency": "常用"
+  },
+  {
+    "name": "return TagToCountMap.Contains(Tag);",
+    "kind": "api",
+    "line": 89,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\t\treturn TagToCountMap.Contains(Tag);",
+    "desc": "TMap 的键存在性检查，O(1)，只返回 bool 不返回映射值。",
+    "types": [
+      {
+        "name": "Contains",
+        "line": 89,
+        "desclist": [
+          "第 89 行 return TagToCountMap.Contains(Tag);",
+          "作用：判断标签是否有至少一层，等价于映射表里有没有这个键"
+        ]
+      }
+    ],
+    "usage": "第 89 行写两个 Tab 再写 return TagToCountMap.Contains(Tag);。",
+    "frequency": "常用"
+  },
+  {
+    "name": "void PreReplicatedRemove(const TArrayView<int32> RemovedIndices, int32 FinalSize);",
+    "kind": "method",
+    "line": 93,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tvoid PreReplicatedRemove(const TArrayView<int32> RemovedIndices, int32 FinalSize);",
+    "desc": "回调声明：客户端收到元素被删除时调用，先把该标签从本地映射表移除；实现在 cpp 第 105~113 行。",
+    "types": [
+      {
+        "name": "PreReplicatedRemove",
+        "line": 93,
+        "desclist": [
+          "第 93 行整行照抄，末尾带分号",
+          "cpp 第 107~112 行遍历 RemovedIndices，用 Stacks[Index].Tag 去 TagToCountMap.Remove(Tag)",
+          "名字带 Pre：删除生效之前回调，此刻 Stacks[Index] 还读得到"
+        ]
+      },
+      {
+        "name": "RemovedIndices",
+        "line": 93,
+        "desclist": [
+          "第 93 行第一个形参，被删除元素的下标列表",
+          "cpp 第 107 行 for (int32 Index : RemovedIndices) 逐个处理"
+        ]
+      },
+      {
+        "name": "FinalSize",
+        "line": 93,
+        "desclist": [
+          "第 93 行第二个形参，删除后的数组长度",
+          "cpp 里没有用到，但签名必须与基类契约完全一致，否则不会被回调"
+        ]
+      }
+    ],
+    "usage": "第 93 行整行照抄 void PreReplicatedRemove(const TArrayView<int32> RemovedIndices, int32 FinalSize);；不要改成非 const 引用或换参数名。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void PostReplicatedAdd(const TArrayView<int32> AddedIndices, int32 FinalSize);",
+    "kind": "method",
+    "line": 94,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tvoid PostReplicatedAdd(const TArrayView<int32> AddedIndices, int32 FinalSize);",
+    "desc": "回调声明：客户端收到新增元素时调用，把新标签与层数补进本地映射表；实现在 cpp 第 116~124 行。",
+    "types": [
+      {
+        "name": "PostReplicatedAdd",
+        "line": 94,
+        "desclist": [
+          "第 94 行整行照抄，末尾带分号",
+          "cpp 第 118~123 行遍历 AddedIndices，用 TagToCountMap.Add(Stack.Tag, Stack.StackCount) 补表",
+          "名字带 Post：元素已经进了 Stacks 之后才回调"
+        ]
+      },
+      {
+        "name": "AddedIndices",
+        "line": 94,
+        "desclist": [
+          "第 94 行第一个形参，新增元素的下标列表",
+          "cpp 第 118 行 for (int32 Index : AddedIndices) 逐个补表"
+        ]
+      }
+    ],
+    "usage": "第 94 行整行照抄 void PostReplicatedAdd(const TArrayView<int32> AddedIndices, int32 FinalSize);；三个回调必须紧挨着写。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void PostReplicatedChange(const TArrayView<int32> ChangedIndices, int32 FinalSize);",
+    "kind": "method",
+    "line": 95,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tvoid PostReplicatedChange(const TArrayView<int32> ChangedIndices, int32 FinalSize);",
+    "desc": "回调声明：客户端收到元素值变化时调用，只更新本地映射表里的层数；实现在 cpp 第 127~135 行。",
+    "types": [
+      {
+        "name": "PostReplicatedChange",
+        "line": 95,
+        "desclist": [
+          "第 95 行整行照抄，末尾带分号",
+          "cpp 第 129~134 行遍历 ChangedIndices，写 TagToCountMap[Stack.Tag] = Stack.StackCount;",
+          "只改值不改结构，所以既不 Add 也不 Remove 映射表条目"
+        ]
+      },
+      {
+        "name": "ChangedIndices",
+        "line": 95,
+        "desclist": [
+          "第 95 行第一个形参，值发生变化的元素下标列表",
+          "cpp 第 129 行 for (int32 Index : ChangedIndices) 逐个刷新层数"
+        ]
+      }
+    ],
+    "usage": "第 95 行整行照抄 void PostReplicatedChange(const TArrayView<int32> ChangedIndices, int32 FinalSize);；三个回调的参数名各不相同，别复制粘贴漏改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bool NetDeltaSerialize(FNetDeltaSerializeInfo& DeltaParms)",
+    "kind": "method",
+    "line": 99,
+    "endLine": 102,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tbool NetDeltaSerialize(FNetDeltaSerializeInfo& DeltaParms)",
+    "desc": "增量序列化入口，第 99~102 行；引擎在网络复制时调用，函数体只有一句转发。",
+    "types": [
+      {
+        "name": "NetDeltaSerialize",
+        "line": 99,
+        "desclist": [
+          "第 99 行签名，第 100~102 行是本文件内的内联实现",
+          "作用：引擎调用的唯一入口，不实现它就无法接管复制过程",
+          "必须与第 120 行 WithNetDeltaSerializer = true 配合，否则引擎不会调它"
+        ]
+      },
+      {
+        "name": "FNetDeltaSerializeInfo",
+        "line": 99,
+        "desclist": [
+          "第 99 行形参类型，第 17 行已前置声明",
+          "作用：携带本次序列化的上下文，由引擎填好后传进来"
+        ]
+      },
+      {
+        "name": "DeltaParms",
+        "line": 99,
+        "desclist": [
+          "第 99 行形参名",
+          "第 101 行原样转发给 FastArrayDeltaSerialize，不做任何修改"
+        ]
+      }
+    ],
+    "usage": "第 99 行写 bool NetDeltaSerialize(FNetDeltaSerializeInfo& DeltaParms)，第 100 行 {、第 102 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return FFastArraySerializer::FastArrayDeltaSerialize<FGameplayTagStack, FGameplayTagStackContainer>(Stacks, DeltaParms, *this);",
+    "kind": "api",
+    "line": 101,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\t\treturn FFastArraySerializer::FastArrayDeltaSerialize<FGameplayTagStack, FGameplayTagStackContainer>(Stacks, DeltaParms, *this);",
+    "desc": "转发给 FastArrayDeltaSerialize 模板，只发送变化的那几条，带宽从 O(n) 降到 O(变化数)。",
+    "types": [
+      {
+        "name": "FastArrayDeltaSerialize",
+        "line": 101,
+        "desclist": [
+          "第 101 行调用的模板函数，声明在 FastArraySerializer.h 第 484 行",
+          "作用：对比新旧快照只发差异，内部靠容器回调第 93~95 行三个函数"
+        ]
+      },
+      {
+        "name": "FGameplayTagStack",
+        "line": 101,
+        "desclist": [
+          "第一个模板参数：数组元素类型，必须继承 FFastArraySerializerItem",
+          "作用：模板按它的 ReplicationID / ReplicationKey 判断增删改"
+        ]
+      },
+      {
+        "name": "FGameplayTagStackContainer",
+        "line": 101,
+        "desclist": [
+          "第二个模板参数：容器自身类型",
+          "作用：模板内部借此把 PreReplicatedRemove / PostReplicatedAdd / PostReplicatedChange 回调回容器"
+        ]
+      },
+      {
+        "name": "Stacks",
+        "line": 101,
+        "desclist": [
+          "第一个实参：要同步的数组，定义在第 107 行",
+          "作用：模板直接在它上面做差异比对"
+        ]
+      },
+      {
+        "name": "*this",
+        "line": 101,
+        "desclist": [
+          "第三个实参：容器自身引用，作为 SerializerType 传入",
+          "作用：模板拿到它才能调用容器的三个回调"
+        ]
+      }
+    ],
+    "usage": "第 101 行照抄整行；两个模板参数的顺序不能反，实参依次是 Stacks、DeltaParms、*this。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "private:",
+    "kind": "api",
+    "line": 104,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "private:",
+    "desc": "访问修饰符 private，Stacks 与 TagToCountMap 只允许容器自己改。",
+    "usage": "第 104 行写 private:；若公开，外部改 Stacks 会绕过 MarkItemDirty，网络就不再同步，且两份数据会不一致。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY()",
+    "kind": "api",
+    "line": 106,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tUPROPERTY()",
+    "desc": "把紧跟其后的 Stacks 标记为反射属性，这是 FastArray 能工作的前提。",
+    "types": [
+      {
+        "name": "UPROPERTY",
+        "line": 106,
+        "desclist": [
+          "第 106 行与第 107 行成对出现",
+          "作用：只有标了 UPROPERTY 的 TArray 才会被引擎纳入网络复制",
+          "漏掉则 Stacks 完全不参与复制，FastArray 机制失效"
+        ]
+      }
+    ],
+    "usage": "第 106 行写一个 Tab 再写 UPROPERTY()，第 107 行紧跟 TArray<FGameplayTagStack> Stacks;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TArray<FGameplayTagStack> Stacks;",
+    "kind": "field",
+    "line": 107,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tTArray<FGameplayTagStack> Stacks;",
+    "desc": "成员：真正被网络复制的层数列表，FastArray 的数据源。",
+    "types": [
+      {
+        "name": "Stacks",
+        "line": 107,
+        "desclist": [
+          "第 101 行作为 FastArrayDeltaSerialize 的第一个实参交给引擎",
+          "cpp 第 38 行 for (FGameplayTagStack& Stack : Stacks) 找同标签、第 54 行 Emplace_GetRef 新建条目",
+          "cpp 第 77 行 CreateIterator 遍历、第 109/120/131 行 Stacks[Index] 按回调给的下标取值",
+          "作用：唯一被复制的数据；外部不能直接改，否则会绕过 MarkItemDirty"
+        ]
+      }
+    ],
+    "usage": "第 107 行写一个 Tab 再写 TArray<FGameplayTagStack> Stacks;（行尾原有空白照抄）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TMap<FGameplayTag, int32> TagToCountMap;",
+    "kind": "field",
+    "line": 110,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\tTMap<FGameplayTag, int32> TagToCountMap;",
+    "desc": "成员：标签到层数的本地查询表，不参与网络复制，由三个回调负责与 Stacks 保持一致。",
+    "types": [
+      {
+        "name": "TagToCountMap",
+        "line": 110,
+        "desclist": [
+          "第 83 行 FindRef 与第 89 行 Contains 都读它，把 O(n) 查询变成 O(1)",
+          "cpp 服务端三处写它：第 46 行 TagToCountMap[Tag] = NewCount、第 58 行 Add、第 86/95 行 Remove 与赋值",
+          "cpp 客户端三处重建它：第 111 行 Remove、第 122 行 Add、第 133 行赋值",
+          "作用：它不是复制数据，而是复制结果的本地索引，所以没有 UPROPERTY"
+        ]
+      }
+    ],
+    "usage": "第 110 行写一个 Tab 再写 TMap<FGameplayTag, int32> TagToCountMap;，不要加 UPROPERTY()；漏掉它第 83/89 行立即报成员不存在。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "template<>",
+    "kind": "api",
+    "line": 115,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "template<>",
+    "desc": "模板全特化的开头，尖括号空着表示没有待推导参数。",
+    "usage": "第 115 行写 template<>，紧跟第 116 行的特化体；必须写在全局作用域，不能塞进 namespace。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct TStructOpsTypeTraits<FGameplayTagStackContainer> : public TStructOpsTypeTraitsBase2<FGameplayTagStackContainer>",
+    "kind": "class",
+    "line": 116,
+    "endLine": 122,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "struct TStructOpsTypeTraits<FGameplayTagStackContainer> : public TStructOpsTypeTraitsBase2<FGameplayTagStackContainer>",
+    "desc": "对容器做类型特性全特化，整块第 115~122 行；UE 通过它查询该 USTRUCT 具备哪些特殊能力。",
+    "types": [
+      {
+        "name": "TStructOpsTypeTraits",
+        "line": 116,
+        "desclist": [
+          "第 116 行被特化的模板名，尖括号里是具体类型 FGameplayTagStackContainer",
+          "作用：引擎复制时查这张表，决定是否调用容器的 NetDeltaSerialize"
+        ]
+      },
+      {
+        "name": "TStructOpsTypeTraitsBase2",
+        "line": 116,
+        "desclist": [
+          "第 116 行 public 基类，注意是 Base2（带 2）",
+          "作用：Base2 里声明了全部能力开关的默认值 false，本文件只覆盖其中一个；写成 Base 会编译报错"
+        ]
+      }
+    ],
+    "usage": "第 116 行照抄整行，第 117 行 {、第 122 行 }; 收尾；特化体必须与本文件的 USTRUCT 类型一一对应。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "WithNetDeltaSerializer = true,",
+    "kind": "api",
+    "line": 120,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.h",
+    "raw": "\t\tWithNetDeltaSerializer = true,",
+    "desc": "打开编译期开关，告诉引擎本类型实现了 NetDeltaSerialize，走增量复制而不是全量序列化。",
+    "types": [
+      {
+        "name": "WithNetDeltaSerializer",
+        "line": 120,
+        "desclist": [
+          "第 118~121 行匿名 enum 里唯一的成员，本文件最关键的一行",
+          "作用：没有它引擎用默认全量序列化，第 99 行的 NetDeltaSerialize 永远不会被调用",
+          "行尾逗号必须保留"
+        ]
+      }
+    ],
+    "usage": "第 120 行写两个 Tab 再写 WithNetDeltaSerializer = true,（逗号不能省）；第 121 行写 }; 结束枚举。",
+    "frequency": "必然有"
+  }
+]

@@ -1,0 +1,347 @@
+﻿[
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，按物理路径去重，防止 ULyraActorUtilities 与 EBlueprintExposedNetMode 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once；漏掉后多个 .cpp 同时 include 本文件会报 class 与 enum 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Kismet/BlueprintFunctionLibrary.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "#include \"Kismet/BlueprintFunctionLibrary.h\"",
+    "desc": "引入蓝图函数库基类头文件，UBlueprintFunctionLibrary 的定义来自这里。",
+    "types": [
+      {
+        "name": "UBlueprintFunctionLibrary",
+        "line": 47,
+        "desclist": [
+          "第 47 行 class ULyraActorUtilities : public UBlueprintFunctionLibrary 的基类",
+          "它是什么：UE 专门给「纯静态工具函数集合」准备的基类，继承链 UBlueprintFunctionLibrary → UObject",
+          "里面有什么（本文件一个都不用）：没有任何数据成员，只有一个空的 UCLASS 声明；所有能力都来自「UHT 会扫描它的子类里的 static UFUNCTION 并暴露给蓝图」这条约定",
+          "为什么用这个类型：只有它的子类里的 static UFUNCTION 才会出现在蓝图节点列表；继承 UObject 不行，继承 UObject 的其它子类也不行"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"Kismet/BlueprintFunctionLibrary.h\"；漏掉时第 47 行报 C2504「基类未定义」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraActorUtilities.generated.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "#include \"LyraActorUtilities.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，且名字必须与 .h 同名。",
+    "usage": "第 10 行写 #include \"LyraActorUtilities.generated.h\"，排在所有 include 之后；漏掉时第 50 行 GENERATED_BODY() 与第 18 行 UENUM() 都会报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject，让第 60 行的形参 const UObject* WorldContextObject 能写出类型；本文件只把它当指针类型用，从不访问成员。",
+    "types": [
+      {
+        "name": "UObject",
+        "line": 13,
+        "desclist": [
+          "它是什么：UE 反射体系的根类型，自身没有父类，GC、序列化、网络复制、蓝图全靠它携带的 UClass 元信息",
+          "里面有什么（本文件只用到一样）：GetOuter() —— cpp 第 19 行 TestObject = TestObject->GetOuter() 沿 Outer 链往上爬；另有 GetClass() / GetName() / GetWorld() / IsValid() / StaticClass() 等",
+          "第 60 行 static EBlueprintExposedNetMode SwitchOnNetMode(const UObject* WorldContextObject); 拿它当形参类型",
+          "为什么用 UObject 而不是 AActor：既想接 Actor 也想接 ActorComponent，UObject 是两者最近的公共基类，cpp 里再自己 Cast 区分",
+          "为什么用前置声明：本文件只出现 UObject* 指针，没有 sizeof(UObject)、没有按值成员、没有继承，前置声明足够；真正访问 GetOuter() 的 .cpp 里由 Actor.h 带来完整定义"
+        ]
+      }
+    ],
+    "usage": "第 13 行写 class UObject;（末尾分号）；去掉它第 60 行报 C2065「UObject 未声明的标识符」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FFrame;",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "struct FFrame;",
+    "desc": "前置声明 FFrame —— 蓝图虚拟机的一层调用栈帧；UHT 展开第 59 行 UFUNCTION 时会生成带 FFrame& 的 thunk 函数，所以本文件必须让它可见。",
+    "types": [
+      {
+        "name": "FFrame",
+        "line": 15,
+        "desclist": [
+          "它是什么：蓝图 VM 的调用帧，继承链是普通 C++ struct（不是 UStruct），定义在 UObject/Stack.h",
+          "里面有什么（本文件一个都不用）：Node（当前执行的蓝图节点）、Object（调用者）、Code（字节码指针）、PropertyChainForCompiledIn、CurrentNativeFunction、MostRecentPropertyAddress、OutParms（输出参数区）、bArrayContextFailed",
+          "为什么本文件会用到它：UHT 为第 59 行 UFUNCTION 生成的 thunk 函数签名固定是 DEFINE_FUNCTION(...) { P_GET_OBJECT(...); ... }，内部依赖 FFrame& 取参；UHT 生成的代码里会直接引用这个名字",
+          "为什么用前置声明而不是 include \"UObject/Stack.h\"：本文件正文一行都没写 FFrame，只有 UHT 生成的代码用到；前置声明让名字可见即可，避免把整个 Stack.h 传染给每个 include 本 .h 的编译单元",
+          "什么时候必须改成 include：一旦本文件要写 FFrame& 形参并调 Frame.SomeMember，就必须 include 完整定义"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 struct FFrame;（是 struct 不是 class，末尾分号）；漏掉时 UHT 生成的 thunk 代码报 C2027「使用了未定义类型 FFrame」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UENUM()",
+    "kind": "api",
+    "line": 18,
+    "endLine": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "UENUM()",
+    "desc": "声明 EBlueprintExposedNetMode 为参与反射的蓝图枚举，整块第 18~41 行；四个枚举值对应引擎 ENetMode 的四种网络模式。",
+    "types": [
+      {
+        "name": "UENUM",
+        "line": 18,
+        "desclist": [
+          "第 18 行 UENUM() 修饰第 20 行的 enum class",
+          "作用：让 UHT 生成枚举反射信息，蓝图才认这个类型 —— 不写 UENUM() 蓝图完全看不到",
+          "括号空着：不额外暴露说明符，一般枚举不需要 BlueprintType 之外的标记",
+          "与 UCLASS / USTRUCT 的分工：UCLASS 管 class、USTRUCT 管 struct、UENUM 管 enum，三者各管一类反射"
+        ]
+      },
+      {
+        "name": "EBlueprintExposedNetMode",
+        "line": 20,
+        "desclist": [
+          "它是什么：专门给蓝图用的网络模式枚举，值域与引擎自带 ENetMode 一一对应",
+          "为什么不用引擎的 ENetMode：ENetMode 是普通 enum（非 enum class）且没有 UENUM() 标记，蓝图完全看不到，不能当 UFUNCTION 的返回值",
+          "为什么名字带 BlueprintExposed：强调它存在的唯一目的就是「暴露给蓝图」，与引擎内部的 ENetMode 区分",
+          "第 60 行 static EBlueprintExposedNetMode SwitchOnNetMode(...) 用它当返回类型"
+        ]
+      },
+      {
+        "name": "enum class : uint8",
+        "line": 20,
+        "desclist": [
+          "第 20 行 enum class EBlueprintExposedNetMode : uint8 的三个组成部分",
+          "enum class：强类型枚举，值不会隐式转成 int，枚举名不污染外层作用域（所以能直接叫 Standalone 而不撞名）",
+          "★ : uint8 必须写：UHT 只支持 uint8 作为蓝图枚举的底层类型，不写默认继承 int，UHT 直接报错",
+          "末尾不加分号，枚举体用第 41 行的 }; 收尾"
+        ]
+      },
+      {
+        "name": "Standalone",
+        "line": 24,
+        "desclist": [
+          "第 24 行第一个枚举值，值为 0",
+          "含义：单机模式，没有联网，可有一个或多个本地玩家；因为具备全部服务器功能，仍算服务器",
+          "cpp 第 31 行 case NM_Standalone: return EBlueprintExposedNetMode::Standalone; 对应它",
+          "cpp 第 38 行 default 分支也兜底返回它"
+        ]
+      },
+      {
+        "name": "DedicatedServer",
+        "line": 28,
+        "desclist": [
+          "第 28 行第二个枚举值，值为 1",
+          "含义：专用服务器，没有任何本地玩家，只对外提供服务",
+          "cpp 第 33 行 case NM_DedicatedServer: return EBlueprintExposedNetMode::DedicatedServer; 对应它"
+        ]
+      },
+      {
+        "name": "ListenServer",
+        "line": 32,
+        "desclist": [
+          "第 32 行第三个枚举值，值为 2",
+          "含义：监听服务器，既是服务器又有本地玩家，本机玩家在玩的同时对外提供服务",
+          "cpp 第 35 行 case NM_ListenServer: return EBlueprintExposedNetMode::ListenServer; 对应它"
+        ]
+      },
+      {
+        "name": "Client",
+        "line": 40,
+        "desclist": [
+          "第 40 行第四个枚举值，值为 3，最后一个值所以不带逗号",
+          "含义：网络客户端，连接到远端服务器",
+          "★ 源项目文档注释强调：凡是小于本值的模式都是某种服务器，所以判断「是不是服务器」可以直接写 NetMode < NM_Client",
+          "cpp 第 29 行 case NM_Client: return EBlueprintExposedNetMode::Client; 对应它"
+        ]
+      }
+    ],
+    "usage": "第 18 行写 UENUM()，第 20 行写 enum class EBlueprintExposedNetMode : uint8，第 21 行 {、第 41 行 }; 收尾；四个值的顺序 Standalone → DedicatedServer → ListenServer → Client 不能换（值与引擎 ENetMode 的顺序对应）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UCLASS()",
+    "kind": "api",
+    "line": 45,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "UCLASS()",
+    "desc": "声明 UCLASS 且括号留空；蓝图函数库既不需要当变量类型，也不需要被蓝图继承。",
+    "types": [
+      {
+        "name": "UCLASS",
+        "line": 45,
+        "desclist": [
+          "第 45 行修饰第 47 行的 class ULyraActorUtilities",
+          "作用：让 UHT 扫描本类，并为其中的 UFUNCTION 生成反射与蓝图节点注册代码",
+          "括号为什么空着：BlueprintType 是「能当蓝图变量类型」、Blueprintable 是「能被蓝图继承」，函数库两样都不需要，写空括号即可",
+          "对比第 04/05 号文件：ULyraGameData 与 ULyraPawnData 都写了 UCLASS(BlueprintType, Const, Meta = (...))，因为它们是数据资产"
+        ]
+      }
+    ],
+    "usage": "第 45 行写 UCLASS()（空括号）；第 47 行的 class 声明紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ULyraActorUtilities : public UBlueprintFunctionLibrary",
+    "kind": "class",
+    "line": 47,
+    "endLine": 61,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "class ULyraActorUtilities : public UBlueprintFunctionLibrary",
+    "desc": "定义蓝图函数库类，整块第 47~61 行；类里只有一个静态函数，把引擎的网络模式翻译成蓝图可见的枚举。",
+    "types": [
+      {
+        "name": "ULyraActorUtilities",
+        "line": 47,
+        "desclist": [
+          "本类只有一个成员：第 60 行的静态函数 SwitchOnNetMode",
+          "没有构造函数、没有数据成员 —— 函数库不需要实例，所有函数都是 static",
+          "命名习惯：Lyra 用 ULyraXxx + Utilities / Statics / Helpers 三个后缀表示工具类，本文件是 Utilities",
+          "没有 LYRAGAME_API：本类只在 LyraGame 模块内被蓝图调用，不需要跨模块链接（对比 05 号文件的 ULyraPawnData 带 LYRAGAME_API）"
+        ]
+      },
+      {
+        "name": "UBlueprintFunctionLibrary",
+        "line": 47,
+        "desclist": [
+          "第 47 行基类，来自第 7 行的 Kismet/BlueprintFunctionLibrary.h",
+          "作用：这是 UE 的硬性要求 —— 只有它的子类里的 static UFUNCTION 才会出现在蓝图节点列表",
+          "自身没有任何数据成员，纯粹是一个 UHT 能识别的「标记性基类」"
+        ]
+      }
+    ],
+    "usage": "第 47 行写 class ULyraActorUtilities : public UBlueprintFunctionLibrary，第 48 行 {、第 61 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码插槽，必须是类体里的第一件事，负责 StaticClass() 与蓝图节点注册。",
+    "types": [
+      {
+        "name": "GENERATED_BODY",
+        "line": 50,
+        "desclist": [
+          "第 50 行写一个 Tab 再写 GENERATED_BODY()",
+          "展开后包含 GetPrivateStaticClass、属性表（本类为空）与蓝图函数注册表",
+          "作用：放到 public: 或成员之后会直接编译报错"
+        ]
+      }
+    ],
+    "usage": "第 50 行写 GENERATED_BODY()（前面一个 Tab），紧跟第 48 行的 { 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 52,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "public:",
+    "desc": "访问修饰符 public，函数库唯一的静态函数必须对外可见，否则蓝图调不到。",
+    "usage": "第 52 行写 public:（顶格）；本类只有一个访问修饰符，不像 04/05 号文件写两个。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UFUNCTION(BlueprintCallable, Category=\"Lyra\", meta=(WorldContext=\"WorldContextObject\", ExpandEnumAsExecs=ReturnValue))",
+    "kind": "api",
+    "line": 59,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "\tUFUNCTION(BlueprintCallable, Category=\"Lyra\", meta=(WorldContext=\"WorldContextObject\", ExpandEnumAsExecs=ReturnValue))",
+    "desc": "把紧跟其后的静态函数暴露成蓝图节点，并让返回值展开成四条执行引脚；本文件最关键的一行。",
+    "types": [
+      {
+        "name": "BlueprintCallable",
+        "line": 59,
+        "desclist": [
+          "第 59 行第一个说明符",
+          "作用：让蓝图能调这个函数，节点出现在右键菜单里",
+          "与 BlueprintPure 的区别：BlueprintPure 不带执行引脚（纯函数），BlueprintCallable 带执行引脚，能放在蓝图流程中间"
+        ]
+      },
+      {
+        "name": "Category=\"Lyra\"",
+        "line": 59,
+        "desclist": [
+          "第 59 行第二个说明符",
+          "作用：蓝图节点右键菜单里的分类路径，这里归到顶层 Lyra 分类下",
+          "注意引号里没有竖线，是单层分类（对比 05 号文件属性用的 \"Lyra|Pawn\" 双层写法）"
+        ]
+      },
+      {
+        "name": "meta=(WorldContext=\"WorldContextObject\")",
+        "line": 59,
+        "desclist": [
+          "第 59 行 meta 的第一项",
+          "作用：告诉蓝图编辑器这个形参是「世界上下文」，节点上不显示该引脚，自动从当前蓝图所在 World 取",
+          "为什么需要：cpp 里 GetNetMode() 依赖 World 的 NetDriver，但让蓝图用户手动连一个 World 太反人类",
+          "约束：meta 里的字符串必须与第 60 行的形参名 WorldContextObject 一字不差"
+        ]
+      },
+      {
+        "name": "meta=(ExpandEnumAsExecs=ReturnValue)",
+        "line": 59,
+        "desclist": [
+          "第 59 行 meta 的第二项，★ 本文件最关键的元数据",
+          "作用：把「返回枚举」展开成「多条执行输出引脚」，节点直接长出 Standalone / DedicatedServer / ListenServer / Client 四条线",
+          "没有它：只是一个普通返回枚举的函数，蓝图还得自己接一个 Switch on Enum 节点",
+          "ReturnValue 是固定保留名，不能改成别的；若要展开形参则写该形参名",
+          "为什么必须配合 enum class + UENUM()：展开要求枚举值能在蓝图里枚举出来"
+        ]
+      }
+    ],
+    "usage": "第 59 行照抄整行（一个 Tab 缩进）；meta 内部两项用逗号分隔、整体用圆括号包住；它与第 60 行的函数声明必须紧挨着，中间不能插空行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static EBlueprintExposedNetMode SwitchOnNetMode(const UObject* WorldContextObject);",
+    "kind": "method",
+    "line": 60,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
+    "raw": "\tstatic EBlueprintExposedNetMode SwitchOnNetMode(const UObject* WorldContextObject);",
+    "desc": "声明静态查询函数，输入任意 UObject（Actor 或 Component），输出蓝图可见的网络模式枚举；实现在 .cpp 第 13~61 行。",
+    "types": [
+      {
+        "name": "SwitchOnNetMode",
+        "line": 60,
+        "desclist": [
+          "第 60 行函数名，只给声明，末尾带分号",
+          "实现见 cpp 第 13~61 行：沿 Outer 链找 Actor 或 Component，取 GetNetMode()，再 switch 翻译成枚举",
+          "调用方写 EBlueprintExposedNetMode Mode = ULyraActorUtilities::SwitchOnNetMode(this);"
+        ]
+      },
+      {
+        "name": "static",
+        "line": 60,
+        "desclist": [
+          "第 60 行第一个限定符",
+          "作用：函数库没有实例，必须 static 才能在蓝图里当节点调",
+          "去掉 static 后 UHT 直接报错，因为蓝图函数库只支持静态函数"
+        ]
+      },
+      {
+        "name": "WorldContextObject",
+        "line": 60,
+        "desclist": [
+          "第 60 行形参名，类型 const UObject*",
+          "const：函数只读不写",
+          "UObject* 而不是 AActor*：既想接 Actor 也想接 Component，UObject 是两者最近的公共基类",
+          "名字由第 59 行 meta 的 WorldContext=\"WorldContextObject\" 引用，不能改"
+        ]
+      }
+    ],
+    "usage": "第 60 行写一个 Tab 再写 static EBlueprintExposedNetMode SwitchOnNetMode(const UObject* WorldContextObject);。",
+    "frequency": "常用"
+  }
+]

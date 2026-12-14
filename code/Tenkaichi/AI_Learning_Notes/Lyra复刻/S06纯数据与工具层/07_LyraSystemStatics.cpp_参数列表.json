@@ -1,0 +1,1173 @@
+[
+  {
+    "name": "#include \"LyraSystemStatics.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#include \"LyraSystemStatics.h\"",
+    "desc": "引入自己的头文件，把 ULyraSystemStatics 的类声明与七个函数声明带进来。",
+    "types": [
+      {
+        "name": "ULyraSystemStatics",
+        "line": 24,
+        "desclist": [
+          "第 24/64/73/116/131/146/153 行七个函数定义的类名",
+          "作用：拿到头文件第 29~71 行的类定义，.cpp 才能给出七个静态函数的实现",
+          "顺带带进 UBlueprintFunctionLibrary 与 UObject 的继承链"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraSystemStatics.h\"；漏掉时第 24 行报 C2653「不是类或命名空间」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/AssetManagerTypes.h\"",
+    "kind": "using",
+    "line": 6,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#include \"Engine/AssetManagerTypes.h\"",
+    "desc": "引入资产管理器类型头文件，FPrimaryAssetTypeInfo 与 FPrimaryAssetType 的完整定义来自这里。",
+    "types": [
+      {
+        "name": "FPrimaryAssetTypeInfo",
+        "line": 30,
+        "desclist": [
+          "第 30 行 FPrimaryAssetTypeInfo Info; 局部变量声明，按值定义所以必须完整定义",
+          "它是什么：某种主资产类型的元信息结构，继承链是普通 C++ struct（不是 UStruct）",
+          "里面有什么（本文件只用到两样）：bHasBlueprintClasses —— 该类型是否含蓝图生成的类；AssetBaseClassLoaded —— 已加载的资产基类 UClass*；另有 PrimaryAssetType、AssetBaseClass、Rules、bIsEditorOnly、bIsRuntimeLabel、Directories、SpecificAssets 等",
+          "第 32 行 Manager->GetPrimaryAssetTypeInfo(..., Info) 作为输出参数填充",
+          "第 32 行 !Info.bHasBlueprintClasses 跳过蓝图类，第 35 行 Info.AssetBaseClassLoaded 取基类",
+          "为什么用这个类型：要判断「这个资产 ID 指向的东西能不能提前知道基类」，只有 TypeInfo 里才有这个信息"
+        ]
+      },
+      {
+        "name": "FPrimaryAssetType",
+        "line": 67,
+        "desclist": [
+          "第 67 行 const FPrimaryAssetType Type(...) 局部常量声明，按值定义所以必须完整定义",
+          "它是什么：主资产类型名（就是个 FName 的包装），普通 struct",
+          "里面有什么：Name（FName）；提供 operator==、ToString()、GetName()、IsValid()",
+          "第 69 行 return FPrimaryAssetId(Type, FName(*AdvertisedExperienceID)); 用它拼资产 ID",
+          "第 32 行 PrimaryAssetId.PrimaryAssetType 也是它（GetPrimaryAssetTypeInfo 的第一个实参类型）"
+        ]
+      }
+    ],
+    "usage": "第 6 行原样写 #include \"Engine/AssetManagerTypes.h\"；漏掉时第 30 行报 C2079「FPrimaryAssetTypeInfo 使用了未定义类型」、第 67 行同报 FPrimaryAssetType。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/Engine.h\"",
+    "kind": "using",
+    "line": 8,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#include \"Engine/Engine.h\"",
+    "desc": "引入引擎单例头文件，GEngine、FWorldContext、EGetWorldErrorMode 的完整定义来自这里。",
+    "types": [
+      {
+        "name": "GEngine",
+        "line": 76,
+        "desclist": [
+          "第 76 行 GEngine->GetWorldFromContextObject(...) 与第 85 行 GEngine->GetWorldContextFromWorldChecked(...)",
+          "它是什么：全局的 UEngine* 单例指针，声明在 Engine.h 里，由引擎启动时赋值",
+          "里面有什么（本文件只用到两个成员函数）：GetWorldFromContextObject（从上下文取 World）、GetWorldContextFromWorldChecked（从 World 取 FWorldContext）；另有 GetWorldContextFromWorld、GetEngineSubsystem、Tick 等",
+          "为什么用 GEngine 而不是 UGameplayStatics：这是引擎最底层的入口，不依赖任何游戏框架",
+          "为什么需要完整定义：要访问 GEngine 的成员函数，只前置声明不行"
+        ]
+      },
+      {
+        "name": "FWorldContext",
+        "line": 85,
+        "desclist": [
+          "第 85 行 const FWorldContext& WorldContext = ... 局部引用，只取引用所以理论上可前置声明，但同头文件已带完整定义",
+          "它是什么：一「世界上下文」的元信息，普通 struct",
+          "里面有什么（本文件只用到三样）：LastURL —— 上次跳转的 URL；World() —— 取出 UWorld*；StreamingLevelsPrefix —— PIE 前缀字符串；另有 WorldType、OwningGameInstance、PendingNetGame 等",
+          "第 87 行 WorldContext.LastURL 复制 URL、第 93 行 WorldContext.World()->StreamingLevelsPrefix 取前缀，第 99/105 行改 URL"
+        ]
+      },
+      {
+        "name": "EGetWorldErrorMode",
+        "line": 76,
+        "desclist": [
+          "第 76 行第二个实参 EGetWorldErrorMode::LogAndReturnNull",
+          "它是什么：enum class，控制「取 World 失败时怎么办」",
+          "取值：LogAndReturnNull（打日志返回 nullptr）、LogAndAssert（打日志并崩溃）、ReturnNull（静默返回 nullptr）、ReturnDefault",
+          "为什么选 LogAndReturnNull：函数是可空安全的（第 78 行判空后 return），打日志方便排查"
+        ]
+      }
+    ],
+    "usage": "第 8 行原样写 #include \"Engine/Engine.h\"；漏掉时第 76 行报 C2065「GEngine 未声明」与「EGetWorldErrorMode 未声明」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/World.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#include \"Engine/World.h\"",
+    "desc": "引入世界类头文件，UWorld 的 ServerTravel 与 StripPIEPrefixFromPackageName 都来自这里。",
+    "types": [
+      {
+        "name": "UWorld",
+        "line": 76,
+        "desclist": [
+          "第 76 行 UWorld* World 局部变量，第 112 行 World->ServerTravel(...) 调用成员函数",
+          "它是什么：一个关卡所在的世界容器，继承链 UWorld → UObject",
+          "里面有什么（本文件只用到两样）：ServerTravel() —— 服务器带队跳图；静态方法 StripPIEPrefixFromPackageName() —— 剥离 PIE 前缀；另有 GetNetMode()、SpawnActor()、GetTimerManager() 等",
+          "第 93 行 UWorld::StripPIEPrefixFromPackageName 静态调用",
+          "第 112 行 World->ServerTravel(URL, bAbsolute, bShouldSkipGameNotify);"
+        ]
+      }
+    ],
+    "usage": "第 10 行原样写 #include \"Engine/World.h\"；漏掉时第 93 行报 C2653「UWorld 不是类」、第 112 行同样报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/AssetManager.h\"",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#include \"Engine/AssetManager.h\"",
+    "desc": "引入资产管理器头文件，UAssetManager 的完整定义来自这里。",
+    "types": [
+      {
+        "name": "UAssetManager",
+        "line": 27,
+        "desclist": [
+          "第 27 行 UAssetManager* Manager = UAssetManager::GetIfInitialized() 局部指针",
+          "它是什么：引擎的主资产系统单例，继承链 UAssetManager → UObject",
+          "里面有什么（本文件只用到三个）：GetIfInitialized() —— 未初始化返回 nullptr 的安全性取法；GetPrimaryAssetTypeInfo() —— 查类型元信息；GetPrimaryAssetPath() —— 资产 ID 换包路径；另有 Get()（未初始化会断言）、LoadPrimaryAsset、GetPrimaryAssetIdList 等",
+          "第 32 行 Manager->GetPrimaryAssetTypeInfo(...) 第 56 行 Manager->GetPrimaryAssetPath(...)",
+          "为什么用 GetIfInitialized 而不是 Get：这个蓝图函数可能在任何时机被调，包括资产管理器还没起的早期，不能崩"
+        ]
+      }
+    ],
+    "usage": "第 12 行原样写 #include \"Engine/AssetManager.h\"；漏掉时第 27 行报 C2027「使用了未定义类型 UAssetManager」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraLogChannels.h\"",
+    "kind": "using",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#include \"LyraLogChannels.h\"",
+    "desc": "引入 Lyra 日志频道头文件，LogLyra 的定义来自这里；该文件在 S00 已建好。",
+    "types": [
+      {
+        "name": "LogLyra",
+        "line": 48,
+        "desclist": [
+          "第 48 行 UE_LOG(LogLyra, Warning, ...) 的第一个实参",
+          "它是什么：DECLARE_LOG_CATEGORY_EXTERN 声明的日志频道，定义在 LyraLogChannels.cpp",
+          "里面有什么：本质是个 FLogCategory 对象，带名字、默认详细级别、编译期开关",
+          "为什么用它而不是 LogTemp：Lyra 按频道分日志，便于用 LogFlush 或过滤只看自己模块的输出",
+          "S00 已建：Source\\LyraGame\\LyraLogChannels.h 与 .cpp"
+        ]
+      }
+    ],
+    "usage": "第 14 行原样写 #include \"LyraLogChannels.h\"；漏掉时第 48 行报 C2065「LogLyra 未声明」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Components/MeshComponent.h\"",
+    "kind": "using",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#include \"Components/MeshComponent.h\"",
+    "desc": "引入网格组件基类头文件，UMeshComponent 与它的两个材质参数设置函数来自这里。",
+    "types": [
+      {
+        "name": "UMeshComponent",
+        "line": 122,
+        "desclist": [
+          "第 122/137 行 TargetActor->ForEachComponent<UMeshComponent>(...) 的模板实参",
+          "它是什么：所有「有材质」的组件基类，继承链 UMeshComponent → UPrimitiveComponent → USceneComponent → UActorComponent → UObject",
+          "里面有什么（本文件只用到两个）：SetScalarParameterValueOnMaterials() —— 给所有材质段设标量；SetVectorParameterValueOnMaterials() —— 设 Vector；另有 GetNumMaterials()、GetMaterial()、SetMaterial()、OverrideMaterials 等",
+          "第 125 行 InComponent->SetScalarParameterValueOnMaterials(ParameterName, ParameterValue);",
+          "第 140 行 InComponent->SetVectorParameterValueOnMaterials(ParameterName, ParameterValue);",
+          "为什么用 UMeshComponent 而不是 UStaticMeshComponent：静态网格与骨骼网格都继承它，一次覆盖两类"
+        ]
+      }
+    ],
+    "usage": "第 16 行原样写 #include \"Components/MeshComponent.h\"；漏掉时第 122 行 ForEachComponent<UMeshComponent> 报 C2065、第 125 行报「不是 UMeshComponent 的成员」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameModes/LyraUserFacingExperienceDefinition.h\"",
+    "kind": "using",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#include \"GameModes/LyraUserFacingExperienceDefinition.h\"",
+    "desc": "引入用户可见体验定义头文件；★ 该文件要到 S08 才建，本轮编译不过属预期，照写不删。",
+    "types": [
+      {
+        "name": "ULyraUserFacingExperienceDefinition",
+        "line": 67,
+        "desclist": [
+          "第 67 行 ULyraUserFacingExperienceDefinition::StaticClass()->GetFName() 唯一使用处",
+          "它是什么：主菜单里「一张可选地图 / 一个玩法」的资产定义，继承链 ULyraUserFacingExperienceDefinition → UPrimaryDataAsset → UDataAsset → UObject",
+          "里面有什么（本文件只用它的类名）：MapID、ExperienceID、TileTitle、TileShortDescription、TileDisplayImage、bIsDefaultExperience、bShowInFrontEnd 等",
+          "为什么用它的类名当资产类型：主资产系统的类型名默认取资产类的 FName，所以它的类名就是这类资产的 Type",
+          "★ 现在不存在：S08 才建，本轮编译报「找不到 LyraUserFacingExperienceDefinition.h」属预期"
+        ]
+      }
+    ],
+    "usage": "第 18 行原样写 #include \"GameModes/LyraUserFacingExperienceDefinition.h\"；★ 本轮该文件还没建，编译会在此行报找不到头文件，S08 建完即通。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraSystemStatics)",
+    "kind": "using",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraSystemStatics)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；UE5 新特性，参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 21 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraSystemStatics)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TSoftObjectPtr<UObject> ULyraSystemStatics::GetTypedSoftObjectReferenceFromPrimaryAssetId(FPrimaryAssetId PrimaryAssetId, TSubclassOf<UObject> ExpectedAssetType)",
+    "kind": "method",
+    "line": 24,
+    "endLine": 61,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "TSoftObjectPtr<UObject> ULyraSystemStatics::GetTypedSoftObjectReferenceFromPrimaryAssetId(FPrimaryAssetId PrimaryAssetId, TSubclassOf<UObject> ExpectedAssetType)",
+    "desc": "实现头文件第 43 行声明的函数，第 24~61 行；查资产类型信息、校验基类，最后用 GetPrimaryAssetPath 换出包路径包成软引用。",
+    "types": [
+      {
+        "name": "GetTypedSoftObjectReferenceFromPrimaryAssetId",
+        "line": 24,
+        "desclist": [
+          "第 24 行类名::函数名 的形式，对应头文件第 43 行的声明",
+          "函数体四层嵌套：取 Manager → 查 TypeInfo → 校验 AssetBaseClassLoaded → 换路径返回",
+          "三条提前返回路径：第 41 行类型不匹配、第 60 行任何一步失败",
+          "返回 nullptr 时构造出的是空 TSoftObjectPtr，调用方可用 IsNull() 判"
+        ]
+      },
+      {
+        "name": "PrimaryAssetId",
+        "line": 24,
+        "desclist": [
+          "第 24 行第一个形参，形参名与类型同名（C++ 允许，源项目原文）",
+          "第 32 行 PrimaryAssetId.PrimaryAssetType 取类型部分",
+          "第 50 行 *PrimaryAssetId.ToString() 打进日志",
+          "第 56 行作为 GetPrimaryAssetPath 的实参"
+        ]
+      },
+      {
+        "name": "ExpectedAssetType",
+        "line": 24,
+        "desclist": [
+          "第 24 行第二个形参，类型 TSubclassOf<UObject>",
+          "第 38 行 (ExpectedAssetType == nullptr) || !AssetClass->IsChildOf(ExpectedAssetType) 类型校验",
+          "第 52 行 GetPathNameSafe(*ExpectedAssetType) 取路径（空指针也不崩）"
+        ]
+      }
+    ],
+    "usage": "第 24 行照抄整行；第 25 行 {、第 61 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (UAssetManager* Manager = UAssetManager::GetIfInitialized())",
+    "kind": "api",
+    "line": 27,
+    "endLine": 58,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tif (UAssetManager* Manager = UAssetManager::GetIfInitialized())",
+    "desc": "取资产管理器单例并在同一行判空；未初始化时整个 if 块跳过，最后返回空软引用。",
+    "types": [
+      {
+        "name": "GetIfInitialized",
+        "line": 27,
+        "desclist": [
+          "第 27 行调用的静态函数，无参",
+          "作用：返回 UAssetManager* 单例，未初始化时返回 nullptr 而不崩溃",
+          "与 Get() 的区别：Get() 未初始化会 check 失败直接崩",
+          "为什么本文件必须用它：蓝图函数可能在引擎启动早期被调，不能崩"
+        ]
+      },
+      {
+        "name": "Manager",
+        "line": 27,
+        "desclist": [
+          "第 27 行 if 条件里声明的局部指针，作用域覆盖整个 if 块（第 27~58 行）",
+          "第 32 行 Manager->GetPrimaryAssetTypeInfo(...)、第 56 行 Manager->GetPrimaryAssetPath(...)",
+          "非空即表示资产管理器已就绪"
+        ]
+      }
+    ],
+    "usage": "第 27 行写一个 Tab 再写 if (UAssetManager* Manager = UAssetManager::GetIfInitialized())；第 28 行 {、第 58 行 } 包住整个查询逻辑。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FPrimaryAssetTypeInfo Info;",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\tFPrimaryAssetTypeInfo Info;",
+    "desc": "局部变量：存放该资产类型的元信息，由下一行的 GetPrimaryAssetTypeInfo 作为输出参数填充。",
+    "types": [
+      {
+        "name": "Info",
+        "line": 30,
+        "desclist": [
+          "第 30 行声明的局部变量，按值定义所以必须完整定义 FPrimaryAssetTypeInfo",
+          "第 32 行作为 GetPrimaryAssetTypeInfo 的第二个实参（输出参数）被填充",
+          "第 32 行读 Info.bHasBlueprintClasses、第 35 行读 Info.AssetBaseClassLoaded",
+          "为什么是栈上局部变量而不是指针：结构体不大，且只在本次调用里用一次"
+        ]
+      }
+    ],
+    "usage": "第 30 行写两个 Tab 再写 FPrimaryAssetTypeInfo Info;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (Manager->GetPrimaryAssetTypeInfo(PrimaryAssetId.PrimaryAssetType, Info) && !Info.bHasBlueprintClasses)",
+    "kind": "api",
+    "line": 32,
+    "endLine": 57,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\tif (Manager->GetPrimaryAssetTypeInfo(PrimaryAssetId.PrimaryAssetType, Info) && !Info.bHasBlueprintClasses)",
+    "desc": "两个条件同时成立才继续：类型信息查得到，且该类型不含蓝图生成的类。",
+    "types": [
+      {
+        "name": "GetPrimaryAssetTypeInfo",
+        "line": 32,
+        "desclist": [
+          "第 32 行调用的成员函数，两参",
+          "第一个实参 FPrimaryAssetType 类型名、第二个实参 Info 输出参数",
+          "返回 bool：类型是否注册过",
+          "作用：拿到该资产类型的元信息，才知道能不能校验基类"
+        ]
+      },
+      {
+        "name": "bHasBlueprintClasses",
+        "line": 32,
+        "desclist": [
+          "第 32 行 !Info.bHasBlueprintClasses 表示「该类型里没有蓝图生成的类」",
+          "为什么必须跳过蓝图类：蓝图类的基类信息要知道具体是哪个蓝图才能确定，此时拿不到",
+          "后果：跳过时直接返回空软引用，让调用方自己 Load 后再判断"
+        ]
+      }
+    ],
+    "usage": "第 32 行写两个 Tab 再照抄整行；第 33 行 {、第 57 行 } 包住校验与返回逻辑。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (UClass* AssetClass = Info.AssetBaseClassLoaded)",
+    "kind": "api",
+    "line": 35,
+    "endLine": 43,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\t\tif (UClass* AssetClass = Info.AssetBaseClassLoaded)",
+    "desc": "该类型的资产基类已加载时进入校验分支；未加载则走第 45 行的 else 打警告。",
+    "types": [
+      {
+        "name": "AssetClass",
+        "line": 35,
+        "desclist": [
+          "第 35 行 if 条件里声明的局部指针，作用域仅第 35~43 行",
+          "第 38 行 AssetClass->IsChildOf(ExpectedAssetType) 做派生性判断",
+          "非空表示该类型的基类已被加载，可以校验"
+        ]
+      },
+      {
+        "name": "AssetBaseClassLoaded",
+        "line": 35,
+        "desclist": [
+          "第 35 行读取的 FPrimaryAssetTypeInfo 成员，类型 UClass*",
+          "与 AssetBaseClass 的区别：AssetBaseClassLoaded 是被加载后的实际类，AssetBaseClass 是配置里写的软引用类",
+          "为空的场景：该类型尚未加载任何资产，或配置里没写基类"
+        ]
+      }
+    ],
+    "usage": "第 35 行写三个 Tab 再写 if (UClass* AssetClass = Info.AssetBaseClassLoaded)；第 36 行 {、第 43 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if ((ExpectedAssetType == nullptr) || !AssetClass->IsChildOf(ExpectedAssetType))",
+    "kind": "api",
+    "line": 38,
+    "endLine": 42,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\t\t\tif ((ExpectedAssetType == nullptr) || !AssetClass->IsChildOf(ExpectedAssetType))",
+    "desc": "两个条件任一成立就返回空：调用方没指定期望类型，或资产基类不是期望类型的子类。",
+    "types": [
+      {
+        "name": "IsChildOf",
+        "line": 38,
+        "desclist": [
+          "第 38 行 AssetClass->IsChildOf(ExpectedAssetType) 调用的 UClass 成员函数",
+          "作用：判断 AssetClass 是否继承自 ExpectedAssetType（含自身）",
+          "反向陷阱：不能写成 ExpectedAssetType->IsChildOf(AssetClass)，那样变成「期望类型是不是资产的子类」",
+          "为什么必须校验：蓝图侧 DeterminesOutputType 依赖这个保证，不校验会把错类型塞进泛型引脚"
+        ]
+      },
+      {
+        "name": "return nullptr;",
+        "line": 41,
+        "desclist": [
+          "第 41 行 return nullptr; 构造空 TSoftObjectPtr 返回",
+          "TSoftObjectPtr 支持从 nullptr 构造，等价于默认构造的空软引用",
+          "调用方可用 IsNull() 或 bool 转换判断"
+        ]
+      }
+    ],
+    "usage": "第 38 行写四个 Tab 再照抄整行；第 39 行 {、第 41 行 return nullptr;、第 42 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "else",
+    "kind": "api",
+    "line": 45,
+    "endLine": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\t\telse",
+    "desc": "基类未加载时的分支：打一条警告说明无法校验，然后仍然返回路径。",
+    "usage": "第 45 行写三个 Tab 再写 else；第 46 行 {、第 53 行 } 包住 UE_LOG。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_LOG(LogLyra, Warning, TEXT(\"GetTypedSoftObjectReferenceFromPrimaryAssetId(%s, %s) - AssetBaseClassLoaded was unset so we couldn't validate it, returning null\"), *PrimaryAssetId.ToString(), *GetPathNameSafe(*ExpectedAssetType));",
+    "kind": "api",
+    "line": 48,
+    "endLine": 52,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\t\t\tUE_LOG(LogLyra, Warning, TEXT(\"GetTypedSoftObjectReferenceFromPrimaryAssetId(%s, %s) - AssetBaseClassLoaded was unset so we couldn't validate it, returning null\"),",
+    "desc": "打一条警告日志说明基类未加载、无法校验类型；跨 5 行书写，TEXT 里的字符串一个字都不能改。",
+    "types": [
+      {
+        "name": "UE_LOG",
+        "line": 48,
+        "desclist": [
+          "第 48~52 行的日志宏，三部分：频道、级别、格式串 + 变参",
+          "第一个实参 LogLyra 是日志频道（来自第 14 行 include）",
+          "第二个实参 Warning 是级别，打包后默认配置下仍会打印",
+          "作用：开发期能看到「没配基类」这种隐性问题，而不是静默返回空"
+        ]
+      },
+      {
+        "name": "*PrimaryAssetId.ToString()",
+        "line": 50,
+        "desclist": [
+          "第 50 行第一个 %s 的实参",
+          "ToString() 返回 FString，前置 * 取 TCHAR* 裸指针才能喂给 %s",
+          "输出形如 PawnData:DA_Hero"
+        ]
+      },
+      {
+        "name": "*GetPathNameSafe(*ExpectedAssetType)",
+        "line": 52,
+        "desclist": [
+          "第 52 行第二个 %s 的实参",
+          "GetPathNameSafe 是引擎的安全版本：传空指针返回 \"None\" 而不崩",
+          "*ExpectedAssetType 解引用 TSubclassOf 拿到 UClass*",
+          "作用：日志里能看到调用方期望的是什么类型"
+        ]
+      }
+    ],
+    "usage": "第 48 行写四个 Tab 再照抄，第 50 行写五个 Tab 再写 *PrimaryAssetId.ToString(),，第 52 行写五个 Tab 再写 *GetPathNameSafe(*ExpectedAssetType));——★ TEXT 里的字符串原样保留，不翻译。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return TSoftObjectPtr<UObject>(Manager->GetPrimaryAssetPath(PrimaryAssetId));",
+    "kind": "api",
+    "line": 56,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\t\treturn TSoftObjectPtr<UObject>(Manager->GetPrimaryAssetPath(PrimaryAssetId));",
+    "desc": "把资产 ID 换成包路径，包成软引用返回；这一步不加载资产，只算路径。",
+    "types": [
+      {
+        "name": "GetPrimaryAssetPath",
+        "line": 56,
+        "desclist": [
+          "第 56 行调用的 UAssetManager 成员函数，一参",
+          "作用：把 FPrimaryAssetId 解析成 FSoftObjectPath（包路径 + 子路径）",
+          "不加载资产：只查资产注册表算出路径，所以「即使资产没加载也能返回」",
+          "返回 FSoftObjectPath，用它构造 TSoftObjectPtr"
+        ]
+      },
+      {
+        "name": "TSoftObjectPtr<UObject>(...)",
+        "line": 56,
+        "desclist": [
+          "第 56 行用 FSoftObjectPath 构造软引用",
+          "作用：TSoftObjectPtr 有从 FSoftObjectPath 构造的构造函数",
+          "为什么模板参数是 UObject：C++ 侧不知道具体类型，蓝图侧靠 DeterminesOutputType 泛型化"
+        ]
+      }
+    ],
+    "usage": "第 56 行写三个 Tab 再照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return nullptr;",
+    "kind": "api",
+    "line": 60,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\treturn nullptr;",
+    "desc": "函数末尾兜底返回空软引用；资产管理器未初始化或类型信息查不到时走到这里。",
+    "usage": "第 60 行写一个 Tab 再写 return nullptr;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FPrimaryAssetId ULyraSystemStatics::GetPrimaryAssetIdFromUserFacingExperienceName(const FString& AdvertisedExperienceID)",
+    "kind": "method",
+    "line": 64,
+    "endLine": 70,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "FPrimaryAssetId ULyraSystemStatics::GetPrimaryAssetIdFromUserFacingExperienceName(const FString& AdvertisedExperienceID)",
+    "desc": "实现头文件第 47 行声明的函数，第 64~70 行；用体验定义类的类名当资产类型，拼出主资产 ID。",
+    "types": [
+      {
+        "name": "AdvertisedExperienceID",
+        "line": 64,
+        "desclist": [
+          "第 64 行形参，类型 const FString&",
+          "第 69 行 *AdvertisedExperienceID 取 TCHAR* 塞进 FName",
+          "作用：主菜单上展示给玩家的体验名字符串"
+        ]
+      }
+    ],
+    "usage": "第 64 行照抄整行，第 65 行 {、第 70 行 } 收尾。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "const FPrimaryAssetType Type(ULyraUserFacingExperienceDefinition::StaticClass()->GetFName());",
+    "kind": "api",
+    "line": 67,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tconst FPrimaryAssetType Type(ULyraUserFacingExperienceDefinition::StaticClass()->GetFName());",
+    "desc": "局部常量：资产类型名直接取 ULyraUserFacingExperienceDefinition 的类名；★ 该类型要到 S08 才建，本轮编译不过属预期。",
+    "types": [
+      {
+        "name": "Type",
+        "line": 67,
+        "desclist": [
+          "第 67 行声明的局部常量，类型 FPrimaryAssetType",
+          "第 69 行作为 FPrimaryAssetId 构造的第一个实参",
+          "为什么用类名当类型：主资产系统默认把「资产类的 FName」当作该资产的 PrimaryAssetType",
+          "★ 依赖 S08 的 ULyraUserFacingExperienceDefinition，本轮编译报找不到头文件"
+        ]
+      },
+      {
+        "name": "ULyraUserFacingExperienceDefinition::StaticClass()",
+        "line": 67,
+        "desclist": [
+          "第 67 行调用的静态函数，UObject 反射体系提供",
+          "作用：返回该类的 UClass*，运行时才有值",
+          "GetFName() 再取类名（FName 形式），如 LyraUserFacingExperienceDefinition",
+          "为什么不用 GetName()：GetFName 直接返回 FName，不用再做 FString → FName 转换"
+        ]
+      }
+    ],
+    "usage": "第 67 行写一个 Tab 再照抄整行；★ 这一行是本轮唯一直接依赖 S08 文件的地方。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "return FPrimaryAssetId(Type, FName(*AdvertisedExperienceID));",
+    "kind": "api",
+    "line": 69,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\treturn FPrimaryAssetId(Type, FName(*AdvertisedExperienceID));",
+    "desc": "用「类型 + 名字」拼出主资产 ID 并返回。",
+    "types": [
+      {
+        "name": "FPrimaryAssetId",
+        "line": 69,
+        "desclist": [
+          "第 69 行构造并返回的结构体，两参构造",
+          "第一个实参 Type（FPrimaryAssetType）、第二个实参 FName(*AdvertisedExperienceID)",
+          "里面有什么：PrimaryAssetType（类型）、PrimaryAssetName（名字）",
+          "作用：主资产系统的身份证，后续用它 LoadPrimaryAsset 或 GetPrimaryAssetPath"
+        ]
+      },
+      {
+        "name": "FName(*AdvertisedExperienceID)",
+        "line": 69,
+        "desclist": [
+          "第 69 行第二个实参",
+          "*AdvertisedExperienceID 把 FString 转成 TCHAR*",
+          "FName(...) 用 TCHAR* 构造 FName，走全局名字表去重",
+          "作用：把运行时字符串转成引擎的紧凑名字"
+        ]
+      }
+    ],
+    "usage": "第 69 行写一个 Tab 再写 return FPrimaryAssetId(Type, FName(*AdvertisedExperienceID));。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "void ULyraSystemStatics::PlayNextGame(const UObject* WorldContextObject)",
+    "kind": "method",
+    "line": 73,
+    "endLine": 113,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "void ULyraSystemStatics::PlayNextGame(const UObject* WorldContextObject)",
+    "desc": "实现头文件第 51 行声明的重开一局函数，第 73~113 行；取 World、复制上次 URL、剥 PIE 前缀、加无缝选项、去 host:port、ServerTravel。",
+    "types": [
+      {
+        "name": "WorldContextObject",
+        "line": 73,
+        "desclist": [
+          "第 73 行形参，类型 const UObject*",
+          "第 76 行作为 GetWorldFromContextObject 的实参",
+          "由头文件第 50 行 meta WorldContext 引用，蓝图侧引脚隐藏"
+        ]
+      }
+    ],
+    "usage": "第 73 行照抄整行，第 74 行 {、第 113 行 } 收尾。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "UWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull);",
+    "kind": "api",
+    "line": 76,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tUWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull);",
+    "desc": "局部变量：从上下文对象取出 World；失败时打日志并返回 nullptr，不崩溃。",
+    "types": [
+      {
+        "name": "GetWorldFromContextObject",
+        "line": 76,
+        "desclist": [
+          "第 76 行 GEngine 的成员函数，两参",
+          "第一个实参 WorldContextObject、第二个实参错误模式",
+          "作用：支持传 Actor / Component / World / GameInstance 等多种上下文对象",
+          "返回 nullptr 的常见原因：对象不在任何 World 里（如 CDO）"
+        ]
+      },
+      {
+        "name": "World",
+        "line": 76,
+        "desclist": [
+          "第 76 行局部变量，类型 UWorld*",
+          "第 78 行判空、第 85 行取上下文、第 112 行 ServerTravel",
+          "为空说明调用方不在有效世界里"
+        ]
+      }
+    ],
+    "usage": "第 76 行写一个 Tab 再照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (World == nullptr)",
+    "kind": "api",
+    "line": 78,
+    "endLine": 82,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tif (World == nullptr)",
+    "desc": "World 为空时直接退出，不做任何跳图。",
+    "usage": "第 78 行写一个 Tab 再写 if (World == nullptr)；第 79 行 {、第 81 行 return;、第 82 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const FWorldContext& WorldContext = GEngine->GetWorldContextFromWorldChecked(World);",
+    "kind": "api",
+    "line": 85,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tconst FWorldContext& WorldContext = GEngine->GetWorldContextFromWorldChecked(World);",
+    "desc": "局部常量引用：拿到该 World 的上下文结构，后续读它的 LastURL 与 StreamingLevelsPrefix。",
+    "types": [
+      {
+        "name": "GetWorldContextFromWorldChecked",
+        "line": 85,
+        "desclist": [
+          "第 85 行 GEngine 的成员函数，一参",
+          "作用：从 UWorld* 反查它所属的 FWorldContext",
+          "Checked 后缀：找不到时直接 check 崩溃（已确认 World 非空，所以一定找得到）",
+          "非 Checked 版本（GetWorldContextFromWorld）找不到时返回 nullptr"
+        ]
+      },
+      {
+        "name": "WorldContext",
+        "line": 85,
+        "desclist": [
+          "第 85 行局部常量引用（名字与形参 WorldContextObject 不同，不冲突）",
+          "第 87 行 WorldContext.LastURL、第 93 行 WorldContext.World()、第 93 行 StreamingLevelsPrefix",
+          "为什么引用不拷贝：FWorldContext 体积大且含指针成员"
+        ]
+      }
+    ],
+    "usage": "第 85 行写一个 Tab 再照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FURL LastURL = WorldContext.LastURL;",
+    "kind": "api",
+    "line": 87,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tFURL LastURL = WorldContext.LastURL;",
+    "desc": "局部变量：复制上次跳转的 URL，后续所有修改都在副本上做，不动引擎记录。",
+    "types": [
+      {
+        "name": "FURL",
+        "line": 87,
+        "desclist": [
+          "第 87 行局部变量类型，普通 struct",
+          "里面有什么：Map（地图包路径）、Host、Port、Op（选项数组）、Portal、Valid 等",
+          "提供 AddOption()、ToString()、GetHostPortString()",
+          "为什么必须拷贝：要在上面加 SeamlessTravel 选项，不能污染引擎的 LastURL"
+        ]
+      },
+      {
+        "name": "LastURL",
+        "line": 87,
+        "desclist": [
+          "第 87 行局部变量名",
+          "第 93 行 LastURL.Map 改地图名、第 99 行 AddOption、第 102 行 ToString、第 105 行 GetHostPortString",
+          "作用：本次跳图的 URL 工作副本"
+        ]
+      }
+    ],
+    "usage": "第 87 行写一个 Tab 再写 FURL LastURL = WorldContext.LastURL;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#if WITH_EDITOR",
+    "kind": "api",
+    "line": 90,
+    "endLine": 95,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "#if WITH_EDITOR",
+    "desc": "条件编译块，只在编辑器构建里编译；包住 PIE 前缀剥离逻辑。",
+    "types": [
+      {
+        "name": "WITH_EDITOR",
+        "line": 90,
+        "desclist": [
+          "第 90 行 #if 条件，UBT 定义的宏",
+          "编辑器目标为 1，打包目标为 0",
+          "作用：打包出的游戏没有 PIE 概念，这段代码不该编进去",
+          "第 95 行 #endif 收尾"
+        ]
+      }
+    ],
+    "usage": "第 90 行写 #if WITH_EDITOR（顶格），第 95 行写 #endif（顶格）；中间第 93 行是剥离逻辑。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LastURL.Map = UWorld::StripPIEPrefixFromPackageName(LastURL.Map, WorldContext.World()->StreamingLevelsPrefix);",
+    "kind": "api",
+    "line": 93,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tLastURL.Map = UWorld::StripPIEPrefixFromPackageName(LastURL.Map, WorldContext.World()->StreamingLevelsPrefix);",
+    "desc": "把地图名上的 PIE 前缀剥掉；不剥的话在编辑器里跳图会找不到地图。",
+    "types": [
+      {
+        "name": "StripPIEPrefixFromPackageName",
+        "line": 93,
+        "desclist": [
+          "第 93 行 UWorld 的静态成员函数，两参",
+          "第一个实参 LastURL.Map（带前缀的包名，如 UEDPIE_0_L_Lyra）",
+          "第二个实参 StreamingLevelsPrefix（本次 PIE 的前缀字符串，如 UEDPIE_0_）",
+          "返回剥掉前缀后的包名（如 L_Lyra）"
+        ]
+      },
+      {
+        "name": "StreamingLevelsPrefix",
+        "line": 93,
+        "desclist": [
+          "第 93 行通过 WorldContext.World()-> 取到的 UWorld 成员",
+          "类型 FString，内容是该 PIE 会话的前缀",
+          "作用：告诉剥离函数要剥掉哪一段"
+        ]
+      }
+    ],
+    "usage": "第 93 行写一个 Tab 再照抄整行；它在 #if WITH_EDITOR 块内。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LastURL.AddOption(TEXT(\"SeamlessTravel\"));",
+    "kind": "api",
+    "line": 99,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tLastURL.AddOption(TEXT(\"SeamlessTravel\"));",
+    "desc": "给 URL 加上无缝跳图选项，客户端保持连接；项目禁用无缝时引擎自动退回普通跳图。",
+    "types": [
+      {
+        "name": "AddOption",
+        "line": 99,
+        "desclist": [
+          "第 99 行 FURL 的成员函数，一参",
+          "作用：把一个选项字符串追加到 URL 的 Op 数组",
+          "生成的 URL 里会多出 ?SeamlessTravel",
+          "为什么需要：结算界面「再来一局」不该踢人重连"
+        ]
+      }
+    ],
+    "usage": "第 99 行写一个 Tab 再写 LastURL.AddOption(TEXT(\"SeamlessTravel\"));——★ 字符串原样保留，不翻译。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FString URL = LastURL.ToString();",
+    "kind": "api",
+    "line": 102,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tFString URL = LastURL.ToString();",
+    "desc": "局部变量：把 FURL 转成字符串，ServerTravel 只接受字符串。",
+    "types": [
+      {
+        "name": "URL",
+        "line": 102,
+        "desclist": [
+          "第 102 行局部变量，类型 FString",
+          "第 105 行 RemoveFromStart 去掉 host:port、第 112 行作为 ServerTravel 的实参",
+          "注意：变量名 URL 与类型名 FURL 只差一个 F 前缀，源项目原文如此"
+        ]
+      }
+    ],
+    "usage": "第 102 行写一个 Tab 再写 FString URL = LastURL.ToString();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "URL.RemoveFromStart(LastURL.GetHostPortString());",
+    "kind": "api",
+    "line": 105,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tURL.RemoveFromStart(LastURL.GetHostPortString());",
+    "desc": "去掉 URL 开头的 host:port，否则 ServerTravel 会解析失败。",
+    "types": [
+      {
+        "name": "RemoveFromStart",
+        "line": 105,
+        "desclist": [
+          "第 105 行 FString 的成员函数，一参",
+          "作用：若字符串以此前缀开头则去掉，否则原样不动（安全）",
+          "实参 LastURL.GetHostPortString() 返回形如 127.0.0.1:7777/ 的串",
+          "为什么必须去掉：ServerTravel 要的是「地图路径 + 选项」，带 host:port 会报错"
+        ]
+      }
+    ],
+    "usage": "第 105 行写一个 Tab 再写 URL.RemoveFromStart(LastURL.GetHostPortString());。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const bool bAbsolute = false;",
+    "kind": "api",
+    "line": 108,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tconst bool bAbsolute = false; // we want to use TRAVEL_Relative",
+    "desc": "局部常量：用相对跳图（不把 URL 当成完整绝对地址）。",
+    "types": [
+      {
+        "name": "bAbsolute",
+        "line": 108,
+        "desclist": [
+          "第 108 行局部常量，类型 bool",
+          "第 112 行作为 ServerTravel 的第二个实参",
+          "false 表示 TRAVEL_Relative：新 URL 是在当前 URL 基础上改的",
+          "true 表示 TRAVEL_Absolute：忽略当前状态，直接用给定 URL"
+        ]
+      }
+    ],
+    "usage": "第 108 行写一个 Tab 再写 const bool bAbsolute = false;（行尾的 // we want to use TRAVEL_Relative 是源项目原文，保留）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const bool bShouldSkipGameNotify = false;",
+    "kind": "api",
+    "line": 110,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tconst bool bShouldSkipGameNotify = false;",
+    "desc": "局部常量：跳图时照常通知游戏代码（不跳过 NotifyGameChanged）。",
+    "types": [
+      {
+        "name": "bShouldSkipGameNotify",
+        "line": 110,
+        "desclist": [
+          "第 110 行局部常量，类型 bool",
+          "第 112 行作为 ServerTravel 的第三个实参",
+          "false 表示会调用 GameMode 的 NotifyGameChanged 等钩子",
+          "true 表示静默跳图（极少用）"
+        ]
+      }
+    ],
+    "usage": "第 110 行写一个 Tab 再写 const bool bShouldSkipGameNotify = false;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "World->ServerTravel(URL, bAbsolute, bShouldSkipGameNotify);",
+    "kind": "api",
+    "line": 112,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tWorld->ServerTravel(URL, bAbsolute, bShouldSkipGameNotify);",
+    "desc": "执行服务器跳图；只有服务端调有效，所以头文件第 50 行加了 BlueprintAuthorityOnly。",
+    "types": [
+      {
+        "name": "ServerTravel",
+        "line": 112,
+        "desclist": [
+          "第 112 行 UWorld 的成员函数，三参",
+          "第一个实参 URL（去掉 host:port 的跳转串）",
+          "第二个实参 bAbsolute（相对 / 绝对）",
+          "第三个实参 bShouldSkipGameNotify（是否跳过通知）",
+          "作用：服务器带队所有客户端一起跳到新地图"
+        ]
+      }
+    ],
+    "usage": "第 112 行写一个 Tab 再写 World->ServerTravel(URL, bAbsolute, bShouldSkipGameNotify);。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "void ULyraSystemStatics::SetScalarParameterValueOnAllMeshComponents(AActor* TargetActor, const FName ParameterName, const float ParameterValue, bool bIncludeChildActors)",
+    "kind": "method",
+    "line": 116,
+    "endLine": 128,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "void ULyraSystemStatics::SetScalarParameterValueOnAllMeshComponents(AActor* TargetActor, const FName ParameterName, const float ParameterValue, bool bIncludeChildActors)",
+    "desc": "实现头文件第 56 行声明的函数，第 116~128 行；用 ForEachComponent 遍历所有 UMeshComponent 并设标量参数。",
+    "types": [
+      {
+        "name": "TargetActor",
+        "line": 116,
+        "desclist": [
+          "第 116 行第一个形参，类型 AActor*",
+          "第 119 行判空、第 122 行作为 ForEachComponent 的调用者",
+          "由头文件第 55 行 meta DefaultToSelf 引用"
+        ]
+      }
+    ],
+    "usage": "第 116 行照抄整行，第 117 行 {、第 128 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (TargetActor != nullptr)",
+    "kind": "api",
+    "line": 119,
+    "endLine": 127,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tif (TargetActor != nullptr)",
+    "desc": "目标 Actor 为空时整个函数什么都不做。",
+    "usage": "第 119 行写一个 Tab 再写 if (TargetActor != nullptr)；第 120 行 {、第 127 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TargetActor->ForEachComponent<UMeshComponent>(bIncludeChildActors, [=](UMeshComponent* InComponent)",
+    "kind": "api",
+    "line": 122,
+    "endLine": 126,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\tTargetActor->ForEachComponent<UMeshComponent>(bIncludeChildActors, [=](UMeshComponent* InComponent)",
+    "desc": "遍历 Actor 上所有 UMeshComponent（默认含子 Actor），对每个组件执行 lambda。",
+    "types": [
+      {
+        "name": "ForEachComponent",
+        "line": 122,
+        "desclist": [
+          "第 122/137 行 AActor 的模板成员函数，两参",
+          "第一个实参 bIncludeChildActors（是否含子 Actor）",
+          "第二个实参 lambda：接收 UMeshComponent*",
+          "模板参数 UMeshComponent 限定只遍历这一类及其子类",
+          "作用：一次搞定静态网格 + 骨骼网格 + 所有自定义网格组件"
+        ]
+      },
+      {
+        "name": "[=]",
+        "line": 122,
+        "desclist": [
+          "第 122 行 lambda 的捕获列表，按值捕获所有外部变量",
+          "捕获 ParameterName 与 ParameterValue",
+          "为什么用 [=] 不用 [&]：这两个都是小对象，按值更安全（lambda 可能在原变量作用域结束后执行）"
+        ]
+      },
+      {
+        "name": "InComponent",
+        "line": 122,
+        "desclist": [
+          "第 122 行 lambda 形参，类型 UMeshComponent*",
+          "第 125 行 InComponent->SetScalarParameterValueOnMaterials(ParameterName, ParameterValue);",
+          "作用：当前遍历到的网格组件"
+        ]
+      }
+    ],
+    "usage": "第 122 行写两个 Tab 再照抄整行，第 123 行 {、第 125 行调用、第 126 行 }); 收尾（★ 注意结尾是 }); 三个字符）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "InComponent->SetScalarParameterValueOnMaterials(ParameterName, ParameterValue);",
+    "kind": "api",
+    "line": 125,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\t\tInComponent->SetScalarParameterValueOnMaterials(ParameterName, ParameterValue);",
+    "desc": "在该组件的所有材质段上设置标量参数；引擎内部会自己遍历材质槽。",
+    "types": [
+      {
+        "name": "SetScalarParameterValueOnMaterials",
+        "line": 125,
+        "desclist": [
+          "第 125 行 UMeshComponent 的成员函数，两参",
+          "第一个实参 ParameterName（FName）、第二个实参 ParameterValue（float）",
+          "作用：对组件上所有材质（含所有材质槽）批量设参数，省去手工遍历",
+          "注意：材质里必须有同名标量参数，否则引擎静默忽略"
+        ]
+      }
+    ],
+    "usage": "第 125 行写三个 Tab 再写 InComponent->SetScalarParameterValueOnMaterials(ParameterName, ParameterValue);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraSystemStatics::SetVectorParameterValueOnAllMeshComponents(AActor* TargetActor, const FName ParameterName, const FVector ParameterValue, bool bIncludeChildActors)",
+    "kind": "method",
+    "line": 131,
+    "endLine": 143,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "void ULyraSystemStatics::SetVectorParameterValueOnAllMeshComponents(AActor* TargetActor, const FName ParameterName, const FVector ParameterValue, bool bIncludeChildActors)",
+    "desc": "实现头文件第 60 行声明的函数，第 131~143 行；与标量版本结构完全相同，只是参数类型换成 FVector。",
+    "usage": "第 131 行照抄整行，第 132 行 {、第 143 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "InComponent->SetVectorParameterValueOnMaterials(ParameterName, ParameterValue);",
+    "kind": "api",
+    "line": 140,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\t\tInComponent->SetVectorParameterValueOnMaterials(ParameterName, ParameterValue);",
+    "desc": "在该组件的所有材质段上设置 Vector 参数。",
+    "types": [
+      {
+        "name": "SetVectorParameterValueOnMaterials",
+        "line": 140,
+        "desclist": [
+          "第 140 行 UMeshComponent 的成员函数，两参",
+          "第一个实参 ParameterName（FName）、第二个实参 ParameterValue（FVector）",
+          "与标量版本同名同结构，只是参数类型不同",
+          "第 149 行的 Color 版本最终转调到这里"
+        ]
+      }
+    ],
+    "usage": "第 140 行写三个 Tab 再写 InComponent->SetVectorParameterValueOnMaterials(ParameterName, ParameterValue);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraSystemStatics::SetColorParameterValueOnAllMeshComponents(AActor* TargetActor, const FName ParameterName, const FLinearColor ParameterValue, bool bIncludeChildActors)",
+    "kind": "method",
+    "line": 146,
+    "endLine": 150,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "void ULyraSystemStatics::SetColorParameterValueOnAllMeshComponents(AActor* TargetActor, const FName ParameterName, const FLinearColor ParameterValue, bool bIncludeChildActors)",
+    "desc": "实现头文件第 64 行声明的函数，第 146~150 行；函数体只有一行，转调 Vector 版本。",
+    "usage": "第 146 行照抄整行，第 147 行 {、第 150 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "SetVectorParameterValueOnAllMeshComponents(TargetActor, ParameterName, FVector(ParameterValue), bIncludeChildActors);",
+    "kind": "api",
+    "line": 149,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tSetVectorParameterValueOnAllMeshComponents(TargetActor, ParameterName, FVector(ParameterValue), bIncludeChildActors);",
+    "desc": "把 FLinearColor 转成 FVector 后转调 Vector 版本，复用遍历逻辑。",
+    "types": [
+      {
+        "name": "FVector(ParameterValue)",
+        "line": 149,
+        "desclist": [
+          "第 149 行第三个实参，用 FLinearColor 构造 FVector",
+          "FLinearColor 内部是 RGBA 四个 float，FVector 是三通道",
+          "构造时丢掉 A（Alpha）通道，只保留 R/G/B",
+          "为什么能这么省：三个函数只在参数类型上不同，遍历逻辑完全一样"
+        ]
+      }
+    ],
+    "usage": "第 149 行写一个 Tab 再写 SetVectorParameterValueOnAllMeshComponents(TargetActor, ParameterName, FVector(ParameterValue), bIncludeChildActors);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TArray<UActorComponent*> ULyraSystemStatics::FindComponentsByClass(AActor* TargetActor, TSubclassOf<UActorComponent> ComponentClass, bool bIncludeChildActors)",
+    "kind": "method",
+    "line": 153,
+    "endLine": 166,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "TArray<UActorComponent*> ULyraSystemStatics::FindComponentsByClass(AActor* TargetActor, TSubclassOf<UActorComponent> ComponentClass, bool bIncludeChildActors)",
+    "desc": "实现头文件第 70 行声明的函数，第 153~166 行；用 GetComponents 收集后 MoveTemp 返回。",
+    "types": [
+      {
+        "name": "ComponentClass",
+        "line": 153,
+        "desclist": [
+          "第 153 行第二个形参，类型 TSubclassOf<UActorComponent>",
+          "第 161 行作为 GetComponents 的第一个实参",
+          "由头文件第 69 行 meta ComponentClass 与 DeterminesOutputType 引用"
+        ]
+      }
+    ],
+    "usage": "第 153 行照抄整行，第 154 行 {、第 166 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "TArray<UActorComponent*> Components;",
+    "kind": "api",
+    "line": 156,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tTArray<UActorComponent*> Components;",
+    "desc": "局部变量：存放查询结果，由下一段的 GetComponents 填充。",
+    "types": [
+      {
+        "name": "Components",
+        "line": 156,
+        "desclist": [
+          "第 156 行局部变量，类型 TArray<UActorComponent*>",
+          "第 161 行作为 GetComponents 的第二个实参（输出）被填充",
+          "第 165 行 return MoveTemp(Components); 把资源搬给返回值",
+          "为什么先声明局部再 MoveTemp：GetComponents 只往已有数组里追加，不能直接返回"
+        ]
+      }
+    ],
+    "usage": "第 156 行写一个 Tab 再写 TArray<UActorComponent*> Components;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (TargetActor != nullptr)",
+    "kind": "api",
+    "line": 158,
+    "endLine": 163,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\tif (TargetActor != nullptr)",
+    "desc": "目标 Actor 为空时跳过收集，直接返回空数组。",
+    "usage": "第 158 行写一个 Tab 再写 if (TargetActor != nullptr)；第 159 行 {、第 163 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TargetActor->GetComponents(ComponentClass, /*out*/ Components, bIncludeChildActors);",
+    "kind": "api",
+    "line": 161,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\t\tTargetActor->GetComponents(ComponentClass, /*out*/ Components, bIncludeChildActors);",
+    "desc": "收集所有匹配组件；行内 /*out*/ 是源项目原文，标注第二个参数是输出参数。",
+    "types": [
+      {
+        "name": "GetComponents",
+        "line": 161,
+        "desclist": [
+          "第 161 行 AActor 的成员函数，三参",
+          "第一个实参 ComponentClass（要哪种组件）",
+          "第二个实参 Components（输出数组，会被追加）",
+          "第三个实参 bIncludeChildActors（是否含子 Actor）",
+          "注意：它往数组里**追加**而不是清空，所以调用前数组应为空"
+        ]
+      }
+    ],
+    "usage": "第 161 行写两个 Tab 再照抄整行；★ 保留 /*out*/ 行内注释，这是源项目原文。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return MoveTemp(Components);",
+    "kind": "api",
+    "line": 165,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraSystemStatics.cpp",
+    "raw": "\treturn MoveTemp(Components);",
+    "desc": "把局部数组的资源搬给返回值，避免一次深拷贝。",
+    "types": [
+      {
+        "name": "MoveTemp",
+        "line": 165,
+        "desclist": [
+          "第 165 行调用的引擎工具函数，等价于 std::move",
+          "作用：把 Components 内部的指针与计数搬走，源数组变空",
+          "返回类型 TArray<UActorComponent*>，与函数返回类型一致",
+          "为什么需要：数组可能很大，深拷贝浪费"
+        ]
+      }
+    ],
+    "usage": "第 165 行写一个 Tab 再写 return MoveTemp(Components);。",
+    "frequency": "必然有"
+  }
+]

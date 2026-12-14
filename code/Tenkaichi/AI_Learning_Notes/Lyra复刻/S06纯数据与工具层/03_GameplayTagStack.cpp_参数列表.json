@@ -1,0 +1,859 @@
+[
+  {
+    "name": "#include \"GameplayTagStack.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "#include \"GameplayTagStack.h\"",
+    "desc": "引入自己的头文件，把两个 USTRUCT 的声明与内联方法全部带进来。",
+    "types": [
+      {
+        "name": "FGameplayTagStack",
+        "line": 16,
+        "desclist": [
+          "第 16 行 FString FGameplayTagStack::GetDebugString() const 的类名",
+          "第 38/79/120/131 行用它声明遍历变量或引用",
+          "作用：拿到头文件第 23~56 行的成员布局，.cpp 才能访问 Tag 与 StackCount"
+        ]
+      },
+      {
+        "name": "FGameplayTagStackContainer",
+        "line": 25,
+        "desclist": [
+          "第 25/63/105/116/127 行五个成员函数定义的类名",
+          "作用：头文件第 61~111 行声明了它们的签名，本 .cpp 逐个给实现",
+          "头文件第 47 行的 friend 声明让这些实现能直接改 Tag / StackCount"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"GameplayTagStack.h\"；漏掉时第 16 行起全部报 C2653「不是类或命名空间」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"UObject/Stack.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "#include \"UObject/Stack.h\"",
+    "desc": "引入 Stack.h，提供 FFrame::KismetExecutionMessage，用来在标签无效时打印蓝图可捕获的警告。",
+    "types": [
+      {
+        "name": "FFrame::KismetExecutionMessage",
+        "line": 30,
+        "desclist": [
+          "第 30 行 FFrame::KismetExecutionMessage(TEXT(\"An invalid tag was passed to AddStack\"), ELogVerbosity::Warning);",
+          "第 68 行同样调一次，消息改成 An invalid tag was passed to RemoveStack",
+          "作用：把警告同时写进日志与蓝图执行栈，比 UE_LOG 多一条「哪个蓝图节点调过来的」信息"
+        ]
+      },
+      {
+        "name": "ELogVerbosity::Warning",
+        "line": 30,
+        "desclist": [
+          "第 30/68 行第二个实参，日志等级枚举",
+          "作用：定为警告级，打包后默认配置下依然会打印，便于线上排查"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"UObject/Stack.h\"；漏掉时第 30 行报 C2653「FFrame 不是类或命名空间」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(GameplayTagStack)",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(GameplayTagStack)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；UE5 新特性，参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 10 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(GameplayTagStack)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FString FGameplayTagStack::GetDebugString() const",
+    "kind": "method",
+    "line": 16,
+    "endLine": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "FString FGameplayTagStack::GetDebugString() const",
+    "desc": "实现头文件第 43 行声明的调试串函数，第 16~19 行；输出形如 Status.Burningx3。",
+    "types": [
+      {
+        "name": "const",
+        "line": 16,
+        "desclist": [
+          "第 16 行末尾的 const",
+          "作用：必须与头文件第 43 行的声明完全一致，否则链接期报「无法解析的外部符号」",
+          "语义：承诺不改成员，所以能在 const 对象上调用"
+        ]
+      }
+    ],
+    "usage": "第 16 行照抄整行；调用方写 UE_LOG(LogTemp, Log, TEXT(\"%s\"), *Stack.GetDebugString());",
+    "frequency": "常用"
+  },
+  {
+    "name": "return FString::Printf(TEXT(\"%sx%d\"), *Tag.ToString(), StackCount);",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\treturn FString::Printf(TEXT(\"%sx%d\"), *Tag.ToString(), StackCount);",
+    "desc": "用 FString::Printf 拼出「标签名 + x + 层数」的调试串。",
+    "types": [
+      {
+        "name": "FString::Printf",
+        "line": 18,
+        "desclist": [
+          "第 18 行格式化函数，第一个实参是格式串 TEXT(\"%sx%d\")",
+          "作用：%s 填标签名、%d 填层数，中间那个 x 是字面量分隔符",
+          "注意 TEXT() 里的字符串一个字都不能改，改了运行时输出就变"
+        ]
+      },
+      {
+        "name": "*Tag.ToString()",
+        "line": 18,
+        "desclist": [
+          "第 18 行第二个实参，Tag 是成员 FGameplayTag",
+          "ToString() 返回 FString，前面加 * 取 TCHAR* 裸指针才能喂给 %s",
+          "作用：把 FGameplayTag 的层级名（如 Status.Burning）转成可打印文本"
+        ]
+      },
+      {
+        "name": "StackCount",
+        "line": 18,
+        "desclist": [
+          "第 18 行第三个实参，成员 int32 StackCount",
+          "作用：直接取值打印，不需要做任何转换"
+        ]
+      }
+    ],
+    "usage": "第 18 行写一个 Tab 再写 return FString::Printf(TEXT(\"%sx%d\"), *Tag.ToString(), StackCount);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FGameplayTagStackContainer::AddStack(FGameplayTag Tag, int32 StackCount)",
+    "kind": "method",
+    "line": 25,
+    "endLine": 60,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "void FGameplayTagStackContainer::AddStack(FGameplayTag Tag, int32 StackCount)",
+    "desc": "实现头文件第 75 行声明的加层接口，第 25~60 行；先校验标签与层数，再累加或新建条目，并同步本地映射表。",
+    "types": [
+      {
+        "name": "Tag",
+        "line": 25,
+        "desclist": [
+          "第 25 行第一个形参，要加层的标签",
+          "第 28 行 if (!Tag.IsValid()) 先判空",
+          "第 40 行 if (Stack.Tag == Tag) 与已有条目比较",
+          "第 46/58 行作为 TagToCountMap 的键"
+        ]
+      },
+      {
+        "name": "StackCount",
+        "line": 25,
+        "desclist": [
+          "第 25 行第二个形参，要加多少层",
+          "第 35 行 if (StackCount > 0) 才继续，0 或负数直接什么都不做",
+          "第 43 行参与累加、第 54 行作为新条目的初始层数、第 58 行写进映射表"
+        ]
+      }
+    ],
+    "usage": "第 25 行照抄整行；调用方写 Container.AddStack(FGameplayTag::RequestGameplayTag(TEXT(\"Status.Burning\")), 3);",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (!Tag.IsValid())",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\tif (!Tag.IsValid())",
+    "desc": "标签无效时提前返回，避免空标签被写进容器污染网络数据。",
+    "types": [
+      {
+        "name": "IsValid",
+        "line": 28,
+        "desclist": [
+          "第 28 行 FGameplayTag::IsValid()",
+          "作用：默认构造的空标签返回 false，非空标签返回 true",
+          "判定依据是内部的 FName 是否为空，不看层级是否在标签表里注册"
+        ]
+      }
+    ],
+    "usage": "第 28 行写一个 Tab 再写 if (!Tag.IsValid())；第 66 行的 RemoveStack 里有一份完全相同的检查。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FFrame::KismetExecutionMessage(TEXT(\"An invalid tag was passed to AddStack\"), ELogVerbosity::Warning);",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tFFrame::KismetExecutionMessage(TEXT(\"An invalid tag was passed to AddStack\"), ELogVerbosity::Warning);",
+    "desc": "打印蓝图可捕获的警告；字符串字面量是运行时输出，一个字都不许翻译。",
+    "types": [
+      {
+        "name": "KismetExecutionMessage",
+        "line": 30,
+        "desclist": [
+          "第 30 行调用的静态函数，声明在 UObject/Stack.h",
+          "第一个实参 TEXT(\"An invalid tag was passed to AddStack\") 是消息正文",
+          "第二个实参 ELogVerbosity::Warning 决定日志等级",
+          "作用：比 UE_LOG 多带蓝图执行栈信息，能定位是哪个蓝图节点传了空标签"
+        ]
+      }
+    ],
+    "usage": "第 30 行写两个 Tab 再照抄整行；第 68 行的 RemoveStack 里消息正文换成 TEXT(\"An invalid tag was passed to RemoveStack\")。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return;",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\treturn;",
+    "desc": "标签无效时直接退出 AddStack，不写任何数据。",
+    "usage": "第 31 行写两个 Tab 再写 return;；第 69 行是 RemoveStack 里对应的同一句。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (StackCount > 0)",
+    "kind": "api",
+    "line": 35,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\tif (StackCount > 0)",
+    "desc": "只有待加层数大于 0 才真正处理；等于 0 或负数时整个函数静默返回。",
+    "usage": "第 35 行写一个 Tab 再写 if (StackCount > 0)；第 74 行的 RemoveStack 里有结构相同的一句。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "for (FGameplayTagStack& Stack : Stacks)",
+    "kind": "api",
+    "line": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tfor (FGameplayTagStack& Stack : Stacks)",
+    "desc": "范围 for 遍历已复制的层数数组，找有没有同标签的条目；这里只改值不删元素，所以能用范围 for。",
+    "types": [
+      {
+        "name": "Stack",
+        "line": 38,
+        "desclist": [
+          "第 38 行循环变量，注意是引用 &，改它就是改数组里的元素",
+          "第 40 行读它比较标签、第 43~44 行读写它的 StackCount",
+          "第 48 行 MarkItemDirty(Stack) 必须传引用，传副本不会生效"
+        ]
+      },
+      {
+        "name": "Stacks",
+        "line": 38,
+        "desclist": [
+          "第 38 行被遍历的成员，头文件第 107 行定义的 TArray<FGameplayTagStack>",
+          "作用：唯一被网络复制的数据源"
+        ]
+      }
+    ],
+    "usage": "第 38 行写两个 Tab 再写 for (FGameplayTagStack& Stack : Stacks)；注意不能写成 auto 去遍历，去掉 & 就无法 MarkItemDirty。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (Stack.Tag == Tag)",
+    "kind": "api",
+    "line": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\tif (Stack.Tag == Tag)",
+    "desc": "命中同标签条目时走累加分支。",
+    "types": [
+      {
+        "name": "FGameplayTag::operator==",
+        "line": 40,
+        "desclist": [
+          "第 40 行比较两个 FGameplayTag",
+          "作用：比较内部 FName 是否相同，是精确相等而不是父子匹配",
+          "注意：想判断父子关系要用 MatchesTag，这里必须是 == 才能保证一条记录对应一个标签"
+        ]
+      }
+    ],
+    "usage": "第 40 行写三个 Tab 再写 if (Stack.Tag == Tag)；第 80 行的 RemoveStack 里有同一句。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const int32 NewCount = Stack.StackCount + StackCount;",
+    "kind": "api",
+    "line": 43,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\tconst int32 NewCount = Stack.StackCount + StackCount;",
+    "desc": "局部变量：算出累加后的新层数，先存下来再同时写数组与映射表。",
+    "types": [
+      {
+        "name": "NewCount",
+        "line": 43,
+        "desclist": [
+          "第 43 行声明的局部常量 int32",
+          "第 44 行写回 Stack.StackCount、第 46 行写进 TagToCountMap[Tag]",
+          "作用：保证两份数据写入同一个值，不会各自算一遍算歪"
+        ]
+      }
+    ],
+    "usage": "第 43 行写四个 Tab 再写 const int32 NewCount = Stack.StackCount + StackCount;；第 93 行有一份减法的同构写法。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Stack.StackCount = NewCount;",
+    "kind": "api",
+    "line": 44,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\tStack.StackCount = NewCount;",
+    "desc": "把新层数写回被复制的数组元素；这一步能编译通过，靠的是头文件第 47 行的 friend 声明。",
+    "usage": "第 44 行写四个 Tab 再写 Stack.StackCount = NewCount;；第 94 行是 RemoveStack 里对应的一句。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TagToCountMap[Tag] = NewCount;",
+    "kind": "api",
+    "line": 46,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\tTagToCountMap[Tag] = NewCount;",
+    "desc": "同步本地查询表：用 operator[] 直接写入，键已存在则覆盖值。",
+    "types": [
+      {
+        "name": "TMap::operator[]",
+        "line": 46,
+        "desclist": [
+          "第 46 行 TagToCountMap[Tag] = NewCount",
+          "与 Add 的区别：operator[] 键不存在时会先插入默认值再赋值，Add 在键重复时会断言",
+          "作用：累加分支里键一定已存在，用 operator[] 最直接"
+        ]
+      }
+    ],
+    "usage": "第 46 行写四个 Tab 再写 TagToCountMap[Tag] = NewCount;；第 95、133 行有同类写法。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "MarkItemDirty(Stack);",
+    "kind": "api",
+    "line": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\tMarkItemDirty(Stack);",
+    "desc": "标记该元素已变更，下一帧网络复制时只同步这一条。",
+    "types": [
+      {
+        "name": "MarkItemDirty",
+        "line": 48,
+        "desclist": [
+          "第 48 行调用基类 FFastArraySerializer::MarkItemDirty（FastArraySerializer.h 第 431 行）",
+          "实参必须是数组里的元素引用，传值没有效果",
+          "作用：累加层数属于「改一条」，所以用 Item 而不是 Array"
+        ]
+      }
+    ],
+    "usage": "第 48 行写四个 Tab 再写 MarkItemDirty(Stack);；第 56 行传新元素 NewStack、第 96 行传遍历到的 Stack。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return;",
+    "kind": "api",
+    "line": 49,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\treturn;",
+    "desc": "累加分支处理完立即返回，避免继续往下走「新建条目」的逻辑。",
+    "usage": "第 49 行写四个 Tab 再写 return;；若删掉它会重复执行第 54 行导致同一标签出现两条记录。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTagStack& NewStack = Stacks.Emplace_GetRef(Tag, StackCount);",
+    "kind": "api",
+    "line": 54,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tFGameplayTagStack& NewStack = Stacks.Emplace_GetRef(Tag, StackCount);",
+    "desc": "局部引用：没有同标签条目时，原地构造一条新记录并拿到它的引用。",
+    "types": [
+      {
+        "name": "Emplace_GetRef",
+        "line": 54,
+        "desclist": [
+          "第 54 行 TArray::Emplace_GetRef(Tag, StackCount)",
+          "作用：把两个实参直接转发给头文件第 34 行的带参构造函数，省掉一次临时对象拷贝",
+          "与 Add 的区别：Add 要先构造临时对象再拷贝，Emplace 系列是原地构造"
+        ]
+      },
+      {
+        "name": "NewStack",
+        "line": 54,
+        "desclist": [
+          "第 54 行声明的局部引用，指向刚插入的元素",
+          "第 56 行 MarkItemDirty(NewStack) 用它标记新元素",
+          "必须用引用：数组扩容后旧引用会失效，所以这里现取现用、不保存到下一帧"
+        ]
+      }
+    ],
+    "usage": "第 54 行写两个 Tab 再写 FGameplayTagStack& NewStack = Stacks.Emplace_GetRef(Tag, StackCount);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "MarkItemDirty(NewStack);",
+    "kind": "api",
+    "line": 56,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tMarkItemDirty(NewStack);",
+    "desc": "把新插入的条目标记为已变更，让网络层知道要下发这一条。",
+    "usage": "第 56 行写两个 Tab 再写 MarkItemDirty(NewStack);；与第 48 行区别只是实参不同。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TagToCountMap.Add(Tag, StackCount);",
+    "kind": "api",
+    "line": 58,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tTagToCountMap.Add(Tag, StackCount);",
+    "desc": "新建分支里把标签与初始层数写进本地查询表。",
+    "types": [
+      {
+        "name": "TMap::Add",
+        "line": 58,
+        "desclist": [
+          "第 58 行 TagToCountMap.Add(Tag, StackCount)",
+          "作用：插入新的键值对；这里键一定不存在（遍历已经确认过），用 Add 语义更清晰",
+          "若键已存在，Add 会覆盖旧值而不是报错"
+        ]
+      }
+    ],
+    "usage": "第 58 行写两个 Tab 再写 TagToCountMap.Add(Tag, StackCount);；第 122 行的 PostReplicatedAdd 里写法相同但实参来自 Stack。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FGameplayTagStackContainer::RemoveStack(FGameplayTag Tag, int32 StackCount)",
+    "kind": "method",
+    "line": 63,
+    "endLine": 102,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "void FGameplayTagStackContainer::RemoveStack(FGameplayTag Tag, int32 StackCount)",
+    "desc": "实现头文件第 78 行声明的扣层接口，第 63~102 行；扣到 0 或以下时整条删除并标脏整个数组，否则只改数值标脏单条。",
+    "types": [
+      {
+        "name": "Tag",
+        "line": 63,
+        "desclist": [
+          "第 63 行第一个形参，要扣层的标签",
+          "第 66 行判空、第 80 行与已有条目比较、第 86 行作为 Remove 的键"
+        ]
+      },
+      {
+        "name": "StackCount",
+        "line": 63,
+        "desclist": [
+          "第 63 行第二个形参，要扣多少层",
+          "第 74 行必须大于 0 才处理",
+          "第 83 行与剩余层数比较：剩余不足或刚好够就整条删，否则只改数值"
+        ]
+      }
+    ],
+    "usage": "第 63 行照抄整行；调用方写 Container.RemoveStack(Tag, 1);",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (!Tag.IsValid())",
+    "kind": "api",
+    "line": 66,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\tif (!Tag.IsValid())",
+    "desc": "标签无效时提前返回，与 AddStack 的处理完全一致。",
+    "usage": "第 66 行写一个 Tab 再写 if (!Tag.IsValid())；第 68~69 行是配套的警告与返回。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FFrame::KismetExecutionMessage(TEXT(\"An invalid tag was passed to RemoveStack\"), ELogVerbosity::Warning);",
+    "kind": "api",
+    "line": 68,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tFFrame::KismetExecutionMessage(TEXT(\"An invalid tag was passed to RemoveStack\"), ELogVerbosity::Warning);",
+    "desc": "扣层接口的警告消息；字符串里的 RemoveStack 与第 30 行的 AddStack 不同，别复制粘贴漏改。",
+    "usage": "第 68 行写两个 Tab 再照抄整行，实参依次是 TEXT(\"An invalid tag was passed to RemoveStack\") 与 ELogVerbosity::Warning。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return;",
+    "kind": "api",
+    "line": 69,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\treturn;",
+    "desc": "标签无效时退出 RemoveStack。",
+    "usage": "第 69 行写两个 Tab 再写 return;；与第 31 行同构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "//@TODO: Should we error if you try to remove a stack that doesn't exist or has a smaller count?",
+    "kind": "comment_block",
+    "line": 72,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "//@TODO: Should we error if you try to remove a stack that doesn't exist or has a smaller count?",
+    "desc": "Epic 留下的 TODO 注释，原文英文，问「扣一个不存在的标签或扣得比剩余层数还多时是否该报错」；按铁律要原样保留。",
+    "usage": "第 72 行照抄（或敲成整行中文译文）；不许删，它记录了作者对边界行为未做处理的已知取舍。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (StackCount > 0)",
+    "kind": "api",
+    "line": 74,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\tif (StackCount > 0)",
+    "desc": "只有待扣层数大于 0 才处理，0 或负数什么都不做。",
+    "usage": "第 74 行写一个 Tab 再写 if (StackCount > 0)；与第 35 行同构。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "for (auto It = Stacks.CreateIterator(); It; ++It)",
+    "kind": "api",
+    "line": 77,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tfor (auto It = Stacks.CreateIterator(); It; ++It)",
+    "desc": "用迭代器遍历数组，因为可能要删元素；范围 for 不能在遍历中删除。",
+    "types": [
+      {
+        "name": "CreateIterator",
+        "line": 77,
+        "desclist": [
+          "第 77 行 TArray::CreateIterator() 返回 TArray<T>::TIterator",
+          "作用：迭代器带 RemoveCurrent() 能力，删除后能正确续上下一元素",
+          "对比 AddStack 第 38 行：那里不删元素，所以用更简单的范围 for"
+        ]
+      },
+      {
+        "name": "It",
+        "line": 77,
+        "desclist": [
+          "第 77 行循环变量，两个位置用到",
+          "条件 It 是 bool 转换（迭代器是否还有效），++It 前进到下一元素",
+          "第 79 行 *It 取出元素引用、第 85 行 It.RemoveCurrent() 删除当前元素"
+        ]
+      }
+    ],
+    "usage": "第 77 行写两个 Tab 再写 for (auto It = Stacks.CreateIterator(); It; ++It)；三个分句都不能省。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTagStack& Stack = *It;",
+    "kind": "api",
+    "line": 79,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\tFGameplayTagStack& Stack = *It;",
+    "desc": "局部引用：把迭代器解引用成元素引用，后面统一用 Stack 访问。",
+    "usage": "第 79 行写三个 Tab 再写 FGameplayTagStack& Stack = *It;；必须是引用，否则第 94/96 行改的是副本。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (Stack.Tag == Tag)",
+    "kind": "api",
+    "line": 80,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\tif (Stack.Tag == Tag)",
+    "desc": "找到要扣层的条目后进入处理分支。",
+    "usage": "第 80 行写三个 Tab 再写 if (Stack.Tag == Tag)；与第 40 行同一判断。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (Stack.StackCount <= StackCount)",
+    "kind": "api",
+    "line": 83,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\tif (Stack.StackCount <= StackCount)",
+    "desc": "剩余层数不足以扣（含刚好扣完）时整条删除，避免留下层数为 0 或负数的记录。",
+    "usage": "第 83 行写四个 Tab 再写 if (Stack.StackCount <= StackCount)；注意是 <=，等于时也删，这样数组里永远不会出现 0 层条目。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "It.RemoveCurrent();",
+    "kind": "api",
+    "line": 85,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\t\tIt.RemoveCurrent();",
+    "desc": "删除迭代器指向的元素；删除后迭代器自动指向下一元素，所以循环里不再 ++It 也安全。",
+    "types": [
+      {
+        "name": "RemoveCurrent",
+        "line": 85,
+        "desclist": [
+          "第 85 行 TArray::TIterator::RemoveCurrent()",
+          "作用：原地移除当前元素，后面的元素前移，迭代器内部索引自动调整",
+          "对比 TArray::RemoveAt：RemoveAt 要自己算下标且会让外部持有的引用失效"
+        ]
+      }
+    ],
+    "usage": "第 85 行写五个 Tab 再写 It.RemoveCurrent();；删完立刻 return，别再碰 Stack 引用（已失效）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TagToCountMap.Remove(Tag);",
+    "kind": "api",
+    "line": 86,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\t\tTagToCountMap.Remove(Tag);",
+    "desc": "从本地查询表移除对应键，保证两份数据同步。",
+    "types": [
+      {
+        "name": "TMap::Remove",
+        "line": 86,
+        "desclist": [
+          "第 86 行 TagToCountMap.Remove(Tag)",
+          "作用：按键删除；返回被删元素个数（0 或 1），这里不需要返回值",
+          "第 111 行的 PreReplicatedRemove 里也用它清理客户端表"
+        ]
+      }
+    ],
+    "usage": "第 86 行写五个 Tab 再写 TagToCountMap.Remove(Tag);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "MarkArrayDirty();",
+    "kind": "api",
+    "line": 88,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\t\tMarkArrayDirty();",
+    "desc": "标记整个数组结构已变化（有元素被删），网络层会重新比对下标。",
+    "types": [
+      {
+        "name": "MarkArrayDirty",
+        "line": 88,
+        "desclist": [
+          "第 88 行调用基类 FFastArraySerializer::MarkArrayDirty（FastArraySerializer.h 第 447 行）",
+          "与 MarkItemDirty 的区别：删元素会改变后续所有元素的下标，所以必须标整个数组",
+          "作用：不调用它客户端不会收到删除通知，本地与服务端条目数会永久不一致"
+        ]
+      }
+    ],
+    "usage": "第 88 行写五个 Tab 再写 MarkArrayDirty();；无参数。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "else",
+    "kind": "api",
+    "line": 90,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\telse",
+    "desc": "剩余层数够扣时走「只改数值、不删元素」分支。",
+    "usage": "第 90 行写四个 Tab 再写 else；与第 83 行的 if 配对，两条分支都必须以 return 结束。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const int32 NewCount = Stack.StackCount - StackCount;",
+    "kind": "api",
+    "line": 93,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\t\tconst int32 NewCount = Stack.StackCount - StackCount;",
+    "desc": "局部变量：算出扣减后的新层数，与第 43 行同构但用减法。",
+    "usage": "第 93 行写五个 Tab 再写 const int32 NewCount = Stack.StackCount - StackCount;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Stack.StackCount = NewCount;",
+    "kind": "api",
+    "line": 94,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\t\tStack.StackCount = NewCount;",
+    "desc": "把扣减后的层数写回被复制的数组元素。",
+    "usage": "第 94 行写五个 Tab 再写 Stack.StackCount = NewCount;；与第 44 行同一写法。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TagToCountMap[Tag] = NewCount;",
+    "kind": "api",
+    "line": 95,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\t\tTagToCountMap[Tag] = NewCount;",
+    "desc": "同步本地查询表的层数（键已存在，只改值）。",
+    "usage": "第 95 行写五个 Tab 再写 TagToCountMap[Tag] = NewCount;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "MarkItemDirty(Stack);",
+    "kind": "api",
+    "line": 96,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\t\tMarkItemDirty(Stack);",
+    "desc": "只改数值的分支里标记单条已变更，不用 MarkArrayDirty。",
+    "usage": "第 96 行写五个 Tab 再写 MarkItemDirty(Stack);；与第 48 行同一调用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return;",
+    "kind": "api",
+    "line": 98,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\t\t\treturn;",
+    "desc": "两条分支处理完都返回，退出迭代循环。",
+    "usage": "第 98 行写四个 Tab 再写 return;；注意它在 if/else 之后，两条分支共用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FGameplayTagStackContainer::PreReplicatedRemove(const TArrayView<int32> RemovedIndices, int32 FinalSize)",
+    "kind": "method",
+    "line": 105,
+    "endLine": 113,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "void FGameplayTagStackContainer::PreReplicatedRemove(const TArrayView<int32> RemovedIndices, int32 FinalSize)",
+    "desc": "实现头文件第 93 行声明的删除前回调，第 105~113 行；客户端在元素被移除前把标签从本地映射表删掉。",
+    "types": [
+      {
+        "name": "RemovedIndices",
+        "line": 105,
+        "desclist": [
+          "第 105 行第一个形参，被删元素的下标列表",
+          "第 107 行 for (int32 Index : RemovedIndices) 逐个处理",
+          "类型是 const TArrayView<int32>，只读视图，不拥有数据"
+        ]
+      },
+      {
+        "name": "FinalSize",
+        "line": 105,
+        "desclist": [
+          "第 105 行第二个形参，删除后的数组长度",
+          "函数体里没有用到，但签名必须与基类契约一致",
+          "删掉这个形参会让函数签名不匹配，引擎不再回调它"
+        ]
+      }
+    ],
+    "usage": "第 105 行照抄整行；函数体只做 TagToCountMap.Remove，不需要 MarkXxxDirty（客户端不反向标脏）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "for (int32 Index : RemovedIndices)",
+    "kind": "api",
+    "line": 107,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\tfor (int32 Index : RemovedIndices)",
+    "desc": "遍历被删元素下标；此刻元素还没真正移除，所以还能读 Stacks[Index]。",
+    "types": [
+      {
+        "name": "Index",
+        "line": 107,
+        "desclist": [
+          "第 107 行循环变量 int32 下标",
+          "第 109 行 Stacks[Index].Tag 用它取被删元素的标签",
+          "这就是名字带 Pre 的原因：删除生效前回调，索引还有效"
+        ]
+      }
+    ],
+    "usage": "第 107 行写一个 Tab 再写 for (int32 Index : RemovedIndices)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const FGameplayTag Tag = Stacks[Index].Tag;",
+    "kind": "api",
+    "line": 109,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tconst FGameplayTag Tag = Stacks[Index].Tag;",
+    "desc": "局部常量：先把标签拷出来，再删映射表，避免引用随元素移除而失效。",
+    "usage": "第 109 行写两个 Tab 再写 const FGameplayTag Tag = Stacks[Index].Tag;；注意这里是拷贝而不是引用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TagToCountMap.Remove(Tag);",
+    "kind": "api",
+    "line": 111,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tTagToCountMap.Remove(Tag);",
+    "desc": "从客户端本地映射表移除该标签，与第 86 行服务端删条目的处理对应。",
+    "usage": "第 111 行写两个 Tab 再写 TagToCountMap.Remove(Tag);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FGameplayTagStackContainer::PostReplicatedAdd(const TArrayView<int32> AddedIndices, int32 FinalSize)",
+    "kind": "method",
+    "line": 116,
+    "endLine": 124,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "void FGameplayTagStackContainer::PostReplicatedAdd(const TArrayView<int32> AddedIndices, int32 FinalSize)",
+    "desc": "实现头文件第 94 行声明的新增后回调，第 116~124 行；客户端在元素加入后用它的标签与层数补进本地映射表。",
+    "types": [
+      {
+        "name": "AddedIndices",
+        "line": 116,
+        "desclist": [
+          "第 116 行第一个形参，新增元素的下标列表",
+          "第 118 行 for (int32 Index : AddedIndices) 逐个补表",
+          "参数名与第 105 行的 RemovedIndices 不同，别复制粘贴漏改"
+        ]
+      }
+    ],
+    "usage": "第 116 行照抄整行；函数体只做 TagToCountMap.Add，补完表就结束。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "for (int32 Index : AddedIndices)",
+    "kind": "api",
+    "line": 118,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\tfor (int32 Index : AddedIndices)",
+    "desc": "遍历新增元素下标；此刻元素已经在 Stacks 里，能安全读取。",
+    "usage": "第 118 行写一个 Tab 再写 for (int32 Index : AddedIndices)；这就是名字带 Post 的原因。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const FGameplayTagStack& Stack = Stacks[Index];",
+    "kind": "api",
+    "line": 120,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tconst FGameplayTagStack& Stack = Stacks[Index];",
+    "desc": "局部常量引用：只读新元素，不需要拷贝整个结构体。",
+    "usage": "第 120 行写两个 Tab 再写 const FGameplayTagStack& Stack = Stacks[Index];；这里是引用不是拷贝，因为没有删除操作。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TagToCountMap.Add(Stack.Tag, Stack.StackCount);",
+    "kind": "api",
+    "line": 122,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tTagToCountMap.Add(Stack.Tag, Stack.StackCount);",
+    "desc": "把新元素的标签与层数写进客户端本地映射表。",
+    "usage": "第 122 行写两个 Tab 再写 TagToCountMap.Add(Stack.Tag, Stack.StackCount);；与第 58 行区别是实参来自复制过来的元素而不是函数形参。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FGameplayTagStackContainer::PostReplicatedChange(const TArrayView<int32> ChangedIndices, int32 FinalSize)",
+    "kind": "method",
+    "line": 127,
+    "endLine": 135,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "void FGameplayTagStackContainer::PostReplicatedChange(const TArrayView<int32> ChangedIndices, int32 FinalSize)",
+    "desc": "实现头文件第 95 行声明的值变更后回调，第 127~135 行；只刷新本地映射表里的层数，不增删键。",
+    "types": [
+      {
+        "name": "ChangedIndices",
+        "line": 127,
+        "desclist": [
+          "第 127 行第一个形参，值发生变化的元素下标列表",
+          "第 129 行 for (int32 Index : ChangedIndices) 逐个刷新",
+          "三个回调的参数名依次是 RemovedIndices / AddedIndices / ChangedIndices"
+        ]
+      }
+    ],
+    "usage": "第 127 行照抄整行；函数体只做 TagToCountMap[...] = ...，既不加也不删键。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "for (int32 Index : ChangedIndices)",
+    "kind": "api",
+    "line": 129,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\tfor (int32 Index : ChangedIndices)",
+    "desc": "遍历值发生变化的元素下标，逐个把新层数刷进映射表。",
+    "usage": "第 129 行写一个 Tab 再写 for (int32 Index : ChangedIndices)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const FGameplayTagStack& Stack = Stacks[Index];",
+    "kind": "api",
+    "line": 131,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tconst FGameplayTagStack& Stack = Stacks[Index];",
+    "desc": "局部常量引用：只读变化后的元素，与第 120 行写法完全相同。",
+    "usage": "第 131 行写两个 Tab 再写 const FGameplayTagStack& Stack = Stacks[Index];。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TagToCountMap[Stack.Tag] = Stack.StackCount;",
+    "kind": "api",
+    "line": 133,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\GameplayTagStack.cpp",
+    "raw": "\t\tTagToCountMap[Stack.Tag] = Stack.StackCount;",
+    "desc": "用 operator[] 覆盖本地映射表里的层数；键一定存在，所以不加也不删。",
+    "usage": "第 133 行写两个 Tab 再写 TagToCountMap[Stack.Tag] = Stack.StackCount;；与第 46/95 行的服务端写法对应。",
+    "frequency": "必然有"
+  }
+]

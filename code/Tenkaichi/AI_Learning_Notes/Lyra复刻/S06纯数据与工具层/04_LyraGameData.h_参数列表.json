@@ -1,0 +1,403 @@
+[
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，按物理路径去重，防止 ULyraGameData 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once；漏掉后多个 .cpp 同时 include 本文件会报 class 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/DataAsset.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "#include \"Engine/DataAsset.h\"",
+    "desc": "引入引擎的数据资产基类头文件，UPrimaryDataAsset 与它的父类 UDataAsset 都来自这里。",
+    "types": [
+      {
+        "name": "UPrimaryDataAsset",
+        "line": 28,
+        "desclist": [
+          "第 28 行 class ULyraGameData : public UPrimaryDataAsset 的基类",
+          "它是什么：可被资产管理器按 PrimaryAssetId 索引的数据资产，继承链 UPrimaryDataAsset → UDataAsset → UObject",
+          "里面有什么（本文件直接用的只有基类身份）：继承自 UDataAsset 的 AssetGuid，以及自己新增的 GetPrimaryAssetId()、UpdateAssetBundleData()、PreSave()",
+          "为什么用这个类型：ULyraAssetManager（下一轮）要用 PrimaryAssetId 从主资产表里把这份全局数据查出来；用 UDataAsset 就没有 AssetId，查不到"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"Engine/DataAsset.h\"；漏掉时第 28 行报 C2504「基类未定义」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraGameData.generated.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "#include \"LyraGameData.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，且名字必须与 .h 同名。",
+    "usage": "第 10 行写 #include \"LyraGameData.generated.h\"，排在所有 include 之后；漏掉时第 31 行 GENERATED_BODY() 报必须配合 generated.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UGameplayEffect;",
+    "kind": "api",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "class UGameplayEffect;",
+    "desc": "前置声明 GAS 的核心数据类 UGameplayEffect，让三处 TSoftClassPtr<UGameplayEffect> 能写出模板参数；本文件从不用它的成员，所以不 include 它的头文件。",
+    "types": [
+      {
+        "name": "UGameplayEffect",
+        "line": 13,
+        "desclist": [
+          "它是什么：一份 GameplayEffect 资产就是一条「改属性的规则」，继承链 UGameplayEffect → UObject，是 GAS 里唯一能描述持续修改的类",
+          "里面有什么（本文件一个都用不到，但要知道它重在哪）：DurationPolicy（Instant / HasDuration / Infinite 三种时长策略）、DurationMagnitude（持续多久）、Period（周期触发间隔，做回血掉血 tick）、Modifiers（FGameplayModifierInfo 数组：改哪个 GameplayAttribute、怎么改 Add / Multiply / Override、改多少）、Executions（GameplayEffectExecutionCalculation 自定义公式类）、GrantedTags / ApplicationTagRequirements（施加时挂标签、施加前校验标签）、GameplayCues（命中表现层特效）、StackingType / StackLimitCount（层数叠加规则）",
+          "第 45 行 TSoftClassPtr<UGameplayEffect> DamageGameplayEffect_SetByCaller; 拿它当模板参数",
+          "第 49 行 TSoftClassPtr<UGameplayEffect> HealGameplayEffect_SetByCaller; 同上",
+          "第 53 行 TSoftClassPtr<UGameplayEffect> DynamicTagGameplayEffect; 同上",
+          "为什么用这个类型：伤害、治疗、动态挂标签这三件事在 GAS 里都是「按规则持续修改状态」，引擎只提供 UGameplayEffect 这一个类来承载，所以三条需求共用同一个类型，不用它就得自己写三套机制"
+        ]
+      }
+    ],
+    "usage": "第 13 行写 class UGameplayEffect;（注意末尾有分号）；去掉它三处 TSoftClassPtr 立刻报 C2065「UGameplayEffect 未声明的标识符」；别写成 UCLASS() class UGameplayEffect;",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject —— 引擎里所有反射对象的根类；本文件实际用不到它的任何成员，这行是源项目沿袭下来的冗余声明，按铁律原样保留。",
+    "types": [
+      {
+        "name": "UObject",
+        "line": 15,
+        "desclist": [
+          "它是什么：UE 反射体系的根类型，自身没有父类，GC、序列化、网络复制、蓝图全靠它携带的 UClass 元信息",
+          "里面有什么（本文件一个都不直接调用）：GetClass() / GetName() / GetWorld() / GetOuter()、IsValid()、MarkAsGarbage()、ConditionalBeginDestroy()、PostLoad() / BeginDestroy() 等生命周期钩子、UPROPERTY 遍历接口、StaticClass()",
+          "为什么本文件根本不需要它：第 7 行的 Engine/DataAsset.h 已经把 UPrimaryDataAsset → UDataAsset → UObject 整条继承链的完整定义带了进来，本文件也没有任何只写 UObject 的地方",
+          "为什么仍然保留：源项目原文就有这一行；一旦删掉，与 <源根> 的剔除注释后代码比对会出现 1 行差异，验收必挂"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 class UObject;（末尾分号）；照抄保留，不要因为「看起来没用」就删 —— 删掉后与源项目比对出现差异。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraGameData 块注释",
+    "kind": "comment_block",
+    "line": 20,
+    "endLine": 24,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "/**",
+    "desc": "源项目的类说明块注释，原文英文 Non-mutable data asset that contains global game data.；上方第 17~19 行已补三行中文说明。",
+    "usage": "第 20~24 行照抄这块 /** */；它解释了第 26 行 UCLASS 为什么要写 Const 说明符（Non-mutable = 不可变）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UCLASS(BlueprintType, Const, Meta = (DisplayName = \"Lyra Game Data\", ShortTooltip = \"Data asset containing global game data.\"))",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "UCLASS(BlueprintType, Const, Meta = (DisplayName = \"Lyra Game Data\", ShortTooltip = \"Data asset containing global game data.\"))",
+    "desc": "声明 UCLASS 并带三个说明符：蓝图可用、全属性只读、编辑器显示名与提示文案由 Meta 指定。",
+    "types": [
+      {
+        "name": "BlueprintType",
+        "line": 26,
+        "desclist": [
+          "第 26 行第一个说明符",
+          "作用：允许蓝图把 ULyraGameData 当变量类型使用，蓝图里能拿到它的引用"
+        ]
+      },
+      {
+        "name": "Const",
+        "line": 26,
+        "desclist": [
+          "第 26 行第二个说明符，★ 不是 C++ 的 const 关键字，是 UCLASS 说明符",
+          "作用：本类所有 UPROPERTY 在运行时只读，蓝图与 C++ 都不能改",
+          "与第 20~24 行块注释里的 Non-mutable 完全对应，去掉它就破坏了「全局数据不可变」的设计"
+        ]
+      },
+      {
+        "name": "Meta = (DisplayName = \"Lyra Game Data\")",
+        "line": 26,
+        "desclist": [
+          "第 26 行第三个说明符的第一项",
+          "作用：编辑器里显示成 Lyra Game Data，而不是去掉 U 前缀的 LyraGameData",
+          "字符串字面量原样保留，不翻译"
+        ]
+      },
+      {
+        "name": "Meta = (ShortTooltip = \"Data asset containing global game data.\")",
+        "line": 26,
+        "desclist": [
+          "第 26 行第三个说明符的第二项",
+          "作用：资产选择框里鼠标悬停时的提示文字",
+          "字符串字面量原样保留，不翻译"
+        ]
+      }
+    ],
+    "usage": "第 26 行照抄整行，三个说明符用逗号分隔、Meta 内部两项目也用逗号分隔且整体用圆括号包住；第 28 行的 class 声明紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ULyraGameData : public UPrimaryDataAsset",
+    "kind": "class",
+    "line": 28,
+    "endLine": 54,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "class ULyraGameData : public UPrimaryDataAsset",
+    "desc": "定义不可变的全局游戏数据资产，整块第 28~54 行；只放三个 GE 软引用，用静态 Get() 全局取用。",
+    "types": [
+      {
+        "name": "ULyraGameData",
+        "line": 28,
+        "desclist": [
+          "本类只有五个成员：第 36 行构造函数、第 39 行静态 Get()、第 45/49/53 行三个 TSoftClassPtr",
+          "第 33 与 41 行有两个 public:，把「接口」与「数据」分开分组（源项目原文如此）",
+          "作用：全局只存在一份，通过 ULyraAssetManager 加载与索引"
+        ]
+      },
+      {
+        "name": "UPrimaryDataAsset",
+        "line": 28,
+        "desclist": [
+          "第 28 行基类，来自第 7 行的 Engine/DataAsset.h",
+          "作用：提供 GetPrimaryAssetId()，让资产管理器能把这份资产登记进主资产表"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 class ULyraGameData : public UPrimaryDataAsset，第 29 行 {、第 54 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码插槽，必须是类体里的第一件事，负责构造函数、StaticClass() 与属性注册。",
+    "types": [
+      {
+        "name": "GENERATED_BODY",
+        "line": 31,
+        "desclist": [
+          "第 31 行写一个 Tab 再写 GENERATED_BODY()",
+          "展开后包含 GetPrivateStaticClass、属性表与序列化注册代码",
+          "作用：放到 public: 或成员之后会直接编译报错"
+        ]
+      }
+    ],
+    "usage": "第 31 行写 GENERATED_BODY()（前面一个 Tab），紧跟第 29 行的 { 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "public:",
+    "desc": "第一个 public:，开启「函数接口」分组：构造函数与静态 Get()。",
+    "usage": "第 33 行写 public:（顶格）；第 41 行还有第二个 public:，两个都要写，源项目用它们把函数与数据分组。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraGameData();",
+    "kind": "constructor",
+    "line": 36,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "\tULyraGameData();",
+    "desc": "默认构造函数声明，无参数、无默认实参；实现在 .cpp，函数体为空。",
+    "types": [
+      {
+        "name": "ULyraGameData",
+        "line": 36,
+        "desclist": [
+          "第 36 行构造函数声明，末尾带分号",
+          "cpp 里给出定义，里面什么都不写",
+          "作用：让 UObject 系统能在加载资产时构造它；三个 TSoftClassPtr 成员自己会默认构造成空软引用"
+        ]
+      }
+    ],
+    "usage": "第 36 行写一个 Tab 再写 ULyraGameData();；cpp 里对应的定义不要写 = FObjectInitializer::Get()，源项目就是无参形式。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static const ULyraGameData& Get();",
+    "kind": "method",
+    "line": 39,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "\tstatic const ULyraGameData& Get();",
+    "desc": "静态取用接口：不需要实例，直接 ULyraGameData::Get() 拿到全局那一份，返回常量引用保证不可改。",
+    "types": [
+      {
+        "name": "static",
+        "line": 39,
+        "desclist": [
+          "第 39 行第一个限定符",
+          "作用：不依赖对象实例，任何地方写 ULyraGameData::Get() 即可",
+          "实现在 cpp 里，转发给 ULyraAssetManager::Get().GetGameData()"
+        ]
+      },
+      {
+        "name": "const ULyraGameData&",
+        "line": 39,
+        "desclist": [
+          "第 39 行返回类型",
+          "作用：返回常量引用，调用方拿不到可写引用，与第 26 行 UCLASS 的 Const 说明符互相呼应",
+          "用引用不用指针的原因：AssetManager 一定会加载它，不存在空指针，所以不需要判空"
+        ]
+      }
+    ],
+    "usage": "第 39 行写一个 Tab 再写 static const ULyraGameData& Get();；调用方写 const ULyraGameData& GameData = ULyraGameData::Get();",
+    "frequency": "常用"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "public:",
+    "desc": "第二个 public:，开启「数据」分组：三个 GE 软引用属性。",
+    "usage": "第 41 行写 public:（顶格）；与第 33 行同权限，重复写只是为了把函数区与数据区分开，源项目原文如此，不许合并。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(EditDefaultsOnly, Category = \"Default Gameplay Effects\", meta = (DisplayName = \"Damage Gameplay Effect (SetByCaller)\"))",
+    "kind": "api",
+    "line": 44,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "\tUPROPERTY(EditDefaultsOnly, Category = \"Default Gameplay Effects\", meta = (DisplayName = \"Damage Gameplay Effect (SetByCaller)\"))",
+    "desc": "把紧跟其后的伤害 GE 标为只在类默认值里可编辑，归到 Default Gameplay Effects 分组，面板显示名单独美化。",
+    "types": [
+      {
+        "name": "EditDefaultsOnly",
+        "line": 44,
+        "desclist": [
+          "第 44 行第一个说明符",
+          "作用：只能在类默认值（即这份数据资产本身）里改，实例上改不了",
+          "数据资产通常只有一个实例，所以等价于「在资产详情面板里可编辑」"
+        ]
+      },
+      {
+        "name": "Category = \"Default Gameplay Effects\"",
+        "line": 44,
+        "desclist": [
+          "第 44 行第二个说明符",
+          "作用：细节面板里的分组标题；字符串含空格所以必须带引号",
+          "第 48 与 52 行用同一个 Category，三个属性会显示在同一组里"
+        ]
+      },
+      {
+        "name": "meta = (DisplayName = \"Damage Gameplay Effect (SetByCaller)\")",
+        "line": 44,
+        "desclist": [
+          "第 44 行第三个说明符",
+          "作用：面板上显示美化的字段名，不然会显示一长串下划线变量名",
+          "字符串原样保留，不翻译"
+        ]
+      }
+    ],
+    "usage": "第 44 行照抄整行（一个 Tab 缩进）；它与第 45 行的成员声明必须紧挨着，中间不能插空行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TSoftClassPtr<UGameplayEffect> DamageGameplayEffect_SetByCaller;",
+    "kind": "field",
+    "line": 45,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "\tTSoftClassPtr<UGameplayEffect> DamageGameplayEffect_SetByCaller;",
+    "desc": "成员：施加伤害用的 GE 软引用类指针，伤害数值通过 SetByCaller 传入；上方第 44 行 UPROPERTY 让它可编辑。",
+    "types": [
+      {
+        "name": "DamageGameplayEffect_SetByCaller",
+        "line": 45,
+        "desclist": [
+          "第 45 行成员名，后缀 _SetByCaller 提示这个 GE 靠 SetByCaller 量传参",
+          "作用：全局伤害入口统一从这份数据取 GE，避免每个技能各配一个",
+          "取用方式写 UClass* Cls = GameData.DamageGameplayEffect_SetByCaller.LoadSynchronous();"
+        ]
+      },
+      {
+        "name": "TSoftClassPtr<UGameplayEffect>",
+        "line": 45,
+        "desclist": [
+          "第 45 行类型，UGameplayEffect 由第 13 行前置声明",
+          "它是什么：类软引用，内部只存一个 FSoftObjectPath（包路径 + 子路径两段字符串），不持有 UClass*",
+          "里面有什么：ObjectID（FSoftObjectPath）、WeakPtrCache（缓存已加载的 UClass*）、加载状态标记",
+          "与 TSubclassOf<UGameplayEffect> 的区别：TSubclassOf 是硬引用，加载资产时连锁加载 GE 类；TSoftClassPtr 只存路径，用时才 LoadSynchronous / LoadAsync",
+          "为什么用软引用：全局数据资产几乎每个系统都读，硬引用会一次性拖起几十个 GE 与它们依赖的曲线、粒子"
+        ]
+      }
+    ],
+    "usage": "第 45 行写一个 Tab 再写 TSoftClassPtr<UGameplayEffect> DamageGameplayEffect_SetByCaller;；上方第 44 行必须是 UPROPERTY(...)，否则不会进资产。",
+    "frequency": "常用"
+  },
+  {
+    "name": "UPROPERTY(EditDefaultsOnly, Category = \"Default Gameplay Effects\", meta = (DisplayName = \"Heal Gameplay Effect (SetByCaller)\"))",
+    "kind": "api",
+    "line": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "\tUPROPERTY(EditDefaultsOnly, Category = \"Default Gameplay Effects\", meta = (DisplayName = \"Heal Gameplay Effect (SetByCaller)\"))",
+    "desc": "把紧跟其后的治疗 GE 标为可编辑，分组同第 44 行，只把显示名换成 Heal。",
+    "usage": "第 48 行照抄整行，注意 DisplayName 里是 Heal 不是 Damage；复制粘贴最容易漏改这一处。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TSoftClassPtr<UGameplayEffect> HealGameplayEffect_SetByCaller;",
+    "kind": "field",
+    "line": 49,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "\tTSoftClassPtr<UGameplayEffect> HealGameplayEffect_SetByCaller;",
+    "desc": "成员：施加治疗用的 GE 软引用类指针，治疗数值通过 SetByCaller 传入；上方第 48 行 UPROPERTY 让它可编辑。",
+    "types": [
+      {
+        "name": "HealGameplayEffect_SetByCaller",
+        "line": 49,
+        "desclist": [
+          "第 49 行成员名",
+          "作用：与第 45 行完全同构，只是语义换成治疗",
+          "取用方式写 UClass* Cls = GameData.HealGameplayEffect_SetByCaller.LoadSynchronous();"
+        ]
+      }
+    ],
+    "usage": "第 49 行写一个 Tab 再写 TSoftClassPtr<UGameplayEffect> HealGameplayEffect_SetByCaller;。",
+    "frequency": "常用"
+  },
+  {
+    "name": "UPROPERTY(EditDefaultsOnly, Category = \"Default Gameplay Effects\")",
+    "kind": "api",
+    "line": 52,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "\tUPROPERTY(EditDefaultsOnly, Category = \"Default Gameplay Effects\")",
+    "desc": "把紧跟其后的动态标签 GE 标为可编辑并归入同一分组；这里没有 meta DisplayName，因为变量名本身已够可读。",
+    "usage": "第 52 行照抄整行，只有两个说明符；别为了「统一」给它补上 DisplayName，源项目就是没有。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TSoftClassPtr<UGameplayEffect> DynamicTagGameplayEffect;",
+    "kind": "field",
+    "line": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraGameData.h",
+    "raw": "\tTSoftClassPtr<UGameplayEffect> DynamicTagGameplayEffect;",
+    "desc": "成员：增删动态标签用的 GE 软引用类指针；上方第 52 行 UPROPERTY 是三个里唯一没有 meta DisplayName 的。",
+    "types": [
+      {
+        "name": "DynamicTagGameplayEffect",
+        "line": 53,
+        "desclist": [
+          "第 53 行成员名，没有 _SetByCaller 后缀，因为它不需要传量",
+          "作用：给角色动态挂上或摘下 GameplayTag（如 Status.Stunned），由 GAS 的 AddLooseGameplayTags 使用",
+          "取用方式写 UClass* Cls = GameData.DynamicTagGameplayEffect.LoadSynchronous();"
+        ]
+      }
+    ],
+    "usage": "第 53 行写一个 Tab 再写 TSoftClassPtr<UGameplayEffect> DynamicTagGameplayEffect;。",
+    "frequency": "常用"
+  }
+]
