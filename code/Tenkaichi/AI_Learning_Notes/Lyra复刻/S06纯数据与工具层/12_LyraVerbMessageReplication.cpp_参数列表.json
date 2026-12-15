@@ -1,0 +1,539 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraVerbMessageReplication.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "#include \"LyraVerbMessageReplication.h\"",
+    "desc": "引入自己的头文件，把两个结构体的声明与全部成员函数声明带进来。",
+    "types": [
+      {
+        "name": "FLyraVerbMessageReplicationEntry",
+        "line": 18,
+        "desclist": [
+          "第 18 行 FLyraVerbMessageReplicationEntry::GetDebugString() 的类名",
+          "作用：拿到头文件第 28~53 行的结构体定义"
+        ]
+      },
+      {
+        "name": "FLyraVerbMessageReplication",
+        "line": 28,
+        "desclist": [
+          "第 28/37/47/60/73 行五个成员函数定义的类名",
+          "作用：拿到头文件第 58~104 行的容器定义，才能给五个函数下定义"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraVerbMessageReplication.h\"；漏掉时第 18 行报 C2653。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameFramework/GameplayMessageSubsystem.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "#include \"GameFramework/GameplayMessageSubsystem.h\"",
+    "desc": "引入消息子系统；★ 来自 S01 建的 GameplayMessageRouter 插件（GameplayMessageRuntime 模块）。",
+    "types": [
+      {
+        "name": "UGameplayMessageSubsystem",
+        "line": 78,
+        "desclist": [
+          "第 78 行 UGameplayMessageSubsystem& MessageSystem = UGameplayMessageSubsystem::Get(Owner);",
+          "它是什么：全局消息总线（World Subsystem），继承链 UGameplayMessageSubsystem → UGameInstanceSubsystem / UWorldSubsystem 之一 → UObject",
+          "里面有什么（本文件只用到两个）：静态 Get(UObject*) —— 从上下文对象反查 World 并返回子系统实例；BroadcastMessage(Tag, Payload) —— 按标签广播任意结构体",
+          "为什么需要它：客户端 RebroadcastMessage 必须通过它才能让订阅者收到",
+          "头文件位置：Plugins\\GameplayMessageRouter\\Source\\GameplayMessageRuntime\\Public\\GameFramework\\GameplayMessageSubsystem.h",
+          "模块依赖：LyraGame.Build.cs 第 129 行已声明 GameplayMessageRuntime"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"GameFramework/GameplayMessageSubsystem.h\"；漏掉时第 78 行报 C2027「使用了未定义类型」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Messages/LyraVerbMessage.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "#include \"Messages/LyraVerbMessage.h\"",
+    "desc": "引入 09 号的消息结构完整定义；★ 这里带 Messages/ 前缀（与 .h 第 9 行的无前缀写法不同）。",
+    "types": [
+      {
+        "name": "FLyraVerbMessage",
+        "line": 21,
+        "desclist": [
+          "第 21 行 return Message.ToString(); —— 调 09 号声明的 ToString（实现在 11 号 .cpp）",
+          "第 31 行 Emplace_GetRef(Message) 的实参类型",
+          "第 55/68 行 RebroadcastMessage(Entry.Message) 的实参",
+          "第 80 行 BroadcastMessage(Message.Verb, Message) 的实参",
+          "为什么要单独 include：.cpp 里调用了 ToString()，需要完整定义（虽然 .h 也 include 了，源项目仍显式写一遍）"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"Messages/LyraVerbMessage.h\"（★ 带 Messages/ 前缀）；漏掉时第 21 行 ToString 报「不是成员」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraVerbMessageReplication)",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraVerbMessageReplication)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 12 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraVerbMessageReplication)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "分隔线 + FLyraVerbMessageReplicationEntry 标题",
+    "kind": "comment_block",
+    "line": 14,
+    "endLine": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "//////////////////////////////////////////////////////////////////////",
+    "desc": "水平分隔线，下面紧跟标题 FLyraVerbMessageReplicationEntry，说明接下来这组属于条目结构体。",
+    "usage": "第 14 行写一长串斜线（源项目是 70 个），第 15 行写 // FLyraVerbMessageReplicationEntry；第 24~25 行还有一组给容器。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FString FLyraVerbMessageReplicationEntry::GetDebugString() const",
+    "kind": "method",
+    "line": 18,
+    "endLine": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "FString FLyraVerbMessageReplicationEntry::GetDebugString() const",
+    "desc": "实现头文件第 44 行声明的调试串函数，第 18~22 行；只有一行，转调 FLyraVerbMessage::ToString()。",
+    "types": [
+      {
+        "name": "GetDebugString",
+        "line": 18,
+        "desclist": [
+          "第 18 行类名::函数名 的形式，对应头文件第 44 行的声明",
+          "函数体只有一句：return Message.ToString();",
+          "★ 三层转调链：Entry.GetDebugString → FLyraVerbMessage::ToString（11 号 .cpp）→ 反射 ExportText",
+          "与 03 号 GameplayTagStack::GetDebugString 对比：那里是 FString::Printf 手拼，这里是直接转发"
+        ]
+      },
+      {
+        "name": "const",
+        "line": 18,
+        "desclist": [
+          "第 18 行末尾的 const",
+          "必须与头文件第 44 行的声明完全一致，否则链接报 LNK2019",
+          "语义：承诺不改 Message 成员"
+        ]
+      }
+    ],
+    "usage": "第 18 行照抄整行，第 19 行 {、第 21 行 return、第 22 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "return Message.ToString();",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "\treturn Message.ToString();",
+    "desc": "直接转调消息自己的 ToString；不自己拼串。",
+    "types": [
+      {
+        "name": "FLyraVerbMessage::ToString",
+        "line": 21,
+        "desclist": [
+          "第 21 行调用的成员函数",
+          "★ 声明在 09 号头文件第 60 行，实现在 11 号 .cpp 第 25~34 行",
+          "返回用反射导出的完整字段文本",
+          "如果 11 号没还原，这里会报 LNK2019"
+        ]
+      },
+      {
+        "name": "Message",
+        "line": 21,
+        "desclist": [
+          "第 21 行调用的成员，头文件第 52 行定义（private + friend）",
+          "本函数是 Entry 自己的成员函数，能直接访问自己的 private 成员",
+          "注意：这里不需要 friend，因为 Message 就在本结构体里"
+        ]
+      }
+    ],
+    "usage": "第 21 行写一个 Tab 再写 return Message.ToString();。",
+    "frequency": "常用"
+  },
+  {
+    "name": "分隔线 + FLyraVerbMessageReplication 标题",
+    "kind": "comment_block",
+    "line": 24,
+    "endLine": 25,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "//////////////////////////////////////////////////////////////////////",
+    "desc": "第二条分隔线，标题 FLyraVerbMessageReplication，说明下面这组属于容器结构体。",
+    "usage": "第 24 行写一长串斜线，第 25 行写 // FLyraVerbMessageReplication；★ 与 11 号不同，这里的第二条标题是真有内容的（11 号是空的）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FLyraVerbMessageReplication::AddMessage(const FLyraVerbMessage& Message)",
+    "kind": "method",
+    "line": 28,
+    "endLine": 34,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "void FLyraVerbMessageReplication::AddMessage(const FLyraVerbMessage& Message)",
+    "desc": "实现头文件第 74 行声明的发送接口，第 28~34 行；建条目 + 标脏，只在服务端调。",
+    "types": [
+      {
+        "name": "AddMessage",
+        "line": 28,
+        "desclist": [
+          "第 28 行类名::函数名 的形式，对应头文件第 74 行的声明",
+          "函数体两句：Emplace_GetRef 建条目、MarkItemDirty 标脏",
+          "★ 只在服务端调用：客户端调它不会同步到别处",
+          "与 03 号 AddStack 的对比：那个要「找同标签累加层数」，这个直接追加新条目"
+        ]
+      },
+      {
+        "name": "Message",
+        "line": 28,
+        "desclist": [
+          "第 28 行形参，类型 const FLyraVerbMessage&",
+          "第 31 行转发给 Emplace_GetRef，再转发给 Entry 的带参构造",
+          "参数名与 .h 第 74 行一致"
+        ]
+      }
+    ],
+    "usage": "第 28 行照抄整行，第 29 行 {、第 34 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "FLyraVerbMessageReplicationEntry& NewStack = CurrentMessages.Emplace_GetRef(Message);",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "\tFLyraVerbMessageReplicationEntry& NewStack = CurrentMessages.Emplace_GetRef(Message);",
+    "desc": "局部引用：原地构造一个新条目并拿到它的引用；★ 变量名是 NewStack（从 03 号复制粘贴遗留的命名）。",
+    "types": [
+      {
+        "name": "Emplace_GetRef",
+        "line": 31,
+        "desclist": [
+          "第 31 行 TArray::Emplace_GetRef(Message)",
+          "作用：把实参直接转发给 Entry 的带参构造函数（头文件第 38 行），省掉一次临时对象拷贝",
+          "与 Add 的区别：Add 要先构造临时对象再拷贝，Emplace 系列是原地构造"
+        ]
+      },
+      {
+        "name": "NewStack",
+        "line": 31,
+        "desclist": [
+          "第 31 行声明的局部引用，指向刚插入的元素",
+          "★ 变量名 NewStack 是 03 号遗留（那里叫 Stack，所以叫 NewStack）",
+          "本文件里语义是「新条目」，但源项目没改名，照抄",
+          "第 33 行 MarkItemDirty(NewStack) 用它标记"
+        ]
+      },
+      {
+        "name": "CurrentMessages",
+        "line": 31,
+        "desclist": [
+          "第 31 行被调用的成员，头文件第 98 行定义",
+          "类型 TArray<FLyraVerbMessageReplicationEntry>",
+          "作用：唯一被网络复制的数据源"
+        ]
+      }
+    ],
+    "usage": "第 31 行写一个 Tab 再照抄整行；★ NewStack 这个名字不改成 NewEntry，源项目原文如此。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "MarkItemDirty(NewStack);",
+    "kind": "api",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "\tMarkItemDirty(NewStack);",
+    "desc": "标记新条目已变更，下一帧网络复制时只同步这一条。",
+    "types": [
+      {
+        "name": "MarkItemDirty",
+        "line": 33,
+        "desclist": [
+          "第 33 行调用基类 FFastArraySerializer::MarkItemDirty",
+          "实参必须是数组里的元素引用，传值没有效果",
+          "作用：把条目的 ReplicationKey 加一，框架据此判断「这条变了」",
+          "与 MarkArrayDirty 的区别：Item 只标一条，Array 标整个数组结构"
+        ]
+      }
+    ],
+    "usage": "第 33 行写一个 Tab 再写 MarkItemDirty(NewStack);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FLyraVerbMessageReplication::PreReplicatedRemove(const TArrayView<int32> RemovedIndices, int32 FinalSize)",
+    "kind": "method",
+    "line": 37,
+    "endLine": 44,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "void FLyraVerbMessageReplication::PreReplicatedRemove(const TArrayView<int32> RemovedIndices, int32 FinalSize)",
+    "desc": "实现头文件第 78 行声明的删除回调，第 37~44 行；★ 函数体整段被注释（从 03 号复制粘贴的遗留死代码）。",
+    "types": [
+      {
+        "name": "PreReplicatedRemove",
+        "line": 37,
+        "desclist": [
+          "第 37 行类名::函数名 的形式，对应头文件第 78 行的声明",
+          "函数体实际是空的（第 39~43 行全被注释）",
+          "语义：删除消息时客户端什么都不做",
+          "为什么可以空：消息是「一次性事件」，删了也不需要清理本地状态",
+          "★ 死代码来自 03 号 GameplayTagStack.cpp 的同名函数"
+        ]
+      }
+    ],
+    "usage": "第 37 行照抄整行，第 38 行 {、第 39~43 行照抄被注释的 5 行、第 44 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "被注释的 5 行死代码",
+    "kind": "comment_block",
+    "line": 39,
+    "endLine": 43,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "// \tfor (int32 Index : RemovedIndices)",
+    "desc": "★ 从 03 号 GameplayTagStack.cpp 复制粘贴过来、忘了删的代码，整段被注释；源项目原文，照抄不删。",
+    "usage": "第 39~43 行逐行照抄（★ 每行开头是 `// ` 两个斜线加一个空格，然后接原代码的 Tab 缩进）；这 5 行在本文件里编不过（CurrentMessages[Index].Tag 与 TagToCountMap 都不存在），所以被注释掉了。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FLyraVerbMessageReplication::PostReplicatedAdd(const TArrayView<int32> AddedIndices, int32 FinalSize)",
+    "kind": "method",
+    "line": 47,
+    "endLine": 57,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "void FLyraVerbMessageReplication::PostReplicatedAdd(const TArrayView<int32> AddedIndices, int32 FinalSize)",
+    "desc": "实现头文件第 79 行声明的新增回调，第 47~57 行；★ 整个「服务端发 → 客户端收」链路的落地点。",
+    "types": [
+      {
+        "name": "PostReplicatedAdd",
+        "line": 47,
+        "desclist": [
+          "第 47 行类名::函数名 的形式，对应头文件第 79 行的声明",
+          "函数体：for 遍历新增下标 → 取 Entry.Message → RebroadcastMessage",
+          "★ 这是客户端第一次「听到」服务端消息的地方",
+          "名字带 Post：元素已经进了 CurrentMessages 之后才回调"
+        ]
+      }
+    ],
+    "usage": "第 47 行照抄整行，第 48 行 {、第 57 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "for (int32 Index : AddedIndices)",
+    "kind": "api",
+    "line": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "\t\tfor (int32 Index : AddedIndices)",
+    "desc": "遍历新增元素下标；范围 for 即可，因为不删元素。",
+    "types": [
+      {
+        "name": "AddedIndices",
+        "line": 50,
+        "desclist": [
+          "第 50 行被遍历的形参，类型 const TArrayView<int32>",
+          "内容：本次新增元素的下标列表",
+          "为什么不用迭代器：这里只读不删，范围 for 更简洁（对比 03 号 RemoveStack 用 CreateIterator）"
+        ]
+      },
+      {
+        "name": "Index",
+        "line": 50,
+        "desclist": [
+          "第 50 行循环变量",
+          "第 53 行 CurrentMessages[Index] 用它取条目",
+          "★ 与 03 号 PreReplicatedRemove 里的 Index 同款用法"
+        ]
+      }
+    ],
+    "usage": "第 50 行写两个 Tab 再写 for (int32 Index : AddedIndices)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const FLyraVerbMessageReplicationEntry& Entry = CurrentMessages[Index];",
+    "kind": "api",
+    "line": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "\t\t\tconst FLyraVerbMessageReplicationEntry& Entry = CurrentMessages[Index];",
+    "desc": "局部常量引用：取出该条目，避免拷贝整个结构体（含三个标签容器）。",
+    "types": [
+      {
+        "name": "Entry",
+        "line": 53,
+        "desclist": [
+          "第 53 行局部常量引用",
+          "第 55 行 Entry.Message 读消息去广播",
+          "★ 能读 private 的 Message 是因为头文件第 48 行的 friend 声明",
+          "为什么用 const 引用：只读不写，且结构体较贵（含三个 FGameplayTagContainer）"
+        ]
+      }
+    ],
+    "usage": "第 53 行写三个 Tab 再照抄整行；第 60~70 行的 PostReplicatedChange 里有同名同写法的 Entry（作用域不同，不冲突）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "RebroadcastMessage(Entry.Message);",
+    "kind": "api",
+    "line": 55,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "\t\t\tRebroadcastMessage(Entry.Message);",
+    "desc": "把条目里的消息往本地消息系统再广播一次。",
+    "types": [
+      {
+        "name": "RebroadcastMessage",
+        "line": 55,
+        "desclist": [
+          "第 55/68 行调用的私有成员函数，实现在第 73~81 行",
+          "实参 Entry.Message 是 private 成员，靠头文件第 48 行 friend 才能读",
+          "作用：客户端收到复制后，把消息转发给本地订阅者"
+        ]
+      }
+    ],
+    "usage": "第 55 行写三个 Tab 再写 RebroadcastMessage(Entry.Message);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FLyraVerbMessageReplication::PostReplicatedChange(const TArrayView<int32> ChangedIndices, int32 FinalSize)",
+    "kind": "method",
+    "line": 60,
+    "endLine": 70,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "void FLyraVerbMessageReplication::PostReplicatedChange(const TArrayView<int32> ChangedIndices, int32 FinalSize)",
+    "desc": "实现头文件第 80 行声明的变更回调，第 60~70 行；与 Add 版本逻辑完全相同，只是遍历的形参不同。",
+    "types": [
+      {
+        "name": "PostReplicatedChange",
+        "line": 60,
+        "desclist": [
+          "第 60 行类名::函数名 的形式，对应头文件第 80 行的声明",
+          "函数体与 PostReplicatedAdd 逐句相同（只是形参名 ChangedIndices）",
+          "为什么 Change 也要广播：消息本身不可变，但框架仍会走这个路径",
+          "三个回调的参数名各不相同：RemovedIndices / AddedIndices / ChangedIndices"
+        ]
+      }
+    ],
+    "usage": "第 60 行照抄整行，第 61 行 {、第 70 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void FLyraVerbMessageReplication::RebroadcastMessage(const FLyraVerbMessage& Message)",
+    "kind": "method",
+    "line": 73,
+    "endLine": 81,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "void FLyraVerbMessageReplication::RebroadcastMessage(const FLyraVerbMessage& Message)",
+    "desc": "实现头文件第 92 行声明的私有广播函数，第 73~81 行；断言 Owner 后向消息子系统发一次。",
+    "types": [
+      {
+        "name": "RebroadcastMessage",
+        "line": 73,
+        "desclist": [
+          "第 73 行类名::函数名 的形式，对应头文件第 92 行的声明",
+          "函数体三句：check(Owner) → Get(Owner) → BroadcastMessage",
+          "★ 这是「客户端终于能听到服务端消息」的最后一环",
+          "为什么 private：只有本容器的两个回调需要调它"
+        ]
+      },
+      {
+        "name": "Message",
+        "line": 73,
+        "desclist": [
+          "第 73 行形参，类型 const FLyraVerbMessage&",
+          "实参来自 Entry.Message（cpp 第 55/68 行）",
+          "第 80 行作为 BroadcastMessage 的第二个实参"
+        ]
+      }
+    ],
+    "usage": "第 73 行照抄整行，第 74 行 {、第 81 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "check(Owner);",
+    "kind": "api",
+    "line": 76,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "\tcheck(Owner);",
+    "desc": "断言 Owner 非空；为空说明调用方忘了调 SetOwner，属于编程错误。",
+    "types": [
+      {
+        "name": "check",
+        "line": 76,
+        "desclist": [
+          "第 76 行调用的 UE 断言宏",
+          "作用：条件为 false 时直接崩溃（Shipping 包里被编译掉）",
+          "与 ensure 的区别：ensure 打日志 + 断点后继续跑；check 直接崩",
+          "为什么这里用 check：Owner 为空是「编程错误」不是「运行时异常」，开发期就要崩掉",
+          "对比 06 号 LyraActorUtilities.cpp 第 57 行用 ensure(false)：那是「不该发生但要继续跑」"
+        ]
+      }
+    ],
+    "usage": "第 76 行写一个 Tab 再写 check(Owner);；不要写成 ensure(Owner) —— 语义不同。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UGameplayMessageSubsystem& MessageSystem = UGameplayMessageSubsystem::Get(Owner);",
+    "kind": "api",
+    "line": 78,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "\tUGameplayMessageSubsystem& MessageSystem = UGameplayMessageSubsystem::Get(Owner);",
+    "desc": "局部引用：从 Owner 反查 World 并取消息子系统实例。",
+    "types": [
+      {
+        "name": "Get",
+        "line": 78,
+        "desclist": [
+          "第 78 行调用的静态函数，形参 UObject*",
+          "作用：从上下文对象反查它所在的 World，再返回该 World 的消息子系统",
+          "★ 这就是 SetOwner（头文件第 70 行）存在的唯一理由",
+          "返回引用而非指针：子系统一定存在，不需判空"
+        ]
+      },
+      {
+        "name": "MessageSystem",
+        "line": 78,
+        "desclist": [
+          "第 78 行局部引用，名字里刻意省略 UGameplay 前缀",
+          "第 80 行 MessageSystem.BroadcastMessage(...) 调用",
+          "为什么用引用：子系统是单例，复制无意义"
+        ]
+      }
+    ],
+    "usage": "第 78 行写一个 Tab 再照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "MessageSystem.BroadcastMessage(Message.Verb, Message);",
+    "kind": "api",
+    "line": 80,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageReplication.cpp",
+    "raw": "\tMessageSystem.BroadcastMessage(Message.Verb, Message);",
+    "desc": "以 Message.Verb 为频道广播整条消息，本地订阅者收到。",
+    "types": [
+      {
+        "name": "BroadcastMessage",
+        "line": 80,
+        "desclist": [
+          "第 80 行调用的子系统成员函数，模板函数",
+          "第一个实参 Message.Verb（FGameplayTag）—— 频道标签",
+          "第二个实参 Message（FLyraVerbMessage）—— 消息体，模板参数由它自动推导",
+          "订阅方写 MessageSystem.RegisterListener<FLyraVerbMessage>(TAG_Verb_Kill, this, &ThisClass::OnKill);",
+          "作用：把服务端发来的消息最终送达客户端订阅者"
+        ]
+      }
+    ],
+    "usage": "第 80 行写一个 Tab 再写 MessageSystem.BroadcastMessage(Message.Verb, Message);。",
+    "frequency": "必然有"
+  }
+]

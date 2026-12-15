@@ -8,7 +8,7 @@
 
 ---
 
-## 一、`LyraPawnData.h`（52 行代码 / 68 行含注释）
+## 一、`LyraPawnData.h`（52 行代码 / 69 行含注释）
 
 ```cpp
 // 版权声明：Epic Games 保留所有权利
@@ -36,13 +36,13 @@ class ULyraInputConfig;
 class UObject;
 
 
-// ULyraPawnData
+// ULyraPawnData —— Pawn 配置数据资产
 // 不可变的 Pawn 配数据资产
-// ★ 源项目原文：Non-mutable data asset that contains properties used to define a pawn.
+// ★ 源项目原文注释含义：不可变的数据资产，存放用于定义一个 Pawn 的各个属性
 /**
- * ULyraPawnData
+ * ULyraPawnData（Pawn 配置数据）
  *
- *	Non-mutable data asset that contains properties used to define a pawn.
+ * 不可变的数据资产，存放用于定义一个 Pawn 的各个属性
  */
 // 声明 UCLASS；★ BlueprintType 让蓝图能当变量类型、Const 让属性只读、Meta 指定编辑器显示名与提示
 UCLASS(BlueprintType, Const, Meta = (DisplayName = "Lyra Pawn Data", ShortTooltip = "Data asset used to define a Pawn."))
@@ -225,7 +225,7 @@ class UObject;
 
 | 检查项 | 正确结果 |
 |---|---|
-| `.h` 行数 | 代码 52 行 / 含注释 68 行 |
+| `.h` 行数 | 代码 52 行 / 含注释 69 行 |
 | `.cpp` 行数 | 代码 14 行 / 含注释 20 行 |
 | `.h` 第 23 行 | `class LYRAGAME_API ULyraPawnData : public UPrimaryDataAsset`（**带 API 宏**） |
 | `.h` 第 22 行 | `UCLASS` 里有 `BlueprintType, Const, Meta` 三样 |

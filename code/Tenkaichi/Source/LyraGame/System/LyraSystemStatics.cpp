@@ -61,14 +61,13 @@ TSoftObjectPtr<UObject> ULyraSystemStatics::GetTypedSoftObjectReferenceFromPrima
 }
 
 // 实现头文件第 33 行的函数：把体验名转成主资产 ID
-FPrimaryAssetId ULyraSystemStatics::GetPrimaryAssetIdFromUserFacingExperienceName(const FString& AdvertisedExperienceID)
-{
-	// 局部常量：资产类型名直接取 ULyraUserFacingExperienceDefinition 的类名
-	// const FPrimaryAssetType Type(ULyraUserFacingExperienceDefinition::StaticClass()->GetFName());
-	// 用「类型 + 名字」拼出主资产 ID
-	// return FPrimaryAssetId(Type, FName(*AdvertisedExperienceID));
-    return nullptr
-}
+// FPrimaryAssetId ULyraSystemStatics::GetPrimaryAssetIdFromUserFacingExperienceName(const FString& AdvertisedExperienceID)
+// {
+// 	// 局部常量：资产类型名直接取 ULyraUserFacingExperienceDefinition 的类名
+// 	const FPrimaryAssetType Type(ULyraUserFacingExperienceDefinition::StaticClass()->GetFName());
+// 	// 用「类型 + 名字」拼出主资产 ID
+// 	return FPrimaryAssetId(Type, FName(*AdvertisedExperienceID));
+// }
 
 // 实现头文件第 36 行的函数：重开下一局
 void ULyraSystemStatics::PlayNextGame(const UObject* WorldContextObject)

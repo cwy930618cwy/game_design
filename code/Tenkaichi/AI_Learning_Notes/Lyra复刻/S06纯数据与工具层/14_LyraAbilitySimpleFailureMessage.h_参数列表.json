@@ -1,0 +1,385 @@
+[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，按物理路径去重，防止 FLyraAbilitySimpleFailureMessage 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once；漏掉后多个 .cpp 同时 include 本文件会报 struct 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"CoreMinimal.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "#include \"CoreMinimal.h\"",
+    "desc": "引入引擎基础类型全家桶，FText 与 TObjectPtr 都由它带进。",
+    "types": [
+      {
+        "name": "FText",
+        "line": 41,
+        "desclist": [
+          "第 33 行 FText UserFacingReason; 成员的类型",
+          "它是什么：引擎的本地化文本类型，内部存 FTextHistory（本地化键 + 格式化参数）",
+          "里面有什么：TextData（共享的 FTextHistory 指针）；提供 Format、FromString、IsEmpty、ToString",
+          "为什么用 FText 而不是 FString：给玩家看的文字必须能随语言切换（与 10 号 PayloadMessage 同理）",
+          "「UserFacing」前缀的含义：面向玩家的（区别于给日志看的）"
+        ]
+      },
+      {
+        "name": "TObjectPtr",
+        "line": 33,
+        "desclist": [
+          "第 25 行 TObjectPtr<APlayerController> PlayerController = nullptr; 的模板",
+          "它是什么：UE5 的对象指针包装，取代 UE4 裸指针",
+          "里面有什么：内部存 UObject*，编辑器构建下额外带引用链信息",
+          "为什么用它：GC 能追踪、编辑器能显示引用关系",
+          "由 CoreMinimal.h 间接带进（ObjectPtr.h 在其包含链上）"
+        ]
+      }
+    ],
+    "usage": "第 6 行原样写 #include \"CoreMinimal.h\"；漏掉时第 33 行 FText 与第 25 行 TObjectPtr 全部报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayTagContainer.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "#include \"GameplayTagContainer.h\"",
+    "desc": "引入 GameplayTags 的标签容器头文件，FGameplayTagContainer 的定义来自这里。",
+    "types": [
+      {
+        "name": "FGameplayTagContainer",
+        "line": 37,
+        "desclist": [
+          "第 29 行 FGameplayTagContainer FailureTags; 成员的类型",
+          "它是什么：可装 0~N 个 FGameplayTag 的容器",
+          "里面有什么：GameplayTags（TArray<FGameplayTag>）、ParentTags（父标签缓存）；提供 HasTag / HasAny / HasAll / AddTag / IsEmpty / Num",
+          "为什么用容器而不是单个 FGameplayTag：一次失败可能同时有多条原因（冷却没好 + 蓝不够），UI 要能全部展示",
+          "典型取值：Ability.Fail.Cooldown / Ability.Fail.Silenced / Ability.Fail.Cost"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"GameplayTagContainer.h\"；漏掉时第 29 行报 C2079「使用了未定义类型」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"NativeGameplayTags.h\"",
+    "kind": "using",
+    "line": 11,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "#include \"NativeGameplayTags.h\"",
+    "desc": "引入原生 GameplayTag 宏头文件，UE_DECLARE_GAMEPLAY_TAG_EXTERN 与 FNativeGameplayTag 都在这里。",
+    "types": [
+      {
+        "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN",
+        "line": 19,
+        "desclist": [
+          "第 12 行使用的声明宏",
+          "作用：在 .h 里声明一个全局的原生标签对象",
+          "展开后大致是 extern FNativeGameplayTag TAG_ABILITY_SIMPLE_FAILURE_MESSAGE;",
+          "必须与某个 .cpp 里的 UE_DEFINE_GAMEPLAY_TAG 配对",
+          "★ 本文件没有 .cpp：配对的定义在 LyraGameplayAbility.cpp 第 33 行（S10 才建）"
+        ]
+      },
+      {
+        "name": "FNativeGameplayTag",
+        "line": 19,
+        "desclist": [
+          "宏背后的类型",
+          "它是什么：包装了 FGameplayTag 的全局对象，构造时向标签管理器注册",
+          "为什么用它而不是裸 FGameplayTag：保证启动时自动注册，且持有稳定引用",
+          "本文件不直接写这个名字，只通过宏使用"
+        ]
+      }
+    ],
+    "usage": "第 8 行原样写 #include \"NativeGameplayTags.h\"；漏掉时第 12 行宏报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraAbilitySimpleFailureMessage.generated.h\"",
+    "kind": "using",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "#include \"LyraAbilitySimpleFailureMessage.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，且名字必须与 .h 同名。",
+    "usage": "第 10 行写 #include \"LyraAbilitySimpleFailureMessage.generated.h\"，排在所有 include 之后；漏掉时第 18 行 GENERATED_BODY() 报必须配合 generated.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_ABILITY_SIMPLE_FAILURE_MESSAGE);",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_ABILITY_SIMPLE_FAILURE_MESSAGE);",
+    "desc": "声明一个原生标签（技能失败消息的频道名）；★ 本文件只声明，定义在 LyraGameplayAbility.cpp 第 33 行。",
+    "types": [
+      {
+        "name": "TAG_ABILITY_SIMPLE_FAILURE_MESSAGE",
+        "line": 19,
+        "desclist": [
+          "第 12 行括号里的标签变量名",
+          "命名规则：TAG_ + 全大写 + 下划线（对比 10 号的驼峰式 TAG_Lyra_AddNotification_Message，源项目两种风格并存）",
+          "作用：技能失败时用作消息频道名，UI 订阅它拿回执",
+          "★ 实际定义在 LyraGameplayAbility.cpp:33，标签路径为 Ability.UserFacingSimpleActivateFail.Message",
+          "★ 没有 LYRAGAME_API 前缀：只在 LyraGame 模块内流转，不需要跨模块链接"
+        ]
+      },
+      {
+        "name": "为什么没有 LYRAGAME_API",
+        "line": 19,
+        "desclist": [
+          "对比 10 号第 18 行：LYRAGAME_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Lyra_AddNotification_Message);",
+          "10 号需要导出：通知标签可能被 ShooterCore 等 GameFeature 插件订阅",
+          "14 号不需要：技能失败回执只在 LyraGame 模块内（GAS 与 UI 都在本模块）",
+          "★ 源项目原文如此，不要「统一」成一种写法"
+        ]
+      }
+    ],
+    "usage": "第 12 行照抄整行（结尾分号不能少）；去掉它则 LyraGameplayAbility.cpp 第 33 行的定义没有配对声明，其他文件引用标签会报 LNK2001。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "USTRUCT(BlueprintType)",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "USTRUCT(BlueprintType)",
+    "desc": "把 FLyraAbilitySimpleFailureMessage 声明为参与反射的蓝图可见结构体；没有 Const，消息可写。",
+    "types": [
+      {
+        "name": "USTRUCT",
+        "line": 14,
+        "desclist": [
+          "第 14 行修饰第 15 行的 struct FLyraAbilitySimpleFailureMessage",
+          "作用：让 UHT 生成反射信息，可当 UPROPERTY 类型、可通过消息系统传递",
+          "与 UCLASS 的区别：没有 StaticClass()、按值传递"
+        ]
+      },
+      {
+        "name": "BlueprintType",
+        "line": 14,
+        "desclist": [
+          "第 14 行括号里唯一说明符",
+          "作用：蓝图能把它当变量类型，能拆包取三个字段",
+          "★ 没有 Const：与 09/10/12 号一致，消息必须可写",
+          "★ 没有 Meta：不需要自定义编辑器显示名"
+        ]
+      }
+    ],
+    "usage": "第 14 行写 USTRUCT(BlueprintType)，第 15 行的 struct 声明紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FLyraAbilitySimpleFailureMessage",
+    "kind": "class",
+    "line": 24,
+    "endLine": 42,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "struct FLyraAbilitySimpleFailureMessage",
+    "desc": "定义技能失败回执结构体，整块第 15~34 行；三个字段描述「哪个玩家 + 为什么失败 + 给玩家看什么」。",
+    "types": [
+      {
+        "name": "FLyraAbilitySimpleFailureMessage",
+        "line": 15,
+        "desclist": [
+          "本结构体三个数据字段，零成员函数",
+          "字段一览：PlayerController（哪个玩家）、FailureTags（失败原因标签）、UserFacingReason（给玩家看的文字）",
+          "作用：技能放不出来时，让 UI 能弹出「为什么不行」",
+          "★ 没有 LYRAGAME_API：只在 LyraGame 模块内用（对比 10 号带）",
+          "★ 与 10 号 FLyraNotificationMessage 的分工：10 号是通用公告板（频道 + 载荷），14 号是专用回执（原因标签 + 人话）"
+        ]
+      },
+      {
+        "name": "为什么不是 UCLASS",
+        "line": 15,
+        "desclist": [
+          "消息是临时数据，不需要 UObject 的 GC / 生命周期",
+          "USTRUCT 可栈上分配、按值传参、放进 TArray 时移动成本低",
+          "与 09/10/12 号的设计选择一致"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 struct FLyraAbilitySimpleFailureMessage，第 16 行 {、第 34 行 }; 收尾（末尾分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 27,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码插槽，必须是结构体里的第一件事，负责静态结构信息与三个属性注册。",
+    "types": [
+      {
+        "name": "GENERATED_BODY",
+        "line": 27,
+        "desclist": [
+          "第 18 行写一个 Tab 再写 GENERATED_BODY()",
+          "展开后是 UScriptStruct* 静态实例、字段偏移表、序列化注册代码",
+          "作用：放到成员之后会直接编译报错"
+        ]
+      }
+    ],
+    "usage": "第 18 行写一个 Tab 再写 GENERATED_BODY()，紧跟第 16 行的 { 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 29,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "public:",
+    "desc": "访问修饰符 public；★ 对 struct 而言冗余（默认就是 public），但源项目写了，照抄不删。",
+    "usage": "第 21 行写 public:（顶格）；★ 对比 09/10/12 号都没写这行，本文件独有。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite)",
+    "kind": "api",
+    "line": 32,
+    "endLine": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite)",
+    "desc": "把紧跟其后的 PlayerController 暴露给蓝图读写；★ 只有一个说明符，没有 Category。",
+    "types": [
+      {
+        "name": "BlueprintReadWrite",
+        "line": 24,
+        "desclist": [
+          "第 24 行（以及第 28/32 行）唯一说明符",
+          "作用：蓝图能读也能写这个字段",
+          "★ 没有 Category：对比 09 号 Category=Gameplay、10 号 Category=Notification，本文件三处都光秃秃",
+          "后果：编辑器细节面板里落到默认分组"
+        ]
+      }
+    ],
+    "usage": "第 24 行写一个 Tab 再写 UPROPERTY(BlueprintReadWrite)（★ 不要补 Category），第 25 行紧跟字段声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TObjectPtr<APlayerController> PlayerController = nullptr;",
+    "kind": "field",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "\tTObjectPtr<APlayerController> PlayerController = nullptr;",
+    "desc": "成员：失败的是哪个玩家；定向投递，只给他弹提示；★ 本文件没有任何 APlayerController 的前置声明或 include。",
+    "types": [
+      {
+        "name": "PlayerController",
+        "line": 33,
+        "desclist": [
+          "第 25 行成员名",
+          "作用：定位「这条回执该给谁」",
+          "为什么用 APlayerController 而不是 APlayerState：技能失败的提示通常由本地控制端弹，直接拿 Controller 更近",
+          "与 10 号 TargetPlayer（APlayerState）的选择不同，源项目原文如此",
+          "调用方写 Msg.PlayerController = Cast<APlayerController>(GetOwner());"
+        ]
+      },
+      {
+        "name": "★ 没有前置声明",
+        "line": 33,
+        "desclist": [
+          "前面 13 个文件凡用指针类型都写了 class Xxx; 前置声明",
+          "本文件**零前置声明**",
+          "为什么能编过：CoreMinimal.h 的包含链间接带进了 APlayerController 的声明",
+          "这种依赖「能编过但脆弱」：改了 include 顺序可能就断",
+          "★ 铁律：源项目原文如此，照抄不补前置声明"
+        ]
+      }
+    ],
+    "usage": "第 25 行写一个 Tab 再写 TObjectPtr<APlayerController> PlayerController = nullptr;（★ 不要在前面补 class APlayerController;）。",
+    "frequency": "常用"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite)",
+    "kind": "api",
+    "line": 36,
+    "endLine": 37,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite)",
+    "desc": "与第 24 行逐字相同，修饰下面的 FailureTags。",
+    "usage": "第 28 行照抄整行（一个 Tab 缩进）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTagContainer FailureTags;",
+    "kind": "field",
+    "line": 37,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "\tFGameplayTagContainer FailureTags;",
+    "desc": "成员：失败原因标签集合（可多个），让 UI 据此做差异化表现。",
+    "types": [
+      {
+        "name": "FailureTags",
+        "line": 37,
+        "desclist": [
+          "第 29 行成员名",
+          "作用：UI 靠它决定「弹什么样式」——冷却显示转圈、蓝不够显示闪电图标",
+          "典型取值：Ability.Fail.Cooldown / Ability.Fail.Silenced / Ability.Fail.Cost / Ability.Fail.Dead",
+          "为什么是容器：一次失败可能同时满足多条（冷却没好 + 蓝不够）",
+          "默认空容器，不需要行内初始值（FGameplayTagContainer 默认构造即空）"
+        ]
+      }
+    ],
+    "usage": "第 29 行写一个 Tab 再写 FGameplayTagContainer FailureTags;；调用方写 ASC->GetOwnedGameplayTags(Msg.FailureTags);",
+    "frequency": "常用"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite)",
+    "kind": "api",
+    "line": 40,
+    "endLine": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite)",
+    "desc": "与第 24/28 行逐字相同，修饰下面的 UserFacingReason。",
+    "usage": "第 32 行照抄整行（一个 Tab 缩进）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FText UserFacingReason;",
+    "kind": "field",
+    "line": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Abilities\\LyraAbilitySimpleFailureMessage.h",
+    "raw": "\tFText UserFacingReason;",
+    "desc": "成员：直接给玩家看的文字；★ 用 FText 而不是 FString，为了支持本地化。",
+    "types": [
+      {
+        "name": "UserFacingReason",
+        "line": 41,
+        "desclist": [
+          "第 33 行成员名，UserFacing 前缀 = 面向玩家的",
+          "作用：UI 直接 SetText 显示，如「冷却中，还需 3 秒」",
+          "为什么是 FText：随语言切换自动替换（与 10 号 PayloadMessage 同理）",
+          "取用方式写 TextBlock->SetText(Msg.UserFacingReason);",
+          "与 FailureTags 的分工：标签给机器分流，文字给人阅读"
+        ]
+      },
+      {
+        "name": "FText",
+        "line": 41,
+        "desclist": [
+          "第 33 行类型",
+          "它是什么：引擎的本地化文本类型，内部存 FTextHistory",
+          "怎么造：FText::FromString 不走本地化、NSLOCTEXT / LOCTEXT 走本地化、FText::Format 做占位替换",
+          "★ 本文件是纯数据字段，不做铸造，由发送方决定"
+        ]
+      }
+    ],
+    "usage": "第 33 行写一个 Tab 再写 FText UserFacingReason;；调用方写 Msg.UserFacingReason = FText::Format(LOCTEXT(\"Cooldown\", \"冷却中，还需 {0} 秒\"), FText::AsNumber(Remain));",
+    "frequency": "常用"
+  }
+]

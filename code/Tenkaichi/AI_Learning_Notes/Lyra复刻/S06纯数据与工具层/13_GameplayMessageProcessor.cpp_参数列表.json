@@ -1,0 +1,543 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayMessageProcessor.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "#include \"GameplayMessageProcessor.h\"",
+    "desc": "引入自己的头文件，把 UGameplayMessageProcessor 的类声明与所有成员函数声明带进来。",
+    "types": [
+      {
+        "name": "UGameplayMessageProcessor",
+        "line": 15,
+        "desclist": [
+          "第 15/25/47/53/58/65 行六个函数定义的类名",
+          "作用：拿到头文件第 33~61 行的类定义，.cpp 才能给六个函数下定义",
+          "顺带带进 UActorComponent 与 FGameplayMessageListenerHandle"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"GameplayMessageProcessor.h\"；漏掉时第 15 行报 C2653。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/World.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "#include \"Engine/World.h\"",
+    "desc": "引入世界类完整定义，第 68 行的 GetWorld()->GetGameState() 依赖它。",
+    "types": [
+      {
+        "name": "UWorld",
+        "line": 68,
+        "desclist": [
+          "第 68 行 GetWorld()->GetGameState() 的接收者",
+          "它是什么：关卡所在的世界容器，继承链 UWorld → UObject",
+          "里面有什么（本文件只用到一样）：GetGameState() —— 返回当前 GameState；另有 GetNetMode、SpawnActor、GetTimerManager",
+          "为什么必须 include 完整定义：要调它的成员函数 GetGameState（前置声明不够）",
+          "注意 GetWorld() 本身由 UActorComponent 提供，声明在父类头里"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"Engine/World.h\"；漏掉时第 68 行报 C2027「使用了未定义类型 UWorld」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameFramework/GameStateBase.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "#include \"GameFramework/GameStateBase.h\"",
+    "desc": "引入 GameState 基类完整定义，第 68 行的变量声明与第 71 行的 GetServerWorldTimeSeconds 依赖它。",
+    "types": [
+      {
+        "name": "AGameStateBase",
+        "line": 68,
+        "desclist": [
+          "第 68 行 if (AGameStateBase* GameState = GetWorld()->GetGameState()) 的变量类型",
+          "它是什么：一个关卡的游戏状态容器，继承链 AGameStateBase → AInfo → AActor → UObject",
+          "里面有什么（本文件只用到一样）：GetServerWorldTimeSeconds() —— 服务器世界时间；另有 GetPlayerArray、AuthorityGameMode、PlayerArray",
+          "为什么必须 include 完整定义：第 68 行按值声明指针变量 + 第 71 行调成员函数（前者只需指针，后者需要完整定义）"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"GameFramework/GameStateBase.h\"；漏掉时第 71 行报「GetServerWorldTimeSeconds 不是 AGameStateBase 的成员」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(GameplayMessageProcessor)",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(GameplayMessageProcessor)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 12 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(GameplayMessageProcessor)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void UGameplayMessageProcessor::BeginPlay()",
+    "kind": "method",
+    "line": 15,
+    "endLine": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "void UGameplayMessageProcessor::BeginPlay()",
+    "desc": "实现头文件第 41 行声明的组件开始钩子，第 15~22 行；先调父类再调 StartListening。",
+    "types": [
+      {
+        "name": "BeginPlay",
+        "line": 15,
+        "desclist": [
+          "第 15 行类名::函数名 的形式，对应头文件第 41 行的声明",
+          "函数体两句：Super::BeginPlay()、StartListening()",
+          "★ 顺序很重要：必须先 Super，否则组件自身没初始化完，GetWorld() 可能返回空",
+          "派生类不需要重写 BeginPlay，只重写 StartListening 即可"
+        ]
+      }
+    ],
+    "usage": "第 15 行照抄整行，第 16 行 {、第 22 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Super::BeginPlay();",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\tSuper::BeginPlay();",
+    "desc": "先调父类 UActorComponent::BeginPlay，保证组件自身初始化完成。",
+    "types": [
+      {
+        "name": "Super",
+        "line": 18,
+        "desclist": [
+          "第 18 行（以及第 28 行）使用的 UE 宏",
+          "展开后就是「父类名」UActorComponent",
+          "作用：让编译器找到父类的实现；写成 UActorComponent::BeginPlay() 也能编过，但 UE 风格统一用 Super",
+          "★ 漏掉 Super::BeginPlay() 的后果：组件不会被正确注册，Tick / 网络复制可能失效"
+        ]
+      }
+    ],
+    "usage": "第 18 行写一个 Tab 再写 Super::BeginPlay();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "StartListening();",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\tStartListening();",
+    "desc": "调虚钩子，派生类在这里注册订阅；基类是空实现（第 47~50 行）。",
+    "types": [
+      {
+        "name": "StartListening",
+        "line": 21,
+        "desclist": [
+          "第 21 行调用的虚函数，声明在头文件第 47 行",
+          "基类实现是空的（第 47~50 行），派生类重写后这里就会执行派生类版本",
+          "★ 这是「模板方法模式」：基类定流程（BeginPlay → StartListening），派生类填空"
+        ]
+      }
+    ],
+    "usage": "第 21 行写一个 Tab 再写 StartListening();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void UGameplayMessageProcessor::EndPlay(const EEndPlayReason::Type EndPlayReason)",
+    "kind": "method",
+    "line": 25,
+    "endLine": 44,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "void UGameplayMessageProcessor::EndPlay(const EEndPlayReason::Type EndPlayReason)",
+    "desc": "实现头文件第 43 行声明的组件停止钩子，第 25~44 行；本文件最重要的一环 —— 自动退订所有监听。",
+    "types": [
+      {
+        "name": "EndPlay",
+        "line": 25,
+        "desclist": [
+          "第 25 行类名::函数名 的形式，对应头文件第 43 行的声明",
+          "函数体四段：Super::EndPlay → StopListening → for 遍历 UnregisterListener → Empty",
+          "★ 这是「忘了退订就崩」问题的解决方案：基类包办，派生类不用管",
+          "为什么必须退订：消息来时若组件已销毁，回调里访问 this 就是野指针"
+        ]
+      },
+      {
+        "name": "EndPlayReason",
+        "line": 25,
+        "desclist": [
+          "第 25 行形参，类型 const EEndPlayReason::Type",
+          "第 28 行原样传给 Super::EndPlay(EndPlayReason)",
+          "本类自己不判它，只是转发",
+          "可能取值：Destroyed / LevelTransition / EndPlayInEditor / RemovedFromWorld / Quit"
+        ]
+      }
+    ],
+    "usage": "第 25 行照抄整行，第 26 行 {、第 44 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Super::EndPlay(EndPlayReason);",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\tSuper::EndPlay(EndPlayReason);",
+    "desc": "先调父类，把结束原因原样传上去。",
+    "usage": "第 28 行写一个 Tab 再写 Super::EndPlay(EndPlayReason);；★ EndPlayReason 原样转发，不要改造。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "StopListening();",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\tStopListening();",
+    "desc": "调虚钩子，派生类在这里做自己的清理；基类是空实现（第 53~55 行）。",
+    "types": [
+      {
+        "name": "StopListening",
+        "line": 31,
+        "desclist": [
+          "第 31 行调用的虚函数，声明在头文件第 49 行",
+          "基类实现是空的，派生类重写后这里执行派生类版本",
+          "★ 注意顺序：StopListening 在「统一退订」之前调用",
+          "这样派生类还有机会处理未读完的消息，之后才真正退订"
+        ]
+      }
+    ],
+    "usage": "第 31 行写一个 Tab 再写 StopListening();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UGameplayMessageSubsystem& MessageSubsystem = UGameplayMessageSubsystem::Get(this);",
+    "kind": "api",
+    "line": 35,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\tUGameplayMessageSubsystem& MessageSubsystem = UGameplayMessageSubsystem::Get(this);",
+    "desc": "局部引用：从 this（组件自己）反查 World 并取消息子系统实例。",
+    "types": [
+      {
+        "name": "UGameplayMessageSubsystem::Get",
+        "line": 35,
+        "desclist": [
+          "第 35 行调用的静态函数，形参 UObject*",
+          "作用：从上下文对象反查它所在的 World，再返回该 World 的消息子系统",
+          "★ 与 12 号 cpp 第 78 行 UGameplayMessageSubsystem::Get(Owner) 的区别：这里直接传 this，因为组件本身就在 World 里，不需要借 Owner",
+          "返回引用而非指针：子系统一定存在，不需判空"
+        ]
+      },
+      {
+        "name": "MessageSubsystem",
+        "line": 35,
+        "desclist": [
+          "第 35 行局部引用",
+          "第 40 行 MessageSubsystem.UnregisterListener(Handle) 调用",
+          "为什么用引用：子系统是单例，复制无意义"
+        ]
+      }
+    ],
+    "usage": "第 35 行写一个 Tab 再照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "for (FGameplayMessageListenerHandle& Handle : ListenerHandles)",
+    "kind": "api",
+    "line": 37,
+    "endLine": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\tfor (FGameplayMessageListenerHandle& Handle : ListenerHandles)",
+    "desc": "遍历所有已注册句柄，逐个从子系统注销。",
+    "types": [
+      {
+        "name": "Handle",
+        "line": 37,
+        "desclist": [
+          "第 37 行循环变量，★ 是非 const 引用（不是 const&）",
+          "为什么非 const：UnregisterListener 的形参可能要求非 const（源项目写法如此）",
+          "第 40 行 MessageSubsystem.UnregisterListener(Handle) 用它"
+        ]
+      },
+      {
+        "name": "ListenerHandles",
+        "line": 37,
+        "desclist": [
+          "第 37 行被遍历的成员，头文件第 60 行定义",
+          "此时数组还没清空（第 43 行才 Empty）",
+          "★ 遍历过程中不改数组，所以用范围 for 是安全的"
+        ]
+      }
+    ],
+    "usage": "第 37 行写一个 Tab 再写 for (FGameplayMessageListenerHandle& Handle : ListenerHandles)，第 38 行 {、第 41 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "MessageSubsystem.UnregisterListener(Handle);",
+    "kind": "api",
+    "line": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\t\tMessageSubsystem.UnregisterListener(Handle);",
+    "desc": "从子系统注销该监听，之后该频道再有消息也不会回调本组件。",
+    "types": [
+      {
+        "name": "UnregisterListener",
+        "line": 40,
+        "desclist": [
+          "第 40 行调用的子系统成员函数，形参 FGameplayMessageListenerHandle",
+          "作用：按句柄移除订阅",
+          "★ 这是「防崩溃」的关键调用：不退订的话，消息来了会回调已销毁的组件",
+          "与 RegisterListener 成对出现"
+        ]
+      }
+    ],
+    "usage": "第 40 行写两个 Tab 再写 MessageSubsystem.UnregisterListener(Handle);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ListenerHandles.Empty();",
+    "kind": "api",
+    "line": 43,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\tListenerHandles.Empty();",
+    "desc": "清空句柄数组；Empty 保留已分配的容量以便复用。",
+    "types": [
+      {
+        "name": "Empty",
+        "line": 43,
+        "desclist": [
+          "第 43 行 TArray::Empty() 调用",
+          "作用：把元素数清零，但保留已分配的内存",
+          "与 Reset 的区别：Reset 保留容量；Empty(Slack) 可指定保留的 slack",
+          "为什么不逐个 Remove：已经全部退订完了，直接清空最快"
+        ]
+      }
+    ],
+    "usage": "第 43 行写一个 Tab 再写 ListenerHandles.Empty();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void UGameplayMessageProcessor::StartListening()",
+    "kind": "method",
+    "line": 47,
+    "endLine": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "void UGameplayMessageProcessor::StartListening()",
+    "desc": "空实现，第 47~50 行；★ `{` 与 `}` 之间有一个空行（源项目原文）。",
+    "types": [
+      {
+        "name": "StartListening",
+        "line": 47,
+        "desclist": [
+          "第 47 行类名::函数名 的形式，对应头文件第 47 行的声明",
+          "★ 函数体是空的，且 `{`（第 48 行）与 `}`（第 50 行）之间有第 49 行一个空行",
+          "★ 对比 StopListening（第 53~55 行）：那里没有空行 —— 源项目两个空实现写法不同",
+          "派生类重写它注册订阅"
+        ]
+      }
+    ],
+    "usage": "第 47 行照抄整行，第 48 行 {、第 49 行空行、第 50 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void UGameplayMessageProcessor::StopListening()",
+    "kind": "method",
+    "line": 53,
+    "endLine": 55,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "void UGameplayMessageProcessor::StopListening()",
+    "desc": "空实现，第 53~55 行；★ `{` 与 `}` 紧邻、无空行（与 StartListening 不同）。",
+    "types": [
+      {
+        "name": "StopListening",
+        "line": 53,
+        "desclist": [
+          "第 53 行类名::函数名 的形式，对应头文件第 49 行的声明",
+          "第 54 行 {、第 55 行 } —— 中间没有空行",
+          "★ 与 StartListening 的写法差异是源项目原文，照抄",
+          "派生类重写它做清理"
+        ]
+      }
+    ],
+    "usage": "第 53 行照抄整行，第 54 行 {、第 55 行 }（紧邻）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void UGameplayMessageProcessor::AddListenerHandle(FGameplayMessageListenerHandle&& Handle)",
+    "kind": "method",
+    "line": 58,
+    "endLine": 62,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "void UGameplayMessageProcessor::AddListenerHandle(FGameplayMessageListenerHandle&& Handle)",
+    "desc": "实现头文件第 54 行声明的私有工具，第 58~62 行；把右值句柄搬进数组。",
+    "types": [
+      {
+        "name": "AddListenerHandle",
+        "line": 58,
+        "desclist": [
+          "第 58 行类名::函数名 的形式，对应头文件第 54 行的声明",
+          "函数体只有一句：ListenerHandles.Add(MoveTemp(Handle))",
+          "形参是右值引用 &&，与头文件声明一致",
+          "★ 派生类通过它注册订阅，不需要自己维护数组"
+        ]
+      },
+      {
+        "name": "Handle",
+        "line": 58,
+        "desclist": [
+          "第 58 行形参，类型 FGameplayMessageListenerHandle&&",
+          "第 61 行 MoveTemp(Handle) 把资源转移给数组元素",
+          "调用方传临时对象（RegisterListener 的返回值）"
+        ]
+      }
+    ],
+    "usage": "第 58 行照抄整行，第 59 行 {、第 62 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "ListenerHandles.Add(MoveTemp(Handle));",
+    "kind": "api",
+    "line": 61,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\tListenerHandles.Add(MoveTemp(Handle));",
+    "desc": "把句柄的内部控制块搬给数组元素，避免拷贝。",
+    "types": [
+      {
+        "name": "MoveTemp",
+        "line": 61,
+        "desclist": [
+          "第 61 行调用的引擎工具函数，等价于 std::move",
+          "作用：把 Handle 的内部控制块「搬」走，不拷贝",
+          "与 07 号 FindComponentsByClass 的 return MoveTemp(Components) 同款用法",
+          "★ 用 Add 而不是 Emplace：MoveTemp 已经避免拷贝，Add 足够简洁"
+        ]
+      }
+    ],
+    "usage": "第 61 行写一个 Tab 再写 ListenerHandles.Add(MoveTemp(Handle));。",
+    "frequency": "常用"
+  },
+  {
+    "name": "double UGameplayMessageProcessor::GetServerTime() const",
+    "kind": "method",
+    "line": 65,
+    "endLine": 78,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "double UGameplayMessageProcessor::GetServerTime() const",
+    "desc": "实现头文件第 56 行声明的工具，第 65~78 行；从 GameState 取服务器时间，取不到返回 0.0。",
+    "types": [
+      {
+        "name": "GetServerTime",
+        "line": 65,
+        "desclist": [
+          "第 65 行类名::函数名 的形式，对应头文件第 56 行的声明",
+          "函数体：if 取 GameState 成功 → 返回 GetServerWorldTimeSeconds()，否则 → 返回 0.0",
+          "为什么返回 double：与 UE5 LWC 一致",
+          "★ const：承诺不改 ListenerHandles 成员"
+        ]
+      },
+      {
+        "name": "const",
+        "line": 65,
+        "desclist": [
+          "第 65 行末尾的 const",
+          "必须与头文件第 56 行的声明一致",
+          "语义：不改成员"
+        ]
+      }
+    ],
+    "usage": "第 65 行照抄整行，第 66 行 {、第 78 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (AGameStateBase* GameState = GetWorld()->GetGameState())",
+    "kind": "api",
+    "line": 68,
+    "endLine": 77,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\tif (AGameStateBase* GameState = GetWorld()->GetGameState())",
+    "desc": "两跳取值：先从组件取 World，再从 World 取 GameState；取不到走 else 分支。",
+    "types": [
+      {
+        "name": "GetWorld",
+        "line": 68,
+        "desclist": [
+          "第 68 行第一段调用，UActorComponent 的成员函数",
+          "作用：返回本组件所在的 UWorld",
+          "★ 对已销毁的组件可能返回 nullptr，但这里 EndPlay 之后不会走到（源项目不判空）"
+        ]
+      },
+      {
+        "name": "GetGameState",
+        "line": 68,
+        "desclist": [
+          "第 68 行第二段调用，UWorld 的成员函数",
+          "作用：返回当前关卡的 AGameStateBase*",
+          "取不到（如编辑器预览、CDO）返回 nullptr",
+          "所以整个表达式放在 if 条件里判空"
+        ]
+      },
+      {
+        "name": "GameState",
+        "line": 68,
+        "desclist": [
+          "第 68 行 if 条件里声明的局部指针，作用域覆盖第 68~77 行",
+          "第 71 行 GameState->GetServerWorldTimeSeconds() 用它",
+          "非空即表示取到了 GameState"
+        ]
+      }
+    ],
+    "usage": "第 68 行写一个 Tab 再照抄整行；第 69 行 {、第 72 行 }、第 73 行 else、第 74 行 {、第 77 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return GameState->GetServerWorldTimeSeconds();",
+    "kind": "api",
+    "line": 71,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\t\treturn GameState->GetServerWorldTimeSeconds();",
+    "desc": "返回服务器世界时间（秒），全网同步的统一时钟。",
+    "types": [
+      {
+        "name": "GetServerWorldTimeSeconds",
+        "line": 71,
+        "desclist": [
+          "第 71 行调用的 AGameStateBase 成员函数，无参",
+          "作用：返回服务器世界时间（从关卡开始累计的秒数）",
+          "与 GetWorld()->GetTimeSeconds() 的区别：那个是本地时间，各客户端不同",
+          "★ 派生类判断「3 秒内连杀」必须用它，不能用本地时间",
+          "返回值是 double（不是 float）"
+        ]
+      }
+    ],
+    "usage": "第 71 行写两个 Tab 再写 return GameState->GetServerWorldTimeSeconds();。",
+    "frequency": "常用"
+  },
+  {
+    "name": "return 0.0;",
+    "kind": "api",
+    "line": 76,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.cpp",
+    "raw": "\t\treturn 0.0;",
+    "desc": "拿不到 GameState 时返回 0.0，避免未定义行为。",
+    "types": [
+      {
+        "name": "0.0",
+        "line": 76,
+        "desclist": [
+          "第 76 行字面量，★ 是 0.0 不是 0",
+          "函数返回 double，写 0 也能隐式转，但源项目写 0.0",
+          "语义：GameState 不存在时（CDO / 编辑器预览）时间为 0",
+          "★ 照抄字面量形式，不改"
+        ]
+      }
+    ],
+    "usage": "第 76 行写两个 Tab 再写 return 0.0;。",
+    "frequency": "必然有"
+  }
+]

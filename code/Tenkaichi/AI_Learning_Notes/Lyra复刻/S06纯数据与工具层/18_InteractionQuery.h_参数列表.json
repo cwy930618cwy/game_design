@@ -1,0 +1,313 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，防止 FInteractionQuery 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"CoreMinimal.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "#include \"CoreMinimal.h\"",
+    "desc": "引入引擎基础类型全家桶；TWeakObjectPtr 与 AActor/AController/UObject 的声明都由它带进。",
+    "types": [
+      {
+        "name": "TWeakObjectPtr",
+        "line": 33,
+        "desclist": [
+          "第 33/39/45 行三个成员的类型模板，★ 全工程第一次出现",
+          "它是什么：UObject 的弱引用包装，内部存 FWeakObjectPtr（序列号 + 对象索引），不持有强引用",
+          "里面有什么（本文件用到一样）：Get() 取裸指针并判活；另有 IsValid / Reset / operator bool",
+          "★ 与 TObjectPtr 的根本差别：GC 不追踪，对象随时可能被回收",
+          "★ 为什么查询参数必须用它：一帧内用完即弃，持有强引用会平白延长生命周期",
+          "★ 没有 operator-> 与 operator*，必须先 Get() 判空"
+        ]
+      },
+      {
+        "name": "AActor",
+        "line": 33,
+        "desclist": [
+          "第 33 行 TWeakObjectPtr<AActor> RequestingAvatar; 的模板参数",
+          "它是什么：能摆进关卡的对象基类，继承链 AActor → UObject",
+          "里面有什么（本文件一个都不调）：GetActorLocation / GetController / GetOwner",
+          "★ 本文件没有 class AActor; 前置声明，靠 CoreMinimal 间接包含"
+        ]
+      },
+      {
+        "name": "AController",
+        "line": 39,
+        "desclist": [
+          "第 39 行 TWeakObjectPtr<AController> RequestingController; 的模板参数",
+          "它是什么：控制器基类（APlayerController / AAIController 的父类），继承链 AController → AActor",
+          "里面有什么（本文件一个都不调）：GetPawn / GetCharacter / IsLocalController",
+          "★ 同样没有前置声明"
+        ]
+      },
+      {
+        "name": "UObject",
+        "line": 45,
+        "desclist": [
+          "第 45 行 TWeakObjectPtr<UObject> OptionalObjectData; 的模板参数",
+          "它是什么：UE 反射体系的根类型",
+          "为什么用基类：泛型插槽，各交互实现自己 Cast 到具体子类",
+          "★ 同样没有前置声明"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"CoreMinimal.h\"；漏掉时第 33/39/45 行全部报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Abilities/GameplayAbility.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "#include \"Abilities/GameplayAbility.h\"",
+    "desc": "引入技能基类头文件；★ 本文件三个字段一个技能类型都不用，属于从 17 号复制过来的惯性写法，铁律要求照抄不删。",
+    "types": [
+      {
+        "name": "UGameplayAbility",
+        "line": 10,
+        "desclist": [
+          "本文件**不引用**这个类型",
+          "它是什么：GAS 里所有技能的基类",
+          "为什么还留着 include：源项目从 17 号 InteractionOption.h 抄过来没删",
+          "后果：编译稍慢，功能完全正确",
+          "★ 铁律：源项目细节原样保留，不许「优化掉多余的 include」"
+        ]
+      }
+    ],
+    "usage": "第 10 行原样写 #include \"Abilities/GameplayAbility.h\"；★ 即使看起来多余也保留。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"InteractionQuery.generated.h\"",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "#include \"InteractionQuery.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include。",
+    "usage": "第 12 行写 #include \"InteractionQuery.generated.h\"，排在所有 include 之后；★ 第 13、14 行是连续两个空行（源项目原文）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "/**  */ 空块注释",
+    "kind": "comment_block",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "/**  */",
+    "desc": "空块注释；★ 源项目原文就是空的（两个空格），与 17 号第 18 行完全一样。",
+    "types": [
+      {
+        "name": "空块注释",
+        "line": 15,
+        "desclist": [
+          "第 15 行 /**  */ —— 星号之间只有两个空格",
+          "源项目这里本来该写结构体说明，但 Epic 留空了",
+          "铁律：不补内容、不删这行",
+          "对比本文件第 27/35/41 行：那三条有内容且已译中文"
+        ]
+      }
+    ],
+    "usage": "第 15 行照抄 /**  */（★ 不要补文字，也不要删这行）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "USTRUCT(BlueprintType)",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "USTRUCT(BlueprintType)",
+    "desc": "声明为蓝图可见结构体；没有 Const，查询参数是可写数据。",
+    "types": [
+      {
+        "name": "BlueprintType",
+        "line": 18,
+        "desclist": [
+          "第 18 行唯一说明符",
+          "作用：蓝图能构造并传这个结构体给交互函数",
+          "★ 没有 Const：查询参数会被逐字段赋值",
+          "★ 没有 Meta：不需要自定义编辑器显示名"
+        ]
+      }
+    ],
+    "usage": "第 18 行写 USTRUCT(BlueprintType)，第 21 行的 struct 声明紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FInteractionQuery",
+    "kind": "class",
+    "line": 21,
+    "endLine": 46,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "struct FInteractionQuery",
+    "desc": "定义交互查询参数结构体，整块第 21~46 行；三个字段清一色 TWeakObjectPtr，零成员函数。",
+    "types": [
+      {
+        "name": "FInteractionQuery",
+        "line": 21,
+        "desclist": [
+          "本结构体三个数据字段，零成员函数",
+          "字段一览：RequestingAvatar（发起者 Pawn）、RequestingController（控制器）、OptionalObjectData（泛型插槽）",
+          "作用：调用 GatherInteractionOptions 时的入参，回答「谁在问 + 附带什么」",
+          "★ 与 17 号方向相反：17 号是答案（Options），本文件是问题（Query）",
+          "★ 没有 LYRAGAME_API：只在 LyraGame 模块内用"
+        ]
+      }
+    ],
+    "usage": "第 21 行写 struct FInteractionQuery，第 23 行 {、第 46 行 }; 收尾（末尾分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 24,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码插槽，必须是结构体里第一件事，负责静态结构信息与三个属性注册。",
+    "usage": "第 24 行写一个 Tab 再写 GENERATED_BODY()，紧跟第 23 行的 { 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "public:",
+    "desc": "访问修饰符 public；★ 对 struct 而言冗余（默认就是 public），源项目写了，照抄。",
+    "usage": "第 26 行写 public:（顶格）；★ 本文件只有这一个 public:（对比 17 号有两个）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "/** 发起请求的 Pawn。 */",
+    "kind": "comment_block",
+    "line": 27,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "\t/** 发起请求的 Pawn。 */",
+    "desc": "单行块注释，源项目英文已译中文；说明 RequestingAvatar 的语义。",
+    "usage": "第 27 行写一个 Tab 再写 /** 发起请求的 Pawn。 */（★ 单行块注释，`/**` 与 `*/` 保留）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite) + TWeakObjectPtr<AActor> RequestingAvatar;",
+    "kind": "field",
+    "line": 32,
+    "endLine": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite)",
+    "desc": "成员：发起请求的 Pawn；★ 弱引用，不阻止 GC 回收。",
+    "types": [
+      {
+        "name": "RequestingAvatar",
+        "line": 33,
+        "desclist": [
+          "第 33 行成员名，类型 TWeakObjectPtr<AActor>",
+          "作用：告诉可交互物「是谁在发起这次交互」",
+          "赋值：Query.RequestingAvatar = MyPawn;（直接给裸指针）",
+          "取用：if (AActor* Avatar = Query.RequestingAvatar.Get()) { ... }",
+          "★ 没有 operator-> ，写成 Query.RequestingAvatar->Xxx() 会编译报错",
+          "★ 只有 BlueprintReadWrite，没有 EditAnywhere：运行时由 C++ 填"
+        ]
+      }
+    ],
+    "usage": "第 32 行写一个 Tab 再写 UPROPERTY(BlueprintReadWrite)（★ 没有 EditAnywhere），第 33 行写 TWeakObjectPtr<AActor> RequestingAvatar;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "/** 允许单独指定一个控制器 —— 它不必与发起 Avatar 的拥有者相同。 */",
+    "kind": "comment_block",
+    "line": 35,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "\t/** 允许单独指定一个控制器 —— 它不必与发起 Avatar 的拥有者相同。 */",
+    "desc": "单行块注释，源项目英文已译中文；★ 专门强调 Controller 可以不等于 Avatar 的 Owner。",
+    "types": [
+      {
+        "name": "为什么两者可以不同",
+        "line": 35,
+        "desclist": [
+          "场景 1 正常：Controller == Avatar->GetController()",
+          "场景 2 远程操控：玩家 A 的 Controller 操作玩家 B 的 Pawn",
+          "场景 3 观战：旁观者的 Controller + 被观察者的 Pawn",
+          "★ 所以两个字段必须分开存，不能只存 Avatar 再 GetController()"
+        ]
+      }
+    ],
+    "usage": "第 35 行写一个 Tab 再写 /** 允许单独指定一个控制器 —— 它不必与发起 Avatar 的拥有者相同。 */",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite) + TWeakObjectPtr<AController> RequestingController;",
+    "kind": "field",
+    "line": 38,
+    "endLine": 39,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite)",
+    "desc": "成员：发起交互的控制器；说明符与上面逐字相同。",
+    "types": [
+      {
+        "name": "RequestingController",
+        "line": 39,
+        "desclist": [
+          "第 39 行成员名，类型 TWeakObjectPtr<AController>",
+          "作用：告诉可交互物「谁在操作」（可能是远程 / 观战者）",
+          "为什么不复用 Avatar->GetController()：远程操控 / 观战时两者不同",
+          "赋值：Query.RequestingController = MyPlayerController;",
+          "★ 说明符与第 32 行逐字相同"
+        ]
+      }
+    ],
+    "usage": "第 38 行照抄 UPROPERTY(BlueprintReadWrite)，第 39 行写 TWeakObjectPtr<AController> RequestingController;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "/** 一个通用 UObject 插槽，用来塞入交互所需的额外数据 */",
+    "kind": "comment_block",
+    "line": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "\t/** 一个通用 UObject 插槽，用来塞入交互所需的额外数据 */",
+    "desc": "单行块注释，源项目英文已译中文（原文 shove in 是口语「硬塞进去」）。",
+    "usage": "第 41 行写一个 Tab 再写 /** 一个通用 UObject 插槽，用来塞入交互所需的额外数据 */",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite) + TWeakObjectPtr<UObject> OptionalObjectData;",
+    "kind": "field",
+    "line": 44,
+    "endLine": 45,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionQuery.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite)",
+    "desc": "成员：泛型 UObject 插槽，携带交互所需的额外数据；★ 类型是 UObject 基类不是具体子类。",
+    "types": [
+      {
+        "name": "OptionalObjectData",
+        "line": 45,
+        "desclist": [
+          "第 45 行成员名，类型 TWeakObjectPtr<UObject>",
+          "作用：泛型插槽，各交互自己 Cast 到需要的类型",
+          "典型用法：if (UMyPayload* P = Cast<UMyPayload>(Query.OptionalObjectData.Get())) { ... }",
+          "实际用途：塞交互上下文对象 / 数据表 / Payload 结构",
+          "★ 为什么也用弱引用：插槽里的对象随时可能销毁，不该阻止 GC",
+          "★ 默认 nullptr（值语义，不需显式写）"
+        ]
+      }
+    ],
+    "usage": "第 44 行照抄 UPROPERTY(BlueprintReadWrite)，第 45 行写 TWeakObjectPtr<UObject> OptionalObjectData;（★ 是 UObject 基类）。",
+    "frequency": "常用"
+  }
+]

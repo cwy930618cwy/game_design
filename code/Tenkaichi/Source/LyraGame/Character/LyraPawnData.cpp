@@ -11,10 +11,10 @@ ULyraPawnData::ULyraPawnData(const FObjectInitializer& ObjectInitializer)
 	// 初始化列表：调用父类构造函数并传入 ObjectInitializer
 	: Super(ObjectInitializer)
 {
-	// 默认 Pawn 类置空
-	PawnClass = nullptr;
-	// 默认输入配置置空
-	InputConfig = nullptr;
-	// 默认相机模式置空
-	DefaultCameraMode = nullptr;
+	// // 默认 Pawn 类置空
+	// PawnClass = nullptr;
+	// // 默认输入配置置空
+	// InputConfig = nullptr;
+	// // 默认相机模式置空
+	// DefaultCameraMode = nullptr;
 }

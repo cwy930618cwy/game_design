@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "name": "#pragma once",
     "kind": "header",
@@ -171,7 +171,7 @@
   {
     "name": "UCLASS()",
     "kind": "api",
-    "line": 45,
+    "line": 40,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
     "raw": "UCLASS()",
     "desc": "声明 UCLASS 且括号留空；蓝图函数库既不需要当变量类型，也不需要被蓝图继承。",
@@ -193,8 +193,8 @@
   {
     "name": "class ULyraActorUtilities : public UBlueprintFunctionLibrary",
     "kind": "class",
-    "line": 47,
-    "endLine": 61,
+    "line": 42,
+    "endLine": 56,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
     "raw": "class ULyraActorUtilities : public UBlueprintFunctionLibrary",
     "desc": "定义蓝图函数库类，整块第 47~61 行；类里只有一个静态函数，把引擎的网络模式翻译成蓝图可见的枚举。",
@@ -225,7 +225,7 @@
   {
     "name": "GENERATED_BODY()",
     "kind": "api",
-    "line": 50,
+    "line": 45,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
     "raw": "\tGENERATED_BODY()",
     "desc": "UHT 生成代码插槽，必须是类体里的第一件事，负责 StaticClass() 与蓝图节点注册。",
@@ -246,7 +246,7 @@
   {
     "name": "public:",
     "kind": "api",
-    "line": 52,
+    "line": 47,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
     "raw": "public:",
     "desc": "访问修饰符 public，函数库唯一的静态函数必须对外可见，否则蓝图调不到。",
@@ -256,7 +256,7 @@
   {
     "name": "UFUNCTION(BlueprintCallable, Category=\"Lyra\", meta=(WorldContext=\"WorldContextObject\", ExpandEnumAsExecs=ReturnValue))",
     "kind": "api",
-    "line": 59,
+    "line": 53,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
     "raw": "\tUFUNCTION(BlueprintCallable, Category=\"Lyra\", meta=(WorldContext=\"WorldContextObject\", ExpandEnumAsExecs=ReturnValue))",
     "desc": "把紧跟其后的静态函数暴露成蓝图节点，并让返回值展开成四条执行引脚；本文件最关键的一行。",
@@ -307,7 +307,7 @@
   {
     "name": "static EBlueprintExposedNetMode SwitchOnNetMode(const UObject* WorldContextObject);",
     "kind": "method",
-    "line": 60,
+    "line": 54,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraActorUtilities.h",
     "raw": "\tstatic EBlueprintExposedNetMode SwitchOnNetMode(const UObject* WorldContextObject);",
     "desc": "声明静态查询函数，输入任意 UObject（Actor 或 Component），输出蓝图可见的网络模式枚举；实现在 .cpp 第 13~61 行。",

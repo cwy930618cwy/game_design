@@ -43,8 +43,8 @@ public:
 	static TSoftObjectPtr<UObject> GetTypedSoftObjectReferenceFromPrimaryAssetId(FPrimaryAssetId PrimaryAssetId, TSubclassOf<UObject> ExpectedAssetType);
 
 	// 把「用户可见的体验名」字符串转成主资产 ID；内部拿 ULyraUserFacingExperienceDefinition 的类名当资产类型
-	UFUNCTION(BlueprintCallable)
-	static FPrimaryAssetId GetPrimaryAssetIdFromUserFacingExperienceName(const FString& AdvertisedExperienceID);
+	// UFUNCTION(BlueprintCallable)
+	// static FPrimaryAssetId GetPrimaryAssetIdFromUserFacingExperienceName(const FString& AdvertisedExperienceID);
 
 	// 重开下一局；★ 只允许在服务端调用（BlueprintAuthorityOnly），★ 形参是 WorldContext 所以蓝图隐藏该引脚
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category="Lyra", meta = (WorldContext = "WorldContextObject"))

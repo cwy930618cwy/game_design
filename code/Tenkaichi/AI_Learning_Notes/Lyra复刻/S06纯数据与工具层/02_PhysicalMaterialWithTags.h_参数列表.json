@@ -86,8 +86,8 @@
   {
     "name": "ULyraWeaponInstance 块注释",
     "kind": "comment_block",
-    "line": 21,
-    "endLine": 25,
+    "line": 17,
+    "endLine": 21,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Physics\\PhysicalMaterialWithTags.h",
     "raw": "/**",
     "desc": "源项目残留的块注释，写的是 ULyraWeaponInstance（武器实例）而不是本类 UPhysicalMaterialWithTags；Epic 的复制粘贴笔误。",
@@ -97,7 +97,7 @@
   {
     "name": "UCLASS()",
     "kind": "api",
-    "line": 27,
+    "line": 26,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Physics\\PhysicalMaterialWithTags.h",
     "raw": "UCLASS()",
     "desc": "声明这是一个参与反射的 UCLASS，让 UHT 为本类生成反射代码；括号空表示全部用默认说明符。",
@@ -118,8 +118,8 @@
   {
     "name": "class UPhysicalMaterialWithTags : public UPhysicalMaterial",
     "kind": "class",
-    "line": 29,
-    "endLine": 42,
+    "line": 28,
+    "endLine": 41,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Physics\\PhysicalMaterialWithTags.h",
     "raw": "class UPhysicalMaterialWithTags : public UPhysicalMaterial",
     "desc": "定义带标签的物理材质，整块第 29~42 行；在引擎物理材质基础上多挂一个标签容器，供游戏代码判断「这是什么材质」。",
@@ -148,7 +148,7 @@
   {
     "name": "GENERATED_BODY()",
     "kind": "api",
-    "line": 32,
+    "line": 31,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Physics\\PhysicalMaterialWithTags.h",
     "raw": "\tGENERATED_BODY()",
     "desc": "UHT 生成代码插槽，必须是类体里的第一件事，负责构造函数、反射注册与属性表。",
@@ -169,7 +169,7 @@
   {
     "name": "public:",
     "kind": "api",
-    "line": 34,
+    "line": 33,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Physics\\PhysicalMaterialWithTags.h",
     "raw": "public:",
     "desc": "访问修饰符 public；构造函数与标签容器都要对外可见。",
@@ -179,7 +179,7 @@
   {
     "name": "UPhysicalMaterialWithTags(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());",
     "kind": "constructor",
-    "line": 36,
+    "line": 35,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Physics\\PhysicalMaterialWithTags.h",
     "raw": "\tUPhysicalMaterialWithTags(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());",
     "desc": "构造函数声明，带默认实参；默认值让 new 时能自动拿到 FObjectInitializer，实现在 cpp 第 12~15 行。",
@@ -209,7 +209,7 @@
   {
     "name": "UPROPERTY(EditAnywhere, BlueprintReadOnly, Category=PhysicalProperties)",
     "kind": "api",
-    "line": 40,
+    "line": 39,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Physics\\PhysicalMaterialWithTags.h",
     "raw": "\tUPROPERTY(EditAnywhere, BlueprintReadOnly, Category=PhysicalProperties)",
     "desc": "把紧跟其后的 Tags 暴露到编辑器任意处可编辑、蓝图只读，并归到 PhysicalProperties 分组。",
@@ -245,7 +245,7 @@
   {
     "name": "FGameplayTagContainer Tags;",
     "kind": "field",
-    "line": 41,
+    "line": 40,
     "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Physics\\PhysicalMaterialWithTags.h",
     "raw": "\tFGameplayTagContainer Tags;",
     "desc": "成员：本物理材质的标签容器，游戏代码用它判断「这是什么材质」。",

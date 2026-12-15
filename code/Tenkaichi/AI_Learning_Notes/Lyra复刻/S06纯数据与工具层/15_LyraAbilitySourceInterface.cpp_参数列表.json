@@ -1,0 +1,123 @@
+[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.cpp",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraAbilitySourceInterface.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.cpp",
+    "raw": "#include \"LyraAbilitySourceInterface.h\"",
+    "desc": "引入自己的头文件，把 U 类与 I 类的声明带进来。",
+    "types": [
+      {
+        "name": "ULyraAbilitySourceInterface",
+        "line": 11,
+        "desclist": [
+          "第 11 行构造函数定义的类名",
+          "作用：拿到 .h 第 16~19 行的 U 类定义，才能给它的构造函数下定义",
+          "顺带带进 UInterface 与两个 GENERATED_*INTERFACE_BODY 宏展开后的内容"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraAbilitySourceInterface.h\"；漏掉时第 11 行报 C2653「不是类或命名空间名」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraAbilitySourceInterface)",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraAbilitySourceInterface)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 7 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraAbilitySourceInterface)；参数写错会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraAbilitySourceInterface::ULyraAbilitySourceInterface(const FObjectInitializer& ObjectInitializer)",
+    "kind": "constructor",
+    "line": 12,
+    "endLine": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.cpp",
+    "raw": "ULyraAbilitySourceInterface::ULyraAbilitySourceInterface(const FObjectInitializer& ObjectInitializer)",
+    "desc": "接口壳类的构造函数，第 11~14 行；只把 ObjectInitializer 转发给父类，函数体为空。",
+    "types": [
+      {
+        "name": "ULyraAbilitySourceInterface（构造的是 U 类）",
+        "line": 12,
+        "desclist": [
+          "第 11 行类名::类名 的形式",
+          "★ 是 U 开头的壳类，不是 I 开头的本体类",
+          "为什么 I 类没有构造函数：它有 = 0 纯虚函数，是抽象类，无法实例化",
+          "★ 为什么 U 类需要显式写构造函数：UE 的 UObject 派生类在需要自定义初始化时必须声明（否则用自动生成的默认构造）"
+        ]
+      },
+      {
+        "name": "const FObjectInitializer& ObjectInitializer",
+        "line": 12,
+        "desclist": [
+          "第 11 行唯一形参",
+          "它是什么：UE 的对象构造上下文，声明在 UObject/UObjectGlobals.h",
+          "里面有什么（本文件一个都不用）：SetDefaultSubobjectClass、DoNotCreateDefaultSubobject、GetObj",
+          "作用：构造时可传初始值、替换子对象类型",
+          "为什么不需要单独 include：UObject/Interface.h → UObject.h 链上已经带进来",
+          "★ 对比 04 号 ULyraGameData()：那个是无参构造，两种写法都合法"
+        ]
+      }
+    ],
+    "usage": "第 11 行照抄整行（★ 构造 U 类不是 I 类）；第 12 行 : Super(ObjectInitializer)、第 14 行 {} 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": ": Super(ObjectInitializer)",
+    "kind": "api",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.cpp",
+    "raw": "\t: Super(ObjectInitializer)",
+    "desc": "初始化列表，把 ObjectInitializer 原样转发给父类 UInterface 的构造函数。",
+    "types": [
+      {
+        "name": "Super",
+        "line": 13,
+        "desclist": [
+          "第 12 行使用的 UE 宏",
+          "展开后是父类名 UInterface",
+          "作用：转发 ObjectInitializer，让父类完成 UObject 的构造",
+          "★ 漏掉这行：父类用默认构造，ObjectInitializer 里带的初始值全部丢失",
+          "★ 缩进：一个 Tab，冒号在行首"
+        ]
+      }
+    ],
+    "usage": "第 12 行写一个 Tab 再写 : Super(ObjectInitializer)；★ 冒号前是一个 Tab，不是空格。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "{}",
+    "kind": "api",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.cpp",
+    "raw": "{}",
+    "desc": "空函数体；★ `{` 与 `}` 紧邻写在同一行（源项目原文）。",
+    "types": [
+      {
+        "name": "{}",
+        "line": 14,
+        "desclist": [
+          "第 14 行空函数体",
+          "★ 写法是 `{}` 一行，不是分成 `{` 换行 `}` 两行",
+          "对比 13 号 StopListening：那里是 `{` 与 `}` 各占一行且紧邻",
+          "为什么空：接口壳类没有任何成员需要初始化"
+        ]
+      }
+    ],
+    "usage": "第 14 行写 {}（★ 大括号左右紧贴，不要换行拆开）。",
+    "frequency": "必然有"
+  }
+]

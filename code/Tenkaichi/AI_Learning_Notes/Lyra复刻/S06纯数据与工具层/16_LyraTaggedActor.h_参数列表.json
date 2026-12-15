@@ -1,0 +1,434 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，防止 ALyraTaggedActor 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameFramework/Actor.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "#include \"GameFramework/Actor.h\"",
+    "desc": "引入 Actor 基类头文件；AActor 的完整定义来自这里，本类是全工程第一个 AActor 子类。",
+    "types": [
+      {
+        "name": "AActor",
+        "line": 21,
+        "desclist": [
+          "第 21 行 class ALyraTaggedActor : public AActor, public IGameplayTagAssetInterface 的第一个基类",
+          "它是什么：能摆进关卡的对象基类，继承链 AActor → UObject",
+          "里面有什么（本文件用到两个）：Tags（FName 数组，编辑器老字段，第 31 行 GET_MEMBER_NAME_CHECKED 检查它）、CanEditChange（UObject 虚函数，第 40 行重写）",
+          "为什么必须放第一个基类：UHT 要求 UCLASS 的第一个基类是 UObject 派生类",
+          "★ 与 15 号不同：15 号自己定义接口；16 号是 AActor 为主、引擎现成接口为辅"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"GameFramework/Actor.h\"；漏掉时第 21 行报 C2504「基类未定义」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayTagAssetInterface.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "#include \"GameplayTagAssetInterface.h\"",
+    "desc": "引入引擎现成的标签资产接口；IGameplayTagAssetInterface 在这里（GameplayTags 模块）。",
+    "types": [
+      {
+        "name": "IGameplayTagAssetInterface",
+        "line": 21,
+        "desclist": [
+          "第 21 行多继承的第二个基类，带 I 前缀 → 接口本体",
+          "它是什么：引擎 GameplayTags 模块提供的接口，让任意对象能「被问到带哪些标签」",
+          "里面有什么（本文件只实现一个）：GetOwnedGameplayTags(FGameplayTagContainer&) const；另有 HasMatchingGameplayTag / HasAllMatchingGameplayTags / HasAnyMatchingGameplayTags（带默认实现）",
+          "为什么用它：GAS 的伤害计算 / 交互 / UI 指示器都用统一方式取标签，不愿各写一套",
+          "★ 与 15 号区别：本文件不定义 UINTERFACE 壳类，直接用引擎现成接口"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"GameplayTagAssetInterface.h\"；漏掉时第 21 行报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayTagContainer.h\"",
+    "kind": "using",
+    "line": 11,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "#include \"GameplayTagContainer.h\"",
+    "desc": "引入标签容器完整定义；StaticGameplayTags 是按值成员、GetOwnedGameplayTags 是引用形参，都必须知道 sizeof。",
+    "types": [
+      {
+        "name": "FGameplayTagContainer",
+        "line": 48,
+        "desclist": [
+          "第 48 行 FGameplayTagContainer StaticGameplayTags; 成员的类型",
+          "第 33 行 virtual void GetOwnedGameplayTags(FGameplayTagContainer& TagContainer) const override; 的形参类型",
+          "它是什么：可装 0~N 个 FGameplayTag 的容器，USTRUCT",
+          "里面有什么（本文件用到一个）：AppendTags（追加，不清空原有内容）；另有 HasTag / HasAny / HasAll / AddTag / IsEmpty / Num",
+          "为什么必须 include 完整定义：第 48 行是按值成员，与 15 号只写指针前置声明不同"
+        ]
+      }
+    ],
+    "usage": "第 11 行原样写 #include \"GameplayTagContainer.h\"；漏掉时第 33/48 行报 C2079。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraTaggedActor.generated.h\"",
+    "kind": "using",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "#include \"LyraTaggedActor.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include。",
+    "usage": "第 14 行写 #include \"LyraTaggedActor.generated.h\"，排在所有 include 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "注释：实现了标签资产接口的 Actor",
+    "kind": "comment_block",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "// 一个实现了「标签资产接口」的 Actor",
+    "desc": "类说明注释，源项目英文已译中文；说明本类是「一个实现了标签资产接口的 Actor」。",
+    "usage": "第 16 行写 // 一个实现了「标签资产接口」的 Actor；第 17 行再写 // 声明这是一个 UCLASS；空括号表示不额外加说明符。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UCLASS()",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "UCLASS()",
+    "desc": "声明 UCLASS，空括号零说明符；修饰第 21 行的多继承类。",
+    "types": [
+      {
+        "name": "UCLASS()",
+        "line": 18,
+        "desclist": [
+          "第 18 行写 UCLASS()（★ 空括号保留）",
+          "★ 没有 BlueprintType / Blueprintable / Const",
+          "对比 05 号 UCLASS(BlueprintType, Const, Meta=(DisplayName=\"Lyra Pawn Data\"))",
+          "说明本类不需要蓝图继承、不需要当蓝图变量类型"
+        ]
+      }
+    ],
+    "usage": "第 18 行写 UCLASS()，第 21 行的 class 声明在两行中文注释之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ALyraTaggedActor : public AActor, public IGameplayTagAssetInterface",
+    "kind": "class",
+    "line": 21,
+    "endLine": 49,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "class ALyraTaggedActor : public AActor, public IGameplayTagAssetInterface",
+    "desc": "定义带标签的 Actor 底座，整块第 21~49 行；★ 全工程第一个 AActor 子类 + 第一次 UCLASS 多继承接口。",
+    "types": [
+      {
+        "name": "ALyraTaggedActor",
+        "line": 21,
+        "desclist": [
+          "本类成员：构造函数（29）、GetOwnedGameplayTags（33）、CanEditChange（40，仅编辑器）、StaticGameplayTags（48）",
+          "作用：让策划在编辑器里拖一个「带标签的空 Actor」当目标点 / 触发器 / 测试靶子，无需为每个用途写 C++ 类",
+          "★ 第一个基类必须是 AActor（UObject 派生），第二个才是接口",
+          "★ 没有 LYRAGAME_API：不需要跨模块链接"
+        ]
+      },
+      {
+        "name": "public IGameplayTagAssetInterface",
+        "line": 21,
+        "desclist": [
+          "第 21 行第二个基类",
+          "为什么多继承：AActor 不提供「被问标签」的统一接口，而 GAS / 交互 / UI 都这么问",
+          "C++ 允许多个基类，UE 里主基类必须放第一位",
+          "实现义务：必须重写 GetOwnedGameplayTags（第 33 行）"
+        ]
+      }
+    ],
+    "usage": "第 21 行照抄整行，第 22 行 {、第 49 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 24,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "U 类通用宏；★ 本类是 UCLASS，用普通版，不是 15 号那两个 UINTERFACE 专用宏。",
+    "types": [
+      {
+        "name": "GENERATED_BODY",
+        "line": 24,
+        "desclist": [
+          "第 24 行写一个 Tab 再写 GENERATED_BODY()",
+          "作用：生成 StaticClass()、反射注册、属性表",
+          "★ 与 15 号对比：UINTERFACE 用 GENERATED_UINTERFACE_BODY / GENERATED_IINTERFACE_BODY，本文件不能用那两个",
+          "必须是类体里的第一件事"
+        ]
+      }
+    ],
+    "usage": "第 24 行写一个 Tab 再写 GENERATED_BODY()；★ 别写成 GENERATED_UINTERFACE_BODY()。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "public:",
+    "desc": "访问修饰符 public；★ 后面第 27 行是空行（源项目原文）。",
+    "usage": "第 26 行写 public:（顶格），第 27 行留空行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ALyraTaggedActor(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());",
+    "kind": "constructor",
+    "line": 29,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\tALyraTaggedActor(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());",
+    "desc": "构造函数声明；★ 全工程第一次「默认值写在构造函数形参上」，默认值只写在 .h。",
+    "types": [
+      {
+        "name": "= FObjectInitializer::Get()",
+        "line": 29,
+        "desclist": [
+          "第 29 行默认参数，FObjectInitializer::Get() 返回临时默认初始化器",
+          "好处：既能被 UE 带参构造（传真正的 ObjectInitializer），又能被代码无参构造 ALyraTaggedActor()",
+          "★ 只写在 .h；.cpp 第 13 行只有形参、不重复默认值（写了报默认参数重定义）",
+          "对比 15 号 .cpp 构造形参：那里没有默认值"
+        ]
+      },
+      {
+        "name": "FObjectInitializer",
+        "line": 29,
+        "desclist": [
+          "第 29 行形参类型",
+          "它是什么：UE 的对象构造上下文，声明在 UObject/UObjectGlobals.h",
+          "里面有什么（本文件一个都不用）：SetDefaultSubobjectClass、DoNotCreateDefaultSubobject、GetObj",
+          "不需要单独 include：GameFramework/Actor.h 的包含链已带进来",
+          "cpp 第 14 行 : Super(ObjectInitializer) 原样转发"
+        ]
+      }
+    ],
+    "usage": "第 29 行写一个 Tab 再照抄整行；★ 结尾分号不能少，.cpp 里不重复 = FObjectInitializer::Get()。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "//~IGameplayTagAssetInterface 接口开始",
+    "kind": "comment_block",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\t//~IGameplayTagAssetInterface 接口开始",
+    "desc": "章节标记：下面一个函数是「对接口的覆写」，已译中文；★ 与 12/13 号 //~ 同款习惯。",
+    "usage": "第 31 行照抄（一个 Tab 缩进）；第 34 行写对应的 //~IGameplayTagAssetInterface 接口结束。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void GetOwnedGameplayTags(FGameplayTagContainer& TagContainer) const override;",
+    "kind": "method",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\tvirtual void GetOwnedGameplayTags(FGameplayTagContainer& TagContainer) const override;",
+    "desc": "接口唯一必须实现的虚函数；形参是非 const 引用，调用方给空容器、函数往里填标签。",
+    "types": [
+      {
+        "name": "GetOwnedGameplayTags",
+        "line": 33,
+        "desclist": [
+          "第 33 行声明，末尾带 override（不是 = 0 纯虚，父类接口已有默认实现）",
+          "cpp 第 19~23 行实现：TagContainer.AppendTags(StaticGameplayTags)",
+          "作用：让 GAS / 交互 / UI 用统一方式问「这个 Actor 带哪些标签」",
+          "形参 TagContainer 是 FGameplayTagContainer& 非 const 引用",
+          "末尾 const：不改自身"
+        ]
+      },
+      {
+        "name": "override",
+        "line": 33,
+        "desclist": [
+          "第 33 行末尾关键字",
+          "编译期检查父类接口真有这个虚函数；拼错名字直接报错",
+          "★ 与 15 号 = 0 纯虚的区别：15 号是「定义新接口」，16 号是「实现现成接口」",
+          "与 13/16 号的 UCLASS 覆写同款"
+        ]
+      }
+    ],
+    "usage": "第 33 行写一个 Tab 再照抄整行；★ 形参是引用 & 不是指针 *。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "//~IGameplayTagAssetInterface 接口结束",
+    "kind": "comment_block",
+    "line": 34,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\t//~IGameplayTagAssetInterface 接口结束",
+    "desc": "章节标记收尾。",
+    "usage": "第 34 行照抄（一个 Tab 缩进），与第 31 行成对。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "//~UObject 接口开始",
+    "kind": "comment_block",
+    "line": 36,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\t//~UObject 接口开始",
+    "desc": "章节标记：下面是 UObject 接口的覆写；★ 第 37 行顶格中文注释说明为何包条件编译。",
+    "usage": "第 36 行照抄（一个 Tab 缩进）；★ 第 38 行 #if WITH_EDITOR 必须顶格。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#if WITH_EDITOR",
+    "kind": "api",
+    "line": 38,
+    "endLine": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "#if WITH_EDITOR",
+    "desc": "条件编译宏；★ 全工程第一次出现，编辑器构建为 1、打包后为 0，整块第 38~41 行。",
+    "types": [
+      {
+        "name": "WITH_EDITOR",
+        "line": 38,
+        "desclist": [
+          "第 38 行条件编译的判断对象",
+          "作用：只在 Editor / PIE 构建里包含块内代码",
+          "为什么必须包：CanEditChange 与 FProperty 在打包构建里可能不存在 / 签名不同",
+          ".h 声明（38~41）与 .cpp 定义（26~39）两处都要包",
+          "★ #if / #endif 顶格写、不缩进"
+        ]
+      }
+    ],
+    "usage": "第 38 行顶格写 #if WITH_EDITOR，第 40 行写 CanEditChange 声明，第 41 行顶格写 #endif。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual bool CanEditChange(const FProperty* InProperty) const override;",
+    "kind": "method",
+    "line": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\tvirtual bool CanEditChange(const FProperty* InProperty) const override;",
+    "desc": "编辑器里问「这个属性能不能改」；用来禁掉 AActor 原生的 Tags 字段。",
+    "types": [
+      {
+        "name": "CanEditChange",
+        "line": 40,
+        "desclist": [
+          "第 40 行声明，仅编辑器构建存在",
+          "cpp 第 27~38 行实现：若属性名是 AActor::Tags 则 return false，否则交给 Super",
+          "作用：强制所有标签走 StaticGameplayTags，避免 AActor 老 Tags 字段与 GameplayTag 两套体系混用",
+          "形参 const FProperty* InProperty（指针，所以 .h 不需要 FProperty 完整定义）",
+          "末尾 const + override"
+        ]
+      },
+      {
+        "name": "FProperty",
+        "line": 40,
+        "desclist": [
+          "第 40 行形参类型",
+          "它是什么：UE 反射属性的基类，声明在 UObject/UnrealType.h",
+          "里面有什么（cpp 用一个）：GetFName() 取属性名",
+          "★ .h 只用指针所以不需 include；.cpp 第 7 行必须 include UObject/UnrealType.h 才能调 GetFName()"
+        ]
+      }
+    ],
+    "usage": "第 40 行写一个 Tab 再照抄整行；★ 必须夹在第 38 行 #if 与第 41 行 #endif 之间。",
+    "frequency": "常用"
+  },
+  {
+    "name": "//~UObject 接口结束",
+    "kind": "comment_block",
+    "line": 42,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\t//~UObject 接口结束",
+    "desc": "章节标记收尾。",
+    "usage": "第 42 行照抄（一个 Tab 缩进），与第 36 行成对。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "protected:",
+    "kind": "api",
+    "line": 44,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "protected:",
+    "desc": "访问修饰符 protected：StaticGameplayTags 派生类可读，外部不可。",
+    "usage": "第 44 行写 protected:（顶格）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(EditAnywhere, BlueprintReadOnly, Category=Actor)",
+    "kind": "api",
+    "line": 47,
+    "endLine": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\tUPROPERTY(EditAnywhere, BlueprintReadOnly, Category=Actor)",
+    "desc": "把 StaticGameplayTags 暴露给编辑器与蓝图；★ Category=Actor，且 BlueprintReadOnly 只读。",
+    "types": [
+      {
+        "name": "EditAnywhere",
+        "line": 47,
+        "desclist": [
+          "第 47 行第一个说明符",
+          "作用：编辑器和蓝图默认值里都能改",
+          "为什么要它：策划要能往关卡里的 TaggedActor 上贴标签"
+        ]
+      },
+      {
+        "name": "BlueprintReadOnly",
+        "line": 47,
+        "desclist": [
+          "第 47 行第二个说明符",
+          "作用：蓝图能读、不能写",
+          "★ 对比 14 号 UPROPERTY(BlueprintReadWrite)：那个可写、且没有 Category"
+        ]
+      },
+      {
+        "name": "Category=Actor",
+        "line": 47,
+        "desclist": [
+          "第 47 行第三个说明符",
+          "作用：归到细节面板的 Actor 分组",
+          "★ 14 号三处 UPROPERTY 都没有 Category，本文件有"
+        ]
+      }
+    ],
+    "usage": "第 47 行写一个 Tab 再照抄整行，第 48 行紧跟 FGameplayTagContainer StaticGameplayTags;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTagContainer StaticGameplayTags;",
+    "kind": "field",
+    "line": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.h",
+    "raw": "\tFGameplayTagContainer StaticGameplayTags;",
+    "desc": "成员：与本 Actor 相关联的玩法标签；GetOwnedGameplayTags 的唯一数据来源。",
+    "types": [
+      {
+        "name": "StaticGameplayTags",
+        "line": 48,
+        "desclist": [
+          "第 48 行成员名",
+          "cpp 第 22 行 TagContainer.AppendTags(StaticGameplayTags) 读它",
+          "作用：策划在编辑器里配置的静态标签，运行时不动态增删",
+          "★ 按值成员 → 第 11 行必须 include GameplayTagContainer.h（对比 15 号只写指针前置声明）",
+          "默认空容器，不需要行内初始值"
+        ]
+      }
+    ],
+    "usage": "第 48 行写一个 Tab 再写 FGameplayTagContainer StaticGameplayTags;。",
+    "frequency": "常用"
+  }
+]

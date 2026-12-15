@@ -1,0 +1,469 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，按物理路径去重，防止 ULyraVerbMessageHelpers 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once；漏掉后多个 .cpp 同时 include 本文件会报 class 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Kismet/BlueprintFunctionLibrary.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "#include \"Kismet/BlueprintFunctionLibrary.h\"",
+    "desc": "引入蓝图函数库基类头文件，UBlueprintFunctionLibrary 的定义来自这里。",
+    "types": [
+      {
+        "name": "UBlueprintFunctionLibrary",
+        "line": 31,
+        "desclist": [
+          "第 31 行 class LYRAGAME_API ULyraVerbMessageHelpers : public UBlueprintFunctionLibrary 的基类",
+          "它是什么：UE 专门给「纯静态工具函数集合」准备的基类，继承链 UBlueprintFunctionLibrary → UObject",
+          "里面有什么（本文件一个都不用）：没有任何数据成员，只有空的 UCLASS 声明；能力来自「UHT 扫描子类里的 static UFUNCTION 并暴露给蓝图」",
+          "为什么用这个类型：只有它的子类里的 static UFUNCTION 才会出现在蓝图节点列表",
+          "对比 06/07 号：同样的基类，只是函数内容不同"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"Kismet/BlueprintFunctionLibrary.h\"；漏掉时第 31 行报 C2504「基类未定义」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraVerbMessageHelpers.generated.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "#include \"LyraVerbMessageHelpers.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，且名字必须与 .h 同名。",
+    "usage": "第 10 行写 #include \"LyraVerbMessageHelpers.generated.h\"，排在所有 include 之后；漏掉时第 34 行 GENERATED_BODY() 报必须配合 generated.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FGameplayCueParameters;",
+    "kind": "api",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "struct FGameplayCueParameters;",
+    "desc": "前置声明 GAS 的 Cue 参数结构体，让第 49/53 行的形参与返回值能写出类型；★ 用 struct 不是 class，因为它是 USTRUCT。",
+    "types": [
+      {
+        "name": "FGameplayCueParameters",
+        "line": 14,
+        "desclist": [
+          "它是什么：GAS 播放 GameplayCue 时携带的参数包，普通 USTRUCT，继承链上没有父类（不是 UObject）",
+          "里面有什么（本文件只用到六样）：OriginalTag（FGameplayTag）、Instigator（TWeakObjectPtr<AActor>）、EffectCauser（TWeakObjectPtr<AActor>）、AggregatedSourceTags / AggregatedTargetTags（FGameplayTagContainer）、RawMagnitude（float）；另有 Location、Normal、HitResult、PhysicalMaterial、GameplayEffectLevel、SourceObject 等",
+          "第 49 行 static FGameplayCueParameters VerbMessageToCueParameters(...) 的返回类型",
+          "第 53 行 static FLyraVerbMessage CueParametersToVerbMessage(const FGameplayCueParameters& Params) 的形参类型",
+          "为什么用 struct 前置声明而不是 class：USTRUCT 一律用 struct 关键字，写 class 会被 UHT 与编译器都当另一个类型",
+          "为什么能只前置声明（尽管第 49 行按值返回）：这里是**函数声明**，只需知道类型名；sizeof 与成员访问都发生在 .cpp（第 13 行已 include 完整定义）",
+          "★ 没有 ContextTags 槽位：这就是 .cpp 第 115/139 行两处 @TODO 的根因"
+        ]
+      }
+    ],
+    "usage": "第 14 行写 struct FGameplayCueParameters;（struct 不是 class，末尾分号）；去掉它第 49/53 行报 C2065「未声明的标识符」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FLyraVerbMessage;",
+    "kind": "api",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "struct FLyraVerbMessage;",
+    "desc": "前置声明 09 号建的消息结构体，让第 49/53 行的形参与返回值能写出类型；★ 本文件不 include 09 号的头，而是推到 .cpp 第 15 行。",
+    "types": [
+      {
+        "name": "FLyraVerbMessage",
+        "line": 16,
+        "desclist": [
+          "它是什么：09 号建的动词消息结构体，继承链上没有父类（USTRUCT 不是 UObject）",
+          "里面有什么（.cpp 里全部用到）：Verb（FGameplayTag）、Instigator / Target（TObjectPtr<UObject>）、InstigatorTags / TargetTags / ContextTags（FGameplayTagContainer）、Magnitude（double）",
+          "第 49 行 static FGameplayCueParameters VerbMessageToCueParameters(const FLyraVerbMessage& Message) 的形参类型",
+          "第 53 行 static FLyraVerbMessage CueParametersToVerbMessage(...) 的返回类型",
+          "第 25 行 .cpp 里 FLyraVerbMessage::ToString() 的实现——这是 09 号头文件第 60 行声明的函数",
+          "为什么用前置声明而不是 include：与 FGameplayCueParameters 同理，.h 只需类型名，.cpp 第 15 行才 include 完整定义"
+        ]
+      }
+    ],
+    "usage": "第 16 行写 struct FLyraVerbMessage;；去掉它第 49/53 行报 C2065。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class APlayerController;",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "class APlayerController;",
+    "desc": "前置声明玩家控制器，让第 45 行的返回类型能写出；本文件只把它当指针用。",
+    "types": [
+      {
+        "name": "APlayerController",
+        "line": 19,
+        "desclist": [
+          "它是什么：玩家的「手柄接口」，继承链 APlayerController → AController → AActor → UObject",
+          "里面有什么（.cpp 里用到）：PlayerState（成员指针）、GetController() 相关；另有 PlayerCameraManager、InputComponent、ClientMessage、Possess、GetPawn 等",
+          "第 45 行 static APlayerController* GetPlayerControllerFromObject(UObject* Object) 的返回类型",
+          "cpp 第 43/74 行 Cast<APlayerController>(Object) 的转型目标",
+          "cpp 第 91 行 Cast<APlayerController>(TargetPawn->GetController()) 的转型目标",
+          "为什么用前置声明：全部是指针，没有 sizeof、没有继承"
+        ]
+      }
+    ],
+    "usage": "第 19 行写 class APlayerController;；去掉它第 45 行报 C2065。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class APlayerState;",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "class APlayerState;",
+    "desc": "前置声明玩家状态，让第 40 行的返回类型能写出；本文件只把它当指针用。",
+    "types": [
+      {
+        "name": "APlayerState",
+        "line": 21,
+        "desclist": [
+          "它是什么：一个玩家在服务器上的持久状态，继承链 APlayerState → AInfo → AActor → UObject",
+          "里面有什么（.cpp 里用到两个）：GetPlayerState / GetPlayerController()；另有 PlayerName、Score、CompressedPing、Pawn、GetOwningPlayerController",
+          "第 40 行 static APlayerState* GetPlayerStateFromObject(UObject* Object) 的返回类型",
+          "cpp 第 50/81 行 Cast<APlayerState>(Object) 的转型目标",
+          "为什么用前置声明：全部是指针"
+        ]
+      }
+    ],
+    "usage": "第 21 行写 class APlayerState;；去掉它第 40 行报 C2065。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 23,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject，让第 40/45 行的形参 UObject* Object 能写出；本文件只把它当指针用。",
+    "types": [
+      {
+        "name": "UObject",
+        "line": 23,
+        "desclist": [
+          "它是什么：UE 反射体系的根类型，自身没有父类",
+          "里面有什么（.cpp 里间接用到）：GetClass（Cast 内部依赖）；另有 GetName、GetWorld、IsValid、StaticClass 等",
+          "第 40 行 static APlayerState* GetPlayerStateFromObject(UObject* Object) 的形参",
+          "第 45 行 static APlayerController* GetPlayerControllerFromObject(UObject* Object) 的形参",
+          "为什么用 UObject 而不是 AActor：调用方可能传 Controller / PlayerState / Pawn / 任意对象，UObject 是最宽的入口",
+          "为什么用前置声明：只出现指针"
+        ]
+      }
+    ],
+    "usage": "第 23 行写 class UObject;；去掉它第 40/45 行报 C2065。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FFrame;",
+    "kind": "api",
+    "line": 25,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "struct FFrame;",
+    "desc": "前置声明 FFrame —— 蓝图虚拟机的调用栈帧；UHT 展开本文件四个 UFUNCTION 时生成的 thunk 函数依赖它。",
+    "types": [
+      {
+        "name": "FFrame",
+        "line": 25,
+        "desclist": [
+          "它是什么：蓝图 VM 的调用帧，普通 C++ struct（不是 UStruct），定义在 UObject/Stack.h",
+          "里面有什么（本文件一个都不用）：Node、Object、Code、PropertyChainForCompiledIn、CurrentNativeFunction、MostRecentPropertyAddress、OutParms、bArrayContextFailed",
+          "为什么本文件会用到：UHT 为第 39/44/48/52 行四个 UFUNCTION 生成的 thunk 签名固定依赖 FFrame& 取参",
+          "为什么用前置声明：本文件正文一行都没写 FFrame，只有 UHT 生成的代码用"
+        ]
+      }
+    ],
+    "usage": "第 25 行写 struct FFrame;（struct 不是 class）；漏掉时 UHT 生成的 thunk 代码报 C2027。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UCLASS()",
+    "kind": "api",
+    "line": 29,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "UCLASS()",
+    "desc": "声明 UCLASS 且括号留空；蓝图函数库既不需要当变量类型，也不需要被蓝图继承。",
+    "types": [
+      {
+        "name": "UCLASS",
+        "line": 29,
+        "desclist": [
+          "第 29 行修饰第 31 行的 class ULyraVerbMessageHelpers",
+          "作用：让 UHT 扫描本类，为其中四个 UFUNCTION 生成反射与蓝图节点注册代码",
+          "括号为什么空：函数库两样都不需要（BlueprintType 用于当变量类型、Blueprintable 用于被继承）",
+          "对比 06/07 号：完全相同的空括号写法"
+        ]
+      }
+    ],
+    "usage": "第 29 行写 UCLASS()（空括号）；第 31 行的 class 声明紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class LYRAGAME_API ULyraVerbMessageHelpers : public UBlueprintFunctionLibrary",
+    "kind": "class",
+    "line": 31,
+    "endLine": 54,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "class LYRAGAME_API ULyraVerbMessageHelpers : public UBlueprintFunctionLibrary",
+    "desc": "定义 verb message 辅助函数库，整块第 31~54 行；四个静态函数负责「找玩家」与「消息 ↔ Cue 参数」双向转换。",
+    "types": [
+      {
+        "name": "ULyraVerbMessageHelpers",
+        "line": 31,
+        "desclist": [
+          "本类只有四个 static UFUNCTION，零数据成员、零构造函数",
+          "四个函数：第 40 行找 PlayerState、第 45 行找 PlayerController、第 49 行消息转 Cue 参数、第 53 行 Cue 参数转消息",
+          "命名习惯：Lyra 用 ULyraXxx + Helpers 表示「辅助转换类」，与 07 号的 Statics、06 号的 Utilities 区分",
+          "带 LYRAGAME_API：跨模块可链接（与 06/07 号不同，那两个没带）"
+        ]
+      },
+      {
+        "name": "LYRAGAME_API",
+        "line": 31,
+        "desclist": [
+          "第 31 行 class 与类名之间的模块导出宏",
+          "★ 位置与 05 号 ULyraPawnData 相同：class LYRAGAME_API 类名",
+          "为什么本类要导出：ShooterCore（S23）等 GameFeature 插件里的表现层要调这四个函数转消息",
+          "对比 06 号 ULyraActorUtilities / 07 号 ULyraSystemStatics：都不带 API 宏，因为它们只在本模块内被蓝图调用"
+        ]
+      },
+      {
+        "name": "UBlueprintFunctionLibrary",
+        "line": 31,
+        "desclist": [
+          "第 31 行基类，来自第 7 行的 Kismet/BlueprintFunctionLibrary.h",
+          "作用：只有它的子类里的 static UFUNCTION 才会出现在蓝图节点列表",
+          "自身没有任何数据成员"
+        ]
+      }
+    ],
+    "usage": "第 31 行写 class LYRAGAME_API ULyraVerbMessageHelpers : public UBlueprintFunctionLibrary，第 32 行 {、第 54 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 34,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码插槽，必须是类体里的第一件事，负责 StaticClass() 与四个蓝图函数节点注册。",
+    "types": [
+      {
+        "name": "GENERATED_BODY",
+        "line": 34,
+        "desclist": [
+          "第 34 行写一个 Tab 再写 GENERATED_BODY()",
+          "展开后包含 GetPrivateStaticClass、属性表（本类为空）与蓝图函数注册表",
+          "作用：放到 public: 或成员之后会直接编译报错"
+        ]
+      }
+    ],
+    "usage": "第 34 行写一个 Tab 再写 GENERATED_BODY()，紧跟第 32 行的 { 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 36,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "public:",
+    "desc": "访问修饰符 public，四个静态函数必须对外可见。",
+    "usage": "第 36 行写 public:（顶格）；本类只有一个访问修饰符。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "kind": "api",
+    "line": 39,
+    "endLine": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "\tUFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "desc": "把紧跟其后的函数暴露成蓝图节点，归到 Lyra 分组；本文件四处逐字相同。",
+    "types": [
+      {
+        "name": "BlueprintCallable",
+        "line": 39,
+        "desclist": [
+          "第 39 行（以及第 44/48/52 行）第一个说明符",
+          "作用：节点带执行引脚，能插在蓝图流程中间",
+          "为什么不用 BlueprintPure：这四个函数都有「可能返回 nullptr」的语义，Pure 会掩盖这一点；源项目统一用 Callable"
+        ]
+      },
+      {
+        "name": "Category = \"Lyra\"",
+        "line": 39,
+        "desclist": [
+          "第 39 行第二个说明符",
+          "作用：节点右键菜单的顶层分类",
+          "★ 带空格带引号：与 09/10 号的 Category=Gameplay（无空格无引号）写法不同",
+          "与 07 号第 50 行 Category=\"Lyra\" 同款写法"
+        ]
+      }
+    ],
+    "usage": "第 39 行写一个 Tab 再写 UFUNCTION(BlueprintCallable, Category = \"Lyra\")，第 40 行紧跟函数声明；四处逐字相同。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static APlayerState* GetPlayerStateFromObject(UObject* Object);",
+    "kind": "method",
+    "line": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "\tstatic APlayerState* GetPlayerStateFromObject(UObject* Object);",
+    "desc": "声明「从任意对象找 PlayerState」；实现在 cpp 第 40~68 行，三段式 Cast。",
+    "types": [
+      {
+        "name": "GetPlayerStateFromObject",
+        "line": 40,
+        "desclist": [
+          "第 40 行函数名，只有声明",
+          "cpp 第 40~68 行实现：Controller → PlayerState → Pawn 三段式，成功即返回",
+          "三段都没命中返回 nullptr",
+          "调用方写 APlayerState* PS = ULyraVerbMessageHelpers::GetPlayerStateFromObject(Msg.Instigator);"
+        ]
+      },
+      {
+        "name": "Object",
+        "line": 40,
+        "desclist": [
+          "第 40 行形参，类型 UObject*（非 const）",
+          "作用：可以是 PlayerController / PlayerState / Pawn / 任意其他对象",
+          "为什么不用 const：Cast 的实参习惯上不写 const（源项目原文如此）"
+        ]
+      }
+    ],
+    "usage": "第 40 行写一个 Tab 再写 static APlayerState* GetPlayerStateFromObject(UObject* Object);。",
+    "frequency": "常用"
+  },
+  {
+    "name": "UFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "kind": "api",
+    "line": 44,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "\tUFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "desc": "与第 39 行逐字相同，修饰下面的 GetPlayerControllerFromObject。",
+    "usage": "第 44 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static APlayerController* GetPlayerControllerFromObject(UObject* Object);",
+    "kind": "method",
+    "line": 45,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "\tstatic APlayerController* GetPlayerControllerFromObject(UObject* Object);",
+    "desc": "声明「从任意对象找 PlayerController」；实现在 cpp 第 71~96 行，同样三段式。",
+    "types": [
+      {
+        "name": "GetPlayerControllerFromObject",
+        "line": 45,
+        "desclist": [
+          "第 45 行函数名，只有声明",
+          "cpp 第 71~96 行实现：Controller → PlayerState（GetPlayerController）→ Pawn（Cast GetController）",
+          "★ 第三段必须 Cast：GetController() 可能是 AIController",
+          "调用方写 APlayerController* PC = ULyraVerbMessageHelpers::GetPlayerControllerFromObject(Msg.Instigator);"
+        ]
+      }
+    ],
+    "usage": "第 45 行写一个 Tab 再写 static APlayerController* GetPlayerControllerFromObject(UObject* Object);。",
+    "frequency": "常用"
+  },
+  {
+    "name": "UFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "kind": "api",
+    "line": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "\tUFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "desc": "与第 39 行逐字相同，修饰下面的 VerbMessageToCueParameters。",
+    "usage": "第 48 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static FGameplayCueParameters VerbMessageToCueParameters(const FLyraVerbMessage& Message);",
+    "kind": "method",
+    "line": 49,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "\tstatic FGameplayCueParameters VerbMessageToCueParameters(const FLyraVerbMessage& Message);",
+    "desc": "声明「消息 → Cue 参数」的正向转换；实现在 cpp 第 99~120 行，六个字段逐个映射。",
+    "types": [
+      {
+        "name": "VerbMessageToCueParameters",
+        "line": 49,
+        "desclist": [
+          "第 49 行函数名，只有声明",
+          "cpp 第 99~120 行实现：Verb→OriginalTag、Instigator→Instigator、Target→EffectCauser、两个标签容器改名映射、Magnitude→RawMagnitude",
+          "ContextTags 无处安放，cpp 第 115 行留了 @TODO",
+          "调用方写 FGameplayCueParameters P = ULyraVerbMessageHelpers::VerbMessageToCueParameters(Msg);"
+        ]
+      },
+      {
+        "name": "Message",
+        "line": 49,
+        "desclist": [
+          "第 49 行形参，类型 const FLyraVerbMessage&",
+          "const 引用：只读、不拷贝",
+          "为什么用引用：结构体含三个 FGameplayTagContainer（各有 TArray），按值拷贝代价高"
+        ]
+      }
+    ],
+    "usage": "第 49 行照抄整行（一个 Tab 缩进）。",
+    "frequency": "常用"
+  },
+  {
+    "name": "UFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "kind": "api",
+    "line": 52,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "\tUFUNCTION(BlueprintCallable, Category = \"Lyra\")",
+    "desc": "与第 39 行逐字相同，修饰下面的 CueParametersToVerbMessage。",
+    "usage": "第 52 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static FLyraVerbMessage CueParametersToVerbMessage(const FGameplayCueParameters& Params);",
+    "kind": "method",
+    "line": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.h",
+    "raw": "\tstatic FLyraVerbMessage CueParametersToVerbMessage(const FGameplayCueParameters& Params);",
+    "desc": "声明「Cue 参数 → 消息」的反向转换；实现在 cpp 第 123~144 行，与正向互为镜像。",
+    "types": [
+      {
+        "name": "CueParametersToVerbMessage",
+        "line": 53,
+        "desclist": [
+          "第 53 行函数名，只有声明",
+          "cpp 第 123~144 行实现：OriginalTag→Verb、Instigator.Get()→Instigator、EffectCauser.Get()→Target、两个容器改名映射、RawMagnitude→Magnitude",
+          "ContextTags 无来源，cpp 第 139 行留了 @TODO",
+          "调用方写 FLyraVerbMessage M = ULyraVerbMessageHelpers::CueParametersToVerbMessage(Params);"
+        ]
+      },
+      {
+        "name": "Params",
+        "line": 53,
+        "desclist": [
+          "第 53 行形参，类型 const FGameplayCueParameters&",
+          "const 引用：只读、不拷贝",
+          "为什么用引用：该结构体字段多（十余个），按值拷贝昂贵"
+        ]
+      }
+    ],
+    "usage": "第 53 行照抄整行（一个 Tab 缩进）；第 54 行 `};` 收尾。",
+    "frequency": "偶尔"
+  }
+]

@@ -11,14 +11,14 @@
 
 // 前置声明引擎的 Pawn 基类；第 35 行 TSubclassOf<APawn> 的模板参数
 class APawn;
-// 前置声明能力集；第 39 行 TArray<TObjectPtr<ULyraAbilitySet>> 的模板参数
-class ULyraAbilitySet;
-// 前置声明能力标签关系映射；第 43 行 TObjectPtr 的目标类型
-class ULyraAbilityTagRelationshipMapping;
-// 前置声明相机模式；第 51 行 TSubclassOf<ULyraCameraMode> 的模板参数
-class ULyraCameraMode;
-// 前置声明输入配置；第 47 行 TObjectPtr 的目标类型
-class ULyraInputConfig;
+// // 前置声明能力集；第 39 行 TArray<TObjectPtr<ULyraAbilitySet>> 的模板参数
+// class ULyraAbilitySet;
+// // 前置声明能力标签关系映射；第 43 行 TObjectPtr 的目标类型
+// class ULyraAbilityTagRelationshipMapping;
+// // 前置声明相机模式；第 51 行 TSubclassOf<ULyraCameraMode> 的模板参数
+// class ULyraCameraMode;
+// // 前置声明输入配置；第 47 行 TObjectPtr 的目标类型
+// class ULyraInputConfig;
 // 前置声明 UObject；源项目原文如此，本文件不需要它的完整定义
 class UObject;
 
@@ -52,18 +52,18 @@ public:
 	TSubclassOf<APawn> PawnClass;
 
 	// 授予本 Pawn 能力系统的一组能力集；数组里每个元素都是一个能力集合资产
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lyra|Abilities")
-	TArray<TObjectPtr<ULyraAbilitySet>> AbilitySets;
+	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lyra|Abilities")
+	// TArray<TObjectPtr<ULyraAbilitySet>> AbilitySets;
 
-	// 本 Pawn 的能力标签关系映射；决定哪个标签会阻塞哪个能力
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lyra|Abilities")
-	TObjectPtr<ULyraAbilityTagRelationshipMapping> TagRelationshipMapping;
+	// // 本 Pawn 的能力标签关系映射；决定哪个标签会阻塞哪个能力
+	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lyra|Abilities")
+	// TObjectPtr<ULyraAbilityTagRelationshipMapping> TagRelationshipMapping;
 
-	// 玩家控制的 Pawn 用它创建输入映射、绑定输入动作
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lyra|Input")
-	TObjectPtr<ULyraInputConfig> InputConfig;
+	// // 玩家控制的 Pawn 用它创建输入映射、绑定输入动作
+	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lyra|Input")
+	// TObjectPtr<ULyraInputConfig> InputConfig;
 
-	// 玩家控制的 Pawn 的默认相机模式
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lyra|Camera")
-	TSubclassOf<ULyraCameraMode> DefaultCameraMode;
+	// // 玩家控制的 Pawn 的默认相机模式
+	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lyra|Camera")
+	// TSubclassOf<ULyraCameraMode> DefaultCameraMode;
 };

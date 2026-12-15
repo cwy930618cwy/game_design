@@ -1,0 +1,96 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.cpp",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraNotificationMessage.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.cpp",
+    "raw": "#include \"LyraNotificationMessage.h\"",
+    "desc": "引入自己的头文件，把标签声明与 FLyraNotificationMessage 定义带进来。",
+    "types": [
+      {
+        "name": "FLyraNotificationMessage",
+        "line": 4,
+        "desclist": [
+          "作用：让本编译单元知道结构体布局（虽然本 .cpp 一行都没用到它的成员）",
+          "★ 本 .cpp 实际只用到标签：UE_DEFINE_GAMEPLAY_TAG 需要与 .h 第 18 行的声明配对",
+          "为什么仍然必须 include：声明与定义必须同处可见，否则链接报「无法解析的外部符号」"
+        ]
+      },
+      {
+        "name": "TAG_Lyra_AddNotification_Message",
+        "line": 14,
+        "desclist": [
+          "第 14 行 UE_DEFINE_GAMEPLAY_TAG 的第一个实参",
+          "它在 .h 第 18 行用 UE_DECLARE_GAMEPLAY_TAG_EXTERN 声明过",
+          "include 本头文件才能拿到那个声明"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraNotificationMessage.h\"；漏掉时第 14 行报标签名未声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "连续两个空行",
+    "kind": "comment_block",
+    "line": 6,
+    "endLine": 8,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.cpp",
+    "raw": "",
+    "desc": "源项目第 5~6 行是两个连续空行，把「自己的头文件」与「生成代码 include」隔开；★ 照抄，不要压成一个空行。",
+    "usage": "第 6 行写完自己的 include 后，敲两个空行（不是 1 个）；这是源项目原文的空白布局。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraNotificationMessage)",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraNotificationMessage)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 10 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraNotificationMessage)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DEFINE_GAMEPLAY_TAG(TAG_Lyra_AddNotification_Message, \"Lyra.AddNotification.Message\");",
+    "kind": "api",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.cpp",
+    "raw": "UE_DEFINE_GAMEPLAY_TAG(TAG_Lyra_AddNotification_Message, \"Lyra.AddNotification.Message\");",
+    "desc": "定义头文件第 18 行声明的原生标签；★ 字符串是标签的真实路径，全工程只在这里定义一次。",
+    "types": [
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG",
+        "line": 14,
+        "desclist": [
+          "第 14 行使用的定义宏，两参",
+          "第一个实参 TAG_Lyra_AddNotification_Message —— 变量名，必须与 .h 第 18 行声明逐字一致",
+          "第二个实参 \"Lyra.AddNotification.Message\" —— 标签路径字符串",
+          "作用：构造一个全局的 FNativeGameplayTag 对象，构造时向标签管理器注册",
+          "一个标签全工程只能定义一次，多处定义会报 LNK2005"
+        ]
+      },
+      {
+        "name": "\"Lyra.AddNotification.Message\"",
+        "line": 14,
+        "desclist": [
+          "第 14 行第二个实参，标签的真实层级路径",
+          "★ 一个字都不能改：改了运行时按 TAG 查标签会找不到，且与 ini 里的标签表对不上",
+          "层级含义：Lyra（项目根）→ AddNotification（业务域）→ Message（具体用途）",
+          "与变量名的对应：TAG_Lyra_AddNotification_Message ← Lyra.AddNotification.Message（点换下划线）"
+        ]
+      }
+    ],
+    "usage": "第 14 行照抄整行（结尾分号不能少）；去掉它 .h 第 18 行的声明就变成「只有声明没有定义」，其他文件引用标签会报 LNK2001「无法解析的外部符号」。",
+    "frequency": "必然有"
+  }
+]

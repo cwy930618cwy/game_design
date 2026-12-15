@@ -1,0 +1,295 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraTaggedActor.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "#include \"LyraTaggedActor.h\"",
+    "desc": "引入自己的头文件；★ 与第 7 行的 UnrealType.h 之间没有空行（源项目原文）。",
+    "types": [
+      {
+        "name": "ALyraTaggedActor",
+        "line": 13,
+        "desclist": [
+          "第 13/19/27 行三个函数定义的类名",
+          "作用：拿到 .h 第 21~49 行的类定义，.cpp 才能给三个函数下定义",
+          "顺带带进 AActor、IGameplayTagAssetInterface、FGameplayTagContainer"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraTaggedActor.h\"；漏掉时第 13 行报 C2653。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"UObject/UnrealType.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "#include \"UObject/UnrealType.h\"",
+    "desc": "引入属性反射头文件；FProperty 完整定义与 GET_MEMBER_NAME_CHECKED 宏都在这里。",
+    "types": [
+      {
+        "name": "FProperty",
+        "line": 27,
+        "desclist": [
+          "第 27 行 bool ALyraTaggedActor::CanEditChange(const FProperty* InProperty) const 的形参类型",
+          "它是什么：UE 反射属性的基类",
+          "第 31 行 InProperty->GetFName() 调它的成员",
+          "★ 为什么 .h 不需要 include：那里只是指针，Actor.h 包含链已带进声明",
+          "★ 为什么 .cpp 必须 include：要调 GetFName()，前置声明不够"
+        ]
+      },
+      {
+        "name": "GET_MEMBER_NAME_CHECKED",
+        "line": 31,
+        "desclist": [
+          "第 31 行使用的编译期检查宏",
+          "作用：检查「AActor 里真有 Tags 成员」，没有就编译报错",
+          "返回该成员名对应的 FName，与 InProperty->GetFName() 比较",
+          "拼错成员名不会拖到运行时才出事"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"UObject/UnrealType.h\"（★ 紧贴第 4 行，中间只有两行中文注释、无空行）；漏掉时第 31 行报 C2027。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraTaggedActor)",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraTaggedActor)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 10 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraTaggedActor)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ALyraTaggedActor::ALyraTaggedActor(const FObjectInitializer& ObjectInitializer)",
+    "kind": "constructor",
+    "line": 13,
+    "endLine": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "ALyraTaggedActor::ALyraTaggedActor(const FObjectInitializer& ObjectInitializer)",
+    "desc": "构造函数实现，第 13~16 行；只把 ObjectInitializer 转发给父类，函数体为空。",
+    "types": [
+      {
+        "name": "★ 不重复默认参数",
+        "line": 13,
+        "desclist": [
+          ".h 第 29 行有 = FObjectInitializer::Get()",
+          "本行只有形参、没有 = FObjectInitializer::Get()",
+          "写了会报「默认参数重定义」",
+          "对比 15 号 .cpp 构造形参：那里本来就没有默认值"
+        ]
+      },
+      {
+        "name": "ObjectInitializer",
+        "line": 13,
+        "desclist": [
+          "第 13 行形参名",
+          "第 14 行 : Super(ObjectInitializer) 原样转发给 AActor",
+          "本函数不用它做别的事",
+          "函数体第 15~16 行是空的两行 { }（★ 与 15 号的 {} 单行不同）"
+        ]
+      }
+    ],
+    "usage": "第 13 行照抄整行（★ 不写 = FObjectInitializer::Get()）；第 14 行 : Super(ObjectInitializer)、第 15 行 {、第 16 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": ": Super(ObjectInitializer)",
+    "kind": "api",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "\t: Super(ObjectInitializer)",
+    "desc": "初始化列表，把 ObjectInitializer 转发给父类 AActor 的构造函数。",
+    "types": [
+      {
+        "name": "Super",
+        "line": 14,
+        "desclist": [
+          "第 14 行（以及第 37 行）使用的 UE 宏",
+          "这里展开后是 AActor（主基类）",
+          "第 37 行 return Super::CanEditChange(InProperty) 也是同一个宏",
+          "★ 缩进：一个 Tab，冒号在行首"
+        ]
+      }
+    ],
+    "usage": "第 14 行写一个 Tab 再写 : Super(ObjectInitializer)；★ 冒号前是一个 Tab，不是空格。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ALyraTaggedActor::GetOwnedGameplayTags(FGameplayTagContainer& TagContainer) const",
+    "kind": "method",
+    "line": 19,
+    "endLine": 23,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "void ALyraTaggedActor::GetOwnedGameplayTags(FGameplayTagContainer& TagContainer) const",
+    "desc": "实现 .h 第 33 行声明的接口函数，第 19~23 行；把本 Actor 的标签追加到调用方容器。",
+    "types": [
+      {
+        "name": "GetOwnedGameplayTags",
+        "line": 19,
+        "desclist": [
+          "第 19 行类名::函数名 的形式，对应 .h 第 33 行的声明",
+          "函数体只有一句：TagContainer.AppendTags(StaticGameplayTags)",
+          "形参是 FGameplayTagContainer& 非 const 引用，末尾 const 与 .h 一致",
+          "作用：GAS / 交互 / UI 用统一方式问「这个 Actor 带哪些标签」"
+        ]
+      },
+      {
+        "name": "TagContainer",
+        "line": 19,
+        "desclist": [
+          "第 19 行形参，调用方给一个容器（通常为空）",
+          "第 22 行 TagContainer.AppendTags(StaticGameplayTags) 往里追加",
+          "★ 非 const 引用：要能改调用方的容器"
+        ]
+      }
+    ],
+    "usage": "第 19 行照抄整行，第 20 行 {、第 23 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TagContainer.AppendTags(StaticGameplayTags);",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "\tTagContainer.AppendTags(StaticGameplayTags);",
+    "desc": "把 StaticGameplayTags 追加到调用方容器；★ AppendTags 是「追加」不是「覆盖」。",
+    "types": [
+      {
+        "name": "AppendTags",
+        "line": 22,
+        "desclist": [
+          "第 22 行 FGameplayTagContainer::AppendTags 调用",
+          "作用：把参数容器里的标签全部追加进来，不清空原有内容",
+          "★ 对比 Reset() / 赋值 =：那些会清掉调用方已有标签",
+          "★ 若写成 TagContainer = StaticGameplayTags 就丢掉调用方原有的标签",
+          "实参 StaticGameplayTags 是 .h 第 48 行的成员"
+        ]
+      }
+    ],
+    "usage": "第 22 行写一个 Tab 再写 TagContainer.AppendTags(StaticGameplayTags);；★ 不要写成赋值。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#if WITH_EDITOR",
+    "kind": "api",
+    "line": 26,
+    "endLine": 39,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "#if WITH_EDITOR",
+    "desc": "条件编译块，整块第 26~39 行；★ 与 .h 第 38~41 行成对出现，打包构建里块内代码全部消失。",
+    "types": [
+      {
+        "name": "WITH_EDITOR",
+        "line": 26,
+        "desclist": [
+          "第 26 行条件编译的判断对象",
+          "★ #if 与第 39 行 #endif 都必须顶格写、不缩进",
+          "打包构建里 CanEditChange 的定义整个不参与编译，所以链接不会找不到符号",
+          "对比 .h 第 38 行：声明与定义两处都要包"
+        ]
+      }
+    ],
+    "usage": "第 26 行顶格写 #if WITH_EDITOR，第 39 行顶格写 #endif；中间放 CanEditChange 的实现。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bool ALyraTaggedActor::CanEditChange(const FProperty* InProperty) const",
+    "kind": "method",
+    "line": 27,
+    "endLine": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "bool ALyraTaggedActor::CanEditChange(const FProperty* InProperty) const",
+    "desc": "实现 .h 第 40 行声明的编辑器函数，第 27~38 行；禁掉 AActor 原生的 Tags 属性。",
+    "types": [
+      {
+        "name": "CanEditChange",
+        "line": 27,
+        "desclist": [
+          "第 27 行类名::函数名 的形式，对应 .h 第 40 行的声明",
+          "函数体：若属性名是 AActor::Tags 则 return false，否则 return Super::CanEditChange(InProperty)",
+          "作用：强制所有标签走 StaticGameplayTags，避免两套体系混用",
+          "★ 末尾 const、没有 override（override 只写在 .h 声明里）"
+        ]
+      },
+      {
+        "name": "InProperty",
+        "line": 27,
+        "desclist": [
+          "第 27 行形参，类型 const FProperty*",
+          "第 31 行 InProperty->GetFName() 取属性名",
+          "第 37 行原样传给 Super::CanEditChange(InProperty)"
+        ]
+      }
+    ],
+    "usage": "第 27 行照抄整行，第 28 行 {、第 38 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (InProperty->GetFName() == GET_MEMBER_NAME_CHECKED(AActor, Tags))",
+    "kind": "api",
+    "line": 31,
+    "endLine": 34,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "\tif (InProperty->GetFName() == GET_MEMBER_NAME_CHECKED(AActor, Tags))",
+    "desc": "判断当前属性是不是 AActor 原生的 Tags；是则第 33 行返回 false。",
+    "types": [
+      {
+        "name": "GetFName",
+        "line": 31,
+        "desclist": [
+          "第 31 行 FProperty 的成员函数调用",
+          "作用：取属性名（FName）",
+          "★ 需要第 7 行的 UObject/UnrealType.h 提供完整定义"
+        ]
+      },
+      {
+        "name": "GET_MEMBER_NAME_CHECKED(AActor, Tags)",
+        "line": 31,
+        "desclist": [
+          "第 31 行比较的右值",
+          "编译期检查 AActor 里真有 Tags 成员，返回对应 FName",
+          "AActor::Tags 是 FName 数组（编辑器老字段），Lyra 不愿策划改它",
+          "拼错成员名会直接编译报错"
+        ]
+      }
+    ],
+    "usage": "第 31 行写一个 Tab 再照抄整行；第 32 行 {、第 33 行 return false;、第 34 行 }。",
+    "frequency": "常用"
+  },
+  {
+    "name": "return Super::CanEditChange(InProperty);",
+    "kind": "api",
+    "line": 37,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraTaggedActor.cpp",
+    "raw": "\treturn Super::CanEditChange(InProperty);",
+    "desc": "其他属性交给父类 AActor 正常判断；★ 第 35 行是空行（源项目原文）。",
+    "types": [
+      {
+        "name": "Super::CanEditChange",
+        "line": 37,
+        "desclist": [
+          "第 37 行调用的父类虚函数",
+          "Super 展开后是 AActor",
+          "形参 InProperty 原样转发",
+          "返回 bool：true 允许编辑、false 禁止"
+        ]
+      }
+    ],
+    "usage": "第 37 行写一个 Tab 再写 return Super::CanEditChange(InProperty);；★ 前面第 35 行留一个空行。",
+    "frequency": "必然有"
+  }
+]

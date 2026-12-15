@@ -1,0 +1,768 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraVerbMessageHelpers.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "#include \"LyraVerbMessageHelpers.h\"",
+    "desc": "引入自己的头文件，把 ULyraVerbMessageHelpers 的类声明与四个函数声明带进来。",
+    "types": [
+      {
+        "name": "ULyraVerbMessageHelpers",
+        "line": 40,
+        "desclist": [
+          "第 40/71/99/123 行四个函数定义的类名",
+          "作用：拿到头文件第 31~54 行的类定义，.cpp 才能给出四个静态函数的实现"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraVerbMessageHelpers.h\"；漏掉时第 40 行报 C2653。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameFramework/Pawn.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "#include \"GameFramework/Pawn.h\"",
+    "desc": "引入 Pawn 类完整定义，三段式查找的第三段要用它的 GetPlayerState / GetController。",
+    "types": [
+      {
+        "name": "APawn",
+        "line": 57,
+        "desclist": [
+          "第 57/88 行 Cast<APawn>(Object) 的转型目标",
+          "它是什么：可被控制器操控的实体基类，继承链 APawn → AActor → UObject",
+          "里面有什么（本文件用到两个）：GetPlayerState() —— 返回被哪个 PlayerState 控制（AI Pawn 返回 nullptr）；GetController() —— 返回当前 AController（可能是 AIController）",
+          "为什么用它：调用方可能直接把 Pawn 传进消息当 Instigator",
+          "为什么必须 include 完整定义：Cast 内部访问 UClass 元信息，且调用了成员函数"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"GameFramework/Pawn.h\"；漏掉时第 57 行报 C2065「APawn 未定义」、第 60/91 行报成员函数不存在。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameFramework/PlayerController.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "#include \"GameFramework/PlayerController.h\"",
+    "desc": "引入玩家控制器完整定义，第一段 Cast 与第 84 行返回值都依赖它。",
+    "types": [
+      {
+        "name": "APlayerController",
+        "line": 43,
+        "desclist": [
+          "第 43/74 行 Cast<APlayerController>(Object)、第 91 行 Cast<APlayerController>(GetController())",
+          "它是什么：玩家的输入与网络接口，继承链 APlayerController → AController → AActor → UObject",
+          "里面有什么（本文件用到）：PlayerState（成员指针）；另有 PlayerCameraManager、InputComponent、GetPawn()、ClientMessage()",
+          "第 46 行 return PC->PlayerState; 直接读成员",
+          "为什么必须 include 完整定义：Cast + 成员访问"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"GameFramework/PlayerController.h\"；漏掉时第 43 行 Cast 报未定义，第 46 行 PC->PlayerState 报成员不存在。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameFramework/PlayerState.h\"",
+    "kind": "using",
+    "line": 11,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "#include \"GameFramework/PlayerState.h\"",
+    "desc": "引入玩家状态完整定义，第二段 Cast 与 GetPlayerController 调用都依赖它。",
+    "types": [
+      {
+        "name": "APlayerState",
+        "line": 50,
+        "desclist": [
+          "第 50/81 行 Cast<APlayerState>(Object) 的转型目标",
+          "它是什么：玩家的持久状态对象，继承链 APlayerState → AInfo → AActor → UObject",
+          "里面有什么（本文件用到）：GetPlayerController()；另有 PlayerName、Score、CompressedPing、Pawn、GetOwningPlayerController",
+          "第 53 行 return TargetPS; 直接返回自己、第 84 行 return TargetPS->GetPlayerController();",
+          "为什么必须 include：Cast + 成员函数调用"
+        ]
+      }
+    ],
+    "usage": "第 11 行原样写 #include \"GameFramework/PlayerState.h\"；漏掉时第 50 行 Cast 报未定义，第 84 行 GetPlayerController 报成员不存在。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayEffectTypes.h\"",
+    "kind": "using",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "#include \"GameplayEffectTypes.h\"",
+    "desc": "引入 GAS 的效果类型头文件，FGameplayCueParameters 的完整定义来自这里；★ 本文件第一次用到 GameplayAbilities 模块。",
+    "types": [
+      {
+        "name": "FGameplayCueParameters",
+        "line": 99,
+        "desclist": [
+          "第 99 行返回值类型、第 102 行 FGameplayCueParameters Result; 局部变量（按值定义，必须完整定义）",
+          "第 123 行形参 const FGameplayCueParameters& Params",
+          "它是什么：GAS 播放 Cue 时携带的参数包，普通 USTRUCT",
+          "里面有什么（本文件用到六个）：OriginalTag、Instigator（TWeakObjectPtr<AActor>）、EffectCauser（TWeakObjectPtr<AActor>）、AggregatedSourceTags、AggregatedTargetTags、RawMagnitude（float）",
+          "★ 没有 ContextTags 槽位 —— 这是两处 @TODO 的根因",
+          "为什么必须 include：第 102 行按值定义局部变量，要 sizeof"
+        ]
+      }
+    ],
+    "usage": "第 13 行原样写 #include \"GameplayEffectTypes.h\"；漏掉时第 99 行报 C2027「使用了未定义类型」。该头文件来自 GameplayAbilities 模块，已在 LyraGame.Build.cs 第 58 行启用。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Messages/LyraVerbMessage.h\"",
+    "kind": "using",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "#include \"Messages/LyraVerbMessage.h\"",
+    "desc": "引入 09 号的消息结构完整定义；★ 带 Messages/ 前缀，本工程第一次出现子目录 include。",
+    "types": [
+      {
+        "name": "FLyraVerbMessage",
+        "line": 25,
+        "desclist": [
+          "第 25 行 FString FLyraVerbMessage::ToString() const —— 09 号头文件第 60 行声明的实现",
+          "第 99 行形参 const FLyraVerbMessage& Message、第 102 行起逐个读它的字段",
+          "第 123 行返回类型、第 126 行 FLyraVerbMessage Result; 局部变量、第 129 行起逐个写它的字段",
+          "它是什么：动词消息结构体（S06 第 9 轮已建），七个字段",
+          "为什么带 Messages/ 前缀：UBT 把模块根 Source\\LyraGame\\ 加入 include 路径，所以从模块根往下数要带子目录名"
+        ]
+      }
+    ],
+    "usage": "第 15 行原样写 #include \"Messages/LyraVerbMessage.h\"；漏掉时第 25 行 ToString 报「不是 FLyraVerbMessage 的成员」，第 129 行起报字段不存在。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraVerbMessageHelpers)",
+    "kind": "using",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraVerbMessageHelpers)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 18 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraVerbMessageHelpers)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "70 个斜线的分隔线 + FLyraVerbMessage 标题",
+    "kind": "comment_block",
+    "line": 20,
+    "endLine": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "//////////////////////////////////////////////////////////////////////",
+    "desc": "水平分隔线，下面紧跟标题 FLyraVerbMessage，说明接下来这组代码属于 09 号结构体的实现。",
+    "usage": "第 20 行写一长串斜线（源项目是 70 个），第 21 行写 // FLyraVerbMessage；这是源项目的分组习惯，照抄。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FString FLyraVerbMessage::ToString() const",
+    "kind": "method",
+    "line": 25,
+    "endLine": 34,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "FString FLyraVerbMessage::ToString() const",
+    "desc": "★ 实现 09 号 LyraVerbMessage.h 第 60 行声明的 ToString()，第 25~34 行；用反射把整个结构体导出成 UE 文本格式。",
+    "types": [
+      {
+        "name": "ToString",
+        "line": 25,
+        "desclist": [
+          "第 25 行类名::函数名 的形式，对应 09 号头文件第 60 行的声明",
+          "★ 09 号没有配对的 LyraVerbMessage.cpp，实现放在本文件（源项目的组织方式）",
+          "函数体只有三句：声明局部串、反射导出、返回",
+          "不建本文件时，09 号会报 LNK2019「无法解析的外部符号 ToString」"
+        ]
+      },
+      {
+        "name": "const",
+        "line": 25,
+        "desclist": [
+          "第 25 行末尾的 const",
+          "必须与 09 号头文件第 60 行的声明完全一致，否则签名不匹配链接失败",
+          "语义：承诺不改七个字段"
+        ]
+      }
+    ],
+    "usage": "第 25 行照抄整行，第 26 行 {、第 34 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "FString HumanReadableMessage;",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tFString HumanReadableMessage;",
+    "desc": "局部变量：存放反射导出的文本结果。",
+    "types": [
+      {
+        "name": "HumanReadableMessage",
+        "line": 28,
+        "desclist": [
+          "第 28 行声明的局部变量，类型 FString",
+          "第 31 行作为 ExportText 的第一个实参（输出参数）被填充",
+          "第 33 行 return 返回它",
+          "为什么默认构造即可：ExportText 会往里写，不需要预置内容"
+        ]
+      }
+    ],
+    "usage": "第 28 行写一个 Tab 再写 FString HumanReadableMessage;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FLyraVerbMessage::StaticStruct()->ExportText(...)",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tFLyraVerbMessage::StaticStruct()->ExportText(/*out*/ HumanReadableMessage, this, /*Defaults=*/ nullptr, /*OwnerObject=*/ nullptr, PPF_None, /*ExportRootScope=*/ nullptr);",
+    "desc": "用 UE 反射把本对象的所有字段导出成标准文本格式；六个实参，其中三个行内注释标出参数语义。",
+    "types": [
+      {
+        "name": "StaticStruct",
+        "line": 31,
+        "desclist": [
+          "第 31 行调用的 USTRUCT 静态方法",
+          "作用：返回 UHT 为该结构体生成的 UScriptStruct*",
+          "为什么不用 GetClass()：USTRUCT 不是 UObject，没有 GetClass；StaticStruct 是它的反射入口"
+        ]
+      },
+      {
+        "name": "ExportText",
+        "line": 31,
+        "desclist": [
+          "第 31 行调用的 UScriptStruct 成员函数，六参",
+          "第一个 /*out*/ HumanReadableMessage —— 输出串",
+          "第二个 this —— 要导出的对象",
+          "第三个 /*Defaults=*/ nullptr —— 默认值对象（用来跳过与默认值相同的字段）",
+          "第四个 /*OwnerObject=*/ nullptr —— 所属对象（影响对象引用的显示方式）",
+          "第五个 PPF_None —— 导出标志（不美化、不加额外信息）",
+          "第六个 /*ExportRootScope=*/ nullptr —— 导出根作用域",
+          "输出形如 (Verb=Lyra.Verb.Kill,Instigator=...,Target=...,Magnitude=37.5)"
+        ]
+      },
+      {
+        "name": "为什么用反射导出而不是手写",
+        "line": 31,
+        "desclist": [
+          "零维护：以后给结构体加字段，这个函数不用改",
+          "格式统一：与 UE 编辑器里「复制属性文本」完全一致",
+          "可读：字段名自动带出来，调试时一眼看清哪个字段是什么值"
+        ]
+      }
+    ],
+    "usage": "第 31 行照抄整行（一个 Tab 缩进）；★ 三个 /*...*/ 行内注释是源项目原文，保留。",
+    "frequency": "常用"
+  },
+  {
+    "name": "return HumanReadableMessage;",
+    "kind": "api",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\treturn HumanReadableMessage;",
+    "desc": "返回导出结果；NRVO 会优化掉这次拷贝。",
+    "usage": "第 33 行写一个 Tab 再写 return HumanReadableMessage;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "70 个斜线的分隔线 + 空标题",
+    "kind": "comment_block",
+    "line": 36,
+    "endLine": 37,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "//////////////////////////////////////////////////////////////////////",
+    "desc": "第二条分隔线，下面的标题是空的（`// ` 后面什么都没有）；★ 源项目原文如此，不许补字。",
+    "usage": "第 36 行写一长串斜线，第 37 行写 `// `（两个斜线一个空格，后面留空）；作者本想写 ULyraVerbMessageHelpers 但没写。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "APlayerState* ULyraVerbMessageHelpers::GetPlayerStateFromObject(UObject* Object)",
+    "kind": "method",
+    "line": 40,
+    "endLine": 68,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "APlayerState* ULyraVerbMessageHelpers::GetPlayerStateFromObject(UObject* Object)",
+    "desc": "实现头文件第 40 行声明的函数，第 40~68 行；三段式 Cast 查找 PlayerState。",
+    "types": [
+      {
+        "name": "GetPlayerStateFromObject",
+        "line": 40,
+        "desclist": [
+          "第 40 行类名::函数名 的形式，对应头文件第 40 行的声明",
+          "三段式：Controller（读 PlayerState 成员）→ PlayerState（直接返回）→ Pawn（GetPlayerState）",
+          "三段都失败时第 67 行 return nullptr"
+        ]
+      },
+      {
+        "name": "Object",
+        "line": 40,
+        "desclist": [
+          "第 40 行形参，类型 UObject*",
+          "第 43/50/57 行三次 Cast 的实参",
+          "作用：任意对象，函数自己判断它是哪种"
+        ]
+      }
+    ],
+    "usage": "第 40 行照抄整行，第 41 行 {、第 68 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "if (APlayerController* PC = Cast<APlayerController>(Object))",
+    "kind": "api",
+    "line": 43,
+    "endLine": 47,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tif (APlayerController* PC = Cast<APlayerController>(Object))",
+    "desc": "第一段：传进来的是 Controller，直接读它的 PlayerState 成员返回。",
+    "types": [
+      {
+        "name": "Cast",
+        "line": 43,
+        "desclist": [
+          "第 43/50/57/74/81/88/91 行调用的 UE 转型模板",
+          "作用：运行时安全转型，失败返回 nullptr；内部用 UClass 元信息判断",
+          "与 static_cast 的区别：static_cast 不做检查；Cast 可放 if 条件里判空",
+          "支持父子类：子类对象能 Cast 成父类类型"
+        ]
+      },
+      {
+        "name": "PC",
+        "line": 43,
+        "desclist": [
+          "第 43 行 if 条件里声明的局部指针，作用域仅第 43~47 行",
+          "第 46 行 PC->PlayerState 读成员",
+          "非空即表示转型成功",
+          "注意 APlayerController 的 PlayerState 是公开成员，不是函数"
+        ]
+      }
+    ],
+    "usage": "第 43 行写一个 Tab 再写 if (APlayerController* PC = Cast<APlayerController>(Object))；第 44 行 {、第 46 行 return、第 47 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (APlayerState* TargetPS = Cast<APlayerState>(Object))",
+    "kind": "api",
+    "line": 50,
+    "endLine": 54,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tif (APlayerState* TargetPS = Cast<APlayerState>(Object))",
+    "desc": "第二段：传进来本来就是 PlayerState，直接返回自己。",
+    "types": [
+      {
+        "name": "TargetPS",
+        "line": 50,
+        "desclist": [
+          "第 50 行 if 条件里声明的局部指针",
+          "第 53 行 return TargetPS; 直接返回",
+          "★ 注意第 60 行有一个同名的 TargetPS，但作用域在另一个 if 块里，不冲突"
+        ]
+      }
+    ],
+    "usage": "第 50 行写一个 Tab 再写 if (APlayerState* TargetPS = Cast<APlayerState>(Object))；第 51 行 {、第 53 行 return、第 54 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "if (APawn* TargetPawn = Cast<APawn>(Object))",
+    "kind": "api",
+    "line": 57,
+    "endLine": 65,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tif (APawn* TargetPawn = Cast<APawn>(Object))",
+    "desc": "第三段：传进来是 Pawn，走 GetPlayerState() 拿（AI 控制的 Pawn 会返回 nullptr，所以要再判）。",
+    "types": [
+      {
+        "name": "TargetPawn",
+        "line": 57,
+        "desclist": [
+          "第 57 行 if 条件里声明的局部指针",
+          "第 60 行 TargetPawn->GetPlayerState() 调用的接收者",
+          "第 88 行有同名的，但作用域不同"
+        ]
+      },
+      {
+        "name": "GetPlayerState",
+        "line": 60,
+        "desclist": [
+          "第 60 行 APawn 的成员函数，无参",
+          "作用：返回控制本 Pawn 的 PlayerState",
+          "对 AI 控制的 Pawn（没有 PlayerState）返回 nullptr",
+          "所以这里必须再套一层 if 判空"
+        ]
+      }
+    ],
+    "usage": "第 57 行写一个 Tab 再写 if (APawn* TargetPawn = Cast<APawn>(Object))；第 58 行 {、第 60 行内层 if、第 63 行 return、第 64~65 行双层 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return nullptr;",
+    "kind": "api",
+    "line": 67,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\treturn nullptr;",
+    "desc": "三段都没命中时返回空指针。",
+    "usage": "第 67 行写一个 Tab 再写 return nullptr;；第 95 行是另一个函数里的同款兜底。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "APlayerController* ULyraVerbMessageHelpers::GetPlayerControllerFromObject(UObject* Object)",
+    "kind": "method",
+    "line": 71,
+    "endLine": 96,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "APlayerController* ULyraVerbMessageHelpers::GetPlayerControllerFromObject(UObject* Object)",
+    "desc": "实现头文件第 45 行声明的函数，第 71~96 行；同样三段式，但目标是 PlayerController。",
+    "types": [
+      {
+        "name": "GetPlayerControllerFromObject",
+        "line": 71,
+        "desclist": [
+          "第 71 行类名::函数名 的形式，对应头文件第 45 行的声明",
+          "三段式：Controller（直接返回）→ PlayerState（GetPlayerController）→ Pawn（Cast GetController）",
+          "★ 第三段必须 Cast：GetController() 返回 AController，可能是 AIController"
+        ]
+      }
+    ],
+    "usage": "第 71 行照抄整行，第 72 行 {、第 96 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "return TargetPS->GetPlayerController();",
+    "kind": "api",
+    "line": 84,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\t\treturn TargetPS->GetPlayerController();",
+    "desc": "从 PlayerState 反查它的 PlayerController。",
+    "types": [
+      {
+        "name": "GetPlayerController",
+        "line": 84,
+        "desclist": [
+          "第 84 行 APlayerState 的成员函数，无参",
+          "作用：返回该 PlayerState 关联的 APlayerController",
+          "离线/观战状态下可能返回 nullptr，源项目直接透传不判空"
+        ]
+      }
+    ],
+    "usage": "第 84 行写两个 Tab 再写 return TargetPS->GetPlayerController();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return Cast<APlayerController>(TargetPawn->GetController());",
+    "kind": "api",
+    "line": 91,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\t\treturn Cast<APlayerController>(TargetPawn->GetController());",
+    "desc": "Pawn 分支：先取 Controller，再 Cast 成 PlayerController（AI Pawn 的 Controller 是 AIController，Cast 会失败）。",
+    "types": [
+      {
+        "name": "GetController",
+        "line": 91,
+        "desclist": [
+          "第 91 行 APawn 的成员函数，无参",
+          "返回 AController*，可能是 APlayerController 或 AIController",
+          "所以外层必须再 Cast 一次"
+        ]
+      }
+    ],
+    "usage": "第 91 行写两个 Tab 再写 return Cast<APlayerController>(TargetPawn->GetController());。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayCueParameters ULyraVerbMessageHelpers::VerbMessageToCueParameters(const FLyraVerbMessage& Message)",
+    "kind": "method",
+    "line": 99,
+    "endLine": 120,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "FGameplayCueParameters ULyraVerbMessageHelpers::VerbMessageToCueParameters(const FLyraVerbMessage& Message)",
+    "desc": "实现头文件第 49 行声明的正向转换，第 99~120 行；六个字段逐个映射，ContextTags 无处安放。",
+    "types": [
+      {
+        "name": "VerbMessageToCueParameters",
+        "line": 99,
+        "desclist": [
+          "第 99 行类名::函数名 的形式，对应头文件第 49 行的声明",
+          "字段映射：Verb→OriginalTag、Instigator→Instigator、Target→EffectCauser、两个标签容器改名、Magnitude→RawMagnitude",
+          "★ 两处改名：Target→EffectCauser、InstigatorTags→AggregatedSourceTags",
+          "ContextTags 丢了，第 115 行留了 @TODO"
+        ]
+      },
+      {
+        "name": "Message",
+        "line": 99,
+        "desclist": [
+          "第 99 行形参，类型 const FLyraVerbMessage&",
+          "const 引用：只读不拷贝",
+          "第 105 行起逐个读它的字段"
+        ]
+      }
+    ],
+    "usage": "第 99 行照抄整行，第 100 行 {、第 120 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "FGameplayCueParameters Result;",
+    "kind": "api",
+    "line": 102,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tFGameplayCueParameters Result;",
+    "desc": "局部变量：结果参数，字段先保持默认值，下面逐个赋值。",
+    "types": [
+      {
+        "name": "Result",
+        "line": 102,
+        "desclist": [
+          "第 102 行声明的局部变量，按值定义所以必须 include 完整定义",
+          "第 105~116 行逐字段赋值",
+          "第 119 行 return 返回",
+          "为什么按值定义：函数返回类型就是它，直接用返回值语义最自然"
+        ]
+      }
+    ],
+    "usage": "第 102 行写一个 Tab 再写 FGameplayCueParameters Result;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Result.OriginalTag = Message.Verb;",
+    "kind": "api",
+    "line": 105,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tResult.OriginalTag = Message.Verb;",
+    "desc": "字段映射 1：Verb（动词标签）→ OriginalTag（原始标签），★ 两侧名字不同。",
+    "types": [
+      {
+        "name": "OriginalTag",
+        "line": 105,
+        "desclist": [
+          "第 105 行 FGameplayCueParameters 的成员，类型 FGameplayTag",
+          "语义：这个 Cue 是由哪个标签触发的",
+          "与 Message.Verb 同类型（都是 FGameplayTag），所以直接赋值"
+        ]
+      }
+    ],
+    "usage": "第 105 行写一个 Tab 再写 Result.OriginalTag = Message.Verb;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Result.Instigator = Cast<AActor>(Message.Instigator);",
+    "kind": "api",
+    "line": 107,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tResult.Instigator = Cast<AActor>(Message.Instigator);",
+    "desc": "字段映射 2：Instigator（UObject）→ Instigator（AActor），需要 Cast。",
+    "types": [
+      {
+        "name": "Cast<AActor>",
+        "line": 107,
+        "desclist": [
+          "第 107/109 行调用的转型",
+          "作用：Message 里存的是 TObjectPtr<UObject>（最宽），Cue 参数要 AActor*",
+          "Cast 失败返回 nullptr（比如发起者是 UGameplayAbility 而非 Actor）",
+          "源项目不判空，直接赋 nullptr"
+        ]
+      }
+    ],
+    "usage": "第 107 行写一个 Tab 再写 Result.Instigator = Cast<AActor>(Message.Instigator);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Result.EffectCauser = Cast<AActor>(Message.Target);",
+    "kind": "api",
+    "line": 109,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tResult.EffectCauser = Cast<AActor>(Message.Target);",
+    "desc": "字段映射 3：Target → EffectCauser，★ 两侧名字完全不同。",
+    "types": [
+      {
+        "name": "EffectCauser",
+        "line": 109,
+        "desclist": [
+          "第 109 行 FGameplayCueParameters 的成员，类型 TWeakObjectPtr<AActor>",
+          "语义：效果的承受者 / 被作用对象",
+          "★ 与 Message.Target 语义对应，但 Cue 系统叫 EffectCauser 而不是 Target",
+          "赋值时 TObjectPtr → TWeakObjectPtr 有隐式转换"
+        ]
+      }
+    ],
+    "usage": "第 109 行写一个 Tab 再写 Result.EffectCauser = Cast<AActor>(Message.Target);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Result.AggregatedSourceTags = Message.InstigatorTags;",
+    "kind": "api",
+    "line": 111,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tResult.AggregatedSourceTags = Message.InstigatorTags;",
+    "desc": "字段映射 4：InstigatorTags → AggregatedSourceTags，★ 名字不同但类型相同。",
+    "types": [
+      {
+        "name": "AggregatedSourceTags",
+        "line": 111,
+        "desclist": [
+          "第 111 行 FGameplayCueParameters 的成员，类型 FGameplayTagContainer",
+          "语义：来源方（发起者）聚合后的标签",
+          "与 Message.InstigatorTags 同类型，直接赋值（容器拷贝）"
+        ]
+      }
+    ],
+    "usage": "第 111 行写一个 Tab 再写 Result.AggregatedSourceTags = Message.InstigatorTags;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Result.AggregatedTargetTags = Message.TargetTags;",
+    "kind": "api",
+    "line": 113,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tResult.AggregatedTargetTags = Message.TargetTags;",
+    "desc": "字段映射 5：TargetTags → AggregatedTargetTags，★ 名字不同但类型相同。",
+    "types": [
+      {
+        "name": "AggregatedTargetTags",
+        "line": 113,
+        "desclist": [
+          "第 113 行 FGameplayCueParameters 的成员，类型 FGameplayTagContainer",
+          "语义：承受方聚合后的标签",
+          "与 Message.TargetTags 同类型，直接赋值"
+        ]
+      }
+    ],
+    "usage": "第 113 行写一个 Tab 再写 Result.AggregatedTargetTags = Message.TargetTags;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "//@TODO: = Message.ContextTags;",
+    "kind": "comment_block",
+    "line": 114,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\t//@TODO: = Message.ContextTags;",
+    "desc": "源项目遗留 TODO：正向转换时 Message.ContextTags 没有对应的 Cue 字段可装。",
+    "usage": "第 114 行照抄（一个 Tab 缩进）；★ 英文原样保留，不许删、不许改成中文、不许自己加实现。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Result.RawMagnitude = Message.Magnitude;",
+    "kind": "api",
+    "line": 116,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tResult.RawMagnitude = Message.Magnitude;",
+    "desc": "字段映射 6：Magnitude（double）→ RawMagnitude（float），★ 窄化转换。",
+    "types": [
+      {
+        "name": "RawMagnitude",
+        "line": 116,
+        "desclist": [
+          "第 116 行 FGameplayCueParameters 的成员，类型 float",
+          "与 Message.Magnitude（double）的精度不同",
+          "double → float 会丢精度，源项目就这么写，不改"
+        ]
+      }
+    ],
+    "usage": "第 116 行写一个 Tab 再写 Result.RawMagnitude = Message.Magnitude;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return Result;",
+    "kind": "api",
+    "line": 119,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\treturn Result;",
+    "desc": "返回填充好的参数；NRVO 优化掉拷贝。",
+    "usage": "第 119 行写一个 Tab 再写 return Result;；第 143 行是反向函数里的同款。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FLyraVerbMessage ULyraVerbMessageHelpers::CueParametersToVerbMessage(const FGameplayCueParameters& Params)",
+    "kind": "method",
+    "line": 123,
+    "endLine": 144,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "FLyraVerbMessage ULyraVerbMessageHelpers::CueParametersToVerbMessage(const FGameplayCueParameters& Params)",
+    "desc": "实现头文件第 53 行声明的反向转换，第 123~144 行；与正向互为镜像。",
+    "types": [
+      {
+        "name": "CueParametersToVerbMessage",
+        "line": 123,
+        "desclist": [
+          "第 123 行类名::函数名 的形式，对应头文件第 53 行的声明",
+          "字段映射：OriginalTag→Verb、Instigator.Get()→Instigator、EffectCauser.Get()→Target、两个容器改名、RawMagnitude→Magnitude",
+          "★ 与正向的改名方向相反：EffectCauser→Target、AggregatedSourceTags→InstigatorTags",
+          "ContextTags 无来源，第 139 行留了 @TODO"
+        ]
+      },
+      {
+        "name": "Params",
+        "line": 123,
+        "desclist": [
+          "第 123 行形参，类型 const FGameplayCueParameters&",
+          "const 引用：只读不拷贝",
+          "第 129 行起逐个读它的字段"
+        ]
+      }
+    ],
+    "usage": "第 123 行照抄整行，第 124 行 {、第 144 行 } 收尾。",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "FLyraVerbMessage Result;",
+    "kind": "api",
+    "line": 126,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tFLyraVerbMessage Result;",
+    "desc": "局部变量：结果消息，七个字段先保持默认值，下面逐个赋值。",
+    "types": [
+      {
+        "name": "Result",
+        "line": 126,
+        "desclist": [
+          "第 126 行声明的局部变量，按值定义所以必须 include 完整定义",
+          "第 129~140 行逐字段赋值",
+          "第 143 行 return 返回",
+          "★ 与第 102 行的 Result 同名但类型不同，分属两个函数"
+        ]
+      }
+    ],
+    "usage": "第 126 行写一个 Tab 再写 FLyraVerbMessage Result;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Result.Instigator = Params.Instigator.Get();",
+    "kind": "api",
+    "line": 131,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\tResult.Instigator = Params.Instigator.Get();",
+    "desc": "反向映射：Instigator（TWeakObjectPtr<AActor>）→ Instigator（TObjectPtr<UObject>），要先 .Get() 取裸指针。",
+    "types": [
+      {
+        "name": ".Get()",
+        "line": 131,
+        "desclist": [
+          "第 131/133 行调用的 TWeakObjectPtr 成员函数",
+          "作用：取弱指针指向的裸 AActor*，目标已被 GC 时返回 nullptr",
+          "为什么必须 .Get()：弱指针不能直接赋给 TObjectPtr",
+          "源项目不判空：消息系统保证这些指针在消息存活期内有效"
+        ]
+      }
+    ],
+    "usage": "第 131 行写一个 Tab 再写 Result.Instigator = Params.Instigator.Get();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "//@TODO: Result.ContextTags = ???;",
+    "kind": "comment_block",
+    "line": 138,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraVerbMessageHelpers.cpp",
+    "raw": "\t//@TODO: Result.ContextTags = ???;",
+    "desc": "源项目遗留 TODO：反向转换时 Cue 参数里没有 ContextTags 的来源。",
+    "usage": "第 138 行照抄（一个 Tab 缩进）；★ 英文与三个问号原样保留，不许删、不许改。",
+    "frequency": "必然有"
+  }
+]

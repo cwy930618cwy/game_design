@@ -1,0 +1,661 @@
+[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，防止 FInteractionOption 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"CoreMinimal.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "#include \"CoreMinimal.h\"",
+    "desc": "引入引擎基础类型全家桶；FText、TSubclassOf、TSoftClassPtr、TScriptInterface、TObjectPtr 都由它带进。",
+    "types": [
+      {
+        "name": "FText",
+        "line": 46,
+        "desclist": [
+          "第 35 行 FText Text; 与第 39 行 FText SubText; 的类型",
+          "它是什么：引擎的本地化文本类型，内部存 FTextHistory",
+          "里面有什么（第 82/83 行用到一样）：IdenticalTo（比底层数据）；另有 Format / FromString / IsEmpty / ToString / EqualTo",
+          "为什么用 FText 而不是 FString：交互提示文字要随语言切换",
+          "★ 第 82/83 行用的是 IdenticalTo 不是 ==，详见该条"
+        ]
+      },
+      {
+        "name": "TSubclassOf",
+        "line": 62,
+        "desclist": [
+          "第 48 行 TSubclassOf<UGameplayAbility> InteractionAbilityToGrant; 的类型模板",
+          "它是什么：硬类引用（存 UClass*），同时加载",
+          "里面有什么：Get() 取 UClass*、operator* 、operator->",
+          "★ 与第 67 行 TSoftClassPtr 对比：这个立即加载、GC 强引用",
+          "为什么技能用它：授予时要实例化实例，必须硬引用"
+        ]
+      },
+      {
+        "name": "TSoftClassPtr",
+        "line": 89,
+        "desclist": [
+          "第 67 行 TSoftClassPtr<UUserWidget> InteractionWidgetClass; 的类型模板",
+          "它是什么：软类引用（存资产路径字符串），用时才加载",
+          "里面有什么：LoadSynchronous()、IsNull()、Get()、ToString()",
+          "为什么控件用它而不是 TSubclassOf：UI 资产可能很大，交互选项一多就爆内存",
+          "★ 加载方式：Class.LoadSynchronous() 或 AsyncLoad"
+        ]
+      },
+      {
+        "name": "TScriptInterface",
+        "line": 40,
+        "desclist": [
+          "第 31 行 TScriptInterface<IInteractableTarget> InteractableTarget; 的类型模板",
+          "它是什么：同时持有 UObject 指针 + 接口指针的二元组",
+          "为什么需要两个：接口不是 UObject，GC 看不到；必须再存 UObject 让 GC 追踪生命周期",
+          "里面有什么（第 77/80 行用到两样）：GetObject() 取 UObject*、GetInterface() 取接口指针；另有 SetObject / SetInterface",
+          "★ 模板参数写 I 前缀的接口本体，不写 U 壳"
+        ]
+      },
+      {
+        "name": "TObjectPtr",
+        "line": 73,
+        "desclist": [
+          "第 56 行 TObjectPtr<UAbilitySystemComponent> TargetAbilitySystem = nullptr; 的类型模板",
+          "它是什么：UE5 的对象强引用包装，取代 UE4 裸指针",
+          "里面有什么：内部存 UObject*，编辑器构建下额外带引用链信息",
+          "为什么用 TObjectPtr 不用 TSoftObjectPtr：ASC 是运行时已存在的对象，直接指即可"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"CoreMinimal.h\"；漏掉时第 31/35/39/48/56/67 行六种类型全部报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Abilities/GameplayAbility.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "#include \"Abilities/GameplayAbility.h\"",
+    "desc": "引入技能基类头文件；UGameplayAbility、UAbilitySystemComponent、FGameplayAbilitySpecHandle 三个类型都从这里来。",
+    "types": [
+      {
+        "name": "UGameplayAbility",
+        "line": 62,
+        "desclist": [
+          "第 48 行 TSubclassOf<UGameplayAbility> 的模板参数",
+          "它是什么：GAS 里所有技能的基类，继承链 UGameplayAbility → UObject",
+          "里面有什么（本文件一个都不调）：ActivateAbility、EndAbility、CommitAbility、GetCurrentActorInfo",
+          "为什么必须完整定义：TSubclassOf 模板实例化需要 sizeof 与反射信息（不是纯指针）"
+        ]
+      },
+      {
+        "name": "UAbilitySystemComponent",
+        "line": 73,
+        "desclist": [
+          "第 56 行 TObjectPtr<UAbilitySystemComponent> 的模板参数",
+          "它是什么：GAS 的核心组件，管技能的授予 / 激活 / 属性，继承链 UAbilitySystemComponent → UActorComponent",
+          "里面有什么（本文件一个都不调）：TryActivateAbility、GiveAbility、GetOwnedGameplayTags",
+          "为什么必须完整定义：TObjectPtr<T> 里的 T 需要反射注册信息"
+        ]
+      },
+      {
+        "name": "FGameplayAbilitySpecHandle",
+        "line": 80,
+        "desclist": [
+          "第 60 行 FGameplayAbilitySpecHandle TargetInteractionAbilityHandle; 的类型",
+          "它是什么：只含一个 int32 Handle 的极小结构体（值语义）",
+          "里面有什么：Handle（int32）；提供 IsValid()",
+          "为什么不用指针：句柄本身就是编号，不持有对象",
+          "为什么需要它：同一个技能类可能被授予多次，光有类无法定位到具体那一次",
+          "用法：AbilitySystem->TryActivateAbility(TargetInteractionAbilityHandle)"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"Abilities/GameplayAbility.h\"；漏掉时第 48/56/60 行三处报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"InteractionOption.generated.h\"",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "#include \"InteractionOption.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include。",
+    "usage": "第 11 行写 #include \"InteractionOption.generated.h\"，排在所有 include 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class IInteractableTarget;",
+    "kind": "api",
+    "line": 17,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "class IInteractableTarget;",
+    "desc": "前置声明可交互目标接口；★ 写的是 I 前缀的接口本体，不是 U 壳。",
+    "types": [
+      {
+        "name": "IInteractableTarget",
+        "line": 17,
+        "desclist": [
+          "第 31 行 TScriptInterface<IInteractableTarget> InteractableTarget; 的模板参数",
+          "它是什么：本组第 19 轮才定义的接口本体，声明 GatherInteractionOptions 等方法",
+          "里面有什么（本文件直接调一个）：GetInterface() 是通过 TScriptInterface 拿到的，不是它自己的成员；它本身的方法本文件不调",
+          "★ 为什么写 I 不写 U：TScriptInterface 的模板参数必须是接口本体（与 15 号 Cast<I...> 同理）",
+          "★ 为什么只需前置声明：TScriptInterface<T> 只要求 T 是接口类型名，不需完整定义",
+          "★ 它到第 19 轮才建，但本文件仍可独立编译"
+        ]
+      }
+    ],
+    "usage": "第 17 行写 class IInteractableTarget;；★ 用 class 且带 I 前缀。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UUserWidget;",
+    "kind": "api",
+    "line": 20,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "class UUserWidget;",
+    "desc": "前置声明用户控件；第 67 行 TSoftClassPtr 的模板参数只需类型名。",
+    "types": [
+      {
+        "name": "UUserWidget",
+        "line": 20,
+        "desclist": [
+          "第 67 行 TSoftClassPtr<UUserWidget> InteractionWidgetClass; 的模板参数",
+          "它是什么：UMG 里所有控件的基类，继承链 UUserWidget → UWidget → UVisual → UObject",
+          "里面有什么（本文件一个都不调）：AddToViewport、SetVisibility、SetText",
+          "为什么只需前置声明：TSoftClassPtr 内部存的是资产路径字符串，不需要目标类型的完整定义",
+          "为什么用软引用：UI 资产可能很大，交互选项一多就爆内存"
+        ]
+      }
+    ],
+    "usage": "第 20 行写 class UUserWidget;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "/**  */ 空块注释",
+    "kind": "comment_block",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "/**  */",
+    "desc": "空块注释；★ 源项目原文就是空的（两个空格），照抄不删、不补内容。",
+    "types": [
+      {
+        "name": "空块注释",
+        "line": 22,
+        "desclist": [
+          "第 18 行 /**  */ —— 星号之间只有两个空格",
+          "源项目这里本来该写结构体说明，但 Epic 留空了",
+          "铁律：源项目细节原样保留，不补内容",
+          "对比 12 号 /** Represents one verb message */：那个有内容"
+        ]
+      }
+    ],
+    "usage": "第 18 行照抄 /**  */（★ 不要补文字，也不要删这行）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "USTRUCT(BlueprintType)",
+    "kind": "api",
+    "line": 25,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "USTRUCT(BlueprintType)",
+    "desc": "声明为蓝图可见结构体；没有 Const，交互选项是可写数据。",
+    "types": [
+      {
+        "name": "BlueprintType",
+        "line": 25,
+        "desclist": [
+          "第 20 行唯一说明符",
+          "作用：蓝图能把它当变量类型、能拆包取各字段",
+          "★ 没有 Const：与 09/10/12/14 号一致",
+          "为什么必须 BlueprintType：交互 UI 是蓝图写的，要能读这个结构体"
+        ]
+      }
+    ],
+    "usage": "第 20 行写 USTRUCT(BlueprintType)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FInteractionOption",
+    "kind": "class",
+    "line": 29,
+    "endLine": 127,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "struct FInteractionOption",
+    "desc": "定义交互选项结构体，整块第 22~97 行；七个字段 + 三个运算符重载，本组最重的纯数据结构。",
+    "types": [
+      {
+        "name": "FInteractionOption",
+        "line": 29,
+        "desclist": [
+          "成员分布：七个数据字段（31/35/39/48/56/60/67）+ 三个运算符（75/87/93）",
+          "作用：描述一次交互所需的全部信息，供 UI 显示 + 供交互系统执行",
+          "★ 五种成员类型同时出现：TScriptInterface / FText / TSubclassOf / TObjectPtr / TSoftClassPtr / 值句柄",
+          "★ 没有 LYRAGAME_API：只在 LyraGame 模块内用",
+          "为什么是 USTRUCT 不是 UCLASS：临时数据，不需要 GC 生命周期"
+        ]
+      }
+    ],
+    "usage": "第 22 行写 struct FInteractionOption，第 24 行 {、第 97 行 }; 收尾（末尾分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 32,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码插槽，必须是结构体里第一件事，负责静态结构信息与七个属性注册。",
+    "usage": "第 25 行写一个 Tab 再写 GENERATED_BODY()，紧跟第 24 行的 { 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:（第一个）",
+    "kind": "api",
+    "line": 34,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "public:",
+    "desc": "第一个访问修饰符 public；★ 对 struct 冗余，但源项目写了。",
+    "types": [
+      {
+        "name": "public:",
+        "line": 34,
+        "desclist": [
+          "第 27 行（以及第 72 行）共两个 public:",
+          "第一处管「数据字段区」，第二处管「运算符重载区」",
+          "struct 默认就是 public，两处都冗余",
+          "★ 源项目原文如此，与 14 号只有一个 public: 不同，照抄两个"
+        ]
+      }
+    ],
+    "usage": "第 27 行写 public:（顶格）；第 72 行还有第二个。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite) + TScriptInterface<IInteractableTarget> InteractableTarget;",
+    "kind": "field",
+    "line": 39,
+    "endLine": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite)",
+    "desc": "成员：可交互的目标对象；★ 只有 BlueprintReadWrite，没有 EditAnywhere。",
+    "types": [
+      {
+        "name": "InteractableTarget",
+        "line": 40,
+        "desclist": [
+          "第 31 行成员名，类型 TScriptInterface<IInteractableTarget>",
+          "作用：指向「这个选项是要跟谁交互」",
+          "赋值：SetObject(SomeActor); SetInterface(Cast<IInteractableTarget>(SomeActor));",
+          "取用：Cast<IInteractableTarget>(InteractableTarget.GetObject())",
+          "第 77 行 operator== 直接比它、第 95 行 operator< 比它的 GetInterface()",
+          "★ 没有 EditAnywhere：只能运行时由 C++ 填，编辑器不该手填"
+        ]
+      }
+    ],
+    "usage": "第 30 行写一个 Tab 再写 UPROPERTY(BlueprintReadWrite)（★ 没有 EditAnywhere），第 40 行写 TScriptInterface<IInteractableTarget> InteractableTarget;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(EditAnywhere, BlueprintReadWrite) + FText Text;",
+    "kind": "field",
+    "line": 45,
+    "endLine": 46,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tUPROPERTY(EditAnywhere, BlueprintReadWrite)",
+    "desc": "成员：交互主文本；策划可在细节面板配置。",
+    "types": [
+      {
+        "name": "Text",
+        "line": 46,
+        "desclist": [
+          "第 35 行成员名，类型 FText",
+          "作用：UI 上第一行字，如「打开宝箱」",
+          "第 82 行 Text.IdenticalTo(Other.Text) 参与相等比较",
+          "★ 有 EditAnywhere：文本要策划配"
+        ]
+      }
+    ],
+    "usage": "第 34 行写一个 Tab 再写 UPROPERTY(EditAnywhere, BlueprintReadWrite)，第 46 行写 FText Text;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(EditAnywhere, BlueprintReadWrite) + FText SubText;",
+    "kind": "field",
+    "line": 50,
+    "endLine": 51,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tUPROPERTY(EditAnywhere, BlueprintReadWrite)",
+    "desc": "成员：交互副文本；与第 34 行逐字相同的说明符。",
+    "types": [
+      {
+        "name": "SubText",
+        "line": 51,
+        "desclist": [
+          "第 39 行成员名，类型 FText",
+          "作用：UI 上第二行字，如「里面好像有东西」",
+          "第 83 行 SubText.IdenticalTo(Other.SubText) 参与相等比较",
+          "★ 说明符与 Text 完全相同，源项目两处逐字一致"
+        ]
+      }
+    ],
+    "usage": "第 38 行照抄 UPROPERTY(EditAnywhere, BlueprintReadWrite)，第 51 行写 FText SubText;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "注释：两条互斥的交互方式",
+    "kind": "comment_block",
+    "line": 53,
+    "endLine": 57,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\t// 交互方式（下面列出两条互斥路径，「或者」的关系）",
+    "desc": "章节说明，第 53~57 行：「交互方式」标题 + 分隔线 + 路径 1 的说明；英文原文已译中文。",
+    "types": [
+      {
+        "name": "//--------------------------------------------------------------",
+        "line": 42,
+        "desclist": [
+          "第 42 行纯分隔线，62 个减号",
+          "★ 纯符号，不是英文，照抄不译",
+          "文件里共三处这种线：42、63、69",
+          "★ 第 69 行的线比前两条短（源项目原文不一致）"
+        ]
+      }
+    ],
+    "usage": "第 53 行写一个 Tab 再写 // 交互方式（下面列出两条互斥路径，「或者」的关系）；第 54 行写纯分隔线；第 56 行写 // 1）往角色（Avatar）身上放一个技能，玩家执行交互时激活它。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(EditAnywhere, BlueprintReadOnly) + TSubclassOf<UGameplayAbility> InteractionAbilityToGrant;",
+    "kind": "field",
+    "line": 61,
+    "endLine": 62,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tUPROPERTY(EditAnywhere, BlueprintReadOnly)",
+    "desc": "成员：路径 1 —— 玩家靠近时授予角色的技能；★ BlueprintReadOnly 而非 ReadWrite。",
+    "types": [
+      {
+        "name": "InteractionAbilityToGrant",
+        "line": 62,
+        "desclist": [
+          "第 48 行成员名，类型 TSubclassOf<UGameplayAbility>",
+          "作用：路径 1 的载荷 —— 把技能授予角色，玩家执行交互时激活它",
+          "典型场景：开门 / 拾取 —— 交互逻辑在玩家身上",
+          "第 78 行参与相等比较（★ 该行 && 前无空格）",
+          "★ EditAnywhere + BlueprintReadOnly：策划可选技能类，但运行时蓝图不该改"
+        ]
+      }
+    ],
+    "usage": "第 47 行写一个 Tab 再写 UPROPERTY(EditAnywhere, BlueprintReadOnly)，第 62 行写 TSubclassOf<UGameplayAbility> InteractionAbilityToGrant;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "注释：// - OR - 与路径 2 说明",
+    "kind": "comment_block",
+    "line": 64,
+    "endLine": 66,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\t// — 或者 —",
+    "desc": "分隔说明，第 50~52 行：`// — 或者 —` 标记两条路径互斥，再说明路径 2；英文原文 - OR - 已译中文。",
+    "usage": "第 50 行写一个 Tab 再写 // — 或者 —；第 52 行写 // 2）让被交互的对象自己带技能系统和交互技能，改为激活它那个技能。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadOnly) + TObjectPtr<UAbilitySystemComponent> TargetAbilitySystem = nullptr;",
+    "kind": "field",
+    "line": 72,
+    "endLine": 73,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tUPROPERTY(BlueprintReadOnly)",
+    "desc": "成员：路径 2 —— 目标身上的技能系统；运行时注入，因此只有 BlueprintReadOnly。",
+    "types": [
+      {
+        "name": "TargetAbilitySystem",
+        "line": 73,
+        "desclist": [
+          "第 56 行成员名，类型 TObjectPtr<UAbilitySystemComponent>",
+          "作用：路径 2 的容器 —— 目标物体自己的 ASC",
+          "典型场景：炮塔自我充能 / 机关自己触发 —— 交互逻辑在物体身上",
+          "第 79 行参与相等比较",
+          "★ 默认 = nullptr；★ 没有 EditAnywhere：运行时注入"
+        ]
+      }
+    ],
+    "usage": "第 55 行写一个 Tab 再写 UPROPERTY(BlueprintReadOnly)，第 73 行写 TObjectPtr<UAbilitySystemComponent> TargetAbilitySystem = nullptr;。",
+    "frequency": "常用"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadOnly) + FGameplayAbilitySpecHandle TargetInteractionAbilityHandle;",
+    "kind": "field",
+    "line": 79,
+    "endLine": 80,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tUPROPERTY(BlueprintReadOnly)",
+    "desc": "成员：路径 2 —— 目标上要激活的技能句柄（值类型）。",
+    "types": [
+      {
+        "name": "TargetInteractionAbilityHandle",
+        "line": 80,
+        "desclist": [
+          "第 60 行成员名，类型 FGameplayAbilitySpecHandle",
+          "作用：精确指定「激活目标身上的哪个技能实例」",
+          "为什么不能只用类：同一技能类可被授予多次，光有类无法定位具体那一次",
+          "用法：TargetAbilitySystem->TryActivateAbility(TargetInteractionAbilityHandle)",
+          "第 80 行参与相等比较",
+          "★ 没有行内初始值：值类型默认构造即无效句柄"
+        ]
+      }
+    ],
+    "usage": "第 59 行写一个 Tab 再写 UPROPERTY(BlueprintReadOnly)，第 80 行写 FGameplayAbilitySpecHandle TargetInteractionAbilityHandle;。",
+    "frequency": "常用"
+  },
+  {
+    "name": "注释：界面部分 + 第三条分隔线",
+    "kind": "comment_block",
+    "line": 82,
+    "endLine": 83,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\t// 界面部分",
+    "desc": "章节标记「界面部分」+ 分隔线，第 62~63 行；英文原文已译中文。",
+    "usage": "第 82 行写一个 Tab 再写 // 界面部分，第 83 行写纯分隔线（★ 减号数量与第 54 行相同）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(EditAnywhere, BlueprintReadWrite) + TSoftClassPtr<UUserWidget> InteractionWidgetClass;",
+    "kind": "field",
+    "line": 88,
+    "endLine": 89,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tUPROPERTY(EditAnywhere, BlueprintReadWrite)",
+    "desc": "成员：这一类交互要显示的控件类；★ 软类引用，用时才加载。",
+    "types": [
+      {
+        "name": "InteractionWidgetClass",
+        "line": 89,
+        "desclist": [
+          "第 67 行成员名，类型 TSoftClassPtr<UUserWidget>",
+          "作用：决定这行提示用什么控件画（不同交互可以不同样式）",
+          "★ 为什么用软引用：UI 资产可能很大，交互选项多了会爆内存",
+          "用法：UClass* W = InteractionWidgetClass.LoadSynchronous();",
+          "第 81 行参与相等比较",
+          "★ EditAnywhere + BlueprintReadWrite：策划可选可改控件类"
+        ]
+      }
+    ],
+    "usage": "第 66 行写一个 Tab 再写 UPROPERTY(EditAnywhere, BlueprintReadWrite)，第 89 行写 TSoftClassPtr<UUserWidget> InteractionWidgetClass;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "注释：第四条分隔线（较短）",
+    "kind": "comment_block",
+    "line": 91,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\t//--------------------------------------------------------------",
+    "desc": "第四条分隔线；★ 这一条比第 42/63 行短（源项目原文，照抄不改长度）。",
+    "usage": "第 69 行写一个 Tab 再写分隔线（★ 减号数量与源项目一致，不要与 42 行补成一样长）。",
+    "frequency": "必然有",
+    "endLine": 92
+  },
+  {
+    "name": "public:（第二个）",
+    "kind": "api",
+    "line": 97,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "public:",
+    "desc": "第二个访问修饰符 public；★ 把运算符重载区与数据字段区视觉分开。",
+    "usage": "第 72 行写 public:（顶格）；★ 这是本文件第二个 public:，照抄不合并。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FORCEINLINE bool operator==(const FInteractionOption& Other) const",
+    "kind": "method",
+    "line": 102,
+    "endLine": 111,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tFORCEINLINE bool operator==(const FInteractionOption& Other) const",
+    "desc": "相等比较运算符，第 75~84 行；七个字段逐个比，FText 用 IdenticalTo。",
+    "types": [
+      {
+        "name": "operator==",
+        "line": 102,
+        "desclist": [
+          "第 75 行函数签名",
+          "作用：判断两个交互选项是否为同一个",
+          "比较顺序：InteractableTarget → InteractionAbilityToGrant → TargetAbilitySystem → TargetInteractionAbilityHandle → InteractionWidgetClass → Text → SubText",
+          "★ 第 82/83 行 FText 用 IdenticalTo 不是 ==",
+          "★ 第 78 行 Grant&& 的 && 前缺空格（源项目原文）"
+        ]
+      },
+      {
+        "name": "FORCEINLINE",
+        "line": 102,
+        "desclist": [
+          "第 75/87/93 行三处的前缀宏",
+          "作用：强制内联，避免函数调用开销",
+          "为什么需要：这些比较在排序 / 去重里会频繁调",
+          "对比普通成员函数：不加 FORCEINLINE 也能编过，但性能差"
+        ]
+      }
+    ],
+    "usage": "第 102 行写一个 Tab 再写 FORCEINLINE bool operator==(const FInteractionOption& Other) const；第 77~83 行七个 && 串联，第 84 行 } 收尾。",
+    "frequency": "常用"
+  },
+  {
+    "name": "InteractionAbilityToGrant == Other.InteractionAbilityToGrant&&",
+    "kind": "api",
+    "line": 105,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\t\t\tInteractionAbilityToGrant == Other.InteractionAbilityToGrant&&",
+    "desc": "相等比较的第二行；★ 源项目原文 `Grant&&` —— && 前**没有空格**，照抄不补。",
+    "types": [
+      {
+        "name": "&& 前缺空格",
+        "line": 78,
+        "desclist": [
+          "第 78 行行尾是 Grant&& 而不是 Grant &&",
+          "源项目其余六行（77/79/80/81/82/83）的 && 前都有空格",
+          "这不是笔误，是 Epic 代码里的真实写法",
+          "★ 铁律：源项目细节原样保留，敲的时候别顺手补空格",
+          "对比校验：若补了空格，剔除注释后逐字比对会出现 1 条差异"
+        ]
+      }
+    ],
+    "usage": "第 105 行写三个 Tab 再照抄 InteractionAbilityToGrant == Other.InteractionAbilityToGrant&&（★ 结尾 && 紧贴 Grant）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "Text.IdenticalTo(Other.Text)",
+    "kind": "api",
+    "line": 109,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\t\t\tText.IdenticalTo(Other.Text) &&",
+    "desc": "FText 的深层比较；★ 用 IdenticalTo 而不是 == ，是本文件的关键细节。",
+    "types": [
+      {
+        "name": "IdenticalTo",
+        "line": 109,
+        "desclist": [
+          "第 82 行（以及第 83 行）调用的 FText 成员函数",
+          "作用：比较底层数据是否完全一致（命名空间 + 键 + 参数）",
+          "★ 为什么不用 ==：FText 的 == 比较的是「显示出来的文字」，不同语言的翻译可能被判相等",
+          "判断「两个交互选项是否同一个」必须比底层数据，不能只看译文",
+          "第 83 行 SubText.IdenticalTo(Other.SubText) 同理"
+        ]
+      }
+    ],
+    "usage": "第 109 行写三个 Tab 再写 Text.IdenticalTo(Other.Text) &&（★ 用 IdenticalTo 不用 ==）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FORCEINLINE bool operator!=(const FInteractionOption& Other) const",
+    "kind": "method",
+    "line": 115,
+    "endLine": 118,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tFORCEINLINE bool operator!=(const FInteractionOption& Other) const",
+    "desc": "不等比较运算符，第 87~90 行；直接复用 operator== 再取反，不重复写七个字段。",
+    "types": [
+      {
+        "name": "operator!=",
+        "line": 115,
+        "desclist": [
+          "第 87 行函数签名",
+          "函数体只有一句：return !operator==(Other);",
+          "为什么不重复七个字段：避免两处逻辑不一致",
+          "★ 为什么写 operator==(Other) 而不写 *this == Other：显式调用避免再次进入运算符重载"
+        ]
+      }
+    ],
+    "usage": "第 87 行写一个 Tab 再写 FORCEINLINE bool operator!=(const FInteractionOption& Other) const，第 89 行 return !operator==(Other);，第 90 行 }。",
+    "frequency": "常用"
+  },
+  {
+    "name": "FORCEINLINE bool operator<(const FInteractionOption& Other) const",
+    "kind": "method",
+    "line": 123,
+    "endLine": 126,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\InteractionOption.h",
+    "raw": "\tFORCEINLINE bool operator<(const FInteractionOption& Other) const",
+    "desc": "小于比较运算符，第 93~96 行；只比接口指针，供排序 / 去重使用。",
+    "types": [
+      {
+        "name": "operator<",
+        "line": 123,
+        "desclist": [
+          "第 93 行函数签名",
+          "函数体比对 InteractableTarget.GetInterface() < Other.InteractableTarget.GetInterface()",
+          "★ 只比接口指针，其余六个字段完全不参与",
+          "为什么需要它：没有 < 则 FInteractionOption 不能放进需要排序的容器（TArray::Sort / TSet）",
+          "为什么只比接口指针：同一个目标的不同交互选项应聚在一起"
+        ]
+      },
+      {
+        "name": "GetInterface",
+        "line": 125,
+        "desclist": [
+          "第 95 行 TScriptInterface 的成员函数",
+          "作用：取出内部保存的接口指针（裸指针）",
+          "比较的是两个指针地址大小 —— 不是「逻辑顺序」，只为满足容器对严格弱序的要求",
+          "★ 与 GetObject() 的区别：GetObject 取 UObject*，GetInterface 取接口指针"
+        ]
+      }
+    ],
+    "usage": "第 93 行写一个 Tab 再写 FORCEINLINE bool operator<(const FInteractionOption& Other) const，第 125 行 return InteractableTarget.GetInterface() < Other.InteractableTarget.GetInterface();，第 96 行 }。",
+    "frequency": "常用"
+  }
+]

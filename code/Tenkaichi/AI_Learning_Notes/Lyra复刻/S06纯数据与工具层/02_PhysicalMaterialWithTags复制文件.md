@@ -25,14 +25,13 @@
 // 前置声明 UObject；第 23 行的 FObjectInitializer 间接用到，这里无需完整定义
 class UObject;
 
-// ★ 源项目残留：这段块注释写的是 ULyraWeaponInstance（武器实例），不是本类
-// 原文：A piece of equipment representing a weapon spawned and applied to a pawn
-// 译文：一件装备，表示一把已被生成并应用到 Pawn 上的武器
-// 铁律：源项目细节原样保留，不修正这个注释错误
 /**
- * ULyraWeaponInstance
+ * ULyraWeaponInstance（武器实例）
  *
- * A piece of equipment representing a weapon spawned and applied to a pawn
+ * ★ 源项目这里的类名写的是 ULyraWeaponInstance，但本文件实际定义的是
+ *   UPhysicalMaterialWithTags —— 属于 Epic 的复制粘贴笔误，铁律要求照抄不改
+ *
+ * 注释含义：一件代表「已生成并施加到 Pawn 身上的武器」的装备
  */
 // 声明这是一个 UCLASS；让 UHT 为它生成反射代码
 UCLASS()

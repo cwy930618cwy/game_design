@@ -8,7 +8,7 @@
 
 ---
 
-## 一、`LyraActorUtilities.h`（43 行代码 / 61 行含注释）
+## 一、`LyraActorUtilities.h`（43 行代码 / 55 行含注释）
 
 ```cpp
 // 版权声明：Epic Games 保留所有权利
@@ -32,23 +32,18 @@ UENUM()
 // 强类型枚举，底层类型必须是 uint8 —— UHT 只支持 uint8
 enum class EBlueprintExposedNetMode : uint8
 {
-	// 单机模式：没有联网，可有一个或多个本地玩家；因为具备全部服务器功能，仍算服务器
-	/** Standalone: a game without networking, with one or more local players. Still considered a server because it has all server functionality. */
+	/** 单机模式：无联机的游戏，可有一名或多名本地玩家。因为它具备全部服务器功能，所以仍算是一种服务器 */
 	Standalone,
 
-	// 专用服务器：没有任何本地玩家
-	/** Dedicated server: server with no local players. */
+	/** 专用服务器：没有任何本地玩家的服务器 */
 	DedicatedServer,
 
-	// 监听服务器：既是服务器又有本地玩家，本机玩家在玩的同时对外提供服务
-	/** Listen server: a server that also has a local player who is hosting the game, available to other players on the network. */
+	/** 监听服务器：既是服务器、又有一名本地玩家在主持游戏，同时对网络上的其他玩家开放 */
 	ListenServer,
 
-	// 网络客户端：连接到远端服务器的客户端
-	// ★ 源项目提示：凡是小于本值的模式都是某种服务器，所以 NetMode < NM_Client 就是在判「是不是服务器」
 	/**
-	 * Network client: client connected to a remote server.
-	 * Note that every mode less than this value is a kind of server, so checking NetMode < NM_Client is always some variety of server.
+	 * 网络客户端：连接到远端服务器的客户端。
+	 * 注意：凡是小于本值的模式都是某种服务器，所以检查 NetMode < NM_Client 得到的永远是「某种服务器」。
 	 */
 	Client
 };
@@ -64,11 +59,10 @@ class ULyraActorUtilities : public UBlueprintFunctionLibrary
 
 public:
 	/**
-	 * Get the network mode (dedicated server, client, standalone, etc...) for an actor or component.
+	 * 获取一个 Actor 或 Component 的网络模式（专用服务器、客户端、单机等）。
+	 * ★ ExpandEnumAsExecs=ReturnValue 把返回枚举展开成四个执行引脚，这是本行最关键的部分
+	 * ★ WorldContext=WorldContextObject 让蓝图自动隐藏这个形参，从当前蓝图取 World
 	 */
-	// 取一个 Actor 或 Component 的网络模式（专用服务器 / 客户端 / 单机等）
-	// ★ ExpandEnumAsExecs=ReturnValue 把返回枚举展开成四个执行引脚，这是本行最关键的部分
-	// ★ WorldContext=WorldContextObject 让蓝图自动隐藏这个形参，从当前蓝图取 World
 	UFUNCTION(BlueprintCallable, Category="Lyra", meta=(WorldContext="WorldContextObject", ExpandEnumAsExecs=ReturnValue))
 	static EBlueprintExposedNetMode SwitchOnNetMode(const UObject* WorldContextObject);
 };
@@ -272,7 +266,7 @@ for (const UObject* TestObject = WorldContextObject; TestObject != nullptr; Test
 
 | 检查项 | 正确结果 |
 |---|---|
-| `.h` 行数 | 代码 43 行 / 含注释 60 行 |
+| `.h` 行数 | 代码 43 行 / 含注释 55 行 |
 | `.cpp` 行数 | 代码 41 行 / 含注释 59 行 |
 | `.h` 第 18~20 行 | `UENUM()` 下一行是 `enum class EBlueprintExposedNetMode : uint8` |
 | `.h` 第 20 行 | **有 `: uint8`**（漏了 UHT 报错） |

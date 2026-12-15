@@ -1,0 +1,436 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，防止本文件两个类被重复定义。",
+    "usage": "第 4 行原样写 #pragma once。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"CoreMinimal.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "#include \"CoreMinimal.h\"",
+    "desc": "引入引擎基础类型全家桶；TArray 由它带进。",
+    "types": [
+      {
+        "name": "TArray",
+        "line": 47,
+        "desclist": [
+          "第 47 行 const TArray<FInteractionOption>& InteractOptions 的容器类型",
+          "它是什么：引擎的动态数组",
+          "里面有什么（本文件一个都不调）：Num / operator[] / begin / end；派生类实现里常用",
+          "★ 本行是 const 引用，只读"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"CoreMinimal.h\"；漏掉时第 47 行报 TArray 未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Abilities/GameplayAbility.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "#include \"Abilities/GameplayAbility.h\"",
+    "desc": "引入技能基类头文件；★ 本文件一个技能类型都不用，属于从 19 号抄来的多余 include，铁律要求照抄不删。",
+    "types": [
+      {
+        "name": "UGameplayAbility",
+        "line": 9,
+        "desclist": [
+          "本文件**不引用**这个类型",
+          "它是什么：GAS 里所有技能的基类",
+          "为什么还留着 include：源项目从 19 号 IInteractableTarget.h 抄过来没删",
+          "本文件实际只用 FInteractionQuery（前置声明）+ FInteractionOption（第 11 行 include）",
+          "★ 铁律：源项目细节原样保留，不许「优化掉多余的 include」"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"Abilities/GameplayAbility.h\"；★ 即使看起来多余也保留。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"InteractionOption.h\"",
+    "kind": "using",
+    "line": 11,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "#include \"InteractionOption.h\"",
+    "desc": "引入交互选项头文件；FInteractionOption 的完整定义从这里来（第 47 行按值返回需要 sizeof）。",
+    "types": [
+      {
+        "name": "FInteractionOption",
+        "line": 47,
+        "desclist": [
+          "第 47 行返回值类型 FInteractionOption（★ 按值返回）",
+          "第 47 行形参 const TArray<FInteractionOption>& 的元素类型",
+          "它是什么：第 17 轮定义的结构体，7 个字段 + 3 个运算符",
+          "★ 为什么必须完整定义：按值返回需要知道 sizeof 与拷贝构造",
+          "★ 与 19 号的区别：那里只用引用 / 数组引用，这里按值返回，要求更强"
+        ]
+      }
+    ],
+    "usage": "第 11 行原样写 #include \"InteractionOption.h\"；漏掉时第 47 行报 C2027。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"IInteractionInstigator.generated.h\"",
+    "kind": "using",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "#include \"IInteractionInstigator.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include。",
+    "usage": "第 13 行写 #include \"IInteractionInstigator.generated.h\"，排在所有 include 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FInteractionQuery;",
+    "kind": "api",
+    "line": 17,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "struct FInteractionQuery;",
+    "desc": "前置声明交互查询结构体；★ 本文件唯一的前置声明，用 struct 不用 class。",
+    "types": [
+      {
+        "name": "FInteractionQuery",
+        "line": 17,
+        "desclist": [
+          "第 47 行 const FInteractionQuery& InteractQuery 的形参类型",
+          "它是什么：第 18 轮定义的结构体，三个 TWeakObjectPtr 字段",
+          "为什么只需前置声明：第 47 行是纯虚函数**声明**，形参是引用，编译器只需知道类型名",
+          "★ 若第 47 行有函数体且访问了 InteractQuery.RequestingAvatar，就必须 include \"InteractionQuery.h\"",
+          "★ 用 struct 不用 class：它是 USTRUCT，UE 约定如此",
+          "★ 与 19 号第 21 行完全一样"
+        ]
+      }
+    ],
+    "usage": "第 17 行写 struct FInteractionQuery;；★ 用 struct 关键字。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "/**  */ 空块注释",
+    "kind": "comment_block",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "/**  */",
+    "desc": "空块注释，位于 UINTERFACE 之前；★ 星号之间只有两个空格，不补内容。",
+    "types": [
+      {
+        "name": "空块注释",
+        "line": 19,
+        "desclist": [
+          "第 19 行 /**  */ —— 两个空格，无内容",
+          "源项目把 U 类的说明留空了",
+          "★ 铁律：不补内容、不删这行",
+          "★ 对比本文件第 28~33 行：那个 I 类的说明写了 4 行英文"
+        ]
+      }
+    ],
+    "usage": "第 19 行照抄 /**  */（★ 不要补文字，也不要删这行）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UINTERFACE(MinimalAPI, meta = (CannotImplementInterfaceInBlueprint))",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "UINTERFACE(MinimalAPI, meta = (CannotImplementInterfaceInBlueprint))",
+    "desc": "声明 UINTERFACE 并带两个说明符；★ 与 19 号第 61 行逐字相同。",
+    "types": [
+      {
+        "name": "MinimalAPI",
+        "line": 21,
+        "desclist": [
+          "第 21 行第一个说明符",
+          "作用：只为本模块内部生成最少的反射导出代码",
+          "代价：其他模块无法继承这个接口",
+          "为什么这里能用：交互系统的实现者全在 LyraGame 模块内"
+        ]
+      },
+      {
+        "name": "meta = (CannotImplementInterfaceInBlueprint)",
+        "line": 21,
+        "desclist": [
+          "第 21 行第二个说明符",
+          "作用：禁止蓝图通过「Implement Interface」实现这个接口",
+          "为什么必须禁：第 47 行形参是 const TArray<FInteractionOption>&，",
+          "  蓝图无法表达 C++ 数组引用（蓝图的数组是值语义）",
+          "★ 写法注意：meta 后**有空格**，等号两边也有空格 —— `meta = (...)` 不是 `meta=(...)`"
+        ]
+      },
+      {
+        "name": "三份接口文件的 UINTERFACE 对比",
+        "line": 21,
+        "desclist": [
+          "15 号：UINTERFACE() 空括号",
+          "19 号：UINTERFACE(MinimalAPI, meta = (CannotImplementInterfaceInBlueprint))",
+          "20 号（本文件）：与 19 号逐字相同",
+          "说明 19/20 是同一批写的（同一时期），15 号是老代码",
+          "★ 铁律：各写各的，不许统一"
+        ]
+      }
+    ],
+    "usage": "第 21 行照抄整行（★ `meta = ` 的空格不能省）；第 22 行的 U 类紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UInteractionInstigator : public UInterface",
+    "kind": "class",
+    "line": 22,
+    "endLine": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "class UInteractionInstigator : public UInterface",
+    "desc": "接口的壳类，整块第 22~26 行；只有 GENERATED_BODY()，不含任何虚函数。",
+    "types": [
+      {
+        "name": "UInteractionInstigator",
+        "line": 22,
+        "desclist": [
+          "本类全部内容：GENERATED_BODY()（第 25 行）",
+          "作用：给 UHT 落脚点生成反射数据，让 Implements<UInteractionInstigator>() 能用",
+          "★ 空壳不是实体：Cast<UInteractionInstigator>(Obj) 永远返回 nullptr",
+          "★ 与第 36 行的 I 类只差第一个字母，其余必须完全一致",
+          "★ 没有 LYRAGAME_API：MinimalAPI 已限制导出范围"
+        ]
+      }
+    ],
+    "usage": "第 22 行写 class UInteractionInstigator : public UInterface，第 23 行 {、第 26 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()（U 类，第 25 行）",
+    "kind": "api",
+    "line": 25,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "U 类用 GENERATED_BODY()；★ 与 19 号一致，与 15 号的 GENERATED_UINTERFACE_BODY() 不同。",
+    "types": [
+      {
+        "name": "GENERATED_BODY 在 UINTERFACE 上下文",
+        "line": 25,
+        "desclist": [
+          "第 25 行写一个 Tab 再写 GENERATED_BODY()",
+          "★ 15 号用 GENERATED_UINTERFACE_BODY()（UE4 老写法）",
+          "★ 19/20 号用 GENERATED_BODY()（UE5 新写法）",
+          "两种都合法，取决于代码年龄",
+          "★ 铁律：各写各的，不许统一（统一后剔注释比对会出现差异）"
+        ]
+      }
+    ],
+    "usage": "第 25 行写一个 Tab 再写 GENERATED_BODY()；★ 不要写成 GENERATED_UINTERFACE_BODY()。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "块注释：仲裁者说明（6 行）",
+    "kind": "comment_block",
+    "line": 28,
+    "endLine": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "/**",
+    "desc": "I 类的完整说明块注释，第 28~33 行共 6 行；源项目 4 行英文已整块译为中文。",
+    "types": [
+      {
+        "name": "arbitrator",
+        "line": 29,
+        "desclist": [
+          "第 29 行原文 add an arbitrator to the interaction process 里的关键词",
+          "arbitrator 直译：仲裁人 / 裁决者",
+          "这里指「在多条选项里做裁决」的那个角色",
+          "★ 译成「仲裁者」保留原词的裁决语义（比「选择器」更贴近原文分量）"
+        ]
+      },
+      {
+        "name": "ULyraGameplayAbility_Interact",
+        "line": 31,
+        "desclist": [
+          "第 31 行注释里提到的类名，★ 不翻译",
+          "它是什么：交互技能的基类，U 前缀（UCLASS）+ Lyra 前缀 + GameplayAbility_XXX",
+          "它要到 S10 之后才建（本阶段只有接口）",
+          "本接口（20 号）的调用方就是它的子类"
+        ]
+      },
+      {
+        "name": "为什么这篇注释特别长",
+        "line": 28,
+        "desclist": [
+          "本文件是 S06 里少有的「有内容的类说明」",
+          "4 行英文正文讲清了：仲裁者是什么 → 举个菜单例子 → 前提条件",
+          "★ 与 19 号 5 处 /**  */ 空注释形成鲜明对比：19 号全留空",
+          "★ 铁律：整块译、保持 6 行结构（4 行正文 + 首尾 /** 与 */）"
+        ]
+      }
+    ],
+    "usage": "第 28~33 行照抄整块 6 行（★ 第 29/30/31/32 行开头都是 ` * `；第 33 行是 ` */`）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class IInteractionInstigator",
+    "kind": "class",
+    "line": 36,
+    "endLine": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "class IInteractionInstigator",
+    "desc": "接口本体，整块第 36~48 行；★ 只有一个纯虚方法，与 19 号的两个方法形成对比。",
+    "types": [
+      {
+        "name": "IInteractionInstigator",
+        "line": 36,
+        "desclist": [
+          "本类三个成员：GENERATED_BODY()（39）+ public:（41）+ ChooseBestInteractionOption（47）",
+          "★ 不继承任何东西 —— 这样才能被任意类多继承",
+          "作用是「行为契约」：实现者负责从多条选项里挑一条",
+          "用法：Cast<IInteractionInstigator>(Obj) 拿到指针后调方法",
+          "★ 抽象类：有 = 0 纯虚函数，不能实例化",
+          "★ 本文件没有自己写前置声明 —— 19 号 InteractionOption.h 里已有 class IInteractableTarget;",
+          "  但那是 IInteractableTarget，不是本类；本类不需要前置声明（没有地方提前引用它）"
+        ]
+      },
+      {
+        "name": "与 19 号的互补关系",
+        "line": 36,
+        "desclist": [
+          "19 号 IInteractableTarget：报菜单（0~N 条）",
+          "20 号 IInteractionInstigator：点菜（从 N 条里选 1 条）",
+          "为什么拆成两个：大多数 Actor 只需实现 19 号，只有需要裁决的场景才实现 20 号",
+          "★ 拆开后 19 号的实现者不用被迫写一个「永远返回第一条」的 ChooseBest"
+        ]
+      }
+    ],
+    "usage": "第 36 行写 class IInteractionInstigator（★ 不写继承），第 37 行 {、第 48 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()（I 类，第 39 行）",
+    "kind": "api",
+    "line": 39,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "I 类用 GENERATED_BODY()；★ 与 19 号一致，与 15 号的 GENERATED_IINTERFACE_BODY() 不同。",
+    "types": [
+      {
+        "name": "GENERATED_BODY 在 I 类上下文",
+        "line": 39,
+        "desclist": [
+          "第 39 行写一个 Tab 再写 GENERATED_BODY()",
+          "★ 15 号用 GENERATED_IINTERFACE_BODY()",
+          "作用：生成反查用的静态 UClass* 成员，让 Cast<IInteractionInstigator>() 能工作",
+          "★ 必须是类体里的第一件事（在 public: 与虚函数之前）"
+        ]
+      }
+    ],
+    "usage": "第 39 行写一个 Tab 再写 GENERATED_BODY()；★ 不要写成 GENERATED_IINTERFACE_BODY()。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "public:",
+    "desc": "访问修饰符 public：唯一的虚函数对外可见。",
+    "usage": "第 41 行写 public:（顶格）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "/** 当存在不止一条选项需要裁决时会被调用。 */",
+    "kind": "comment_block",
+    "line": 42,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "\t/** 当存在不止一条选项需要裁决时会被调用。 */",
+    "desc": "单行块注释，源项目英文已译中文；说明本函数只在 Options 多于 1 条时被调。",
+    "types": [
+      {
+        "name": "调用时机",
+        "line": 42,
+        "desclist": [
+          "原文：Will be called if there are more than one InteractOptions that need to be decided on.",
+          "★ 关键限定：「多于一条」才调",
+          "只有 1 条时交互系统直接用，不会调用本接口",
+          "0 条时也不会调用（没得选）",
+          "★ 这解释了为什么接口可选实现：只有多选项场景才需要"
+        ]
+      }
+    ],
+    "usage": "第 42 行写一个 Tab 再写 /** 当存在不止一条选项需要裁决时会被调用。 */",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual FInteractionOption ChooseBestInteractionOption(const FInteractionQuery& InteractQuery, const TArray<FInteractionOption>& InteractOptions) = 0;",
+    "kind": "method",
+    "line": 47,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\IInteractionInstigator.h",
+    "raw": "\tvirtual FInteractionOption ChooseBestInteractionOption(const FInteractionQuery& InteractQuery, const TArray<FInteractionOption>& InteractOptions) = 0;",
+    "desc": "纯虚函数：从多条选项里挑一条返回；★ 返回值按值、形参是 const 数组引用。",
+    "types": [
+      {
+        "name": "ChooseBestInteractionOption",
+        "line": 47,
+        "desclist": [
+          "第 47 行函数名，末尾 = 0 表示纯虚",
+          "★ 本文件唯一的方法（对比 19 号 2 个）",
+          "作用：在多条交互选项里做仲裁，返回选中的那一条",
+          "派生类典型实现：遍历 InteractOptions 算距离 → 返回最近的一条；或弹菜单让玩家选",
+          "★ 必须实现，否则派生类自己也变成抽象类"
+        ]
+      },
+      {
+        "name": "FInteractionOption（按值返回）",
+        "line": 47,
+        "desclist": [
+          "第 47 行返回值类型，★ **按值**不是引用 / 指针",
+          "为什么按值：实现者可能返回数组里的某条（拷贝），也可能返回新构造的（如「取消」选项）",
+          "若返回 const&：无法返回新构造的对象；返回数组元素引用则在数组被改后悬空",
+          "若返回指针：要处理 nullptr；按值可返回「空选项」表示没选中",
+          "★ 与 19 号的输出方式对照：19 号 void + Builder 引用参数"
+        ]
+      },
+      {
+        "name": "InteractQuery",
+        "line": 47,
+        "desclist": [
+          "第 47 行第一个形参，类型 const FInteractionQuery&",
+          "它是什么：18 号定义的结构体（发起者 Pawn + 控制器 + 泛型插槽）",
+          "仲裁者可用它判断「谁在问」（如只给本地玩家弹菜单）",
+          "★ 前置声明在第 17 行就够"
+        ]
+      },
+      {
+        "name": "InteractOptions",
+        "line": 47,
+        "desclist": [
+          "第 47 行第二个形参，类型 const TArray<FInteractionOption>&",
+          "★ const 引用：仲裁者只读，不该增删改",
+          "为什么用引用不按值：TArray 按值传要深拷贝（每元素 7 个字段）",
+          "★ 与 19 号 Builder::Options（非 const 引用）形成对比：那边要 Add，这边只看",
+          "派生类实现里通常遍历它：for (const FInteractionOption& Opt : InteractOptions)"
+        ]
+      },
+      {
+        "name": "= 0",
+        "line": 47,
+        "desclist": [
+          "第 47 行末尾的纯虚标记",
+          "后果：IInteractionInstigator 无法实例化",
+          "★ 本文件没有「可选重写」的方法（19 号有 CustomizeInteractionEventData）",
+          "所以实现者必须实现这一个方法"
+        ]
+      }
+    ],
+    "usage": "第 47 行写一个 Tab 再照抄整行；★ = 0 结尾分号不能少；★ 返回类型不带 & 或 *。",
+    "frequency": "必然有"
+  }
+]

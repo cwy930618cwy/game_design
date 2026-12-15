@@ -1,0 +1,396 @@
+[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，按物理路径去重，防止接口的两个类被重复定义。",
+    "usage": "第 4 行原样写 #pragma once；漏掉后重复 include 会报 class 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"UObject/Interface.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "#include \"UObject/Interface.h\"",
+    "desc": "引入接口基础设施；UInterface 基类与两个 GENERATED_*INTERFACE_BODY 宏都在这里。",
+    "types": [
+      {
+        "name": "UInterface",
+        "line": 27,
+        "desclist": [
+          "第 16 行 class ULyraAbilitySourceInterface : public UInterface 的基类",
+          "它是什么：所有 UINTERFACE 壳类的基类，继承链 UInterface → UObject",
+          "里面有什么（本文件一个都不直接调）：GetInterfaceClass、UClass 反查相关静态函数",
+          "为什么必须继承它：UHT 要求 UINTERFACE() 修饰的类必须直接或间接继承 UInterface，否则报错",
+          "★ 它只承载反射信息，不含任何虚函数 —— 虚函数都在 I 类里"
+        ]
+      },
+      {
+        "name": "GENERATED_UINTERFACE_BODY",
+        "line": 30,
+        "desclist": [
+          "第 18 行 U 类里用的宏",
+          "作用：生成 StaticClass()、反射注册代码",
+          "★ 不能换成 GENERATED_BODY() 或 GENERATED_IINTERFACE_BODY()，否则编译报错",
+          "必须是 U 类体里的第一件事"
+        ]
+      },
+      {
+        "name": "GENERATED_IINTERFACE_BODY",
+        "line": 38,
+        "desclist": [
+          "第 23 行 I 类里用的宏",
+          "作用：生成反查用的静态 UClass* 成员，让 Cast<I...> 能工作",
+          "★ 与 GENERATED_UINTERFACE_BODY 职责不同，不能互换",
+          "必须是 I 类体里的第一件事"
+        ]
+      }
+    ],
+    "usage": "第 6 行原样写 #include \"UObject/Interface.h\"；漏掉时第 16/18/23 行三处全部报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraAbilitySourceInterface.generated.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "#include \"LyraAbilitySourceInterface.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，名字必须与 .h 同名。",
+    "usage": "第 8 行写 #include \"LyraAbilitySourceInterface.generated.h\"，排在所有 include 之后；漏掉时第 18/23 行两个宏报必须配合 generated.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject；★ 冗余（Interface.h 已带进完整定义），源项目原文保留。",
+    "types": [
+      {
+        "name": "UObject",
+        "line": 13,
+        "desclist": [
+          "它是什么：UE 反射体系的根类型",
+          "里面有什么（本文件一个都不调）：GetClass / GetName / GetWorld / GetOuter、IsValid、StaticClass",
+          "为什么本文件不需要它：第 6 行的 UObject/Interface.h 已经带进完整定义",
+          "为什么仍然保留：源项目原文就有这一行",
+          "对比 14 号：那个一个前置声明都没有"
+        ]
+      }
+    ],
+    "usage": "第 10 行写 class UObject;；照抄保留，不要因为「看起来没用」就删。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UPhysicalMaterial;",
+    "kind": "api",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "class UPhysicalMaterial;",
+    "desc": "前置声明物理材质；第 36 行形参只用 const 指针，前置声明足够。",
+    "types": [
+      {
+        "name": "UPhysicalMaterial",
+        "line": 15,
+        "desclist": [
+          "第 36 行 virtual float GetPhysicalMaterialAttenuation(const UPhysicalMaterial* PhysicalMaterial, ...) 的形参类型",
+          "它是什么：物理材质资产，描述摩擦力、弹性、表面类型等，继承链 UPhysicalMaterial → UObject",
+          "里面有什么（本文件一个都不用）：SurfaceType、Friction、Restitution、bStrongOpaqueBlend",
+          "为什么用前置声明而不是 include：第 36 行只用指针，声明只需类型名",
+          "为什么业务上要它：同一发子弹打在肉体 / 金属 / 防弹材料上伤害不同，靠物理材质区分"
+        ]
+      }
+    ],
+    "usage": "第 11 行写 class UPhysicalMaterial;；★ 用 class 不用 struct（它是 UCLASS）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FGameplayTagContainer;",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "struct FGameplayTagContainer;",
+    "desc": "前置声明标签容器；第 34/36 行两个形参只用 const 指针；★ 用 struct 关键字（它是 USTRUCT）。",
+    "types": [
+      {
+        "name": "FGameplayTagContainer",
+        "line": 18,
+        "desclist": [
+          "第 34/36 行两个方法的形参 const FGameplayTagContainer* SourceTags / TargetTags",
+          "它是什么：可装 0~N 个 FGameplayTag 的容器，USTRUCT",
+          "里面有什么（本文件一个都不用）：GameplayTags、ParentTags、HasTag、HasAny、HasAll、Num",
+          "为什么用前置声明而不是 include：两个形参都是指针 + 有默认值 nullptr",
+          "★ 为什么用 struct 关键字：UE 约定 USTRUCT 用 struct、UCLASS 用 class（C++ 技术上可混用，但照抄源项目）",
+          "对比 14 号：那里是**按值**成员 FGameplayTagContainer FailureTags，所以必须 include 完整定义"
+        ]
+      }
+    ],
+    "usage": "第 12 行写 struct FGameplayTagContainer;；★ struct 不要写成 class。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "块注释：接口用途说明",
+    "kind": "comment_block",
+    "line": 20,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "/**",
+    "desc": "单行块注释，已译成中文：任何「作为技能计算来源」的东西都要实现的基接口。",
+    "usage": "第 20~22 行写 /** 任何「作为技能计算来源」的东西都要实现的基接口 */（★ 三行块注释，源项目是单行英文，已译成三行中文）。",
+    "frequency": "必然有",
+    "endLine": 22
+  },
+  {
+    "name": "UINTERFACE()",
+    "kind": "api",
+    "line": 24,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "UINTERFACE()",
+    "desc": "声明 UINTERFACE，必须配一个继承 UInterface 的 U 类；★ 空括号，零说明符。",
+    "types": [
+      {
+        "name": "UINTERFACE",
+        "line": 24,
+        "desclist": [
+          "第 15 行修饰第 16 行的 class ULyraAbilitySourceInterface",
+          "作用：让 UHT 把 U 类识别为「接口壳」，生成相应的反射数据",
+          "★ 必须与一个继承 UInterface 的 U 类配对，且紧跟其后",
+          "★ 与 UCLASS 的区别：UINTERFACE 不生成 ConstructHelpers，且必须拆成壳 + 本体两个类"
+        ]
+      },
+      {
+        "name": "空括号",
+        "line": 24,
+        "desclist": [
+          "第 15 行括号里什么都没有",
+          "★ 没有 BlueprintType、没有 Blueprintable、没有 Const",
+          "对比 05 号 UCLASS(BlueprintType, Const, Meta=(DisplayName=\"Lyra Pawn Data\"))",
+          "对比 14 号 USTRUCT(BlueprintType)",
+          "为什么不需要 Blueprintable：接口靠 C++ 派生实现，不需要蓝图继承"
+        ]
+      }
+    ],
+    "usage": "第 15 行写 UINTERFACE()（★ 空括号保留），第 16 行的 U 类紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ULyraAbilitySourceInterface : public UInterface",
+    "kind": "class",
+    "line": 27,
+    "endLine": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "class ULyraAbilitySourceInterface : public UInterface",
+    "desc": "接口的「壳」类，整块第 16~19 行；只有 GENERATED_UINTERFACE_BODY()，不含任何虚函数。",
+    "types": [
+      {
+        "name": "ULyraAbilitySourceInterface",
+        "line": 27,
+        "desclist": [
+          "本类全部内容：GENERATED_UINTERFACE_BODY()（第 18 行）",
+          "作用：给 UHT 一个落脚点生成反射数据，让 Implements<ULyraAbilitySourceInterface>() 能用",
+          "★ 它是空壳，不是实体：Cast<ULyraAbilitySourceInterface>(Obj) 永远返回 nullptr",
+          "与第 21 行的 I 类只差第一个字母，其余必须完全一致（UHT 强制）"
+        ]
+      },
+      {
+        "name": "为什么继承 UInterface",
+        "line": 27,
+        "desclist": [
+          "UINTERFACE() 修饰的类必须直接或间接继承 UInterface",
+          "不继承 → UHT 直接报错「UINTERFACE 修饰的类必须继承 UInterface」",
+          "UInterface 本身继承 UObject，所以 U 类也是 UObject"
+        ]
+      }
+    ],
+    "usage": "第 16 行写 class ULyraAbilitySourceInterface : public UInterface，第 17 行 {、第 19 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_UINTERFACE_BODY()",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "\tGENERATED_UINTERFACE_BODY()",
+    "desc": "U 类专用宏，生成接口壳的反射代码；★ 不能换成 GENERATED_BODY()。",
+    "types": [
+      {
+        "name": "GENERATED_UINTERFACE_BODY",
+        "line": 30,
+        "desclist": [
+          "第 18 行写一个 Tab 再写此宏",
+          "作用：展开后生成 StaticClass()、反射注册、UInterface 相关虚函数",
+          "★ 换用 GENERATED_BODY() 或 GENERATED_IINTERFACE_BODY() 都直接编译报错",
+          "必须是 U 类体里的第一件事"
+        ]
+      }
+    ],
+    "usage": "第 18 行写一个 Tab 再写 GENERATED_UINTERFACE_BODY()；★ 别写成 GENERATED_BODY()。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ILyraAbilitySourceInterface",
+    "kind": "class",
+    "line": 35,
+    "endLine": 58,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "class ILyraAbilitySourceInterface",
+    "desc": "接口的「本体」类，整块第 21~37 行；两个纯虚函数都在这里，供业务代码多继承。",
+    "types": [
+      {
+        "name": "ILyraAbilitySourceInterface",
+        "line": 35,
+        "desclist": [
+          "本类三个成员：GENERATED_IINTERFACE_BODY()（23）+ 两个纯虚函数（34 / 36）",
+          "★ 不继承任何东西（不是 UObject、不是 UInterface）—— 这样才能被任意类多继承",
+          "作用是「行为契约」：任何想当技能计算来源的类，必须实现这两个方法",
+          "用法：Cast<ILyraAbilitySourceInterface>(Obj) 拿到指针后调方法",
+          "★ 抽象类：有 = 0 纯虚函数，不能实例化"
+        ]
+      },
+      {
+        "name": "为什么两个类都叫 LyraAbilitySourceInterface",
+        "line": 35,
+        "desclist": [
+          "UHT 硬规则：U 类名 = 'U' + X，I 类名 = 'I' + X，X 必须完全一致",
+          "所以 U LyraAbilitySourceInterface / I LyraAbilitySourceInterface",
+          "写成 IAbilitySourceInterface（少了 Lyra）会报「找不到对应的 U 类」",
+          "★ 两个类都在同一个 .h 里，顺序固定：U 类在前、I 类在后"
+        ]
+      }
+    ],
+    "usage": "第 21 行写 class ILyraAbilitySourceInterface（★ 不写继承），第 22 行 {、第 37 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_IINTERFACE_BODY()",
+    "kind": "api",
+    "line": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "\tGENERATED_IINTERFACE_BODY()",
+    "desc": "I 类专用宏，生成接口本体的反查成员；★ 不能换成 GENERATED_BODY() 或 UINTERFACE_BODY。",
+    "types": [
+      {
+        "name": "GENERATED_IINTERFACE_BODY",
+        "line": 38,
+        "desclist": [
+          "第 23 行写一个 Tab 再写此宏",
+          "作用：生成静态 UClass* 成员，让 Cast<ILyraAbilitySourceInterface>() 能定位到对应的 U 类",
+          "★ 与第 18 行的 GENERATED_UINTERFACE_BODY 职责不同，写反直接报错",
+          "必须是 I 类体里的第一件事（在虚函数声明之前）"
+        ]
+      }
+    ],
+    "usage": "第 23 行写一个 Tab 再写 GENERATED_IINTERFACE_BODY()；★ 别和上面的 U 版宏搞混。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "块注释：GetDistanceAttenuation 文档",
+    "kind": "comment_block",
+    "line": 40,
+    "endLine": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "\t/**",
+    "desc": "Doxygen 风格文档注释，整块第 25~32 行，已译中文；@param / @return 三个语法标签保留英文。",
+    "usage": "第 40~48 行照抄（★ @param 后用一个 Tab 对齐；@param / @return 是 Doxygen 语法关键字，不要翻成中文）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual float GetDistanceAttenuation(float Distance, const FGameplayTagContainer* SourceTags = nullptr, const FGameplayTagContainer* TargetTags = nullptr) const = 0;",
+    "kind": "method",
+    "line": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "\tvirtual float GetDistanceAttenuation(float Distance, const FGameplayTagContainer* SourceTags = nullptr, const FGameplayTagContainer* TargetTags = nullptr) const = 0;",
+    "desc": "纯虚函数：计算距离衰减乘数（1.0 = 不衰减）；派生类必须实现。",
+    "types": [
+      {
+        "name": "GetDistanceAttenuation",
+        "line": 53,
+        "desclist": [
+          "第 34 行函数名，末尾 = 0 表示纯虚",
+          "作用：距离越远伤害越低；返回值是乘到基础伤害上的系数",
+          "典型实现：枪做 Lerp(1.0, 0.3, Distance / MaxRange)；近战武器直接 return 1.0f",
+          "业务调用：FinalDamage = BaseDamage * Src->GetDistanceAttenuation(Dist, &SrcTags, &TgtTags)",
+          "★ 派生类必须实现，否则自己也变成抽象类"
+        ]
+      },
+      {
+        "name": "= 0",
+        "line": 53,
+        "desclist": [
+          "第 34 行末尾的纯虚标记",
+          "作用：本类不给实现，派生类必须重写",
+          "后果：ILyraAbilitySourceInterface 无法实例化",
+          "★ 与 13 号对比：13 号 StartListening() 是空实现（派生类可重写可不重写），本行强制必须重写"
+        ]
+      },
+      {
+        "name": "= nullptr 默认参数",
+        "line": 53,
+        "desclist": [
+          "第 34 行两个标签形参的默认值",
+          "作用：调用方可以不传标签，如 Src->GetDistanceAttenuation(1500.f)",
+          "为什么用指针：引用无法表达「没有」，指针可以 nullptr",
+          "★ 默认值只写在 .h 声明；.cpp 实现处写了会报「默认参数重定义」"
+        ]
+      },
+      {
+        "name": "const（末尾）",
+        "line": 53,
+        "desclist": [
+          "第 34 行 = 0 前的 const",
+          "作用：承诺不修改派生类自身状态",
+          "派生类实现也必须带 const，否则签名不匹配、编译报错",
+          "两个方法都带（第 34 / 36 行）"
+        ]
+      }
+    ],
+    "usage": "第 34 行写一个 Tab 再照抄整行；★ = 0 与末尾 const 顺序为 `const = 0;`。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual float GetPhysicalMaterialAttenuation(const UPhysicalMaterial* PhysicalMaterial, const FGameplayTagContainer* SourceTags = nullptr, const FGameplayTagContainer* TargetTags = nullptr) const = 0;",
+    "kind": "method",
+    "line": 57,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraAbilitySourceInterface.h",
+    "raw": "\tvirtual float GetPhysicalMaterialAttenuation(const UPhysicalMaterial* PhysicalMaterial, const FGameplayTagContainer* SourceTags = nullptr, const FGameplayTagContainer* TargetTags = nullptr) const = 0;",
+    "desc": "纯虚函数：计算物理材质衰减乘数；打在不同材质上伤害不同，派生类必须实现。",
+    "types": [
+      {
+        "name": "GetPhysicalMaterialAttenuation",
+        "line": 57,
+        "desclist": [
+          "第 36 行函数名，末尾 = 0 纯虚",
+          "作用：按命中的物理材质决定伤害系数（肉体 1.0 / 金属 0.7 / 防弹 0.4）",
+          "★ 本方法**没有**文档块注释（第 34 行那个有，源项目原文如此）",
+          "业务调用：FinalDamage = BaseDamage * Src->GetPhysicalMaterialAttenuation(HitPhysMat)",
+          "派生类典型实现：查 UPhysicalMaterial 的 SurfaceType，再查一张 TMap<ESurfaceType, float>"
+        ]
+      },
+      {
+        "name": "PhysicalMaterial 形参",
+        "line": 57,
+        "desclist": [
+          "第 36 行第一个形参，类型 const UPhysicalMaterial*",
+          "★ 没有默认值（与两个标签形参不同）",
+          "调用方必须传，通常是 Hit.PhysMaterial.Get() 的结果",
+          "可能为 nullptr（命中的东西没有物理材质），派生类实现里要判空"
+        ]
+      }
+    ],
+    "usage": "第 36 行写一个 Tab 再照抄整行（★ 这一行很长，参数顺序：PhysicalMaterial → SourceTags → TargetTags）。",
+    "frequency": "必然有"
+  }
+]

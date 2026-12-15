@@ -1,0 +1,498 @@
+[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，按物理路径去重，防止 UGameplayMessageProcessor 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once；漏掉后多个 .cpp 同时 include 本文件会报 class 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Components/ActorComponent.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "#include \"Components/ActorComponent.h\"",
+    "desc": "引入组件基类头文件，UActorComponent 的完整定义来自这里。",
+    "types": [
+      {
+        "name": "UActorComponent",
+        "line": 33,
+        "desclist": [
+          "第 33 行 class LYRAGAME_API UGameplayMessageProcessor : public UActorComponent 的基类",
+          "它是什么：挂在 Actor 上的功能组件基类，继承链 UActorComponent → UObject",
+          "里面有什么（.cpp 里用到两个虚函数）：BeginPlay() / EndPlay(EEndPlayReason::Type) —— 生命周期钩子；另有 GetOwner()、RegisterComponent()、TickComponent()、bAutoActivate",
+          "为什么用这个类型：本类要挂在 GameState 上当「消息监听器」，组件是最自然的载体",
+          "为什么必须 include 完整定义：第 33 行继承它，且 .cpp 第 18/28 行调用 Super::"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"Components/ActorComponent.h\"；漏掉时第 33 行报 C2504「基类未定义」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameFramework/GameplayMessageSubsystem.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "#include \"GameFramework/GameplayMessageSubsystem.h\"",
+    "desc": "引入消息子系统头文件；★ 来自 S01 的 GameplayMessageRouter 插件，FGameplayMessageListenerHandle 与 UGameplayMessageSubsystem 都在这里。",
+    "types": [
+      {
+        "name": "FGameplayMessageListenerHandle",
+        "line": 60,
+        "desclist": [
+          "第 54 行 AddListenerHandle(FGameplayMessageListenerHandle&& Handle) 的形参类型",
+          "第 60 行 TArray<FGameplayMessageListenerHandle> ListenerHandles; 的元素类型",
+          "它是什么：一次订阅的凭据，普通 USTRUCT（不是 UObject）",
+          "里面有什么：ListenerID（int32）、Channel（FGameplayTag）、ListenerStorage 相关字段",
+          "为什么成员数组不加 UPROPERTY：它不是 UObject，加了会编译报错「不支持的属性类型」",
+          "为什么 .h 里 include 而不是前置声明：第 60 行按值放在 TArray 里，必须知道 sizeof"
+        ]
+      },
+      {
+        "name": "UGameplayMessageSubsystem",
+        "line": 35,
+        "desclist": [
+          "注意：这个类型只在 .cpp 第 35 行用，.h 里其实不需要它",
+          "但源项目把整个头文件 include 进来了（顺带带进 FGameplayMessageListenerHandle）",
+          "它是什么：全局消息总线（World Subsystem）",
+          "里面有什么（.cpp 用到两个）：静态 Get(UObject*) —— 从上下文反查 World；UnregisterListener(Handle) —— 退订",
+          "头文件位置：Plugins\\GameplayMessageRouter\\Source\\GameplayMessageRuntime\\Public\\GameFramework\\GameplayMessageSubsystem.h"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"GameFramework/GameplayMessageSubsystem.h\"；漏掉时第 54/60 行报 FGameplayMessageListenerHandle 未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayMessageProcessor.generated.h\"",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "#include \"GameplayMessageProcessor.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，且名字必须与 .h 同名。",
+    "usage": "第 12 行写 #include \"GameplayMessageProcessor.generated.h\"，排在所有 include 之后；漏掉时第 36 行 GENERATED_BODY() 报必须配合 generated.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "namespace EEndPlayReason { enum Type : int; }",
+    "kind": "api",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "namespace EEndPlayReason { enum Type : int; }",
+    "desc": "前置声明「命名空间 + 嵌套枚举」；★ 全工程第一次出现这种写法，不能简写成 class 或 enum。",
+    "types": [
+      {
+        "name": "EEndPlayReason",
+        "line": 16,
+        "desclist": [
+          "它是什么：不是普通枚举，而是「命名空间里套一个 enum Type」的结构（C++11 前模拟强类型枚举的老习惯）",
+          "完整定义（Engine/EngineTypes.h）：namespace EEndPlayReason { enum Type : int { Destroyed, LevelTransition, EndPlayInEditor, RemovedFromWorld, Quit }; }",
+          "里面有什么（本文件一个值都不用）：Destroyed / LevelTransition / EndPlayInEditor / RemovedFromWorld / Quit",
+          "第 43 行 virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override 的形参类型",
+          "为什么前置声明要拆两层：先声明命名空间名，再声明里面的 enum Type；写成 class EEndPlayReason; 直接编译报错",
+          "为什么 : int 不能省：必须与原定义的底层类型一致",
+          "为什么能只前置声明：第 43 行是函数声明，编译器只需知道类型名（sizeof 与实参传递在调用点与 .cpp 实现处）"
+        ]
+      },
+      {
+        "name": "Type",
+        "line": 16,
+        "desclist": [
+          "第 16 行命名空间里的枚举名，固定叫 Type",
+          "使用时要写 EEndPlayReason::Type（不是 EEndPlayReason 本身）",
+          "★ 这是 UE 里所有「命名空间 + Type」型枚举的通用写法"
+        ]
+      }
+    ],
+    "usage": "第 16 行照抄整行（★ 大括号与分号都要，不能拆成多行）；写成 class EEndPlayReason; 会报「EEndPlayReason 不是类」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject；源项目沿袭下来的冗余声明，本文件实际用不到它的任何成员，按铁律原样保留。",
+    "types": [
+      {
+        "name": "UObject",
+        "line": 19,
+        "desclist": [
+          "它是什么：UE 反射体系的根类型，自身没有父类",
+          "里面有什么（本文件一个都不直接调）：GetClass / GetName / GetWorld / GetOuter、IsValid、MarkAsGarbage、StaticClass",
+          "为什么本文件根本不需要它：第 7 行的 ActorComponent.h 已经带来 UObject 的完整定义；本文件也没有任何只写 UObject 的地方",
+          "为什么仍然保留：源项目原文就有这一行；删掉会与源根比对出现差异",
+          "对比 02/04/05 号文件：也是同样的冗余前置声明"
+        ]
+      }
+    ],
+    "usage": "第 19 行写 class UObject;；照抄保留，不要因为「看起来没用」就删。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UGameplayMessageProcessor 类说明块注释",
+    "kind": "comment_block",
+    "line": 21,
+    "endLine": 29,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "/**",
+    "desc": "源项目的类说明块注释，九行英文，说明「这是监听其它消息并可再发出更新的处理器基类，服务端只生成一次」。",
+    "usage": "第 21~29 行照抄这块 /** */（★ 注意第 23 / 26 行是 `* ` 后面只有空格，源项目原文的空行注释）；它解释了第 33 行类为什么这样设计。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UCLASS(BlueprintType, Blueprintable, meta=(BlueprintSpawnableComponent))",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "UCLASS(BlueprintType, Blueprintable, meta=(BlueprintSpawnableComponent))",
+    "desc": "声明 UCLASS 并带三个说明符：蓝图可当变量类型、可被蓝图继承、可添加到蓝图组件的下拉列表；★ 前 12 个文件都没有后两个。",
+    "types": [
+      {
+        "name": "BlueprintType",
+        "line": 31,
+        "desclist": [
+          "第 31 行第一个说明符",
+          "作用：蓝图能把它当变量类型用",
+          "与 04/05/09/10/12 号相同"
+        ]
+      },
+      {
+        "name": "Blueprintable",
+        "line": 31,
+        "desclist": [
+          "第 31 行第二个说明符，★ 全新（前 12 个文件都没有）",
+          "作用：允许蓝图继承本类，做出 BP_MyProcessor",
+          "没有它 → 蓝图里无法「Create Blueprint Class based on UGameplayMessageProcessor」",
+          "为什么现在才需要：这是个「基类」，本身没有具体逻辑，必须被派生才能用"
+        ]
+      },
+      {
+        "name": "meta=(BlueprintSpawnableComponent)",
+        "line": 31,
+        "desclist": [
+          "第 31 行第三个说明符，★ 全新（前 12 个文件都没有）",
+          "作用：让组件出现在蓝图「Add Component」下拉列表里",
+          "没有它 → 蓝图里加不了这个组件，只能 C++ 里 CreateDefaultSubobject",
+          "为什么需要：派生类要挂到 GameState 蓝图里"
+        ]
+      }
+    ],
+    "usage": "第 31 行照抄整行（三样说明符，逗号分隔）；第 33 行的 class 声明紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class LYRAGAME_API UGameplayMessageProcessor : public UActorComponent",
+    "kind": "class",
+    "line": 32,
+    "endLine": 60,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "class LYRAGAME_API UGameplayMessageProcessor : public UActorComponent",
+    "desc": "定义消息处理器基类，整块第 33~61 行；两个虚生命周期钩子 + 两个可重写的监听钩子 + 两个 protected 工具 + 一个私有句柄数组。",
+    "types": [
+      {
+        "name": "UGameplayMessageProcessor",
+        "line": 33,
+        "desclist": [
+          "本类成员分布：public 区（第 38~49 行）4 个虚函数；protected 区（第 51~56 行）2 个工具；private 区（第 58~60 行）1 个数组",
+          "public：BeginPlay / EndPlay（覆写父类）、StartListening / StopListening（供派生类重写）",
+          "protected：AddListenerHandle（存句柄）、GetServerTime（取服务器时间）",
+          "private：TArray<FGameplayMessageListenerHandle> ListenerHandles",
+          "带 LYRAGAME_API：跨模块可链接（派生类可能在其他模块）"
+        ]
+      },
+      {
+        "name": "LYRAGAME_API",
+        "line": 33,
+        "desclist": [
+          "第 33 行 class 与类名之间的导出宏",
+          "★ 位置与 05/11 号相同：class LYRAGAME_API 类名",
+          "为什么本类要导出：S10 之后的派生类（如 UAssistProcessor）可能建在其他模块",
+          "对比 06/07 号：那两个都没带（只在本模块用）"
+        ]
+      },
+      {
+        "name": "UActorComponent",
+        "line": 33,
+        "desclist": [
+          "第 33 行基类，来自第 7 行的 Components/ActorComponent.h",
+          "作用：提供 BeginPlay / EndPlay 虚函数与 GetOwner() / GetWorld() 等",
+          "★ 这是全工程第一个非 UObject 直接子类的「组件」类（前面都是数据资产 / 函数库 / USTRUCT）",
+          ".cpp 第 18/28 行 Super:: 调用它的实现"
+        ]
+      }
+    ],
+    "usage": "第 33 行写 class LYRAGAME_API UGameplayMessageProcessor : public UActorComponent，第 34 行 {、第 61 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 35,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码插槽，必须是类体里的第一件事，负责 StaticClass() 与反射注册。",
+    "types": [
+      {
+        "name": "GENERATED_BODY",
+        "line": 36,
+        "desclist": [
+          "第 36 行写一个 Tab 再写 GENERATED_BODY()",
+          "展开后包含 GetPrivateStaticClass、属性表（本类为空）",
+          "作用：放到 public: 或成员之后会直接编译报错"
+        ]
+      }
+    ],
+    "usage": "第 36 行写一个 Tab 再写 GENERATED_BODY()，紧跟第 34 行的 { 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 37,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "public:",
+    "desc": "访问修饰符 public，四个虚函数（两个覆写 + 两个钩子）都对外可见。",
+    "usage": "第 38 行写 public:（顶格）；本类共三个访问修饰符（38 public / 51 protected / 58 private）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "//~UActorComponent 接口开始",
+    "kind": "comment_block",
+    "line": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "\t//~UActorComponent 接口开始",
+    "desc": "章节标记：标记下面两个函数是「对父类接口的覆写」；★ 与 12 号 `//~FFastArraySerializer 接口契约` 同款习惯。",
+    "usage": "第 39 行照抄（一个 Tab 缩进）；第 44 行写对应的 //~UActorComponent 接口结束 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void BeginPlay() override;",
+    "kind": "method",
+    "line": 40,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "\tvirtual void BeginPlay() override;",
+    "desc": "覆写父类的组件开始钩子；实现在 .cpp 第 15~22 行，先调 Super 再调 StartListening。",
+    "types": [
+      {
+        "name": "BeginPlay",
+        "line": 41,
+        "desclist": [
+          "第 41 行声明，末尾带分号",
+          "cpp 第 15~22 行实现：先 Super::BeginPlay()，再 StartListening()",
+          "作用：给派生类一个「开始监听」的时机",
+          "★ 这是「基类包办生命周期、派生类只关心业务」的典型设计"
+        ]
+      },
+      {
+        "name": "virtual + override",
+        "line": 41,
+        "desclist": [
+          "第 41 行两个关键字",
+          "virtual：标记可被子类重写（父类已是 virtual，这里写不写都能编过，但源项目写）",
+          "override：编译期检查父类真有这个虚函数；拼错名字会直接报错而不是悄悄变成新函数",
+          "★ 这两个都写是 UE 与 Lyra 的主流风格"
+        ]
+      }
+    ],
+    "usage": "第 41 行写一个 Tab 再写 virtual void BeginPlay() override;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;",
+    "kind": "method",
+    "line": 42,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "\tvirtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;",
+    "desc": "覆写父类的组件停止钩子；实现在 .cpp 第 25~44 行，退订所有监听。",
+    "types": [
+      {
+        "name": "EndPlay",
+        "line": 43,
+        "desclist": [
+          "第 43 行声明，末尾带分号",
+          "cpp 第 25~44 行实现：Super::EndPlay → StopListening → 遍历 UnregisterListener → ListenerHandles.Empty()",
+          "作用：★ 本文件最重要的一环 —— 组件销毁时自动退订，避免消息来时组件已销毁导致崩溃",
+          "形参类型是 EEndPlayReason::Type（不是 EEndPlayReason 本身）"
+        ]
+      },
+      {
+        "name": "EndPlayReason",
+        "line": 43,
+        "desclist": [
+          "第 43 行形参名，类型 const EEndPlayReason::Type",
+          "cpp 第 28 行原样传给 Super::EndPlay(EndPlayReason)",
+          "作用：告诉父类「为什么结束」（Destroyed / LevelTransition / Quit 等）",
+          "本类自己不用它，只是转发"
+        ]
+      }
+    ],
+    "usage": "第 43 行写一个 Tab 再写 virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;；第 44 行写 //~End of UActorComponent interface。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void StartListening();",
+    "kind": "method",
+    "line": 46,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "\tvirtual void StartListening();",
+    "desc": "开始监听的钩子；派生类重写它注册订阅，基类是空实现（.cpp 第 47~50 行）。",
+    "types": [
+      {
+        "name": "StartListening",
+        "line": 47,
+        "desclist": [
+          "第 47 行只给声明，★ 没有 override（它不是覆写父类，是本类新增的虚函数）",
+          "cpp 第 47~50 行是空实现，★ 且 `{` 与 `}` 之间**有一个空行**（源项目原文）",
+          "为什么不用 = 0 纯虚：Lyra 想让纯 C++ 处理器能直接实例化做测试",
+          "派生类写法：void UMyProcessor::StartListening() { AddListenerHandle(...); }"
+        ]
+      }
+    ],
+    "usage": "第 47 行写一个 Tab 再写 virtual void StartListening();；★ 不带 override。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void StopListening();",
+    "kind": "method",
+    "line": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "\tvirtual void StopListening();",
+    "desc": "停止监听的钩子；派生类重写它做清理，基类是空实现（.cpp 第 53~55 行）。",
+    "types": [
+      {
+        "name": "StopListening",
+        "line": 49,
+        "desclist": [
+          "第 49 行只给声明，不带 override",
+          "cpp 第 53~55 行是空实现，★ 且 `{` 与 `}` **紧邻、无空行**（与 StartListening 写法不同，源项目原文）",
+          "语义：给派生类一个「退订前的最后机会」（比如把未处理完的消息刷出去）",
+          "基类的通用退订在 EndPlay 里做，不在这里"
+        ]
+      }
+    ],
+    "usage": "第 49 行写一个 Tab 再写 virtual void StopListening();。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "protected:",
+    "kind": "api",
+    "line": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "protected:",
+    "desc": "访问修饰符 protected：两个工具函数只给派生类用，外部调不到。",
+    "usage": "第 51 行写 protected:（顶格）；AddListenerHandle 与 GetServerTime 都在它下面。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void AddListenerHandle(FGameplayMessageListenerHandle&& Handle);",
+    "kind": "method",
+    "line": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "\tvoid AddListenerHandle(FGameplayMessageListenerHandle&& Handle);",
+    "desc": "派生类注册监听时调，把句柄存进基类数组；实现在 .cpp 第 58~62 行。",
+    "types": [
+      {
+        "name": "AddListenerHandle",
+        "line": 54,
+        "desclist": [
+          "第 54 行声明，末尾带分号",
+          "cpp 第 58~62 行实现：ListenerHandles.Add(MoveTemp(Handle))",
+          "典型调用：AddListenerHandle(MessageSystem.RegisterListener<FMyMsg>(TAG, this, &ThisClass::OnMsg))",
+          "作用：让派生类「只负责订阅，不负责退订」（退订由基类 EndPlay 包办）"
+        ]
+      },
+      {
+        "name": "FGameplayMessageListenerHandle&&",
+        "line": 54,
+        "desclist": [
+          "第 54 行形参类型，★ 右值引用 &&",
+          "作用：只接临时对象，配合 MoveTemp 零拷贝转移内部资源",
+          "为什么不用 const&：RegisterListener 返回临时对象，用 && 能直接转移",
+          "为什么不用按值：按值会多一次拷贝（虽然可能被省略）"
+        ]
+      }
+    ],
+    "usage": "第 54 行写一个 Tab 再写 void AddListenerHandle(FGameplayMessageListenerHandle&& Handle);；★ 右值引用 && 不能写成 &。",
+    "frequency": "常用"
+  },
+  {
+    "name": "double GetServerTime() const;",
+    "kind": "method",
+    "line": 55,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "\tdouble GetServerTime() const;",
+    "desc": "取服务器世界时间的工具函数；实现在 .cpp 第 65~78 行，取不到返回 0.0。",
+    "types": [
+      {
+        "name": "GetServerTime",
+        "line": 56,
+        "desclist": [
+          "第 56 行声明，末尾带分号 + const",
+          "cpp 第 65~78 行实现：GetWorld()->GetGameState() → GetServerWorldTimeSeconds()，失败返回 0.0",
+          "为什么派生类需要它：「3 秒内连杀 3 人」这类判定必须用统一时钟",
+          "为什么返回 double：与 UE5 LWC 一致（对比 09 号 Magnitude 也是 double）"
+        ]
+      },
+      {
+        "name": "const",
+        "line": 56,
+        "desclist": [
+          "第 56 行末尾的 const",
+          "承诺不改成员（ListenerHandles），const 对象也能调",
+          "cpp 第 65 行的实现必须同样带 const"
+        ]
+      }
+    ],
+    "usage": "第 56 行写一个 Tab 再写 double GetServerTime() const;。",
+    "frequency": "常用"
+  },
+  {
+    "name": "private:",
+    "kind": "api",
+    "line": 57,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "private:",
+    "desc": "访问修饰符 private：句柄数组只给本类自己用。",
+    "usage": "第 58 行写 private:（顶格）；本类只有这一个私有成员。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TArray<FGameplayMessageListenerHandle> ListenerHandles;",
+    "kind": "field",
+    "line": 59,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\GameplayMessageProcessor.h",
+    "raw": "\tTArray<FGameplayMessageListenerHandle> ListenerHandles;",
+    "desc": "成员：所有已注册的监听句柄；★ 没有 UPROPERTY()（它不是 UObject，加了会编译报错）。",
+    "types": [
+      {
+        "name": "ListenerHandles",
+        "line": 60,
+        "desclist": [
+          "第 60 行成员名",
+          "cpp 第 43 行 AddListenerHandle 里 Add",
+          "cpp 第 37 行 for 遍历退订、第 43 行 Empty() 清空",
+          "为什么必须持久保存：EndPlay 时要逐个 UnregisterListener",
+          "为什么没有 UPROPERTY()：FGameplayMessageListenerHandle 不是 UObject 也不是 USTRUCT 反射类型，UPROPERTY 不接受它 —— 加了直接编译报错"
+        ]
+      }
+    ],
+    "usage": "第 60 行写一个 Tab 再写 TArray<FGameplayMessageListenerHandle> ListenerHandles;；★ 千万不要给它加 UPROPERTY()。",
+    "frequency": "必然有"
+  }
+]

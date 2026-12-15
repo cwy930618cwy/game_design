@@ -150,7 +150,7 @@ struct TStructOpsTypeTraits<FGameplayTagStackContainer> : public TStructOpsTypeT
 #include UE_INLINE_GENERATED_CPP_BY_NAME(GameplayTagStack)
 
 //////////////////////////////////////////////////////////////////////
-// FGameplayTagStack
+// FGameplayTagStack —— 单条「标签 + 层数」记录
 
 // 返回调试字符串；%s 是标签名，%d 是层数
 FString FGameplayTagStack::GetDebugString() const
@@ -159,7 +159,7 @@ FString FGameplayTagStack::GetDebugString() const
 }
 
 //////////////////////////////////////////////////////////////////////
-// FGameplayTagStackContainer
+// FGameplayTagStackContainer —— 标签层数容器
 
 // 增加层数
 void FGameplayTagStackContainer::AddStack(FGameplayTag Tag, int32 StackCount)

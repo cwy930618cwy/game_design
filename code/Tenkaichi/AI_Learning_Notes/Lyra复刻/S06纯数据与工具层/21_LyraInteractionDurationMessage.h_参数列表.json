@@ -1,0 +1,307 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，防止 FLyraInteractionDurationMessage 被重复定义。",
+    "usage": "第 4 行原样写 #pragma once。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"CoreMinimal.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "#include \"CoreMinimal.h\"",
+    "desc": "引入引擎基础类型全家桶；TObjectPtr 与 AActor 的声明都由它带进。",
+    "types": [
+      {
+        "name": "TObjectPtr",
+        "line": 33,
+        "desclist": [
+          "第 33 行 TObjectPtr<AActor> Instigator = nullptr; 的模板",
+          "它是什么：UE5 的对象强引用包装，取代 UE4 裸指针",
+          "里面有什么：内部存 UObject*，编辑器构建下额外带引用链信息",
+          "为什么用它：GC 能追踪、编辑器能显示引用关系",
+          "★ 与 18 号 TWeakObjectPtr 相反：这个阻止 GC 回收"
+        ]
+      },
+      {
+        "name": "AActor",
+        "line": 33,
+        "desclist": [
+          "第 33 行 TObjectPtr<AActor> 的模板参数",
+          "它是什么：能摆进关卡的对象基类，继承链 AActor → UObject",
+          "里面有什么（本文件一个都不调）：GetActorLocation / GetController / GetOwner",
+          "为什么用最泛的 AActor：长按交互的发起者可能是玩家 / AI / 载具",
+          "★ 本文件没有 class AActor; 前置声明，靠 CoreMinimal 间接包含"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"CoreMinimal.h\"；漏掉时第 33 行报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayTagContainer.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "#include \"GameplayTagContainer.h\"",
+    "desc": "引入标签容器头文件；★ 本文件两个字段都不是标签类型，属于从 14 号抄来的多余 include，铁律要求照抄不删。",
+    "types": [
+      {
+        "name": "FGameplayTagContainer",
+        "line": 9,
+        "desclist": [
+          "本文件**不引用**这个类型",
+          "14 号 FLyraAbilitySimpleFailureMessage 有 FailureTags 字段才 include 它",
+          "21 号只有 AActor* 与 float，一个标签容器都没有",
+          "为什么还留着：从 14 号复制过来的惯性写法",
+          "★ 铁律：源项目细节原样保留，不许「优化掉多余的 include」"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"GameplayTagContainer.h\"；★ 即使看起来多余也保留。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"NativeGameplayTags.h\"",
+    "kind": "using",
+    "line": 11,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "#include \"NativeGameplayTags.h\"",
+    "desc": "引入原生 GameplayTag 宏头文件；UE_DECLARE_GAMEPLAY_TAG_EXTERN 与 FNativeGameplayTag 都在这里。",
+    "types": [
+      {
+        "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN",
+        "line": 19,
+        "desclist": [
+          "第 19 行使用的声明宏",
+          "作用：在 .h 里声明一个全局的原生标签对象",
+          "展开后大致是 extern FNativeGameplayTag TAG_INTERACTION_DURATION_MESSAGE;",
+          "必须与某个 .cpp 里的 UE_DEFINE_GAMEPLAY_TAG 配对",
+          "★ 本文件没有 .cpp：配对的定义在 LyraGameplayAbility_Interact.cpp 第 19 行"
+        ]
+      },
+      {
+        "name": "FNativeGameplayTag",
+        "line": 19,
+        "desclist": [
+          "宏背后的类型",
+          "它是什么：包装了 FGameplayTag 的全局对象，构造时向标签管理器注册",
+          "为什么用它而不是裸 FGameplayTag：保证启动时自动注册，且持有稳定引用",
+          "本文件不直接写这个名字，只通过宏使用"
+        ]
+      }
+    ],
+    "usage": "第 11 行原样写 #include \"NativeGameplayTags.h\"；漏掉时第 19 行宏报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraInteractionDurationMessage.generated.h\"",
+    "kind": "using",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "#include \"LyraInteractionDurationMessage.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，名字必须与 .h 同名。",
+    "usage": "第 14 行写 #include \"LyraInteractionDurationMessage.generated.h\"，排在所有 include 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_INTERACTION_DURATION_MESSAGE);",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_INTERACTION_DURATION_MESSAGE);",
+    "desc": "声明一个原生标签（长按交互进度消息的频道名）；★ 本文件只声明，定义在 LyraGameplayAbility_Interact.cpp 第 19 行。",
+    "types": [
+      {
+        "name": "TAG_INTERACTION_DURATION_MESSAGE",
+        "line": 19,
+        "desclist": [
+          "第 19 行括号里的标签变量名",
+          "命名规则：TAG_ + 全大写 + 下划线（与 14 号一致；10 号是老驼峰风格）",
+          "作用：长按交互时用作消息频道名，UI 订阅它更新进度条",
+          "★ 实际定义在 LyraGameplayAbility_Interact.cpp:19，标签路径为 Ability.Interaction.Duration.Message",
+          "★ 那个 .cpp 要到 S16 才建；在那之前引用本标签的代码会 LNK2001",
+          "★ 没有 LYRAGAME_API 前缀：只在 LyraGame 模块内流转"
+        ]
+      },
+      {
+        "name": "与 14 号的模式相同",
+        "line": 19,
+        "desclist": [
+          "14 号：声明在本 .h，定义在 LyraGameplayAbility.cpp:33",
+          "21 号：声明在本 .h，定义在 LyraGameplayAbility_Interact.cpp:19",
+          "共同点：「谁广播谁定义」—— 标签定义放在真正发消息的 .cpp 里",
+          "★ 对比 10 号：标签定义在自己配对的 .cpp 里（因为 10 号本来就有实现）"
+        ]
+      }
+    ],
+    "usage": "第 19 行照抄整行（结尾分号不能少）；去掉它则定义处没有配对声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "USTRUCT(BlueprintType)",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "USTRUCT(BlueprintType)",
+    "desc": "把 FLyraInteractionDurationMessage 声明为参与反射的蓝图可见结构体；没有 Const，消息可写。",
+    "types": [
+      {
+        "name": "USTRUCT",
+        "line": 22,
+        "desclist": [
+          "第 22 行修饰第 24 行的 struct FLyraInteractionDurationMessage",
+          "作用：让 UHT 生成反射信息，可当 UPROPERTY 类型、可通过消息系统传递",
+          "与 UCLASS 的区别：没有 StaticClass()、按值传递"
+        ]
+      },
+      {
+        "name": "BlueprintType",
+        "line": 22,
+        "desclist": [
+          "第 22 行唯一说明符",
+          "作用：蓝图能把它当变量类型，能拆包取两个字段",
+          "★ 没有 Const：与 09/10/12/14/17/18 号一致，消息必须可写",
+          "★ 没有 Meta：不需要自定义编辑器显示名"
+        ]
+      }
+    ],
+    "usage": "第 22 行写 USTRUCT(BlueprintType)，第 24 行的 struct 声明紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FLyraInteractionDurationMessage",
+    "kind": "class",
+    "line": 24,
+    "endLine": 39,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "struct FLyraInteractionDurationMessage",
+    "desc": "定义长按交互进度消息结构体，整块第 24~39 行；两个字段描述「谁在按 + 要按多久」。",
+    "types": [
+      {
+        "name": "FLyraInteractionDurationMessage",
+        "line": 24,
+        "desclist": [
+          "本结构体两个数据字段，零成员函数",
+          "字段一览：Instigator（谁在按）、Duration（需要按多久，秒）",
+          "作用：交互技能每帧广播它，UI 收到更新进度条",
+          "★ 没有 LYRAGAME_API：只在 LyraGame 模块内用",
+          "★ 与 14 号几乎同一模板，只是字段数与类型不同",
+          "★ 24 行代码 —— S06 里最短的文件"
+        ]
+      }
+    ],
+    "usage": "第 24 行写 struct FLyraInteractionDurationMessage，第 25 行 {、第 39 行 }; 收尾（末尾分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 27,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码插槽，必须是结构体里的第一件事，负责静态结构信息与两个属性注册。",
+    "usage": "第 27 行写一个 Tab 再写 GENERATED_BODY()，紧跟第 25 行的 { 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "public:",
+    "kind": "api",
+    "line": 29,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "public:",
+    "desc": "访问修饰符 public；★ 对 struct 而言冗余（默认就是 public），但源项目写了，照抄。",
+    "usage": "第 29 行写 public:（顶格）；★ 与 14 号一样有这行冗余的 public:。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite) + TObjectPtr<AActor> Instigator = nullptr;",
+    "kind": "field",
+    "line": 32,
+    "endLine": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite)",
+    "desc": "成员：谁在发起这次长按交互；★ 类型是 AActor 不是 APlayerController。",
+    "types": [
+      {
+        "name": "Instigator",
+        "line": 33,
+        "desclist": [
+          "第 33 行成员名，类型 TObjectPtr<AActor>",
+          "作用：告诉 UI「这是谁在按」，用于多玩家时区分进度条归属",
+          "★ 为什么用 AActor 而不是 APlayerController（对比 14 号）：",
+          "  长按交互的发起者可能是玩家 / AI / 载具；用 Controller 会排除 AI",
+          "命名来源：与 FGameplayEventData::Instigator、FLyraVerbMessage::Instigator 同一套",
+          "★ 默认 = nullptr：消息构造时还没设置",
+          "★ 只有 BlueprintReadWrite，没有 EditAnywhere / Category"
+        ]
+      }
+    ],
+    "usage": "第 32 行写一个 Tab 再写 UPROPERTY(BlueprintReadWrite)，第 33 行写 TObjectPtr<AActor> Instigator = nullptr;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "【Tab 脏行】",
+    "kind": "api",
+    "line": 34,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "\t",
+    "desc": "「一个 Tab + 换行」的脏行，位于两个字段之间；★ 源项目原文，不是纯空行。",
+    "types": [
+      {
+        "name": "Tab 脏行",
+        "line": 34,
+        "desclist": [
+          "第 34 行只有一个 Tab 字符（后接换行），没有任何其他字符",
+          "★ 不是纯空行（纯空行是 0 个字符）",
+          "成因：Epic 在编辑器里按了 Tab 但没打字",
+          "视觉上看起来就是空行，多数编辑器看不出来",
+          "★ 铁律：源项目特殊空白原样保留",
+          "★ 敲的时候：在那一行按一次 Tab 再回车"
+        ]
+      }
+    ],
+    "usage": "第 34 行写一个 Tab（★ 不要写成纯空行，也不要删掉这一行）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite) + float Duration = 0;",
+    "kind": "field",
+    "line": 37,
+    "endLine": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Interaction\\LyraInteractionDurationMessage.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite)",
+    "desc": "成员：这次交互需要按多久（秒）；★ float 不是 double，默认值写 0 不是 0.0f。",
+    "types": [
+      {
+        "name": "Duration",
+        "line": 38,
+        "desclist": [
+          "第 38 行成员名，类型 float",
+          "作用：UI 用它算进度百分比 = 已按时间 / Duration",
+          "★ 为什么用 float 而不是 double（对比 09 号 Magnitude）：",
+          "  交互时长量级小（0.5~5 秒），float 精度足够；网络复制省一半带宽",
+          "★ 为什么 09 号用 double：伤害数值范围跨度大、参与乘法链累积误差",
+          "★ 默认值写 = 0 而不是 = 0.0f：int 字面量隐式转 float，源项目原文如此"
+        ]
+      }
+    ],
+    "usage": "第 37 行写一个 Tab 再写 UPROPERTY(BlueprintReadWrite)，第 38 行写 float Duration = 0;（★ 是 float，★ = 0 不是 = 0.0f）。",
+    "frequency": "必然有"
+  }
+]

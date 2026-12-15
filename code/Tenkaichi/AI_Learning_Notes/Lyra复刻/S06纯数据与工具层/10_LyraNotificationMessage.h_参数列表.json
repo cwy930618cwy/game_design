@@ -1,0 +1,429 @@
+[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，按物理路径去重，防止 FLyraNotificationMessage 与标签声明被重复处理。",
+    "usage": "第 4 行原样写 #pragma once；漏掉后多个 .cpp 同时 include 本文件会报 struct 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"NativeGameplayTags.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "#include \"NativeGameplayTags.h\"",
+    "desc": "引入原生 GameplayTag 宏头文件，UE_DECLARE_GAMEPLAY_TAG_EXTERN / UE_DEFINE_GAMEPLAY_TAG 与 FNativeGameplayTag 都在这里。",
+    "types": [
+      {
+        "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN",
+        "line": 18,
+        "desclist": [
+          "第 18 行使用的声明宏",
+          "作用：在 .h 里声明一个全局的原生标签对象，等价于 extern FNativeGameplayTag 某名字;",
+          "必须与 .cpp 里的 UE_DEFINE_GAMEPLAY_TAG 配对，名字与参数必须一致",
+          "好处：标签在编译期就存在，IDE 能跳转、能重命名，拼错直接编译报错"
+        ]
+      },
+      {
+        "name": "UE_DEFINE_GAMEPLAY_TAG",
+        "line": 14,
+        "desclist": [
+          "注意：这个宏在 .cpp 第 14 行使用，通过本 include 带进",
+          "作用：在 .cpp 里定义标签，第二个参数是标签真实路径字符串",
+          "全工程只能定义一次，否则报重复定义",
+          "本文件用的是 \"Lyra.AddNotification.Message\""
+        ]
+      },
+      {
+        "name": "FNativeGameplayTag",
+        "line": 18,
+        "desclist": [
+          "两个宏背后共同的类型",
+          "它是什么：一个包装了 FGameplayTag 成员的全局对象，构造时向标签管理器注册",
+          "为什么用它而不是裸 FGameplayTag：能保证标签在启动时自动注册，且持有稳定的引用",
+          "本文件不直接写这个名字，只通过宏间接使用"
+        ]
+      },
+      {
+        "name": "FGameplayTag",
+        "line": 38,
+        "desclist": [
+          "第 38 行 TargetChannel 与第 53 行 PayloadTag 的类型",
+          "由 NativeGameplayTags.h 间接带进（它 include 了 GameplayTagContainer.h）",
+          "它是什么：FName 加层级信息构成的标签值",
+          "里面有什么：TagName（FName）；提供 IsValid / ToString / MatchesTag"
+        ]
+      },
+      {
+        "name": "FText",
+        "line": 48,
+        "desclist": [
+          "第 48 行 PayloadMessage 的类型",
+          "由 NativeGameplayTags.h → CoreMinimal.h 间接带进",
+          "它是什么：引擎的本地化文本类型，带命名空间与本地化键",
+          "与 FString 的区别：FText 会随语言切换而变，FString 不会",
+          "为什么用它：播报文字要给不同语言的玩家看"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"NativeGameplayTags.h\"；漏掉时第 18 行宏报未定义，第 38/48/53 行三个字段类型也全部报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraNotificationMessage.generated.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "#include \"LyraNotificationMessage.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，且名字必须与 .h 同名。",
+    "usage": "第 10 行写 #include \"LyraNotificationMessage.generated.h\"，排在所有 include 之后；漏掉时第 33 行 GENERATED_BODY() 报必须配合 generated.h。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject，让第 58 行 TObjectPtr<UObject> 能写出模板参数；本文件只把它当类型名用。",
+    "types": [
+      {
+        "name": "UObject",
+        "line": 13,
+        "desclist": [
+          "它是什么：UE 反射体系的根类型，自身没有父类，GC / 序列化 / 网络复制 / 蓝图都靠它携带的 UClass 元信息",
+          "里面有什么（本文件一个都不直接调）：GetClass / GetName / GetWorld / GetOuter、IsValid、MarkAsGarbage、PostLoad / BeginDestroy、StaticClass",
+          "第 58 行 TObjectPtr<UObject> PayloadObject = nullptr; 拿它当模板参数",
+          "为什么用这个类型：载荷对象可以是图标纹理、数据资产、任意 UObject，最宽基类才能装得下",
+          "为什么用前置声明：只出现 TObjectPtr<UObject>，没有 sizeof(UObject)、没有继承、没有成员访问"
+        ]
+      }
+    ],
+    "usage": "第 13 行写 class UObject;；去掉它第 58 行报 C2065「UObject 未声明的标识符」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "LYRAGAME_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Lyra_AddNotification_Message);",
+    "kind": "api",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "LYRAGAME_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Lyra_AddNotification_Message);",
+    "desc": "声明一个原生标签全局变量，标签路径为 Lyra.AddNotification.Message；★ 本文件只声明，定义在 .cpp 第 14 行。",
+    "types": [
+      {
+        "name": "LYRAGAME_API",
+        "line": 18,
+        "desclist": [
+          "第 18 行最前面的模块导出宏",
+          "★ 位置：在宏名前面，导出的是「全局变量」",
+          "三处位置对比：05 号 class LYRAGAME_API（类）、09 号 LYRAGAME_API FString ToString（函数）、本行（变量）、第 30 行 struct LYRAGAME_API（结构体）",
+          "为什么变量也要导出：.cpp 定义了它，别的模块要引用同一个对象"
+        ]
+      },
+      {
+        "name": "TAG_Lyra_AddNotification_Message",
+        "line": 18,
+        "desclist": [
+          "第 18 行括号里的标签变量名",
+          "命名规则：TAG_ 前缀 + 原标签路径的 . 换成 _（Lyra.AddNotification.Message → TAG_Lyra_AddNotification_Message）",
+          "作用：发消息时用它当「消息类型」的键，UI 层订阅它",
+          "调用方写 UGameplayMessageSubsystem::Get(this).BroadcastMessage(TAG_Lyra_AddNotification_Message, Msg);"
+        ]
+      },
+      {
+        "name": "声明与定义配对",
+        "line": 18,
+        "desclist": [
+          "第 18 行是声明（extern 语义），.cpp 第 14 行是定义",
+          "两处名字必须逐字一致，否则链接报 LNK2001「无法解析的外部符号」",
+          "全工程只能有一处定义，多个 .cpp 各定义一次会报 LNK2005 重复定义"
+        ]
+      }
+    ],
+    "usage": "第 18 行照抄整行（结尾分号不能少）；去掉它第 14 行的 .cpp 定义就没有配对声明，其他文件也引用不到这个标签。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class APlayerState;",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "class APlayerState;",
+    "desc": "前置声明玩家状态类，让第 43 行 TObjectPtr<APlayerState> 能写出模板参数；★ 注意它的位置在标签宏之后（源项目原文顺序）。",
+    "types": [
+      {
+        "name": "APlayerState",
+        "line": 22,
+        "desclist": [
+          "它是什么：一个玩家在服务器上的持久状态对象，继承链 APlayerState → AInfo → AActor → UObject",
+          "里面有什么（本文件一个都不直接调）：PlayerName、PlayerId、Score、CompressedPing、Pawn（当前控制的 Pawn）、GetPlayerController、GetOwningPlayerController",
+          "第 43 行 TObjectPtr<APlayerState> TargetPlayer = nullptr; 拿它当模板参数",
+          "为什么用 APlayerState 而不是 APlayerController：PlayerState 跨 Pawn 存活（复活不换），是玩家身份最稳定的载体",
+          "为什么用前置声明：只出现 TObjectPtr<APlayerState>，.cpp 里也不访问它的成员"
+        ]
+      }
+    ],
+    "usage": "第 22 行写 class APlayerState;；去掉它第 43 行报 C2065。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "USTRUCT(BlueprintType)",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "USTRUCT(BlueprintType)",
+    "desc": "把 FLyraNotificationMessage 声明为参与反射的蓝图可见结构体；同样没有 Const，消息是可写数据。",
+    "types": [
+      {
+        "name": "USTRUCT",
+        "line": 28,
+        "desclist": [
+          "第 28 行修饰第 30 行的 struct FLyraNotificationMessage",
+          "作用：让 UHT 生成反射信息，可当 UPROPERTY 类型、可放进 TArray、可被消息子系统传递",
+          "与 UCLASS 的区别：没有 StaticClass()、没有 vtable、按值传递"
+        ]
+      },
+      {
+        "name": "BlueprintType",
+        "line": 28,
+        "desclist": [
+          "第 28 行括号里唯一说明符",
+          "作用：蓝图能把它当变量类型，能拆包取五个字段",
+          "★ 没有 Const：与 09 号 FLyraVerbMessage 相同，消息必须可写",
+          "★ 没有 Meta：不需要自定义编辑器显示名"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 USTRUCT(BlueprintType)，第 30 行的 struct 声明紧跟其后（中间可插注释行）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct LYRAGAME_API FLyraNotificationMessage",
+    "kind": "class",
+    "line": 30,
+    "endLine": 59,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "struct LYRAGAME_API FLyraNotificationMessage",
+    "desc": "定义通知消息结构体，整块第 30~59 行；★ 整个结构体都导出（与 09 号只导出 ToString 不同），因为本结构体没有任何成员函数。",
+    "types": [
+      {
+        "name": "FLyraNotificationMessage",
+        "line": 30,
+        "desclist": [
+          "本结构体五个数据字段，零成员函数",
+          "字段一览：TargetChannel（频道）、TargetPlayer（目标玩家）、PayloadMessage（文字）、PayloadTag（标签载荷）、PayloadObject（对象载荷）",
+          "作用：UI 播报的统一数据格式，如击杀播报、拾取提示、成就提示",
+          "与 09 号 FLyraVerbMessage 的分工：09 号给游戏逻辑听且要网络复制，本结构体给 UI 听且通常只在本地广播"
+        ]
+      },
+      {
+        "name": "LYRAGAME_API",
+        "line": 30,
+        "desclist": [
+          "第 30 行 struct 与结构体名之间的导出宏",
+          "★ 与 09 号的关键区别：09 号是 struct FLyraVerbMessage（结构体不导出）+ LYRAGAME_API FString ToString()（只导出函数）",
+          "为什么本文件导出整个结构体：它没有任何成员函数，跨模块按值传递时若不导出可能触发 MSVC C4251 类警告或链接问题",
+          "规则：宏紧贴被导出的实体，位置随实体走"
+        ]
+      }
+    ],
+    "usage": "第 30 行写 struct LYRAGAME_API FLyraNotificationMessage，第 31 行 {、第 59 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_BODY()",
+    "kind": "api",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "\tGENERATED_BODY()",
+    "desc": "UHT 生成代码插槽，必须是结构体里的第一件事，负责静态结构信息与五个属性注册。",
+    "types": [
+      {
+        "name": "GENERATED_BODY",
+        "line": 33,
+        "desclist": [
+          "第 33 行写一个 Tab 再写 GENERATED_BODY()",
+          "展开后是 UScriptStruct* 静态实例、字段偏移表、序列化注册代码",
+          "作用：放到成员之后会直接编译报错"
+        ]
+      }
+    ],
+    "usage": "第 33 行写一个 Tab 再写 GENERATED_BODY()，紧跟第 31 行的 { 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadWrite, Category=Notification)",
+    "kind": "api",
+    "line": 37,
+    "endLine": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "\tUPROPERTY(BlueprintReadWrite, Category=Notification)",
+    "desc": "把紧跟其后的 TargetChannel 暴露给蓝图读写，归到 Notification 分组；本文件五处逐字相同。",
+    "types": [
+      {
+        "name": "BlueprintReadWrite",
+        "line": 37,
+        "desclist": [
+          "第 37 行（以及第 42/47/52/57 行）唯一的实质说明符",
+          "作用：蓝图能读也能写这个字段",
+          "与数据资产的对比：04/05 号用 BlueprintReadOnly + UCLASS Const，那些是只读配置；消息必须可写"
+        ]
+      },
+      {
+        "name": "Category=Notification",
+        "line": 37,
+        "desclist": [
+          "第 37 行第二个说明符",
+          "作用：分组名，五个字段全归 Notification 组",
+          "★ 等号两边无空格无引号：与 09 号 Category=Gameplay 同款写法",
+          "与 04/05 号区别：那边是 Category = \"Default Gameplay Effects\"（含空格，必须带引号）"
+        ]
+      }
+    ],
+    "usage": "第 37 行写一个 Tab 再写 UPROPERTY(BlueprintReadWrite, Category=Notification)，第 38 行紧跟字段声明；五处逐字相同，不要给某个字段单独加 EditAnywhere。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FGameplayTag TargetChannel;",
+    "kind": "field",
+    "line": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "\tFGameplayTag TargetChannel;",
+    "desc": "成员：投递到哪个 UI 频道，决定这条通知显示在哪个面板。",
+    "types": [
+      {
+        "name": "TargetChannel",
+        "line": 38,
+        "desclist": [
+          "第 38 行成员名",
+          "作用：UI 层靠它分流，如 UI.Channel.EliminationFeed 进击杀播报区、UI.Channel.Pickup 进拾取流",
+          "典型取值：UI.Channel.EliminationFeed / UI.Channel.Pickup / UI.Channel.Achievement",
+          "为什么是单个 FGameplayTag 而不是容器：一条通知只该投一个频道"
+        ]
+      }
+    ],
+    "usage": "第 38 行写一个 Tab 再写 FGameplayTag TargetChannel;；调用方写 Msg.TargetChannel = TAG_UI_Channel_EliminationFeed;",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TObjectPtr<APlayerState> TargetPlayer = nullptr;",
+    "kind": "field",
+    "line": 43,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "\tTObjectPtr<APlayerState> TargetPlayer = nullptr;",
+    "desc": "成员：这条通知给哪个玩家看；★ 留空表示所有本地玩家都能看到。",
+    "types": [
+      {
+        "name": "TargetPlayer",
+        "line": 43,
+        "desclist": [
+          "第 43 行成员名",
+          "作用：定向投递。填了某个 PlayerState 就只投给那一端；留空则所有本地玩家都显示",
+          "分屏场景：广播型通知（服务器即将重启）留空，个人型通知（你被击杀了）填具体的 PlayerState",
+          "为什么用 APlayerState 而非 APlayerController / APawn：PlayerState 跨 Pawn 存活，是玩家身份最稳定的载体"
+        ]
+      },
+      {
+        "name": "= nullptr",
+        "line": 43,
+        "desclist": [
+          "第 43 行行内初始值",
+          "TObjectPtr 默认构造即空，显式写出让读者一眼看到「默认广播给所有人」",
+          "这是本字段最重要的语义默认值"
+        ]
+      }
+    ],
+    "usage": "第 43 行写一个 Tab 再写 TObjectPtr<APlayerState> TargetPlayer = nullptr;；调用方写 Msg.TargetPlayer = VictimPS;",
+    "frequency": "常用"
+  },
+  {
+    "name": "FText PayloadMessage;",
+    "kind": "field",
+    "line": 48,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "\tFText PayloadMessage;",
+    "desc": "成员：要显示的文字；★ 用 FText 而不是 FString，因为播报必须支持本地化。",
+    "types": [
+      {
+        "name": "PayloadMessage",
+        "line": 48,
+        "desclist": [
+          "第 48 行成员名",
+          "作用：通知的实际显示文字，如「PlayerX 击杀了 PlayerY」",
+          "取用方式写 UTextBlock->SetText(Msg.PayloadMessage);",
+          "为什么是 FText 不是 FString：FText 带本地化键与命名空间，切语言时自动替换；FString 是纯字符串，不参与本地化"
+        ]
+      },
+      {
+        "name": "FText",
+        "line": 48,
+        "desclist": [
+          "第 48 行类型",
+          "它是什么：引擎的本地化文本类型，内部存 FTextHistory（本地化键 + 格式化参数）",
+          "怎么造：FText::FromString 不走本地化、NSLOCTEXT / LOCTEXT 走本地化、FText::Format 做占位替换",
+          "★ 本文件是纯数据字段，不做铸造，由发送方决定是否走本地化"
+        ]
+      }
+    ],
+    "usage": "第 48 行写一个 Tab 再写 FText PayloadMessage;；调用方写 Msg.PayloadMessage = FText::Format(LOCTEXT(\"KillFeed\", \"{0} eliminated {1}\"), KillerName, VictimName);",
+    "frequency": "常用"
+  },
+  {
+    "name": "FGameplayTag PayloadTag;",
+    "kind": "field",
+    "line": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "\tFGameplayTag PayloadTag;",
+    "desc": "成员：附带的标签载荷，由目标频道自己解释，如样式标记。",
+    "types": [
+      {
+        "name": "PayloadTag",
+        "line": 53,
+        "desclist": [
+          "第 53 行成员名",
+          "作用：给 UI 层一个额外的语义标记，如 UI.Style.Warning / UI.Style.Success / UI.Icon.Skull",
+          "与 TargetChannel 的区别：TargetChannel 决定「去哪」，PayloadTag 决定「长什么样」",
+          "为什么用标签而不是枚举：标签可扩展，加新样式不用改 C++"
+        ]
+      }
+    ],
+    "usage": "第 53 行写一个 Tab 再写 FGameplayTag PayloadTag;；调用方写 Msg.PayloadTag = TAG_UI_Style_Warning;",
+    "frequency": "偶尔"
+  },
+  {
+    "name": "TObjectPtr<UObject> PayloadObject = nullptr;",
+    "kind": "field",
+    "line": 58,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Messages\\LyraNotificationMessage.h",
+    "raw": "\tTObjectPtr<UObject> PayloadObject = nullptr;",
+    "desc": "成员：附带的对象载荷，由目标频道自己解释，如一个图标资产或样式定义资产。",
+    "types": [
+      {
+        "name": "PayloadObject",
+        "line": 58,
+        "desclist": [
+          "第 58 行成员名",
+          "作用：给 UI 层一个有重量的资源引用，如 UTexture2D* 头像、ULyraNotificationStyle* 样式资产",
+          "与 PayloadTag 的分工：标签是轻量语义，对象是实际资源",
+          "为什么用 UObject 而不是具体类型：不同频道需要不同资源类型，统一用 UObject 由 UI 层自己 Cast",
+          "源项目注释与上一字段逐字相同：Extra payload specific to the target channel (e.g., a style or definition asset)"
+        ]
+      }
+    ],
+    "usage": "第 58 行写一个 Tab 再写 TObjectPtr<UObject> PayloadObject = nullptr;；调用方写 Msg.PayloadObject = KillerPortraitTexture;",
+    "frequency": "偶尔"
+  }
+]

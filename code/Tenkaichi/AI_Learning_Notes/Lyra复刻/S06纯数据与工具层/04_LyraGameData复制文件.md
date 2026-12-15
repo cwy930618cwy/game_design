@@ -27,13 +27,13 @@ class UGameplayEffect;
 // 前置声明 UObject；UPrimaryDataAsset 间接用到，这里不需要完整定义
 class UObject;
 
-// ULyraGameData
+// ULyraGameData —— 全局游戏数据资产
 // 不可变的全局游戏数据资产
-// ★ 源项目原文：Non-mutable data asset that contains global game data.
+// ★ 源项目原文注释含义：不可变的数据资产，存放全局游戏数据
 /**
- * ULyraGameData
+ * ULyraGameData（全局游戏数据）
  *
- *	Non-mutable data asset that contains global game data.
+ * 不可变的数据资产，存放全局游戏数据
  */
 // 声明 UCLASS；三个参数含义见下方「本段新元素」
 UCLASS(BlueprintType, Const, Meta = (DisplayName = "Lyra Game Data", ShortTooltip = "Data asset containing global game data."))

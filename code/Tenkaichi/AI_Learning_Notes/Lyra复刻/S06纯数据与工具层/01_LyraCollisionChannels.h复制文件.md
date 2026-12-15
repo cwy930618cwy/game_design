@@ -31,7 +31,7 @@
 #define Lyra_TraceChannel_Weapon_Multi					ECC_GameTraceChannel4
 
 // 通道 5 由 ShooterCore 这个 GameFeature 插件占用（本项目主模块不使用）
-// ECC_GameTraceChannel5
+// 通道 5 的引擎枚举名（ECC_GameTraceChannel5），本模块不使用
 ```
 
 ---
@@ -73,7 +73,7 @@ Lyra 原文用「Tab + 空格」把四个值对齐到同一列：
 但剔注释比对时空白差异会被视为差异，建议严格按上表敲
 ```
 
-### ④ 为什么第 24 行是 `// ECC_GameTraceChannel5` 而不是 `#define`
+### ④ 为什么第 24 行是 `// 通道 5 的引擎枚举名（ECC_GameTraceChannel5），本模块不使用` 而不是 `#define`
 
 ```text
 这是「占位注释」：
@@ -102,5 +102,5 @@ Lyra 原文用「Tab + 空格」把四个值对齐到同一列：
 | 文件行数 | 24 行 |
 | 是否需要 include 任何头文件 | **不需要**（本文件全是宏） |
 | 第 12/15/18/21 行 | 别名与值之间有 Tab 对齐 |
-| 第 24 行 | 是 `// ECC_GameTraceChannel5`，被注释掉了但必须存在 |
+| 第 24 行 | 是 `// 通道 5 的引擎枚举名（ECC_GameTraceChannel5），本模块不使用`，被注释掉了但必须存在 |
 | 目录 | 新建了 `Source\LyraGame\Physics\` |
