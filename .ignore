@@ -8,3 +8,10 @@
 /DerivedDataCache
 /Intermediate
 /Saved
+
+# LyraStarterGame 缓存目录（工程在 code/LyraStarterGame 下，需 **/ 才能匹配）
+**/Binaries/
+**/Build/
+**/DerivedDataCache/
+**/Intermediate/
+**/Saved/
