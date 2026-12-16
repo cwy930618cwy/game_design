@@ -1,0 +1,644 @@
+﻿[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "#pragma once",
+    "desc": "头文件保护，防止两个接口类 / 委托 / 两个 inline 函数被重复定义。",
+    "usage": "第 4 行原样写 #pragma once。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GenericTeamAgentInterface.h\"",
+    "kind": "using",
+    "line": 8,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "#include \"GenericTeamAgentInterface.h\"",
+    "desc": "引入引擎的队伍接口头文件（AIModule）；UGenericTeamAgentInterface、IGenericTeamAgentInterface、FGenericTeamId 都在这里。",
+    "types": [
+      {
+        "name": "UGenericTeamAgentInterface",
+        "line": 46,
+        "desclist": [
+          "第 46 行 class ULyraTeamAgentInterface : public UGenericTeamAgentInterface 的基类",
+          "它是什么：引擎 AIModule 提供的接口壳类，定义在 GenericTeamAgentInterface.h 第 76 行",
+          "里面有什么：只有 GENERATED_UINTERFACE_BODY()",
+          "★ 接口继承接口的 U 侧：本文件的 U 类直接继承它",
+          "为什么必须完整定义：第 46 行按继承关系展开，需要父类完整声明"
+        ]
+      },
+      {
+        "name": "IGenericTeamAgentInterface",
+        "line": 53,
+        "desclist": [
+          "第 53 行 class LYRAGAME_API ILyraTeamAgentInterface : public IGenericTeamAgentInterface 的基类",
+          "它是什么：引擎的队伍接口本体，定义在 GenericTeamAgentInterface.h 第 81 行",
+          "里面有什么（三个虚函数，本文件不重写）：SetGenericTeamId / GetGenericTeamId / GetTeamAttitudeTowards（默认实现都在头里）",
+          "★ 接口继承接口的 I 侧：本文件的 I 类直接继承它",
+          "为什么继承它：在引擎队伍功能之上加 Lyra 自己的「队伍变更委托」"
+        ]
+      },
+      {
+        "name": "FGenericTeamId",
+        "line": 28,
+        "desclist": [
+          "第 28 行 inline int32 GenericTeamIdToInteger(FGenericTeamId ID) 的形参类型",
+          "第 35 行 inline FGenericTeamId IntegerToGenericTeamId(int32 ID) 的返回类型",
+          "第 62 行 ConditionalBroadcastTeamChanged 第 2/3 个形参类型",
+          "它是什么：只含一个 uint8 TeamID 的 USTRUCT（定义在 GenericTeamAgentInterface.h 第 23 行）",
+          "里面有什么（本文件用到三样）：静态常量 NoTeam（255）、operator uint8() 隐式转换、构造函数 FGenericTeamId(uint8)",
+          "★ FGenericTeamId::NoTeam 表示「不属于任何队伍」"
+        ]
+      }
+    ],
+    "usage": "第 8 行原样写 #include \"GenericTeamAgentInterface.h\"；漏掉时第 28/35/46/53/62 行全部报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"UObject/Object.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "#include \"UObject/Object.h\"",
+    "desc": "引入 UObject 完整定义；第 24 行委托参数里的 UObject* 用到。",
+    "types": [
+      {
+        "name": "UObject",
+        "line": 24,
+        "desclist": [
+          "第 24 行 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams 第 2 个参数类型（UObject*, ObjectChangingTeam）",
+          "它是什么：UE 反射体系的根类型",
+          "里面有什么（本文件一个都不调）：GetName / GetWorld / GetClass / GetOuter / StaticClass",
+          "为什么必须完整定义：动态委托的宏展开需要 UObject 的反射信息（UObject::StaticClass()）",
+          "★ 对比普通 multicast delegate：那类不需要 UObject 完整定义"
+        ]
+      }
+    ],
+    "usage": "第 10 行原样写 #include \"UObject/Object.h\"；漏掉时第 24 行宏展开报错。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"UObject/WeakObjectPtr.h\"",
+    "kind": "using",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "#include \"UObject/WeakObjectPtr.h\"",
+    "desc": "引入弱对象指针头文件；★ 本文件其实没直接使用 TWeakObjectPtr，源项目原文保留，铁律要求照抄不删。",
+    "types": [
+      {
+        "name": "TWeakObjectPtr",
+        "line": 13,
+        "desclist": [
+          "本文件**不引用**这个类型",
+          "它是什么：UObject 的弱引用包装（见 18 号 InteractionQuery.h 三个字段）",
+          "源项目这里可能是从别处（如 LyraTeamMemberInterface）复制而来没删",
+          "★ 铁律：源项目细节原样保留，不许「优化掉多余的 include」"
+        ]
+      }
+    ],
+    "usage": "第 13 行原样写 #include \"UObject/WeakObjectPtr.h\"；★ 即使看起来多余也保留。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraTeamAgentInterface.generated.h\"",
+    "kind": "using",
+    "line": 15,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "#include \"LyraTeamAgentInterface.generated.h\"",
+    "desc": "UHT 为本文件生成的反射代码入口；必须是最后一个 include，名字必须与 .h 同名。",
+    "usage": "第 15 行写 #include \"LyraTeamAgentInterface.generated.h\"，排在所有 include 之后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "template <typename InterfaceType> class TScriptInterface;",
+    "kind": "api",
+    "line": 20,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "template <typename InterfaceType> class TScriptInterface;",
+    "desc": "前置声明 TScriptInterface 模板；★ 全工程第一次「模板前置声明」，只给类型名不给定义。",
+    "types": [
+      {
+        "name": "TScriptInterface",
+        "line": 62,
+        "desclist": [
+          "第 62 行 static void ConditionalBroadcastTeamChanged(TScriptInterface<ILyraTeamAgentInterface> This, ...) 的形参类型",
+          "它是什么：同时持有 UObject* + 接口指针的二元组（见 17 号第 40 行）",
+          "里面有什么（.cpp 用到两样）：GetObject() 取 UObject*、GetInterface() 取接口指针",
+          "★ 为什么能只前置声明：第 62 行只是**函数声明**，编译器只需类型名",
+          "★ 为什么 .cpp 第 9 行必须 include 完整定义：.cpp 第 31/36 行要调 GetObject() / GetInterface()",
+          "模板参数名 InterfaceType 与真实头文件一致即可，可随便起"
+        ]
+      }
+    ],
+    "usage": "第 20 行照抄整行（★ template <typename ...> class ...; 分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnLyraTeamIndexChangedDelegate, UObject*, ObjectChangingTeam, int32, OldTeamID, int32, NewTeamID);",
+    "kind": "api",
+    "line": 24,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnLyraTeamIndexChangedDelegate, UObject*, ObjectChangingTeam, int32, OldTeamID, int32, NewTeamID);",
+    "desc": "声明一个动态多播委托（三个参数）；★ 全工程第一次用这个宏，七个宏参数。",
+    "types": [
+      {
+        "name": "FOnLyraTeamIndexChangedDelegate",
+        "line": 24,
+        "desclist": [
+          "第 24 行宏的第 1 个参数，委托类型名",
+          "命名规则：F 前缀 + On 前缀 + 事件名 + Delegate 后缀",
+          "它是什么：「动态」= 可被蓝图绑定且参数反射可序列化；「多播」= 可绑多个回调",
+          "里面有什么（.cpp 第 36 行用到一样）：Broadcast(ObjectChangingTeam, OldTeamID, NewTeamID)；另有 AddUObject / Remove / IsBound",
+          "★ 参数必须是蓝图支持的（UObject* / int32 都是）"
+        ]
+      },
+      {
+        "name": "UObject*, ObjectChangingTeam",
+        "line": 24,
+        "desclist": [
+          "第 24 行宏的第 2/3 个参数：参数 1 的类型 + 名字",
+          "含义：谁被换了队伍（通常是 Pawn 或 AIController 的 UObject 指针）",
+          "★ 用 UObject* 而不是 AActor*：蓝图的委托参数只支持反射类型，UObject* 最通用"
+        ]
+      },
+      {
+        "name": "int32, OldTeamID",
+        "line": 24,
+        "desclist": [
+          "第 24 行宏的第 4/5 个参数：参数 2 的类型 + 名字",
+          "含义：变更前的队伍号（由 GenericTeamIdToInteger 转出）",
+          "★ 用 int32 不是 FGenericTeamId：动态委托参数不能是 USTRUCT 以外的类型（FGenericTeamId 也行但 int32 更通用/蓝图友好）"
+        ]
+      },
+      {
+        "name": "int32, NewTeamID",
+        "line": 24,
+        "desclist": [
+          "第 24 行宏的第 6/7 个参数：参数 3 的类型 + 名字",
+          "含义：变更后的队伍号",
+          "与 OldTeamID 成对，订阅者可区分「从哪队到哪队」"
+        ]
+      }
+    ],
+    "usage": "第 24 行照抄整行（★ 七个宏参数：类型名 + 三组「类型, 名字」，每组之间逗号分隔，结尾分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "inline int32 GenericTeamIdToInteger(FGenericTeamId ID)",
+    "kind": "method",
+    "line": 28,
+    "endLine": 32,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "inline int32 GenericTeamIdToInteger(FGenericTeamId ID)",
+    "desc": "文件级 inline 自由函数：FGenericTeamId → int32；★ 全工程第一次「文件级 inline」。",
+    "types": [
+      {
+        "name": "GenericTeamIdToInteger",
+        "line": 28,
+        "desclist": [
+          "第 28 行函数签名，位于 UINTERFACE 之前 —— ★ 是自由函数，不是类成员",
+          "★ 全工程第一次「文件级 inline 自由函数」",
+          "作用：把 FGenericTeamId 转成 int32，供委托广播用（委托参数是 int32）",
+          "为什么 inline：高频小函数，放在 .h 避免跨编译单元链接",
+          "调用方：.cpp 第 27 / 28 行两次调用",
+          "★ 不用 static inline（inline 已足够，static 会导致每编译单元一份副本）"
+        ]
+      },
+      {
+        "name": "FGenericTeamId ID",
+        "line": 28,
+        "desclist": [
+          "第 28 行唯一形参，★ 按值传（不是 const&）",
+          "为什么按值：FGenericTeamId 只含一个 uint8，拷贝成本比引用还低",
+          "形参名 ID"
+        ]
+      }
+    ],
+    "usage": "第 28 行写 inline int32 GenericTeamIdToInteger(FGenericTeamId ID)，第 29 行 {、第 31 行 return、第 32 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "return (ID == FGenericTeamId::NoTeam) ? INDEX_NONE : (int32)ID;",
+    "kind": "api",
+    "line": 31,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "\treturn (ID == FGenericTeamId::NoTeam) ? INDEX_NONE : (int32)ID;",
+    "desc": "三目运算符：NoTeam 时返回 INDEX_NONE，否则隐式转 uint8 再转 int32。",
+    "types": [
+      {
+        "name": "FGenericTeamId::NoTeam",
+        "line": 31,
+        "desclist": [
+          "第 31 行比较目标，静态常量",
+          "含义：不属于任何队伍（其 TeamID 内部值为 255，见引擎头第 32 行 NoTeamId）",
+          "★ 为什么用它是为了区分「无队伍」和「0 号队伍」"
+        ]
+      },
+      {
+        "name": "INDEX_NONE",
+        "line": 31,
+        "desclist": [
+          "第 31 行返回值，CoreMinimal 的宏 = -1",
+          "★ 为什么不用 0/255：0 可能是合法队伍号，255 是 NoTeamId；用 -1 与之区分",
+          "约定：「无队伍」在 int32 侧用 INDEX_NONE 表示"
+        ]
+      },
+      {
+        "name": "(int32)ID",
+        "line": 31,
+        "desclist": [
+          "第 31 行强制转换：FGenericTeamId → int32",
+          "FGenericTeamId 有 operator uint8() 隐式转换，先隐式转 uint8 再显式转 int32",
+          "★ 为什么加 (int32) 而不是直接 ID：避免三目表达式两侧类型不匹配",
+          "源项目原文写法照抄"
+        ]
+      }
+    ],
+    "usage": "第 31 行写一个 Tab 再照抄整行（★ INDEX_NONE 与 (int32)ID 的顺序是 条件?A:B）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "inline FGenericTeamId IntegerToGenericTeamId(int32 ID)",
+    "kind": "method",
+    "line": 35,
+    "endLine": 39,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "inline FGenericTeamId IntegerToGenericTeamId(int32 ID)",
+    "desc": "文件级 inline 自由函数：int32 → FGenericTeamId，上函数的逆操作。",
+    "types": [
+      {
+        "name": "IntegerToGenericTeamId",
+        "line": 35,
+        "desclist": [
+          "第 35 行函数签名，返回 FGenericTeamId",
+          "作用：把 int32 转回 FGenericTeamId，供 SetGenericTeamId 或比较用",
+          "为什么与上一个成对：委托参数是 int32 → 订阅者拿到 int32 后需转回 FGenericTeamId 才能比较",
+          "★ 与上一个函数对称：index_none ↔ NoTeam"
+        ]
+      },
+      {
+        "name": "int32 ID",
+        "line": 35,
+        "desclist": [
+          "第 35 行唯一形参，按值传",
+          "来源：订阅者从委托参数拿到的 int32，或代码里直接给",
+          "★ 无范围检查：越界值（如 300）会被截成 uint8（44），源项目不做校验"
+        ]
+      }
+    ],
+    "usage": "第 35 行写 inline FGenericTeamId IntegerToGenericTeamId(int32 ID)，第 36 行 {、第 38 行 return、第 39 行 }。",
+    "frequency": "常用"
+  },
+  {
+    "name": "return (ID == INDEX_NONE) ? FGenericTeamId::NoTeam : FGenericTeamId((uint8)ID);",
+    "kind": "api",
+    "line": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "\treturn (ID == INDEX_NONE) ? FGenericTeamId::NoTeam : FGenericTeamId((uint8)ID);",
+    "desc": "三目运算符：INDEX_NONE 时返回 NoTeam，否则用 uint8 构造 FGenericTeamId。",
+    "types": [
+      {
+        "name": "FGenericTeamId((uint8)ID)",
+        "line": 38,
+        "desclist": [
+          "第 38 行构造表达式",
+          "★ 为什么 (uint8)ID：FGenericTeamId 构造函数形参是 uint8（引擎头第 40 行）",
+          "FGenericTeamId 也有 implicit 的 uint8 构造，但显式写明更好读",
+          "源项目原文写法照抄"
+        ]
+      },
+      {
+        "name": "FGenericTeamId::NoTeam",
+        "line": 38,
+        "desclist": [
+          "第 38 行三目的「无队伍」分支",
+          "与 ID == INDEX_NONE 配对",
+          "与上一个函数的 NoTeam 判断对称"
+        ]
+      }
+    ],
+    "usage": "第 38 行写一个 Tab 再照抄整行；★ 参数 (uint8)ID 的括号不能少。",
+    "frequency": "常用"
+  },
+  {
+    "name": "/** 可被关联到队伍的 Actor 的接口 */",
+    "kind": "comment_block",
+    "line": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "/** 可被关联到队伍的 Actor 的接口 */",
+    "desc": "单行块注释，源项目英文已译中文；说明接口用途。",
+    "usage": "第 41 行照抄 /** 可被关联到队伍的 Actor 的接口 */（★ 单行块注释，`/**` 与 `*/` 保留）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UINTERFACE(meta=(CannotImplementInterfaceInBlueprint))",
+    "kind": "api",
+    "line": 44,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "UINTERFACE(meta=(CannotImplementInterfaceInBlueprint))",
+    "desc": "声明 UINTERFACE 并带一个说明符；★ 只有 meta，且等号两边无空格（与 19/20 号不同）。",
+    "types": [
+      {
+        "name": "meta=(CannotImplementInterfaceInBlueprint)",
+        "line": 44,
+        "desclist": [
+          "第 44 行唯一说明符",
+          "作用：禁止蓝图通过「Implement Interface」实现本接口",
+          "为什么必须禁：接口有静态函数（ConditionalBroadcastTeamChanged）与 C++ 引用返回值（GetTeamChangedDelegateChecked），蓝图无法表达",
+          "★ 写法注意：等号两边**没有空格** —— `meta=(...)` 不是 `meta = (...)`",
+          "★ 对比 19/20 号的 `meta = (...)` 带空格（源项目风格不统一，各写各的）"
+        ]
+      },
+      {
+        "name": "为什么没有 MinimalAPI",
+        "line": 44,
+        "desclist": [
+          "19/20 号有 MinimalAPI，本文件没有",
+          "MinimalAPI 会让其他模块无法继承这个接口",
+          "而本接口（ILyraTeamAgentInterface）正是给别的模块继承用的（I 类还加了 LYRAGAME_API）",
+          "所以不能加 MinimalAPI"
+        ]
+      }
+    ],
+    "usage": "第 44 行照抄整行（★ `meta=` 等号两边无空格）；第 46 行 U 类紧跟其后。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ULyraTeamAgentInterface : public UGenericTeamAgentInterface",
+    "kind": "class",
+    "line": 46,
+    "endLine": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "class ULyraTeamAgentInterface : public UGenericTeamAgentInterface",
+    "desc": "接口的壳类，整块第 46~50 行；★ 全工程第一次「接口继承引擎接口」的 U 侧。",
+    "types": [
+      {
+        "name": "ULyraTeamAgentInterface",
+        "line": 46,
+        "desclist": [
+          "本类全部内容：GENERATED_UINTERFACE_BODY()（第 49 行）",
+          "作用：给 UHT 落脚点生成反射数据，让 Implements<ULyraTeamAgentInterface>() 能用",
+          "★ 空壳不是实体：Cast<ULyraTeamAgentInterface>(Obj) 永远返回 nullptr",
+          "★ 与第 53 行的 I 类只差第一个字母，其余必须完全一致"
+        ]
+      },
+      {
+        "name": "public UGenericTeamAgentInterface",
+        "line": 46,
+        "desclist": [
+          "第 46 行基类，来自第 8 行 GenericTeamAgentInterface.h（AIModule）",
+          "★ 全工程第一次「接口继承接口」（不是继承 UInterface，而是继承引擎的 U 接口类）",
+          "为什么继承：让本接口自动继承引擎的队伍接口（三个方法 + U 壳）",
+          "必须与第 53 行 I 类成对：U 继承 U、I 继承 I，不能错配",
+          "为什么 U 类没有 LYRAGAME_API：别人只用 Implements<> 判断，不需要导出"
+        ]
+      }
+    ],
+    "usage": "第 46 行写 class ULyraTeamAgentInterface : public UGenericTeamAgentInterface，第 47 行 {、第 50 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_UINTERFACE_BODY()（U 类）",
+    "kind": "api",
+    "line": 49,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "\tGENERATED_UINTERFACE_BODY()",
+    "desc": "U 类专用宏（老写法）；★ 与 15 号一致，与 19/20 号的 GENERATED_BODY() 不同。",
+    "types": [
+      {
+        "name": "GENERATED_UINTERFACE_BODY",
+        "line": 49,
+        "desclist": [
+          "第 49 行写一个 Tab 再写此宏",
+          "作用：展开后生成 StaticClass()、反射注册、UInterface 相关虚函数",
+          "★ 与 19/20 号的 GENERATED_BODY() 不同：本文件是老的 UE4 风格（同 15 号）",
+          "两种都合法；铁律要求各写各的、不许统一",
+          "必须是 U 类体里的第一件事"
+        ]
+      }
+    ],
+    "usage": "第 49 行写一个 Tab 再写 GENERATED_UINTERFACE_BODY()；★ 别写成 GENERATED_BODY()。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class LYRAGAME_API ILyraTeamAgentInterface : public IGenericTeamAgentInterface",
+    "kind": "class",
+    "line": 53,
+    "endLine": 75,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "class LYRAGAME_API ILyraTeamAgentInterface : public IGenericTeamAgentInterface",
+    "desc": "接口本体，整块第 53~75 行；★ 带 LYRAGAME_API + 继承引擎 IGenericTeamAgentInterface。",
+    "types": [
+      {
+        "name": "ILyraTeamAgentInterface",
+        "line": 53,
+        "desclist": [
+          "本类三个成员：GENERATED_IINTERFACE_BODY()（56）+ 三个方法（59/62/66）",
+          "作用：在引擎的队伍接口上多加了「队伍变更委托」这一层 Lyra 自己的功能",
+          "用法：Cast<ILyraTeamAgentInterface>(Obj) 拿到指针后调方法",
+          "★ 继承引擎已给的三个虚函数：SetGenericTeamId / GetGenericTeamId / GetTeamAttitudeTowards"
+        ]
+      },
+      {
+        "name": "LYRAGAME_API",
+        "line": 53,
+        "desclist": [
+          "第 53 行 class 与类名之间的导出宏",
+          "★ 与 15 号的区别：15 号的两个接口类都没有 LYRAGAME_API，本文件 I 类有",
+          "为什么本类需要导出：要被别的模块（ShooterCore 等 AI 控制器）继承",
+          "★ 为什么 U 类（第 46 行）没有：只用 Implements<> 判断，不需导出",
+          "★ 这与第 44 行「不加 MinimalAPI」是同一个原因：跨模块继承"
+        ]
+      },
+      {
+        "name": "public IGenericTeamAgentInterface",
+        "line": 53,
+        "desclist": [
+          "第 53 行基类，来自第 8 行 GenericTeamAgentInterface.h",
+          "★ 全工程第一次「I 类继承引擎 I 接口」",
+          "继承后自动拥有 SetGenericTeamId / GetGenericTeamId / GetTeamAttitudeTowards 三个虚函数",
+          "必须与第 46 行 U 类成对：I 继承 I"
+        ]
+      }
+    ],
+    "usage": "第 53 行写 class LYRAGAME_API ILyraTeamAgentInterface : public IGenericTeamAgentInterface，第 54 行 {、第 75 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "GENERATED_IINTERFACE_BODY()（I 类）",
+    "kind": "api",
+    "line": 56,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "\tGENERATED_IINTERFACE_BODY()",
+    "desc": "I 类专用宏（老写法）；★ 与 15 号一致，与 19/20 号的 GENERATED_BODY() 不同。",
+    "types": [
+      {
+        "name": "GENERATED_IINTERFACE_BODY",
+        "line": 56,
+        "desclist": [
+          "第 56 行写一个 Tab 再写此宏",
+          "作用：生成反查用的静态 UClass* 成员，让 Cast<ILyraTeamAgentInterface>() 能工作",
+          "★ 与 19/20 号的 GENERATED_BODY() 不同（本文件老写法）",
+          "必须是 I 类体里的第一件事"
+        ]
+      }
+    ],
+    "usage": "第 56 行写一个 Tab 再写 GENERATED_IINTERFACE_BODY()；★ 别写成 GENERATED_BODY()。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual FOnLyraTeamIndexChangedDelegate* GetOnTeamIndexChangedDelegate() { return nullptr; }",
+    "kind": "method",
+    "line": 59,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "\tvirtual FOnLyraTeamIndexChangedDelegate* GetOnTeamIndexChangedDelegate() { return nullptr; }",
+    "desc": "虚函数：返回委托的指针，默认 nullptr；派生类重写它返回自己那份委托。",
+    "types": [
+      {
+        "name": "GetOnTeamIndexChangedDelegate",
+        "line": 59,
+        "desclist": [
+          "第 59 行函数签名，★ 整个签名在一行里（含函数体 `{ return nullptr; }`）",
+          "作用：派生类重写返回自己那份 FOnLyraTeamIndexChangedDelegate 的地址",
+          "★ 为什么默认 nullptr 而不用 = 0 纯虚：让没队伍需求的派生类不写它也能编译",
+          "★ 为什么返回指针而不是引用：默认实现要能表达「我没有委托」，指针可以 nullptr",
+          "对比 15/19/20 号的 = 0 纯虚：本函数给了默认实现（可选重写）"
+        ]
+      },
+      {
+        "name": "FOnLyraTeamIndexChangedDelegate*",
+        "line": 59,
+        "desclist": [
+          "第 59 行返回类型，指针",
+          "★ 对比第 66 行的 GetTeamChangedDelegateChecked() 返回引用：",
+          "    这是「原始访问器」可空，Checked 版断言非空",
+          "派生类重写示例：FOnLyraTeamIndexChangedDelegate OnTeamChangedDelegate; return &OnTeamChangedDelegate;"
+        ]
+      }
+    ],
+    "usage": "第 59 行写一个 Tab 再照抄整行（★ `{ return nullptr; }` 写在同一行）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static void ConditionalBroadcastTeamChanged(TScriptInterface<ILyraTeamAgentInterface> This, FGenericTeamId OldTeamID, FGenericTeamId NewTeamID);",
+    "kind": "method",
+    "line": 62,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "\tstatic void ConditionalBroadcastTeamChanged(TScriptInterface<ILyraTeamAgentInterface> This, FGenericTeamId OldTeamID, FGenericTeamId NewTeamID);",
+    "desc": "静态成员函数：新旧队伍不同才广播变更事件；实现在 .cpp 第 21~37 行。",
+    "types": [
+      {
+        "name": "ConditionalBroadcastTeamChanged",
+        "line": 62,
+        "desclist": [
+          "第 62 行 static 函数声明，实现见 .cpp 第 21~38 行",
+          "★ 全工程第一次「接口里的静态成员函数」",
+          "作用：新旧队伍不同时，通过委托广播「某对象换了队伍」",
+          "★ 为什么是 static：第一个形参是 This（要操作的对象），",
+          "  做成 static 后调用方写 ILyraTeamAgentInterface::ConditionalBroadcastTeamChanged(This, Old, New) 不需要先有接口对象",
+          "★ 为什么叫 Conditional：老队 == 新队时不广播（.cpp 第 24 行 if）"
+        ]
+      },
+      {
+        "name": "TScriptInterface<ILyraTeamAgentInterface> This",
+        "line": 62,
+        "desclist": [
+          "第 62 行第一个形参，按值传",
+          "它是什么：同时持有 UObject* + 接口指针的二元组（.cpp 第 31 行 GetObject / 第 36 行 GetInterface）",
+          "★ 为什么能在这里用：第 20 行有模板前置声明",
+          "为什么第一个形参名叫 This：暗示「它就是 this 对象」，源项目命名"
+        ]
+      },
+      {
+        "name": "FGenericTeamId OldTeamID / NewTeamID",
+        "line": 62,
+        "desclist": [
+          "第 62 行第 2/3 个形参，按值传（只含一个 uint8，比引用还便宜）",
+          "作用：老队伍与新队伍",
+          "★ 为什么按值不用 const&：FGenericTeamId 只有 1 字节",
+          "★ 形参名大小写 OldTeamID / NewTeamID（ID 大写），源项目原文如此"
+        ]
+      }
+    ],
+    "usage": "第 62 行写一个 Tab 再照抄整行（★ 三个形参在同一行，结尾分号不能少）；第 64 行是脏行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "【Tab 脏行】",
+    "kind": "api",
+    "line": 64,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "\t",
+    "desc": "「一个 Tab + 换行」的脏行，位于静态函数声明与 GetTeamChangedDelegateChecked 之间；★ 源项目原文。",
+    "types": [
+      {
+        "name": "Tab 脏行",
+        "line": 64,
+        "desclist": [
+          "第 64 行只有一个 Tab 字符（后接换行），没有任何其他字符",
+          "★ 不是纯空行（纯空行是 0 个字符）",
+          "与 21 号第 34 行同款（只有 Tab）",
+          "★ 铁律：源项目特殊空白原样保留",
+          "★ 敲的时候：在那一行按一次 Tab 再回车"
+        ]
+      }
+    ],
+    "usage": "第 64 行写一个 Tab（★ 不要写成纯空行，也不要删掉这一行）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FOnLyraTeamIndexChangedDelegate& GetTeamChangedDelegateChecked()",
+    "kind": "method",
+    "line": 66,
+    "endLine": 74,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\Teams\\LyraTeamAgentInterface.h",
+    "raw": "\tFOnLyraTeamIndexChangedDelegate& GetTeamChangedDelegateChecked()",
+    "desc": "取队伍变更委托并断言非空，第 66~74 行；返回引用供调用方直接 Broadcast。",
+    "types": [
+      {
+        "name": "GetTeamChangedDelegateChecked",
+        "line": 66,
+        "desclist": [
+          "第 66 行函数签名，★ 返回引用 &（不是指针）",
+          "函数体：GetOnTeamIndexChangedDelegate() → check(Result) → return *Result",
+          "作用：.cpp 第 36 行调用它拿委托再 Broadcast",
+          "★ 为什么叫 Checked：内部有 check(Result) 断言，非空才继续",
+          "为什么返回值用引用：已经检查过非空，调用方可以直接 .Broadcast(...)",
+          "对比第 59 行的 GetOnTeamIndexChangedDelegate()：那个返回指针可空"
+        ]
+      },
+      {
+        "name": "check(Result)",
+        "line": 71,
+        "desclist": [
+          "第 71 行断言宏调用",
+          "作用：若 Result 为 nullptr 直接断言崩溃（开发期）",
+          "★ 与 ensure 的区别：check 崩溃、ensure 打日志继续",
+          "★ 为什么不用判空返回空委托：调用方必须真的能广播，静默失败更难查"
+        ]
+      },
+      {
+        "name": "return *Result;",
+        "line": 73,
+        "desclist": [
+          "第 73 行解引用返回引用",
+          "Result 类型是 FOnLyraTeamIndexChangedDelegate*，解引用后就是引用",
+          "★ 返回值类型写的是 & 引用，所以这里 return *Result 不加 &"
+        ]
+      }
+    ],
+    "usage": "第 66 行写一个 Tab 再照抄整行，第 67 行 {、第 69 行 Result 赋值、第 71 行 check、第 73 行 return *Result;、第 74 行 }。",
+    "frequency": "常用"
+  }
+]
