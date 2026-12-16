@@ -31,9 +31,9 @@
 
 // 前置声明子 Actor 组件；本文件其实没直接用到它，源项目原文保留
 class UChildActorComponent;
-// 前置声明角色部件组件；第 49 行 friend 声明用到
+// 前置声明角色部件组件；本文件其实没直接用到它，源项目原文保留
 class ULyraPawnComponent_CharacterParts;
-// 前置声明角色部件列表结构体；第 49 行 friend 声明用到
+// 前置声明角色部件列表结构体；第 72 行 friend 声明用到
 // ★ 用 struct 不用 class —— FLyraCharacterPartList 是 USTRUCT
 struct FLyraCharacterPartList;
 
