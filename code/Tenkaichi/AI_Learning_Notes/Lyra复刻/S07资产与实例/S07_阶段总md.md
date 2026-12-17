@@ -3,7 +3,7 @@
 > **依据**：`E:\ue5\LyraStarterGame\Source\LyraGame\`（实查 **6 轮 / 12 个文件 / 1476 行**，分布于 `System` / `AbilitySystem`）
 > **你新建目录**：`Source\LyraGame\System\`（**已存在**，S06 已建）
 > **阶段目标**：**AssetManager + 引擎实例层** —— 让工程能「启动加载资产、进入空场景」。
-> **本轮进度**：6 轮中 **已发 1 轮**（01），剩 5 轮。
+> **本轮进度**：6 轮中 **已发 6 轮**（01~06 全部发完），**S07 讲义已收官**。
 > **⚠️ 本轮起只出两件**（总 md + 复制文件 md），**不再出 json**。
 
 ---
@@ -44,8 +44,8 @@ S06 的 LyraGameData.cpp 有 6 行临时注释（等 LyraAssetManager.h 补上�
 
 | 轮 | 文件 | 行数 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 01 | `System\LyraAssetManagerStartupJob.h/.cpp` | 46 + 25 | Engine/StreamableManager.h + LyraLogChannels.h | ✅ 已发，待还原 |
-| 03 | `System\LyraAssetManager.h/.cpp` | 171 + 273 | 01 + 02 + S06 的 GameData / PawnData | ⬜ |
+| 01 | `System\LyraAssetManagerStartupJob.h/.cpp` | 46 + 25 | Engine/StreamableManager.h + LyraLogChannels.h | ✅ 已发 / 已验收 |
+| 03 | `System\LyraAssetManager.h/.cpp` | 171 + 273 | 01 + 02 + S06 的 GameData / PawnData | ✅ 已发 / 已验收 |
 
 **这一组的特点**：
 - 01 号是「一个工位」的描述 + 执行器（纯 C++ struct，不是 USTRUCT）。
@@ -76,7 +76,7 @@ S06 的 LyraGameData.cpp 有 6 行临时注释（等 LyraAssetManager.h 补上�
 
 | 轮 | 文件 | 行数 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 02 | `AbilitySystem\LyraGameplayCueManager.h/.cpp` | 79 + 406 | GameplayAbilities 模块（GameplayCueManager.h） | ⬜ |
+| 02 | `AbilitySystem\LyraGameplayCueManager.h/.cpp` | 79 + 406 | GameplayAbilities 模块（GameplayCueManager.h） | ✅ 已发 / 已验收 |
 
 **这一组的特点**：
 - **S07 里最大的一份**（406 行 `.cpp`）—— 本阶段最重的一轮。
@@ -89,9 +89,9 @@ S06 的 LyraGameData.cpp 有 6 行临时注释（等 LyraAssetManager.h 补上�
 
 | 轮 | 文件 | 行数 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 04 | `System\LyraGameEngine.h/.cpp` | 25 + 19 | Engine/GameEngine.h | ⬜ |
-| 05 | `System\LyraGameSession.h/.cpp` | 28 + 28 | GameFramework/GameSession.h | ⬜ |
-| 06 | `System\LyraGameInstance.h/.cpp` | 38 + 338 | CommonGame 插件 + CommonUser 插件 + DTLS 插件 + **S12 玩家类** | ⬜ |
+| 04 | `System\LyraGameEngine.h/.cpp` | 25 + 19 | Engine/GameEngine.h | ✅ 已发 / 已验收 |
+| 05 | `System\LyraGameSession.h/.cpp` | 28 + 28 | GameFramework/GameSession.h | ✅ 已发 / 已验收 |
+| 06 | `System\LyraGameInstance.h/.cpp` | 38 + 338 | CommonGame 插件 + CommonUser 插件 + DTLS 插件 + **S12 玩家类** | ✅ 已发，待还原 |
 
 **这一组的特点**：
 - 04 / 05 是「最小重写」：`ULyraGameEngine` 只重写 `Init`，`ALyraGameSession` 只重写几个会话钩子。各不到 30 行代码，`.cpp` 更是只有 include + `UE_INLINE_GENERATED_CPP_BY_NAME`。

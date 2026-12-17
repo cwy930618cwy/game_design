@@ -1,0 +1,1156 @@
+[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明，已译成中文。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraGameplayCueManager.h\"",
+    "kind": "using",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "#include \"LyraGameplayCueManager.h\"",
+    "desc": "引入自己的头文件；类声明、成员声明、UGameplayCueManager 基类都由它带进来。",
+    "types": [
+      {
+        "name": "ULyraGameplayCueManager",
+        "line": 77,
+        "desclist": [
+          "第 77/84/91/101/135/171/178/184/272/316/329/373/435/450/479/526/571/588 行全部函数定义的类名",
+          "作用：拿到 .h 第 21~79 行的类定义，.cpp 才能给这些成员函数下定义",
+          "顺带带进父类 UGameplayCueManager 与 FGameplayCueNotifyData 等类型"
+        ]
+      }
+    ],
+    "usage": "第 4 行原样写 #include \"LyraGameplayCueManager.h\"；漏掉时第 77 行报 C2653。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/AssetManager.h\"",
+    "kind": "using",
+    "line": 6,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "#include \"Engine/AssetManager.h\"",
+    "desc": "引入资产管理器头；UAssetManager / FPrimaryAssetId / FAssetBundleData 都在这里。",
+    "types": [
+      {
+        "name": "UAssetManager",
+        "line": 609,
+        "desclist": [
+          "第 609 行 UAssetManager::Get().AddDynamicAsset(...) 的调用对象",
+          "它是什么：UE 的资产管理器，负责主资产 / Bundle 的加载调度",
+          "里面有什么（本文件只调一个）：Get() 取单例、AddDynamicAsset(PrimaryAssetId, FSoftObjectPath, FAssetBundleData) 注册动态主资产",
+          "为什么必须 include 完整定义：第 609 行要调它的静态 Get() 与成员 AddDynamicAsset"
+        ]
+      },
+      {
+        "name": "FPrimaryAssetId / FAssetBundleData",
+        "line": 607,
+        "desclist": [
+          "第 607 行 FPrimaryAssetId PrimaryAssetId = FPrimaryAssetId(...) 的类型",
+          "第 602 行 FAssetBundleData BundleData; 的类型",
+          "FPrimaryAssetId：主资产的「类型 + 名字」二元组",
+          "FAssetBundleData：Bundle 数据容器，第 604 行用它 AddBundleAssetsTruncated",
+          "也来自 Engine/AssetManager.h"
+        ]
+      }
+    ],
+    "usage": "第 6 行原样写 #include \"Engine/AssetManager.h\"；漏掉时第 602/607/609 行报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraLogChannels.h\"",
+    "kind": "using",
+    "line": 8,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "#include \"LyraLogChannels.h\"",
+    "desc": "引入日志频道头；UE_LOG(LogLyra, ...) 需要（S00 已建）。",
+    "types": [
+      {
+        "name": "LogLyra",
+        "line": 128,
+        "desclist": [
+          "第 128/192/202/207/212/221/231/238/253/260/262/264/266/268/367 行 UE_LOG 的第一个实参（日志频道）",
+          "它是什么：S00 的 LyraLogChannels.h 第 15 行声明的日志频道",
+          "本文件用到三个级别：Log / Warning / Error",
+          "★ S00 已建，不是悬空依赖"
+        ]
+      }
+    ],
+    "usage": "第 8 行原样写 #include \"LyraLogChannels.h\"；漏掉时所有 UE_LOG(LogLyra, ...) 报 LogLyra 未声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayCueSet.h\"",
+    "kind": "using",
+    "line": 10,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "#include \"GameplayCueSet.h\"",
+    "desc": "引入 GameplayCue 集合头；UGameplayCueSet 与 FGameplayCueNotifyData 的完整定义在这里。",
+    "types": [
+      {
+        "name": "UGameplayCueSet",
+        "line": 593,
+        "desclist": [
+          "第 593 行 UGameplayCueSet* RuntimeGameplayCueSet = GetRuntimeCueSet(); 的类型",
+          "它是什么：运行时 Cue 集合（GAS 模块），管「Cue 标签 → Cue 类」的映射",
+          "里面有什么（本文件用到四样）：GameplayCueDataMap（标签→下标）、GameplayCueData（数组）、RemoveLoadedClass(类)、GetSoftObjectPaths(TArray<FSoftObjectPath>&)",
+          "第 242/245/346/352/406/408/411/482/488/495 行通过 RuntimeGameplayCueObjectLibrary.CueSet 访问它"
+        ]
+      },
+      {
+        "name": "FGameplayCueNotifyData",
+        "line": 411,
+        "desclist": [
+          "第 411 行 const FGameplayCueNotifyData& CueData = ... 的类型（第 245 行同理）",
+          "里面有什么（本文件用到三样）：GameplayCueNotifyObj（FSoftObjectPath）、LoadedGameplayCueClass（UClass*）、GameplayCueDataMap 的映射项",
+          "第 245 行遍历 GameplayCueData 时用它"
+        ]
+      }
+    ],
+    "usage": "第 10 行原样写 #include \"GameplayCueSet.h\"；漏掉时第 245/411/593 行报 C2027。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"AbilitySystemGlobals.h\"",
+    "kind": "using",
+    "line": 12,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "#include \"AbilitySystemGlobals.h\"",
+    "desc": "引入 GAS 全局头；UAbilitySystemGlobals 在这里。",
+    "types": [
+      {
+        "name": "UAbilitySystemGlobals",
+        "line": 87,
+        "desclist": [
+          "第 87 行 return Cast<ULyraGameplayCueManager>(UAbilitySystemGlobals::Get().GetGameplayCueManager()); 的调用对象",
+          "第 187 行同理",
+          "它是什么：GAS 的全局单例（配置 / 管理器集合）",
+          "里面有什么（本文件只调一个）：静态 Get() 取单例、成员 GetGameplayCueManager() 取当前 Cue 管理器",
+          "为什么用它能拿到本类：Cue 管理器在 AssetManager 初始化时注册到 Globals 里"
+        ]
+      }
+    ],
+    "usage": "第 12 行原样写 #include \"AbilitySystemGlobals.h\"；漏掉时第 87/187 行报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"GameplayTagsManager.h\"",
+    "kind": "using",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "#include \"GameplayTagsManager.h\"",
+    "desc": "引入 GameplayTag 管理器头；UGameplayTagsManager 在这里。",
+    "types": [
+      {
+        "name": "UGameplayTagsManager",
+        "line": 107,
+        "desclist": [
+          "第 107 行 UGameplayTagsManager& TagManager = UGameplayTagsManager::Get(); 的类型",
+          "第 529/563 行 UGameplayTagsManager::Get().OnGameplayTagLoadedDelegate 的调用对象",
+          "里面有什么（本文件用到三样）：静态 Get()、RequestGameplayTag(FName, bool)（第 117 行）、OnGameplayTagLoadedDelegate（多播委托，第 529/563 行）",
+          "★ OnGameplayTagLoadedDelegate 是「标签被加载」时的引擎广播，本文件往它上面 AddUObject / RemoveAll"
+        ]
+      }
+    ],
+    "usage": "第 14 行原样写 #include \"GameplayTagsManager.h\"；漏掉时第 107/117/529/563 行报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"UObject/UObjectThreadContext.h\"",
+    "kind": "using",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "#include \"UObject/UObjectThreadContext.h\"",
+    "desc": "引入 UObject 线程上下文头；FUObjectThreadContext 与 FUObjectSerializeContext 在这里。",
+    "types": [
+      {
+        "name": "FUObjectThreadContext",
+        "line": 279,
+        "desclist": [
+          "第 279 行 FUObjectThreadContext::Get().GetSerializeContext() 的调用对象",
+          "它是什么：每个线程一份的 UObject 上下文（当前正在序列化谁、当前是否 GC 等）",
+          "里面有什么（本文件只调一个）：静态 Get()、成员 GetSerializeContext()"
+        ]
+      },
+      {
+        "name": "FUObjectSerializeContext",
+        "line": 279,
+        "desclist": [
+          "第 279 行局部变量 LoadContext 的类型；第 281 行用它取 SerializedObject",
+          "里面有啥（本文件只用一个字段）：SerializedObject（当前正在被序列化的 UObject*）",
+          "作用：把「谁触发了这个标签」记下来，之后当预加载的「引用者」用"
+        ]
+      }
+    ],
+    "usage": "第 16 行原样写 #include \"UObject/UObjectThreadContext.h\"；漏掉时第 279 行报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Async/Async.h\"",
+    "kind": "using",
+    "line": 18,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "#include \"Async/Async.h\"",
+    "desc": "引入异步任务头；TGraphTask 在这里。",
+    "types": [
+      {
+        "name": "TGraphTask",
+        "line": 288,
+        "desclist": [
+          "第 288 行 TGraphTask<FGameplayCueTagThreadSynchronizeGraphTask>::CreateTask().ConstructAndDispatchWhenReady(lambda) 的模板",
+          "作用：把「自定义的图任务类型」构造并派发到指定线程（见第 71 行 GetDesiredThread 返回 GameThread）",
+          "第 62 行的 struct 继承 FAsyncGraphTaskBase，就是 TGraphTask 要求的「任务体」"
+        ]
+      }
+    ],
+    "usage": "第 18 行原样写 #include \"Async/Async.h\"；漏掉时第 288 行报 TGraphTask 未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraGameplayCueManager)",
+    "kind": "using",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraGameplayCueManager)",
+    "desc": "把 UHT 为本模块生成的反射代码内联进本编译单元；参数必须与头文件名一致（不含 .h）。",
+    "usage": "第 21 行原样写 #include UE_INLINE_GENERATED_CPP_BY_NAME(LyraGameplayCueManager)；参数写成别的名字会报找不到文件。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "enum class ELyraEditorLoadMode",
+    "kind": "api",
+    "line": 26,
+    "endLine": 38,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "enum class ELyraEditorLoadMode",
+    "desc": "Cue 的加载模式枚举，三档，第 26~38 行；★ 不是 UENUM（纯 C++）。",
+    "types": [
+      {
+        "name": "LoadUpfront",
+        "line": 29,
+        "desclist": [
+          "第 29 行第一个值（也是默认值，见第 53 行）",
+          "含义：一次性把所有 Cue 都加载好；编辑器里加载慢，但 PIE 快、特效不会加载失败"
+        ]
+      },
+      {
+        "name": "PreloadAsCuesAreReferenced_GameOnly",
+        "line": 34,
+        "desclist": [
+          "第 34 行第二个值",
+          "含义：编辑器外 —— 标签注册时异步加载；编辑器内 —— Cue 被触发时才加载",
+          "★ 名字里的 GameOnly 指「只在游戏内生效」"
+        ]
+      },
+      {
+        "name": "PreloadAsCuesAreReferenced",
+        "line": 37,
+        "desclist": [
+          "第 37 行第三个值",
+          "含义：标签一注册就异步加载（编辑器内也一样）",
+          "第 37 行没有尾逗号（它是最后一个值）"
+        ]
+      },
+      {
+        "name": "为什么不用 UENUM",
+        "line": 26,
+        "desclist": [
+          "没有 UENUM()、没有 : uint8",
+          "这个枚举只给控制台 cvar / 内部 switch 用，不需要反射（蓝图、编辑器下拉）",
+          "对比 25 号 ECharacterCustomizationCollisionMode 是 UENUM（要进蓝图）"
+        ]
+      }
+    ],
+    "usage": "第 26 行写 enum class ELyraEditorLoadMode，第 27 行 {、第 38 行 }; 收尾（末尾分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "namespace LyraGameplayCueManagerCvars",
+    "kind": "api",
+    "line": 41,
+    "endLine": 54,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "namespace LyraGameplayCueManagerCvars",
+    "desc": "控制台命令与 cvar 的命名空间，第 41~54 行；装一个 FAutoConsoleCommand 和一个 LoadMode 变量。",
+    "types": [
+      {
+        "name": "FAutoConsoleCommand",
+        "line": 44,
+        "desclist": [
+          "第 44 行 static FAutoConsoleCommand CVarDumpGameplayCues(...) 的类型",
+          "作用：定义一个控制台命令；构造时自动注册（不需要手动调注册函数）",
+          "三实参：命令名（第 46 行）/ 帮助文本（第 48 行）/ 回调委托（第 50 行）",
+          "★ 局部静态 / 文件作用域对象 —— 在静态初始化阶段就完成注册",
+          "定义在 Core\\Public\\HAL\\IConsoleManager.h"
+        ]
+      },
+      {
+        "name": "FConsoleCommandWithArgsDelegate::CreateStatic",
+        "line": 50,
+        "desclist": [
+          "第 50 行把命令回调绑到静态成员函数 ULyraGameplayCueManager::DumpGameplayCues",
+          "CreateStatic 说明被绑函数是静态函数（签名为 void(const TArray<FString>& Args)）",
+          "对比 CreateUObject —— 那个绑成员函数，需要 this"
+        ]
+      },
+      {
+        "name": "LoadMode",
+        "line": 53,
+        "desclist": [
+          "第 53 行 static ELyraEditorLoadMode LoadMode = ELyraEditorLoadMode::LoadUpfront;",
+          "默认值是 LoadUpfront（第一个枚举值）",
+          "第 138/376/536 行 switch (LyraGameplayCueManagerCvars::LoadMode) 读它；第 104/113 行等函数间接依赖它"
+        ]
+      }
+    ],
+    "usage": "第 41 行写 namespace LyraGameplayCueManagerCvars，第 42 行 {、第 54 行 } 收尾（★ 命名空间不要分号）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const bool bPreloadEvenInEditor = true;",
+    "kind": "field",
+    "line": 57,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "const bool bPreloadEvenInEditor = true;",
+    "desc": "文件作用域的常量开关「编辑器里是否也预加载」；源项目原文如此，定义后本文件内没有地方引用它。",
+    "types": [
+      {
+        "name": "bPreloadEvenInEditor",
+        "line": 57,
+        "desclist": [
+          "第 57 行文件作用域全局常量（不在类里、不在命名空间里）",
+          "值固定为 true（const，不可改）",
+          "★ 本文件后续没有地方读它 —— Epic 留作开关/遗留，照抄",
+          "命名：b 前缀 = bool"
+        ]
+      }
+    ],
+    "usage": "第 57 行原样写 const bool bPreloadEvenInEditor = true;；★ 别因为「没人用」就删掉。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FGameplayCueTagThreadSynchronizeGraphTask",
+    "kind": "class",
+    "line": 62,
+    "endLine": 72,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "struct FGameplayCueTagThreadSynchronizeGraphTask : public FAsyncGraphTaskBase",
+    "desc": "「把任务切回游戏线程」的图任务结构体，第 62~72 行；继承 FAsyncGraphTaskBase，实现 DoTask 与 GetDesiredThread。",
+    "types": [
+      {
+        "name": "TheTask",
+        "line": 65,
+        "desclist": [
+          "第 65 行成员，类型 TFunction<void()>",
+          "要执行的任务本体（第 288 行派发时传进来的那个 lambda）",
+          "第 67 行构造函数用 MoveTemp 把它搬进来"
+        ]
+      },
+      {
+        "name": "FGameplayCueTagThreadSynchronizeGraphTask 构造函数",
+        "line": 67,
+        "desclist": [
+          "第 67 行构造函数，形参是 TFunction<void()>&& Task（★ 右值引用）",
+          "初始化列表 : TheTask(MoveTemp(Task)) 用移动语义把任务搬进成员（零拷贝）",
+          "函数体是 `{ }` 单行（大括号间一个空格）",
+          "★ 与 01 号 LyraAssetManagerStartupJob 里的 TFunction 同理"
+        ]
+      },
+      {
+        "name": "DoTask",
+        "line": 69,
+        "desclist": [
+          "第 69 行覆写 FAsyncGraphTaskBase 的 DoTask",
+          "两个形参：CurrentThread（当前线程）、MyCompletionGraphEvent（完成事件）",
+          "函数体只一句 TheTask(); —— 把任务执行掉",
+          "★ 形参本文件一个都不用，但签名必须与基类一致"
+        ]
+      },
+      {
+        "name": "GetDesiredThread",
+        "line": 71,
+        "desclist": [
+          "第 71 行覆写 —— 返回 ENamedThreads::GameThread",
+          "作用：告诉 TGraphTask「这个任务要在游戏线程跑」",
+          "★ 这就是类名里 ThreadSynchronize 的由来：把任意线程的工作切回游戏线程",
+          "为什么必须切回：后面要访问 UObject / 调 ProcessLoadedTags（UObject 只能在游戏线程碰）"
+        ]
+      }
+    ],
+    "usage": "第 62 行写 struct FGameplayCueTagThreadSynchronizeGraphTask : public FAsyncGraphTaskBase，第 63 行 {、第 72 行 }; 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraGameplayCueManager::ULyraGameplayCueManager(const FObjectInitializer& ObjectInitializer)",
+    "kind": "constructor",
+    "line": 77,
+    "endLine": 81,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "ULyraGameplayCueManager::ULyraGameplayCueManager(const FObjectInitializer& ObjectInitializer)",
+    "desc": "构造函数定义，第 77~81 行；转发 ObjectInitializer 给父类，函数体为空。",
+    "types": [
+      {
+        "name": "ObjectInitializer",
+        "line": 77,
+        "desclist": [
+          "第 77 行形参，类型 const FObjectInitializer&",
+          "头文件第 26 行声明处有默认参数 = FObjectInitializer::Get()，这里不再重复写",
+          "第 79 行 : Super(ObjectInitializer) 把它转发给父类 UGameplayCueManager"
+        ]
+      },
+      {
+        "name": ": Super(ObjectInitializer)",
+        "line": 79,
+        "desclist": [
+          "第 79 行成员初始化列表，Super 是 UE 宏，等价于基类名 UGameplayCueManager",
+          "第 80~81 行 { 与 } 各占一行（函数体为空）",
+          "★ 对比 15 号的 `{}` 单行——源项目原文如此，照抄"
+        ]
+      }
+    ],
+    "usage": "第 77 行照抄整行，第 79 行写一个 Tab 再写 : Super(ObjectInitializer)，第 80 行 {、第 81 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraGameplayCueManager* ULyraGameplayCueManager::Get()",
+    "kind": "method",
+    "line": 84,
+    "endLine": 88,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "ULyraGameplayCueManager* ULyraGameplayCueManager::Get()",
+    "desc": "静态 Get：从 UAbilitySystemGlobals 取当前 Cue 管理器并 Cast 成本类，第 84~88 行。",
+    "types": [
+      {
+        "name": "Get",
+        "line": 84,
+        "desclist": [
+          "第 84 行静态成员函数定义（声明在 .h 第 28 行）",
+          "函数体一句：return Cast<ULyraGameplayCueManager>(UAbilitySystemGlobals::Get().GetGameplayCueManager());",
+          "调用方：第 294 行（lambda 里取管理器）、第 187 行等",
+          "★ Cast 失败返回 nullptr —— 调用方需判空"
+        ]
+      },
+      {
+        "name": "UAbilitySystemGlobals::Get()",
+        "line": 87,
+        "desclist": [
+          "第 87 行静态 Get 取 GAS 全局单例",
+          "再链式调 GetGameplayCueManager() 取「当前注册的 Cue 管理器」",
+          "为什么要 Cast：基类返回的是 UGameplayCueManager*（可能是别的子类）"
+        ]
+      }
+    ],
+    "usage": "第 84 行照抄整行，第 85 行 {、第 86 行注释、第 87 行 return 语句、第 88 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::OnCreated()",
+    "kind": "method",
+    "line": 91,
+    "endLine": 98,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::OnCreated()",
+    "desc": "覆写 UGameplayCueManager::OnCreated，第 91~98 行；先调父类，再重绑延迟加载委托。",
+    "types": [
+      {
+        "name": "Super::OnCreated()",
+        "line": 94,
+        "desclist": [
+          "第 94 行先调父类 OnCreated（父类做它自己的初始化）",
+          "★ 顺序必须：先 Super 再自己的逻辑"
+        ]
+      },
+      {
+        "name": "UpdateDelayLoadDelegateListeners()",
+        "line": 97,
+        "desclist": [
+          "第 97 行调本类私有成员（定义在第 526~568 行）",
+          "作用：按当前 LoadMode 决定绑不绑那三个延迟加载委托"
+        ]
+      }
+    ],
+    "usage": "第 91 行照抄整行，第 92 行 {、第 94 行 Super::OnCreated();、第 97 行 UpdateDelayLoadDelegateListeners();、第 98 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::LoadAlwaysLoadedCues()",
+    "kind": "method",
+    "line": 101,
+    "endLine": 132,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::LoadAlwaysLoadedCues()",
+    "desc": "延迟加载 Cue 时，把「必须始终加载」的那些先加载出来，第 101~132 行；★ 第 108 行是一个 Tab 的空行、第 109 行 //@TODO 保留英文。",
+    "types": [
+      {
+        "name": "ShouldDelayLoadGameplayCues()",
+        "line": 104,
+        "desclist": [
+          "第 104 行 if 条件：只有走延迟加载时才做",
+          "定义在第 571~577 行：!IsRunningDedicatedServer() && bClientDelayLoadGameplayCues",
+          "专用服务器上不延迟（服务器不需要表现）"
+        ]
+      },
+      {
+        "name": "UGameplayTagsManager& TagManager",
+        "line": 107,
+        "desclist": [
+          "第 107 行取全局标签管理器引用",
+          "第 117 行用它 RequestGameplayTag 按名字找标签",
+          "★ 第 108 行是一个 Tab 的空行（`'\\t'`），源项目原文"
+        ]
+      },
+      {
+        "name": "AdditionalAlwaysLoadedCueTags",
+        "line": 111,
+        "desclist": [
+          "第 111 行局部数组 TArray<FName>（目前为空，源项目留作扩展点）",
+          "第 109 行 //@TODO 注释说想从原生标签里过滤出 GameplayCue.* —— 保留英文",
+          "第 114 行遍历它"
+        ]
+      },
+      {
+        "name": "RequestGameplayTag",
+        "line": 117,
+        "desclist": [
+          "第 117 行 UGameplayTagsManager::RequestGameplayTag(CueTagName, /*ErrorIfNotFound=*/ false)",
+          "第 2 个实参是 false（找不到不报错）—— 行内块注释 /*ErrorIfNotFound=*/ 保留",
+          "返回 FGameplayTag；找不到返回无效标签（第 119 行 IsValid() 判它）"
+        ]
+      },
+      {
+        "name": "ProcessTagToPreload",
+        "line": 122,
+        "desclist": [
+          "第 122 行调本类成员（定义在第 373~432 行）",
+          "第二个实参是 nullptr → 表示「没有拥有者」= 始终加载（见第 425 行判 OwningObject == nullptr）"
+        ]
+      },
+      {
+        "name": "UE_LOG(LogLyra, Warning, ...)",
+        "line": 128,
+        "desclist": [
+          "第 128 行：标签无效时打警告",
+          "TEXT(...) 字符串保留英文原样（★ 铁律）",
+          "★ 这一行很长（超过 120 字符），源项目原文不换行"
+        ]
+      }
+    ],
+    "usage": "第 101 行照抄整行，第 102 行 {，第 104 行 if，第 107 行 TagManager，★ 第 108 行按一次 Tab 再回车，第 109 行 //@TODO 行原样保留，第 132 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bool ULyraGameplayCueManager::ShouldAsyncLoadRuntimeObjectLibraries() const",
+    "kind": "method",
+    "line": 135,
+    "endLine": 168,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "bool ULyraGameplayCueManager::ShouldAsyncLoadRuntimeObjectLibraries() const",
+    "desc": "覆写：是否异步加载运行时对象库，第 135~168 行；switch 读 LoadMode 三档分支。",
+    "types": [
+      {
+        "name": "switch (LyraGameplayCueManagerCvars::LoadMode)",
+        "line": 138,
+        "desclist": [
+          "第 138 行读第 53 行那个静态 LoadMode 变量",
+          "三个 case：LoadUpfront / PreloadAsCuesAreReferenced_GameOnly / PreloadAsCuesAreReferenced",
+          "同一份 switch 在本文件出现 3 次（138 / 376 / 536）"
+        ]
+      },
+      {
+        "name": "#if WITH_EDITOR ... #endif",
+        "line": 148,
+        "desclist": [
+          "第 148~156 行：编辑器专属条件编译",
+          "里面第 150 行 if (GIsEditor) return false; —— 编辑器里不同步（返回 false）",
+          "第 153 行 return false; 是「不异步」；★ 注意与第 143 行的 return true 相反方向",
+          "★ #if / #endif 顶格写、不缩进"
+        ]
+      },
+      {
+        "name": "return !ShouldDelayLoadGameplayCues();",
+        "line": 167,
+        "desclist": [
+          "第 167 行兜底：不走延迟加载才异步",
+          "!（非）取反 —— 延迟加载时不异步（因为已经由延迟加载负责了）"
+        ]
+      }
+    ],
+    "usage": "第 135 行照抄整行（末尾 const），第 136 行 {、第 168 行 } 收尾；★ switch 里的 #if WITH_EDITOR 顶格。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bool ULyraGameplayCueManager::ShouldSyncLoadMissingGameplayCues() const",
+    "kind": "method",
+    "line": 171,
+    "endLine": 175,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "bool ULyraGameplayCueManager::ShouldSyncLoadMissingGameplayCues() const",
+    "desc": "覆写：是否同步加载缺失的 Cue —— 恒返回 false，第 171~175 行。",
+    "types": [
+      {
+        "name": "return false;",
+        "line": 174,
+        "desclist": [
+          "第 174 行固定返回 false（不同步）",
+          "为什么不给同步：同步加载会卡主线程，Lyra 宁可异步"
+        ]
+      }
+    ],
+    "usage": "第 171 行照抄整行，第 172 行 {、第 174 行 return false;、第 175 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bool ULyraGameplayCueManager::ShouldAsyncLoadMissingGameplayCues() const",
+    "kind": "method",
+    "line": 178,
+    "endLine": 182,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "bool ULyraGameplayCueManager::ShouldAsyncLoadMissingGameplayCues() const",
+    "desc": "覆写：是否异步加载缺失的 Cue —— 恒返回 true，第 178~182 行。",
+    "types": [
+      {
+        "name": "return true;",
+        "line": 181,
+        "desclist": [
+          "第 181 行固定返回 true（异步）",
+          "与第 174 行的 return false 成对：同步不、异步要"
+        ]
+      }
+    ],
+    "usage": "第 178 行照抄整行，第 179 行 {、第 181 行 return true;、第 182 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::DumpGameplayCues(const TArray<FString>& Args)",
+    "kind": "method",
+    "line": 184,
+    "endLine": 269,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::DumpGameplayCues(const TArray<FString>& Args)",
+    "desc": "控制台命令入口：把当前加载的所有 Cue 分四段打成日志，第 184~269 行；★ 第 183 行上方没有空行（紧贴上一个函数的 }）。",
+    "types": [
+      {
+        "name": "GCM",
+        "line": 187,
+        "desclist": [
+          "第 187 行局部变量，与 Get() 同款写法（Cast 取管理器）",
+          "第 189 行 if (!GCM) 判空 → 打 Error 日志并 return",
+          "第 204 行起用它访问 AlwaysLoadedCues / PreloadedCues / RuntimeGameplayCueObjectLibrary"
+        ]
+      },
+      {
+        "name": "bIncludeRefs",
+        "line": 198,
+        "desclist": [
+          "第 198 行 Args.Contains(TEXT(\"Refs\")) —— 命令参数里带 Refs 时展开引用者",
+          "第 223 行 if (bIncludeRefs && ReferencerSet) 用它决定要不要展开"
+        ]
+      },
+      {
+        "name": "GCM->AlwaysLoadedCues",
+        "line": 204,
+        "desclist": [
+          "第 204 行遍历第一段（始终加载的 Cue）",
+          "第 207 行 UE_LOG 打印每个类路径（GetPathNameSafe 安全版）",
+          "★ 第 202 行的 TEXT 里 '=====' 分隔标题保留英文"
+        ]
+      },
+      {
+        "name": "GCM->PreloadedCueReferencers.Find(CueClass)",
+        "line": 217,
+        "desclist": [
+          "第 217 行在映射里找该 Cue 的引用者集合，返回指针（可能 nullptr）",
+          "第 219 行三目运算：ReferencerSet ? ReferencerSet->Num() : 0",
+          "第 221 行把引用数打进日志"
+        ]
+      },
+      {
+        "name": "Ref.ResolveObjectPtr()",
+        "line": 229,
+        "desclist": [
+          "第 229 行把 FObjectKey 解析回 UObject*（对象已回收则返回 nullptr）",
+          "第 231 行 GetPathNameSafe(RefObject) 安全打印"
+        ]
+      },
+      {
+        "name": "GCM->RuntimeGameplayCueObjectLibrary.CueSet",
+        "line": 242,
+        "desclist": [
+          "第 242 行判有 CueSet 才扫",
+          "第 245 行遍历 CueSet->GameplayCueData",
+          "第 248 行长 if：已加载 && 不在 AlwaysLoaded && 不在 Preloaded → 算「按需加载」",
+          "第 253 行打印该类路径"
+        ]
+      },
+      {
+        "name": "四个汇总日志",
+        "line": 260,
+        "desclist": [
+          "第 260~268 行：AlwaysLoaded / Preloaded / 按需 / 总数 四行摘要",
+          "第 268 行总数是三部分相加",
+          "★ 所有 TEXT 字符串保留英文（含 '%d cues in ...' 这些格式串）"
+        ]
+      }
+    ],
+    "usage": "第 184 行照抄整行；★ 第 182 行的 } 与第 183 行的注释之间**没有空行**（源项目原文），第 269 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::OnGameplayTagLoaded(const FGameplayTag& Tag)",
+    "kind": "method",
+    "line": 272,
+    "endLine": 313,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::OnGameplayTagLoaded(const FGameplayTag& Tag)",
+    "desc": "「某标签被加载」的回调：加锁入队，队列原本为空时派发一个切回游戏线程的图任务，第 272~313 行。",
+    "types": [
+      {
+        "name": "FScopeLock ScopeLock(&LoadedGameplayTagsToProcessCS)",
+        "line": 275,
+        "desclist": [
+          "第 275 行 RAII 互斥锁：构造时 Lock，离开作用域自动 Unlock",
+          "锁对象是 .h 第 77 行的 FCriticalSection LoadedGameplayTagsToProcessCS",
+          "为什么必须加锁：OnGameplayTagLoaded 可能被任意线程调用，队列要被多线程读写"
+        ]
+      },
+      {
+        "name": "bStartTask",
+        "line": 277,
+        "desclist": [
+          "第 277 行：LoadedGameplayTagsToProcess.Num() == 0 —— 队列原本为空才为 true",
+          "第 285 行 if (bStartTask) 决定要不要派发新任务（避免重复派发）"
+        ]
+      },
+      {
+        "name": "LoadedGameplayTagsToProcess.Emplace(Tag, OwningObject)",
+        "line": 283,
+        "desclist": [
+          "第 283 行把「标签 + 拥有者」塞进队列",
+          "★ Emplace 直接用参数构造元素（不先造临时对象）",
+          "★ 此时仍在 ScopeLock 的锁内（临界区）"
+        ]
+      },
+      {
+        "name": "TGraphTask<FGameplayCueTagThreadSynchronizeGraphTask>",
+        "line": 288,
+        "desclist": [
+          "第 288 行构造并派发图任务（第 62~72 行的 struct 就是任务体）",
+          "CreateTask().ConstructAndDispatchWhenReady(lambda) 是 UE 的图任务派发写法",
+          "lambda 里做了三次判断：GIsRunning → Get() 判空 → IsGarbageCollecting()",
+          "★ 第 310~311 行的 }); 之前有一行中文注释（源项目在这里本来没有注释）"
+        ]
+      },
+      {
+        "name": "GIsRunning / IsGarbageCollecting()",
+        "line": 291,
+        "desclist": [
+          "第 291 行 GIsRunning：引擎还在跑才处理（关闭中为 false）",
+          "第 297 行 IsGarbageCollecting()：正在 GC 时不能调 StaticFindObject 等",
+          "是 → 第 300 行打标记 bProcessLoadedTagsAfterGC（等 GC 结束补跑）；否 → 第 306 行立即 ProcessLoadedTags()"
+        ]
+      },
+      {
+        "name": "StrongThis",
+        "line": 294,
+        "desclist": [
+          "第 294 行 if (ULyraGameplayCueManager* StrongThis = Get()) —— 局部变量接收 Get() 结果",
+          "★ 注释说「Cast 成强引用（防止中途被销毁）」：只是普通裸指针变量，非 TStrongObjectPtr"
+        ]
+      }
+    ],
+    "usage": "第 272 行照抄整行，第 273 行 {、第 313 行 } 收尾；★ lambda 里的缩进是 4 个 Tab（源项目原文）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::HandlePostGarbageCollect()",
+    "kind": "method",
+    "line": 316,
+    "endLine": 326,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::HandlePostGarbageCollect()",
+    "desc": "垃圾回收结束后的回调：有标记就补跑一次 ProcessLoadedTags，第 316~326 行。",
+    "types": [
+      {
+        "name": "bProcessLoadedTagsAfterGC",
+        "line": 319,
+        "desclist": [
+          "第 319 行 if 判这个 bool（.h 第 78 行声明，默认 false）",
+          "在 OnGameplayTagLoaded 里被设为 true（第 300 行）",
+          "第 325 行无条件清回 false"
+        ]
+      },
+      {
+        "name": "ProcessLoadedTags()",
+        "line": 322,
+        "desclist": [
+          "第 322 行调本类成员（第 329~370 行定义）",
+          "★ 这里没加锁 —— 因为 GC 结束后在游戏线程，ProcessLoadedTags 自己会加"
+        ]
+      }
+    ],
+    "usage": "第 316 行照抄整行，第 317 行 {、第 326 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::ProcessLoadedTags()",
+    "kind": "method",
+    "line": 329,
+    "endLine": 370,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::ProcessLoadedTags()",
+    "desc": "把待处理队列拷贝出来并清空，然后逐个标签判断并加入预加载，第 329~370 行。",
+    "types": [
+      {
+        "name": "TaskLoadedGameplayTagsToProcess",
+        "line": 332,
+        "desclist": [
+          "第 332 行局部副本（TArray<FLoadedGameplayTagToProcessData>）",
+          "第 335~339 行：上锁（FScopeLock TaskScopeLock）→ 拷贝 → Empty 清空原队列",
+          "★ 只用锁做「拷贝 + 清空」，锁完就释放（短临界区）"
+        ]
+      },
+      {
+        "name": "RuntimeGameplayCueObjectLibrary.CueSet",
+        "line": 346,
+        "desclist": [
+          "第 346 行判有 CueSet 才处理；第 364 行 else 打警告（第 367 行长 UE_LOG）",
+          "第 352 行：标签在 GameplayCueDataMap 里存在才处理",
+          "第 349 行遍历副本里的每条记录"
+        ]
+      },
+      {
+        "name": "LoadedTagData.WeakOwner.IsStale()",
+        "line": 355,
+        "desclist": [
+          "第 355 行 !IsStale() —— 拥有者还没被回收才处理",
+          "第 358 行 WeakOwner.Get() 取裸指针传给 ProcessTagToPreload",
+          "★ 用 IsStale()（不是 IsValid()）—— 源项目原文"
+        ]
+      }
+    ],
+    "usage": "第 329 行照抄整行，第 330 行 {、第 370 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::ProcessTagToPreload(const FGameplayTag& Tag, UObject* OwningObject)",
+    "kind": "method",
+    "line": 373,
+    "endLine": 432,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::ProcessTagToPreload(const FGameplayTag& Tag, UObject* OwningObject)",
+    "desc": "把某个标签对应的 Cue 加入预加载，第 373~432 行；★ 有一份与 ShouldAsyncLoadRuntimeObjectLibraries 同款的三档 switch（376~400）。",
+    "types": [
+      {
+        "name": "switch (LyraGameplayCueManagerCvars::LoadMode)",
+        "line": 376,
+        "desclist": [
+          "第 376~400 行：与第 138 行同款的三档 switch",
+          "LoadUpfront → return（全加载时这里什么都不做）",
+          "PreloadAsCuesAreReferenced_GameOnly → 编辑器里 return（#if WITH_EDITOR 第 385~393）",
+          "PreloadAsCuesAreReferenced → break 继续往下"
+        ]
+      },
+      {
+        "name": "check(RuntimeGameplayCueObjectLibrary.CueSet)",
+        "line": 403,
+        "desclist": [
+          "第 403 行断言 CueSet 非空（开发期直接崩，不给回退）",
+          "第 406 行在 GameplayCueDataMap 里 Find(Tag) 拿到下标指针",
+          "第 408 行判指针 + IsValidIndex(*DataIdx) 双重检查",
+          "第 411 行按下标取 const FGameplayCueNotifyData& CueData"
+        ]
+      },
+      {
+        "name": "FindObject<UClass>(nullptr, ...)",
+        "line": 414,
+        "desclist": [
+          "第 414 行先检查这个 Cue 类是不是已经加载在内存里",
+          "第 2 个实参是 *CueData.GameplayCueNotifyObj.ToString()（软路径转字符串）",
+          "非空 → 第 419 行直接 RegisterPreloadedCue；空 → 第 422 行走异步加载分支"
+        ]
+      },
+      {
+        "name": "RequestAsyncLoad(...)",
+        "line": 429,
+        "desclist": [
+          "第 429 行 StreamableManager.RequestAsyncLoad(...) —— 异步加载该 Cue 资产",
+          "实参：GameplayCueNotifyObj（软路径）、FStreamableDelegate::CreateUObject(this, &ThisClass::OnPreloadCueComplete, CueData.GameplayCueNotifyObj, WeakOwner, bAlwaysLoadedCue)、优先级、两个 bool、TEXT(\"GameplayCueManager\")",
+          "★ 第 425/427 行预先算好 bAlwaysLoadedCue（OwningObject == nullptr）与 WeakOwner（弱引用）",
+          "★ CreateUObject 绑成员函数（需要 this，与 CreateStatic 不同）"
+        ]
+      }
+    ],
+    "usage": "第 373 行照抄整行；★ 第 429 行那一行很长（源项目原文不换行）；第 432 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::OnPreloadCueComplete(FSoftObjectPath Path, TWeakObjectPtr<UObject> OwningObject, bool bAlwaysLoadedCue)",
+    "kind": "method",
+    "line": 435,
+    "endLine": 447,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::OnPreloadCueComplete(FSoftObjectPath Path, TWeakObjectPtr<UObject> OwningObject, bool bAlwaysLoadedCue)",
+    "desc": "异步预加载完成后的回调，第 435~447 行；把软路径解析成类并登记为预加载。",
+    "types": [
+      {
+        "name": "bAlwaysLoadedCue || OwningObject.IsValid()",
+        "line": 438,
+        "desclist": [
+          "第 438 行：始终加载的 Cue 不管拥有者；否则拥有者必须还活着",
+          "OwningObject 是 TWeakObjectPtr（第 427 行存的弱引用）",
+          "IsValid() 判对象是否还在"
+        ]
+      },
+      {
+        "name": "Path.ResolveObject()",
+        "line": 441,
+        "desclist": [
+          "第 441 行把 FSoftObjectPath 解析回对象并 Cast 成 UClass",
+          "★ 若资产没加载 / 已卸载会返回 nullptr（if 条件判它）",
+          "第 444 行 RegisterPreloadedCue 登记（OwningObject.Get() 取裸指针）"
+        ]
+      }
+    ],
+    "usage": "第 435 行照抄整行（★ 三个形参写在同一行，源项目原文），第 436 行 {、第 447 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::RegisterPreloadedCue(UClass* LoadedGameplayCueClass, UObject* OwningObject)",
+    "kind": "method",
+    "line": 450,
+    "endLine": 477,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::RegisterPreloadedCue(UClass* LoadedGameplayCueClass, UObject* OwningObject)",
+    "desc": "登记一个预加载好的 Cue 类，第 450~477 行；分「始终加载」与「预加载」两支。",
+    "types": [
+      {
+        "name": "check(LoadedGameplayCueClass)",
+        "line": 453,
+        "desclist": [
+          "第 453 行断言类非空",
+          "第 456 行定义 bAlwaysLoadedCue = (OwningObject == nullptr)",
+          "★ 第 456 行的 const bool 与第 425 行的同名字面量是同款逻辑"
+        ]
+      },
+      {
+        "name": "AlwaysLoadedCues.Add / PreloadedCues.Remove / PreloadedCueReferencers.Remove",
+        "line": 461,
+        "desclist": [
+          "第 461~465 行（始终加载分支）：加入 AlwaysLoaded，从 Preloaded 与 Referencers 两边移除",
+          "这三个成员是 .h 第 68~74 行声明的那几个 TSet / TMap",
+          "★ 顺序：先 Add 再 Remove，源项目原文"
+        ]
+      },
+      {
+        "name": "else if ((OwningObject != LoadedGameplayCueClass) && ...)",
+        "line": 468,
+        "desclist": [
+          "第 468 行：排除「拥有者就是 Cue 类自身或其 CDO」，也排除已在 AlwaysLoaded 里的",
+          "GetDefaultObject() = CDO（类默认对象）",
+          "第 471 行加入 PreloadedCues，第 473 行 FindOrAdd 取引用者集合，第 475 行 Add(OwningObject)"
+        ]
+      }
+    ],
+    "usage": "第 450 行照抄整行，第 451 行 {、第 477 行 } 收尾；★ 第 468 行那一行很长（源项目原文不换行）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::HandlePostLoadMap(UWorld* NewWorld)",
+    "kind": "method",
+    "line": 479,
+    "endLine": 523,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::HandlePostLoadMap(UWorld* NewWorld)",
+    "desc": "切图之后的清理：把已加载类从 CueSet 里移除，并清扫失效的引用者，第 479~523 行。",
+    "types": [
+      {
+        "name": "RemoveLoadedClass(CueClass)",
+        "line": 488,
+        "desclist": [
+          "第 488 行（AlwaysLoadedCues 遍历）与第 495 行（PreloadedCues 遍历）各调一次",
+          "作用：让 CueSet 忘掉这个类已加载，下次用到时会重新加载",
+          "★ 两个 for 循环各调一次 RemoveLoadedClass —— 源项目原文"
+        ]
+      },
+      {
+        "name": "CreateIterator() / RemoveCurrent()",
+        "line": 500,
+        "desclist": [
+          "第 500 行 PreloadedCues.CreateIterator() —— 安全遍历 + 可边遍历边删的迭代器",
+          "第 505 行 ReferencerSet.CreateIterator() 内层同理",
+          "第 511 / 520 行 RemoveCurrent() 删除当前项（★ 不能直接在 range-for 里删）",
+          "★ 第 508 行 !RefIt->ResolveObjectPtr() 判对象已回收"
+        ]
+      },
+      {
+        "name": "PreloadedCueReferencers.FindChecked(*CueIt)",
+        "line": 503,
+        "desclist": [
+          "第 503 行从映射里取该 Cue 的引用者集合",
+          "用 FindChecked（找不到会断言），★ 而不是 Find（源项目原文）",
+          "第 515 行 ReferencerSet.Num() == 0 时删映射项 + 删预加载列表里的该 Cue"
+        ]
+      }
+    ],
+    "usage": "第 479 行照抄整行，第 480 行 {、第 523 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::UpdateDelayLoadDelegateListeners()",
+    "kind": "method",
+    "line": 526,
+    "endLine": 568,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::UpdateDelayLoadDelegateListeners()",
+    "desc": "按当前 LoadMode 重新绑定延迟加载的三个委托，第 526~568 行；先 RemoveAll 再按模式决定 AddUObject。",
+    "types": [
+      {
+        "name": "RemoveAll(this)",
+        "line": 529,
+        "desclist": [
+          "第 529/531/533 行：先把三个委托上本对象的所有绑定都清掉",
+          "★ 幂等：重复调用不会叠加绑定",
+          "★ 第 531 行的 `RemoveAll` 注释是后来补的（源项目原文没有）"
+        ]
+      },
+      {
+        "name": "switch (LoadMode)",
+        "line": 536,
+        "desclist": [
+          "第 536~560 行：第三份同款三档 switch（前两份在第 138 / 376 行）",
+          "LoadUpfront → return；PreloadAsCuesAreReferenced_GameOnly → 编辑器里 return；其余 break"
+        ]
+      },
+      {
+        "name": "AddUObject(this, &ThisClass::OnGameplayTagLoaded)",
+        "line": 563,
+        "desclist": [
+          "第 563 行绑到三个委托：标签加载 / GC 结束 / 切图",
+          "第 565 行 FCoreUObjectDelegates::GetPostGarbageCollect().AddUObject(this, &ThisClass::HandlePostGarbageCollect)",
+          "第 567 行 FCoreUObjectDelegates::PostLoadMapWithWorld.AddUObject(this, &ThisClass::HandlePostLoadMap)",
+          "★ 三个回调的函数名就是本文件前面定义的 OnGameplayTagLoaded / HandlePostGarbageCollect / HandlePostLoadMap"
+        ]
+      }
+    ],
+    "usage": "第 526 行照抄整行，第 527 行 {、第 568 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bool ULyraGameplayCueManager::ShouldDelayLoadGameplayCues() const",
+    "kind": "method",
+    "line": 571,
+    "endLine": 577,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "bool ULyraGameplayCueManager::ShouldDelayLoadGameplayCues() const",
+    "desc": "是否走延迟加载：非专用服务器 + 客户端开关，第 571~577 行。",
+    "types": [
+      {
+        "name": "bClientDelayLoadGameplayCues",
+        "line": 574,
+        "desclist": [
+          "第 574 行局部 const bool，写死 true（源项目原文常量）",
+          "★ 写死 true 是为了方便以后改成配置"
+        ]
+      },
+      {
+        "name": "IsRunningDedicatedServer()",
+        "line": 576,
+        "desclist": [
+          "第 576 行 return !IsRunningDedicatedServer() && bClientDelayLoadGameplayCues",
+          "专用服务器上 IsRunningDedicatedServer() 为 true → !true = false → 不延迟加载",
+          "★ 语义：服务器不需要表现，客户端才延迟加载"
+        ]
+      }
+    ],
+    "usage": "第 571 行照抄整行（末尾 const），第 572 行 {、第 577 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "三个 UFortAssetManager_* 全局常量",
+    "kind": "field",
+    "line": 581,
+    "endLine": 585,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "const FPrimaryAssetType UFortAssetManager_GameplayCueRefsType = TEXT(\"GameplayCueRefs\");",
+    "desc": "三个文件作用域全局常量（第 581~585 行）；★ 名字带 UFort（从 Fortnite 沿用），照抄。",
+    "types": [
+      {
+        "name": "UFortAssetManager_GameplayCueRefsType",
+        "line": 581,
+        "desclist": [
+          "第 581 行 const FPrimaryAssetType，值 TEXT(\"GameplayCueRefs\")",
+          "主资产类型（FPrimaryAssetType 的构造 = 名字字符串）",
+          "第 607 行 FPrimaryAssetId(它, UFortAssetManager_GameplayCueRefsName) 用它"
+        ]
+      },
+      {
+        "name": "UFortAssetManager_GameplayCueRefsName",
+        "line": 583,
+        "desclist": [
+          "第 583 行 const FName，值 TEXT(\"GameplayCueReferences\")",
+          "主资产名字",
+          "第 607 行构造 FPrimaryAssetId 的第二个实参"
+        ]
+      },
+      {
+        "name": "UFortAssetManager_LoadStateClient",
+        "line": 585,
+        "desclist": [
+          "第 585 行 const FName = FName(TEXT(\"Client\"))",
+          "★ 用 FName(TEXT(\"Client\")) 显式构造（不是直接 = TEXT）",
+          "第 604 行 BundleData.AddBundleAssetsTruncated(它, CuePaths) 用它当 bundle 名"
+        ]
+      }
+    ],
+    "usage": "第 581 行原样写 const FPrimaryAssetType UFortAssetManager_GameplayCueRefsType = TEXT(\"GameplayCueRefs\");；第 583 行同理；★ 名字带 UFort，别改。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ULyraGameplayCueManager::RefreshGameplayCuePrimaryAsset()",
+    "kind": "method",
+    "line": 588,
+    "endLine": 610,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\LyraGameplayCueManager.cpp",
+    "raw": "void ULyraGameplayCueManager::RefreshGameplayCuePrimaryAsset()",
+    "desc": "更新那个唯一的 GameplayCue 主资产的 Bundle 数据，第 588~610 行；走 AssetManager 的 Bundle 机制。",
+    "types": [
+      {
+        "name": "GetRuntimeCueSet()",
+        "line": 593,
+        "desclist": [
+          "第 593 行取父类给的运行时 CueSet（可能为 nullptr）",
+          "第 595 行 if (RuntimeGameplayCueSet) 判空",
+          "第 598 行 GetSoftObjectPaths(CuePaths) 把全部 Cue 的软路径收进数组"
+        ]
+      },
+      {
+        "name": "FAssetBundleData / AddBundleAssetsTruncated",
+        "line": 604,
+        "desclist": [
+          "第 602 行 FAssetBundleData BundleData; —— Bundle 数据容器",
+          "第 604 行 BundleData.AddBundleAssetsTruncated(UFortAssetManager_LoadStateClient, CuePaths) —— 把一组软路径塞进 Client 状态的 bundle",
+          "Truncated = 有数量上限保护",
+          "★ 整套是 UE 的 AssetManager Bundle 机制：主资产 → Bundle → 一堆软路径"
+        ]
+      },
+      {
+        "name": "UAssetManager::Get().AddDynamicAsset(...)",
+        "line": 609,
+        "desclist": [
+          "第 609 行向资产管理器注册一个动态主资产",
+          "实参：PrimaryAssetId（第 607 行构造）、FSoftObjectPath()（空路径）、BundleData",
+          "★ 第 607 行 FPrimaryAssetId(UFortAssetManager_GameplayCueRefsType, UFortAssetManager_GameplayCueRefsName)",
+          "★ 第 609 行这一行很长（源项目原文不换行）"
+        ]
+      }
+    ],
+    "usage": "第 588 行照抄整行，第 589 行 {、第 610 行 } 收尾。",
+    "frequency": "必然有"
+  }
+]

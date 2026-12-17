@@ -1,0 +1,1147 @@
+[
+  {
+    "name": "版权行",
+    "kind": "comment_block",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明（已译中文）。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "#pragma once",
+    "desc": "头文件防重复包含；同一编译单元只会被展开一次。",
+    "usage": "第 4 行原样写 #pragma once；漏掉时多个 .cpp 同时 include 会报 C2011 重定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Engine/AssetManager.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "#include \"Engine/AssetManager.h\"",
+    "desc": "引入引擎资产管理器头；第 41 行的基类 UAssetManager 与 FPrimaryAssetType 在这里。",
+    "types": [
+      {
+        "name": "UAssetManager",
+        "line": 41,
+        "desclist": [
+          "第 41 行 class ULyraAssetManager : public UAssetManager 的基类",
+          "第 107 行 virtual void StartInitialLoading() override 覆写的父类虚函数",
+          "第 111 行 virtual void PreBeginPIE(bool bStartSimulate) override 覆写的父类虚函数",
+          "作用：本类继承它，才能被 GEngine->AssetManager 持有并作为单例"
+        ]
+      },
+      {
+        "name": "FPrimaryAssetType",
+        "line": 117,
+        "desclist": [
+          "第 117 行 LoadGameDataOfClass(..., FPrimaryAssetType PrimaryAssetType) 的第 3 个形参类型",
+          "是什么：主资产的「类型」标签（如 \"GameplayCueRefs\"）",
+          "作用：按类型批量加载主资产（LoadPrimaryAssetsWithType）"
+        ]
+      },
+      {
+        "name": "UAssetManager::GetStreamableManager() / IsInitialized()",
+        "line": 98,
+        "desclist": [
+          "第 98 行的 .cpp 实现里调用 UAssetManager::IsInitialized() 与 GetStreamableManager()",
+          "作用：判断管理器是否已初始化，决定走 StreamableManager 还是 LoadObject",
+          "★ 本头文件只需要基类声明就能编译"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"Engine/AssetManager.h\"；漏掉时第 41 行报 C2504「基类未定义」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraAssetManagerStartupJob.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "#include \"LyraAssetManagerStartupJob.h\"",
+    "desc": "引入启动任务结构体头（S07 第 1 轮已建）。",
+    "types": [
+      {
+        "name": "FLyraAssetManagerStartupJob",
+        "line": 149,
+        "desclist": [
+          "第 149 行 TArray<FLyraAssetManagerStartupJob> StartupJobs; 的元素类型",
+          "作用：启动任务的「名字 + 回调 + 权重」三件套",
+          "为什么必须在 .h 里完整包含它：TArray<T> 要 sizeof(T)，只前置声明编译不过",
+          "★ 第 1 轮已建的 System\\LyraAssetManagerStartupJob.h"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"LyraAssetManagerStartupJob.h\"；漏掉时第 149 行报 C2079。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"Templates/SubclassOf.h\"",
+    "kind": "using",
+    "line": 11,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "#include \"Templates/SubclassOf.h\"",
+    "desc": "引入 TSubclassOf 模板头；本文件两处返回类型用到它。",
+    "types": [
+      {
+        "name": "TSubclassOf",
+        "line": 67,
+        "desclist": [
+          "第 67 行 static TSubclassOf<AssetType> GetSubclass(...) 的返回类型",
+          "第 117 行 LoadGameDataOfClass(TSubclassOf<UPrimaryDataAsset> DataClass, ...) 的第 1 个形参类型",
+          "第 209 行模板实现的返回类型",
+          "是什么：带类型约束的 UClass* 包装（只能指向 AssetType 子类）",
+          "★ 与 TSoftClassPtr 的区别：TSubclassOf 是「已加载的类句柄」，TSoftClassPtr 是「软引用（可能要加载）」"
+        ]
+      }
+    ],
+    "usage": "第 11 行原样写 #include \"Templates/SubclassOf.h\"；漏掉时第 67 行报 C2065。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraAssetManager.generated.h\"",
+    "kind": "using",
+    "line": 13,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "#include \"LyraAssetManager.generated.h\"",
+    "desc": "UHT 生成的反射代码；★ 必须是本文件最后一个 include，名字必须与本 .h 同名。",
+    "usage": "第 13 行原样写 #include \"LyraAssetManager.generated.h\"；放在其它 include 前面会报「generated.h must be the last include」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UPrimaryDataAsset;",
+    "kind": "api",
+    "line": 16,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "class UPrimaryDataAsset;",
+    "desc": "前置声明主数据资产类；只告诉编译器「有这么个类型」，不给完整定义。",
+    "types": [
+      {
+        "name": "UPrimaryDataAsset",
+        "line": 86,
+        "desclist": [
+          "第 86 行 TObjectPtr<UPrimaryDataAsset> const * pResult 的类型",
+          "第 117 行 LoadGameDataOfClass 的第 1 / 2 形参类型",
+          "第 130 行 TMap<TObjectPtr<UClass>, TObjectPtr<UPrimaryDataAsset>> 的值类型",
+          "★ 为什么只前置声明：这里只用指针 / TObjectPtr / 引用，sizeof 不需要，可在 .cpp 里才 include 完整定义（加快编译）"
+        ]
+      }
+    ],
+    "usage": "第 16 行原样写 class UPrimaryDataAsset;；★ 前面不要加 include（源项目用前置声明）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ULyraGameData;",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "class ULyraGameData;",
+    "desc": "前置声明全局游戏数据类（S06 第 4 轮已建完整定义）。",
+    "types": [
+      {
+        "name": "ULyraGameData",
+        "line": 73,
+        "desclist": [
+          "第 73 行 const ULyraGameData& GetGameData(); 的返回类型",
+          "第 125 行 TSoftObjectPtr<ULyraGameData> LyraGameDataPath; 的模板实参",
+          "★ 这里只返回引用 / 用 TSoftObjectPtr，可以只前置声明"
+        ]
+      }
+    ],
+    "usage": "第 19 行原样写 class ULyraGameData;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ULyraPawnData;",
+    "kind": "api",
+    "line": 21,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "class ULyraPawnData;",
+    "desc": "前置声明 Pawn 配置数据类（S06 第 5 轮已建完整定义）。",
+    "types": [
+      {
+        "name": "ULyraPawnData",
+        "line": 75,
+        "desclist": [
+          "第 75 行 const ULyraPawnData* GetDefaultPawnData() const; 的返回类型",
+          "第 135 行 TSoftObjectPtr<ULyraPawnData> DefaultPawnData; 的模板实参"
+        ]
+      }
+    ],
+    "usage": "第 21 行原样写 class ULyraPawnData;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FLyraBundles",
+    "kind": "class",
+    "line": 24,
+    "endLine": 28,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "struct FLyraBundles",
+    "desc": "bundle 名称常量的纯 C++ 结构体，第 24~28 行；★ 不是 USTRUCT、没有反射。",
+    "types": [
+      {
+        "name": "Equipped",
+        "line": 27,
+        "desclist": [
+          "第 27 行 static const FName Equipped; —— 静态成员声明",
+          "「定义 + 赋初值」在 .cpp 第 18 行 const FName FLyraBundles::Equipped(\"Equipped\");",
+          "★ 静态成员必须在某个 .cpp 里定义一次，否则链接报 LNK2001",
+          "含义：AssetManager 的 bundle 名「Equipped」（装备相关的资产打包用）"
+        ]
+      },
+      {
+        "name": "为什么不用 USTRUCT",
+        "line": 24,
+        "desclist": [
+          "没有 USTRUCT() / GENERATED_BODY()",
+          "本结构体只有 1 个 static const FName，不需要反射，也不需要进蓝图",
+          "为什么不能 constexpr：FName 不是字面量类型"
+        ]
+      }
+    ],
+    "usage": "第 24 行写 struct FLyraBundles，第 25 行 {、第 27 行 \tstatic const FName Equipped;、第 28 行 };。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UCLASS(Config = Game)",
+    "kind": "api",
+    "line": 39,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "UCLASS(Config = Game)",
+    "desc": "把 ULyraAssetManager 声明成反射类，并允许 UPROPERTY(Config) 字段从 Game.ini 读配置。",
+    "types": [
+      {
+        "name": "Config = Game",
+        "line": 39,
+        "desclist": [
+          "含义：本类里标了 UPROPERTY(Config) 的字段，从 DefaultGame.ini / Game.ini 的 [/Script/LyraGame.LyraAssetManager] 段读",
+          "本类受影响的两个字段：第 125 行 LyraGameDataPath、第 135 行 DefaultPawnData",
+          "★ 写法是 `Config = Game`（等号两边各一个空格）—— 源项目原文",
+          "★ 全工程第一次出现 UCLASS(Config = Game)"
+        ]
+      }
+    ],
+    "usage": "第 39 行原样写 UCLASS(Config = Game)；漏掉 Config 时 ini 里的配置项读不进来。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ULyraAssetManager : public UAssetManager",
+    "kind": "class",
+    "line": 41,
+    "endLine": 162,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "class ULyraAssetManager : public UAssetManager",
+    "desc": "资产管理器本类，第 41~162 行（类体）；★ 没有 LYRAGAME_API 前缀。",
+    "types": [
+      {
+        "name": "GENERATED_BODY()",
+        "line": 44,
+        "desclist": [
+          "第 44 行 UHT 生成的样板代码（在类体最前面）",
+          "作用：展开出 StaticClass() / GetPrivateStaticClass() 等反射所需成员",
+          "★ 必须在 `{` 之后、任何成员之前"
+        ]
+      },
+      {
+        "name": "public:",
+        "line": 47,
+        "desclist": [
+          "第 47 行第一个访问区：对外可见的接口",
+          "包含：构造函数（50）/ Get（53）/ GetAsset（58~60）/ GetSubclass（65~67）/ DumpLoadedAssets（70）/ GetGameData（73）/ GetDefaultPawnData（75）"
+        ]
+      }
+    ],
+    "usage": "第 41 行照抄整行，第 42 行 {、第 162 行 }; 收尾（末尾分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraAssetManager();",
+    "kind": "constructor",
+    "line": 50,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tULyraAssetManager();",
+    "desc": "构造函数声明；实现在 .cpp 第 35~38 行（只把 DefaultPawnData 清空）。",
+    "types": [
+      {
+        "name": "为什么这里只有声明",
+        "line": 50,
+        "desclist": [
+          "构造函数定义在 .cpp 里（第 35~38 行）",
+          "函数体只有一句 DefaultPawnData = nullptr;",
+          "★ 没有 FObjectInitializer 形参（对比 02 号 LyraGameplayCueManager 有）—— 源项目原文"
+        ]
+      }
+    ],
+    "usage": "第 50 行照抄整行（一个 Tab 缩进）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static ULyraAssetManager& Get();",
+    "kind": "method",
+    "line": 53,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tstatic ULyraAssetManager& Get();",
+    "desc": "静态单例访问器声明；返回引用（不是指针）；实现在 .cpp 第 40~53 行。",
+    "types": [
+      {
+        "name": "Get",
+        "line": 53,
+        "desclist": [
+          "第 53 行 static 成员函数声明",
+          "返回 ULyraAssetManager& —— 引用，调用方不用判空",
+          "实现里从 GEngine->AssetManager Cast 取自己（.cpp 第 44 行）",
+          "用法：ULyraAssetManager::Get().GetGameData()"
+        ]
+      }
+    ],
+    "usage": "第 53 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "template<typename AssetType> static AssetType* GetAsset(...)",
+    "kind": "method",
+    "line": 58,
+    "endLine": 60,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\ttemplate<typename AssetType>",
+    "desc": "模板函数声明（静态），第 58~60 行：按软对象指针取资产，未加载则同步加载；实现放 .h 第 168~202 行。",
+    "types": [
+      {
+        "name": "template<typename AssetType>",
+        "line": 58,
+        "desclist": [
+          "第 58 行模板形参 AssetType（调用时由编译器推导）",
+          "★ 模板函数必须把定义也写在 .h 里（第 168~202 行），放 .cpp 会链接失败",
+          "★ 注意 `template<typename AssetType>` 里 typename 前没有空格（对比第 81 行 `template <typename GameDataClass>` 有空格）"
+        ]
+      },
+      {
+        "name": "GetAsset 签名",
+        "line": 60,
+        "desclist": [
+          "第 60 行 static AssetType* GetAsset(const TSoftObjectPtr<AssetType>& AssetPointer, bool bKeepInMemory = true);",
+          "第 1 形参：TSoftObjectPtr<AssetType>（软对象指针）",
+          "第 2 形参：bool bKeepInMemory，默认值 true（加载后加进 LoadedAssets 防回收）",
+          "返回 AssetType*（原始指针，可能为空）",
+          "★ 第 2 个形参的默认值写在声明这边，实现那边（第 170 行）不再重复写"
+        ]
+      }
+    ],
+    "usage": "第 58 行写 \ttemplate<typename AssetType>，第 60 行照抄整行（一个 Tab 缩进，末尾分号）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "template<typename AssetType> static TSubclassOf<AssetType> GetSubclass(...)",
+    "kind": "method",
+    "line": 65,
+    "endLine": 67,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\ttemplate<typename AssetType>",
+    "desc": "模板函数声明（静态），第 65~67 行：按软类指针取子类，未加载则同步加载；实现放 .h 第 207~241 行。",
+    "types": [
+      {
+        "name": "template<typename AssetType>",
+        "line": 65,
+        "desclist": [
+          "第 65 行模板形参 AssetType",
+          "与第 58 行 GetAsset 的模板声明完全同款"
+        ]
+      },
+      {
+        "name": "GetSubclass 签名",
+        "line": 67,
+        "desclist": [
+          "第 67 行 static TSubclassOf<AssetType> GetSubclass(const TSoftClassPtr<AssetType>& AssetPointer, bool bKeepInMemory = true);",
+          "第 1 形参：TSoftClassPtr<AssetType>（软类指针）",
+          "返回 TSubclassOf<AssetType>（带类型约束的类句柄）",
+          "★ 与 GetAsset 的差异：形参是 TSoftClassPtr、返回 TSubclassOf、加载后 Cast<UClass>"
+        ]
+      }
+    ],
+    "usage": "第 65 行写 \ttemplate<typename AssetType>，第 67 行照抄整行（一个 Tab 缩进，末尾分号）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static void DumpLoadedAssets();",
+    "kind": "method",
+    "line": 70,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tstatic void DumpLoadedAssets();",
+    "desc": "静态函数声明：把资产管理器当前跟踪的所有资产打成日志；绑定到控制台命令 Lyra.DumpLoadedAssets。",
+    "types": [
+      {
+        "name": "DumpLoadedAssets",
+        "line": 70,
+        "desclist": [
+          "第 70 行 static 成员函数，无参数、无返回",
+          "为什么是 static：控制台命令的 FConsoleCommandDelegate::CreateStatic 只能绑静态函数（无 this）",
+          "实现在 .cpp 第 93~104 行；注册点 .cpp 第 22~26 行"
+        ]
+      }
+    ],
+    "usage": "第 70 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const ULyraGameData& GetGameData();",
+    "kind": "method",
+    "line": 73,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tconst ULyraGameData& GetGameData();",
+    "desc": "返回全局游戏数据的常量引用；实现在 .cpp 第 134~137 行（内部调 GetOrLoadTypedGameData 模板）。",
+    "types": [
+      {
+        "name": "GetGameData",
+        "line": 73,
+        "desclist": [
+          "返回 const ULyraGameData&（引用，不判空）",
+          "实现：return GetOrLoadTypedGameData<ULyraGameData>(LyraGameDataPath);",
+          "★ 不是 const 成员函数（对比第 75 行 GetDefaultPawnData 是 const）—— 因为它可能触发加载、会改缓存",
+          "也是 STARTUP_JOB_WEIGHTED(GetGameData(), 25.f) 的任务函数（.cpp 第 117 行）"
+        ]
+      }
+    ],
+    "usage": "第 73 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "const ULyraPawnData* GetDefaultPawnData() const;",
+    "kind": "method",
+    "line": 75,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tconst ULyraPawnData* GetDefaultPawnData() const;",
+    "desc": "返回默认 Pawn 数据的指针（可能为空）；★ 末尾带 const（常量成员函数）。",
+    "types": [
+      {
+        "name": "GetDefaultPawnData",
+        "line": 75,
+        "desclist": [
+          "返回 const ULyraPawnData* （指针，可能为空）",
+          "★ 末尾 const：承诺不修改本对象成员",
+          "实现：return GetAsset(DefaultPawnData);（.cpp 第 139~142 行）",
+          "用法：玩家 Pawn 生成时 PlayerState 上没设 PawnData 就用它兜底"
+        ]
+      }
+    ],
+    "usage": "第 75 行照抄整行（末尾 const 不能漏）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "protected:",
+    "kind": "api",
+    "line": 78,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "protected:",
+    "desc": "第二个访问区（protected）：给派生类可见的模板方法 + 静态工具 + 两个 override。",
+    "types": [
+      {
+        "name": "protected 区域内容",
+        "line": 78,
+        "desclist": [
+          "第 81~94 行：模板方法 GetOrLoadTypedGameData",
+          "第 98 行：SynchronousLoadAsset（static）",
+          "第 100 行：ShouldLogAssetLoads（static）",
+          "第 103 行：AddLoadedAsset",
+          "第 107 行：StartInitialLoading override",
+          "第 109~113 行：#if WITH_EDITOR 包着的 PreBeginPIE override",
+          "第 117 行：LoadGameDataOfClass"
+        ]
+      }
+    ],
+    "usage": "第 78 行原样写 protected:（顶格、冒号结尾）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "template <typename GameDataClass> GetOrLoadTypedGameData(...)",
+    "kind": "method",
+    "line": 81,
+    "endLine": 94,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\ttemplate <typename GameDataClass>",
+    "desc": "模板方法（函数体直接写在类里），第 81~94 行：先查缓存 GameDataMap，没命中就阻塞加载。",
+    "types": [
+      {
+        "name": "template <typename GameDataClass>",
+        "line": 81,
+        "desclist": [
+          "第 81 行模板形参 GameDataClass",
+          "★ 注意 `template <` 里有空格（与第 58 行 `template<` 无空格不同）—— 源项目原文"
+        ]
+      },
+      {
+        "name": "GetOrLoadTypedGameData 签名",
+        "line": 83,
+        "desclist": [
+          "第 83 行 const GameDataClass& GetOrLoadTypedGameData(const TSoftObjectPtr<GameDataClass>& DataPath)",
+          "返回 const 引用（不是指针）",
+          "形参是软指针，指向要加载的数据资产",
+          "★ 函数体直接写在类里（第 84~94 行）—— 模板方法可以这么写"
+        ]
+      },
+      {
+        "name": "GameDataMap.Find(GameDataClass::StaticClass())",
+        "line": 86,
+        "desclist": [
+          "第 86 行 if (TObjectPtr<UPrimaryDataAsset> const * pResult = GameDataMap.Find(GameDataClass::StaticClass()))",
+          "用 StaticClass() 当 key 查缓存表 GameDataMap（第 130 行那个 TMap）",
+          "★ `TObjectPtr<UPrimaryDataAsset> const *` —— 指针本身是 const（const *），不是指向 const（* const）",
+          "命中时 pResult 非空、进入 if"
+        ]
+      },
+      {
+        "name": "return *CastChecked<GameDataClass>(*pResult);",
+        "line": 89,
+        "desclist": [
+          "第 89 行命中缓存：解引用 pResult 拿到 TObjectPtr，CastChecked 成 GameDataClass 后再解引用返回",
+          "CastChecked 类型不对会断言崩溃（这里假定缓存表里存的类型一定对）"
+        ]
+      },
+      {
+        "name": "LoadGameDataOfClass(...)",
+        "line": 93,
+        "desclist": [
+          "第 93 行没命中缓存：阻塞加载一次",
+          "三个实参：GameDataClass::StaticClass()、DataPath、GameDataClass::StaticClass()->GetFName()",
+          "结果过 CastChecked<const GameDataClass> 再解引用返回",
+          "★ 这一行很长（源项目原文不换行）"
+        ]
+      }
+    ],
+    "usage": "第 81 行写 \ttemplate <typename GameDataClass>，第 83 行照抄签名，第 84 行 {、第 94 行 }。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static UObject* SynchronousLoadAsset(const FSoftObjectPath& AssetPath);",
+    "kind": "method",
+    "line": 98,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tstatic UObject* SynchronousLoadAsset(const FSoftObjectPath& AssetPath);",
+    "desc": "静态工具函数声明：按软对象路径同步加载一个资产；实现在 .cpp 第 55~76 行。",
+    "types": [
+      {
+        "name": "SynchronousLoadAsset",
+        "line": 98,
+        "desclist": [
+          "第 98 行 static 成员函数，返回 UObject*",
+          "调用方：第 187 行 GetAsset 实现里 Cast<AssetType>(SynchronousLoadAsset(AssetPath))、第 226 行 GetSubclass 同理",
+          "作用：内部判断 UAssetManager::IsInitialized()，走 StreamableManager 还是 LoadObject",
+          "★ 是 protected（只有本类和派生类能调）"
+        ]
+      }
+    ],
+    "usage": "第 98 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "static bool ShouldLogAssetLoads();",
+    "kind": "method",
+    "line": 100,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tstatic bool ShouldLogAssetLoads();",
+    "desc": "静态函数声明：是否记录资产加载耗时（由命令行 -LogAssetLoads 控制）；实现在 .cpp 第 78~82 行。",
+    "types": [
+      {
+        "name": "ShouldLogAssetLoads",
+        "line": 100,
+        "desclist": [
+          "第 100 行 static 成员函数，返回 bool",
+          "实现里用 static 局部变量只解析一次命令行",
+          "调用方：.cpp 第 61 行 if (ShouldLogAssetLoads()) 决定要不要创建 FScopeLogTime"
+        ]
+      }
+    ],
+    "usage": "第 100 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void AddLoadedAsset(const UObject* Asset);",
+    "kind": "method",
+    "line": 103,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tvoid AddLoadedAsset(const UObject* Asset);",
+    "desc": "把一个已加载资产加入「保留在内存」的列表（线程安全）；实现在 .cpp 第 84~91 行。",
+    "types": [
+      {
+        "name": "AddLoadedAsset",
+        "line": 103,
+        "desclist": [
+          "第 103 行形参是 const UObject*",
+          "调用方：第 196 行 GetAsset / 第 235 行 GetSubclass 里 Get().AddLoadedAsset(Cast<UObject>(...))",
+          "实现里加 FScopeLock(&LoadedAssetsCritical) 保护第 158 行的 LoadedAssets",
+          "★ 不是 static（因为它要改本对象的 LoadedAssets）"
+        ]
+      }
+    ],
+    "usage": "第 103 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void StartInitialLoading() override;",
+    "kind": "method",
+    "line": 107,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tvirtual void StartInitialLoading() override;",
+    "desc": "覆写 UAssetManager::StartInitialLoading（启动时首次加载）；实现在 .cpp 第 106~122 行。",
+    "types": [
+      {
+        "name": "StartInitialLoading",
+        "line": 107,
+        "desclist": [
+          "第 107 行 virtual ... override：声明覆写基类虚函数",
+          "父类先扫描全部资产，本类再排队跑 startup jobs",
+          "★ override 关键字让编译器检查基类是否真有这个虚函数（写错名字会报错）",
+          "★ 全类最主要的入口 —— 游戏启动时引擎会调它"
+        ]
+      }
+    ],
+    "usage": "第 107 行照抄整行（virtual 与 override 都要）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#if WITH_EDITOR / PreBeginPIE / #endif",
+    "kind": "api",
+    "line": 109,
+    "endLine": 113,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "#if WITH_EDITOR",
+    "desc": "编辑器专属条件编译块，第 109~113 行：只在 WITH_EDITOR 构建（编辑器）里声明 PreBeginPIE。",
+    "types": [
+      {
+        "name": "#if WITH_EDITOR",
+        "line": 109,
+        "desclist": [
+          "第 109 行条件编译开始（★ 顶格写、不缩进）",
+          "第 113 行 #endif 结束（同样顶格）",
+          "★ 打包（非编辑器）构建里，第 111 行整行不参与编译"
+        ]
+      },
+      {
+        "name": "PreBeginPIE",
+        "line": 111,
+        "desclist": [
+          "第 111 行 virtual void PreBeginPIE(bool bStartSimulate) override;",
+          "覆写 UAssetManager::PreBeginPIE（PIE 开始前的预加载）",
+          "实现在 .cpp 第 254~272 行，同样包在 #if WITH_EDITOR 里",
+          "★ 注意形参名 bStartSimulate 在实现里没用上（源项目原文）"
+        ]
+      }
+    ],
+    "usage": "第 109 行 #if WITH_EDITOR（顶格），第 111 行一个 Tab 缩进照抄，第 113 行 #endif（顶格）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPrimaryDataAsset* LoadGameDataOfClass(...)",
+    "kind": "method",
+    "line": 117,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tUPrimaryDataAsset* LoadGameDataOfClass(TSubclassOf<UPrimaryDataAsset> DataClass, const TSoftObjectPtr<UPrimaryDataAsset>& DataClassPath, FPrimaryAssetType PrimaryAssetType);",
+    "desc": "按「类 / 路径 / 主资产类型」三样加载一个游戏数据资产；实现在 .cpp 第 144~190 行。",
+    "types": [
+      {
+        "name": "三个形参",
+        "line": 117,
+        "desclist": [
+          "第 1 形参 TSubclassOf<UPrimaryDataAsset> DataClass：数据资产的类（如 ULyraGameData::StaticClass()）",
+          "第 2 形参 const TSoftObjectPtr<UPrimaryDataAsset>& DataClassPath：软路径",
+          "第 3 形参 FPrimaryAssetType PrimaryAssetType：主资产类型（按类型批量加载用）",
+          "★ 返回 UPrimaryDataAsset*（可能为空）"
+        ]
+      },
+      {
+        "name": "调用方",
+        "line": 117,
+        "desclist": [
+          "第 93 行 GetOrLoadTypedGameData 里调它做阻塞加载",
+          "★ 第 117 行很长（源项目原文不换行）"
+        ]
+      }
+    ],
+    "usage": "第 117 行照抄整行（一个 Tab 缩进，三个形参写在同一行）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "protected:（第二个）",
+    "kind": "api",
+    "line": 120,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "protected:",
+    "desc": "第二个 protected 区（第 120~135 行）：三个数据成员。",
+    "types": [
+      {
+        "name": "第二个 protected 区",
+        "line": 120,
+        "desclist": [
+          "第 123~125 行：LyraGameDataPath（UPROPERTY(Config)）",
+          "第 128~130 行：GameDataMap（UPROPERTY(Transient)）",
+          "第 133~135 行：DefaultPawnData（UPROPERTY(Config)）",
+          "★ 同一个类里出现两次 protected: —— 源项目原文，不要合并"
+        ]
+      }
+    ],
+    "usage": "第 120 行原样写 protected:（顶格）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(Config) TSoftObjectPtr<ULyraGameData> LyraGameDataPath;",
+    "kind": "field",
+    "line": 123,
+    "endLine": 125,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tUPROPERTY(Config)",
+    "desc": "全局游戏数据资产的配置项，第 123~125 行；从 Game.ini 读。",
+    "types": [
+      {
+        "name": "UPROPERTY(Config)",
+        "line": 123,
+        "desclist": [
+          "第 123 行说明符：这个字段从 ini 读配置",
+          "ini 段名 = [/Script/LyraGame.LyraAssetManager]（由 UCLASS(Config = Game) 决定）",
+          "key 名 = LyraGameDataPath（字段名）"
+        ]
+      },
+      {
+        "name": "LyraGameDataPath",
+        "line": 125,
+        "desclist": [
+          "第 125 行字段本体，类型 TSoftObjectPtr<ULyraGameData>",
+          "使用点：.cpp 第 136 行 GetOrLoadTypedGameData<ULyraGameData>(LyraGameDataPath)",
+          "★ 软对象指针：默认不一定加载，用时才按需加载"
+        ]
+      }
+    ],
+    "usage": "第 123 行写 \tUPROPERTY(Config)，第 125 行写 \tTSoftObjectPtr<ULyraGameData> LyraGameDataPath;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(Transient) TMap<TObjectPtr<UClass>, TObjectPtr<UPrimaryDataAsset>> GameDataMap;",
+    "kind": "field",
+    "line": 128,
+    "endLine": 130,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tUPROPERTY(Transient)",
+    "desc": "已加载游戏数据的运行时缓存，第 128~130 行；★ 这里是首字母大写的 Transient（对比 02/24 号小写 transient）。",
+    "types": [
+      {
+        "name": "UPROPERTY(Transient)",
+        "line": 128,
+        "desclist": [
+          "第 128 行说明符 Transient：不序列化、存档时不落盘（运行时才算出来）",
+          "★ 首字母大写 T（源项目原文）；对比 02/24 号写的是小写 transient —— 两种写法并存，照抄"
+        ]
+      },
+      {
+        "name": "GameDataMap",
+        "line": 130,
+        "desclist": [
+          "第 130 行字段本体：TMap<TObjectPtr<UClass>, TObjectPtr<UPrimaryDataAsset>>",
+          "key = 类（如 ULyraGameData::StaticClass()），value = 已加载的数据资产",
+          "使用点：第 86 行 GameDataMap.Find(...)；.cpp 第 181 行 GameDataMap.Add(DataClass, Asset)",
+          "★ TObjectPtr<> 里套的是 UClass 与 UPrimaryDataAsset —— 为了 GC 追踪"
+        ]
+      }
+    ],
+    "usage": "第 128 行写 \tUPROPERTY(Transient)，第 130 行写 \tTMap<TObjectPtr<UClass>, TObjectPtr<UPrimaryDataAsset>> GameDataMap;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(Config) TSoftObjectPtr<ULyraPawnData> DefaultPawnData;",
+    "kind": "field",
+    "line": 133,
+    "endLine": 135,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tUPROPERTY(Config)",
+    "desc": "默认 Pawn 数据的配置项，第 133~135 行；从 Game.ini 读（PlayerState 上没设时用它兜底）。",
+    "types": [
+      {
+        "name": "UPROPERTY(Config)",
+        "line": 133,
+        "desclist": [
+          "第 133 行说明符：从 ini 读配置（与第 123 行同款）"
+        ]
+      },
+      {
+        "name": "DefaultPawnData",
+        "line": 135,
+        "desclist": [
+          "第 135 行字段本体，类型 TSoftObjectPtr<ULyraPawnData>",
+          "使用点：.cpp 第 37 行构造时 = nullptr；.cpp 第 141 行 GetAsset(DefaultPawnData)",
+          "★ 构造函数那句 DefaultPawnData = nullptr; 是源项目原文（ini 里有配置时会被覆盖）"
+        ]
+      }
+    ],
+    "usage": "第 133 行写 \tUPROPERTY(Config)，第 135 行写 \tTSoftObjectPtr<ULyraPawnData> DefaultPawnData;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "private:",
+    "kind": "api",
+    "line": 138,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "private:",
+    "desc": "第一个 private 区（第 138~149 行）：三个私有函数 + StartupJobs 队列。",
+    "types": [
+      {
+        "name": "第一个 private 区内容",
+        "line": 138,
+        "desclist": [
+          "第 140 行：DoAllStartupJobs()",
+          "第 143 行：InitializeGameplayCueManager()",
+          "第 146 行：UpdateInitialGameContentLoadPercent(float)",
+          "第 149 行：StartupJobs（TArray 成员）",
+          "★ 下面第 152 行还有一个 private: —— 源项目原文"
+        ]
+      }
+    ],
+    "usage": "第 138 行原样写 private:（顶格）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void DoAllStartupJobs();",
+    "kind": "method",
+    "line": 140,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tvoid DoAllStartupJobs();",
+    "desc": "私有：把 StartupJobs 队列全部跑完（启动加载的总调度）；实现在 .cpp 第 193~246 行。",
+    "types": [
+      {
+        "name": "DoAllStartupJobs",
+        "line": 140,
+        "desclist": [
+          "调用方：.cpp 第 121 行 StartInitialLoading() 的最后一句",
+          "实现里分专用服务器 / 客户端两支，客户端会绑进度回调",
+          "★ 名字里 All 强调「全部跑完」"
+        ]
+      }
+    ],
+    "usage": "第 140 行照抄整行（一个 Tab 缩进）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void InitializeGameplayCueManager();",
+    "kind": "method",
+    "line": 143,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tvoid InitializeGameplayCueManager();",
+    "desc": "私有：初始化 GAS 的 Cue 管理器；实现在 .cpp 第 124~131 行。",
+    "types": [
+      {
+        "name": "InitializeGameplayCueManager",
+        "line": 143,
+        "desclist": [
+          "调用方：.cpp 第 113 行 STARTUP_JOB(InitializeGameplayCueManager());",
+          "实现：ULyraGameplayCueManager::Get() → check(GCM) → GCM->LoadAlwaysLoadedCues()",
+          "★ 把 S07 第 2 轮的类接进启动流程的关键一步"
+        ]
+      }
+    ],
+    "usage": "第 143 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void UpdateInitialGameContentLoadPercent(float GameContentPercent);",
+    "kind": "method",
+    "line": 146,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tvoid UpdateInitialGameContentLoadPercent(float GameContentPercent);",
+    "desc": "私有：加载期间周期性回调，可用来把进度喂给加载界面；实现在 .cpp 第 248~251 行（空壳）。",
+    "types": [
+      {
+        "name": "UpdateInitialGameContentLoadPercent",
+        "line": 146,
+        "desclist": [
+          "形参 float GameContentPercent：0~1 的进度",
+          "调用方：.cpp 第 225 / 234 / 239 行（DoAllStartupJobs 里）",
+          "实现是空函数体（注释说「可以把进度转到启动加载界面上」）"
+        ]
+      }
+    ],
+    "usage": "第 146 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "TArray<FLyraAssetManagerStartupJob> StartupJobs;",
+    "kind": "field",
+    "line": 149,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tTArray<FLyraAssetManagerStartupJob> StartupJobs;",
+    "desc": "启动任务队列；用来跟踪启动进度（无 UPROPERTY，纯 C++ 成员）。",
+    "types": [
+      {
+        "name": "StartupJobs",
+        "line": 149,
+        "desclist": [
+          "第 149 行字段本体：TArray<FLyraAssetManagerStartupJob>",
+          "使用点：.cpp 第 113 / 117 行 STARTUP_JOB 宏往里 Add；第 121 行 DoAllStartupJobs 跑；第 243 行 Empty 清空",
+          "★ 没有 UPROPERTY（它不是 UObject 派生，不需要反射）",
+          "★ 元素类型 FLyraAssetManagerStartupJob 来自第 9 行 include"
+        ]
+      }
+    ],
+    "usage": "第 149 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "private:（第二个）+ Tab 空行",
+    "kind": "api",
+    "line": 152,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "private:",
+    "desc": "第二个 private 区（第 152~161 行）：已加载资产集合与它的锁；★ 紧跟下一行是「一个 Tab 的空行」（原 .h 第 111 行）。",
+    "types": [
+      {
+        "name": "第二个 private 区",
+        "line": 152,
+        "desclist": [
+          "第 152 行 private:（★ 第二次出现）",
+          "第 154 行是一个 Tab 的空行（`'\\t'`）—— 源项目原文，别写成纯空行",
+          "第 156~158 行：UPROPERTY() LoadedAssets",
+          "第 161 行：FCriticalSection LoadedAssetsCritical"
+        ]
+      }
+    ],
+    "usage": "第 152 行原样写 private:，第 154 行按一次 Tab 再回车。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY() TSet<TObjectPtr<const UObject>> LoadedAssets;",
+    "kind": "field",
+    "line": 156,
+    "endLine": 158,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tUPROPERTY()",
+    "desc": "已加载资产集合，第 156~158 行；★ 空括号 UPROPERTY()（只注册反射）。",
+    "types": [
+      {
+        "name": "UPROPERTY()",
+        "line": 156,
+        "desclist": [
+          "第 156 行空括号：只注册反射（让 GC 追踪、不被回收），不给编辑器、不让蓝图访问",
+          "★ 空括号不能省略成 UPROPERTY —— 没有括号就变成普通成员、不参与 GC 引用"
+        ]
+      },
+      {
+        "name": "LoadedAssets",
+        "line": 158,
+        "desclist": [
+          "第 158 行字段本体：TSet<TObjectPtr<const UObject>>",
+          "★ 元素是 TObjectPtr<const UObject> —— 「指向 const UObject 的智能指针」",
+          "使用点：.cpp 第 89 行 LoadedAssets.Add(Asset)；第 97 / 102 行 DumpLoadedAssets 遍历与 Num()",
+          "作用：所有「GetAsset 加载并 bKeepInMemory=true」的资产都留在这里，防被 GC 回收"
+        ]
+      }
+    ],
+    "usage": "第 156 行写 \tUPROPERTY()，第 158 行写 \tTSet<TObjectPtr<const UObject>> LoadedAssets;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "FCriticalSection LoadedAssetsCritical;",
+    "kind": "field",
+    "line": 161,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "\tFCriticalSection LoadedAssetsCritical;",
+    "desc": "保护 LoadedAssets 的临界区锁；★ 没有 UPROPERTY（不是反射类型）。",
+    "types": [
+      {
+        "name": "LoadedAssetsCritical",
+        "line": 161,
+        "desclist": [
+          "第 161 行字段本体：FCriticalSection",
+          "使用点：.cpp 第 88 行 FScopeLock LoadedAssetsLock(&LoadedAssetsCritical);",
+          "为什么需要锁：AddLoadedAsset 可能被任意线程调（加载线程）",
+          "★ 不是 UObject 派生 → 不能写 UPROPERTY，直接是普通成员"
+        ]
+      }
+    ],
+    "usage": "第 161 行照抄整行（末尾分号）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "template<typename AssetType> AssetType* ULyraAssetManager::GetAsset(...)",
+    "kind": "method",
+    "line": 168,
+    "endLine": 202,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "template<typename AssetType>",
+    "desc": "模板函数 GetAsset 的实现（.h 文件尾），第 168~202 行：按软对象指针取资产，未加载则同步加载。",
+    "types": [
+      {
+        "name": "template<typename AssetType>",
+        "line": 168,
+        "desclist": [
+          "第 168 行模板形参 AssetType",
+          "★ 模板函数定义必须放 .h（放 .cpp 别的编译单元看不到实现 → 链接失败）",
+          "★ 与第 58 行声明同款"
+        ]
+      },
+      {
+        "name": "GetAsset 签名",
+        "line": 170,
+        "desclist": [
+          "第 170 行 AssetType* ULyraAssetManager::GetAsset(const TSoftObjectPtr<AssetType>& AssetPointer, bool bKeepInMemory)",
+          "★ 注意这里没有默认值（默认值 = true 只写在声明处第 60 行）",
+          "返回 AssetType*（可能为空）"
+        ]
+      },
+      {
+        "name": "LoadedAsset",
+        "line": 173,
+        "desclist": [
+          "第 173 行局部结果指针，默认 nullptr",
+          "全程只靠它承载结果：先查软指针、再同步加载、最后 return"
+        ]
+      },
+      {
+        "name": "AssetPointer.ToSoftObjectPath()",
+        "line": 176,
+        "desclist": [
+          "第 176 行把 TSoftObjectPtr 转成 FSoftObjectPath（软路径）",
+          "★ 为什么转：IsValid() 与 SynchronousLoadAsset 都要软路径",
+          "用 const 引用接住，避免拷贝"
+        ]
+      },
+      {
+        "name": "AssetPath.IsValid()",
+        "line": 179,
+        "desclist": [
+          "第 179 行路径有效才继续；无效直接跳到第 201 行 return nullptr",
+          "外层 if 包住第 180~198 行整块逻辑"
+        ]
+      },
+      {
+        "name": "AssetPointer.Get()",
+        "line": 182,
+        "desclist": [
+          "第 182 行先问软指针：资产可能已在内存里（不触发加载）",
+          "返回 nullptr 表示还没加载 → 第 184 行走同步加载"
+        ]
+      },
+      {
+        "name": "SynchronousLoadAsset(AssetPath)",
+        "line": 187,
+        "desclist": [
+          "第 187 行同步加载（内部走 StreamableManager 或 LoadObject）",
+          "结果 Cast<AssetType> 后赋给 LoadedAsset",
+          "★ 第 226 行 GetSubclass 里是同款写法，只是 Cast<UClass>"
+        ]
+      },
+      {
+        "name": "ensureAlwaysMsgf(...)",
+        "line": 189,
+        "desclist": [
+          "第 189 行 LoadedAsset 为空时打日志（带格式化消息）",
+          "TEXT(\"Failed to load asset [%s]\") 的 %s 填 AssetPointer.ToString()",
+          "★ ensureAlways 不是崩溃 —— 打完日志继续往下走（最终返回 nullptr）"
+        ]
+      },
+      {
+        "name": "bKeepInMemory",
+        "line": 193,
+        "desclist": [
+          "第 193 行 if (LoadedAsset && bKeepInMemory)",
+          "为 true（默认）时第 196 行调用 Get().AddLoadedAsset(Cast<UObject>(LoadedAsset))",
+          "作用：加进第 158 行的 LoadedAssets 集合，防止被 GC 回收"
+        ]
+      },
+      {
+        "name": "Get().AddLoadedAsset(...)",
+        "line": 196,
+        "desclist": [
+          "第 196 行 Get() 拿单例（第 53 行声明），再调 AddLoadedAsset（第 103 行声明）",
+          "Cast<UObject>(LoadedAsset) 把 AssetType* 转成 UObject*",
+          "实现里加 FScopeLock 保护（.cpp 第 88 行）"
+        ]
+      }
+    ],
+    "usage": "第 168 行写 template<typename AssetType>，第 170 行照抄签名，第 171 行 {、第 202 行 } 收尾。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "template<typename AssetType> TSubclassOf<AssetType> ULyraAssetManager::GetSubclass(...)",
+    "kind": "method",
+    "line": 207,
+    "endLine": 241,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\System\\LyraAssetManager.h",
+    "raw": "template<typename AssetType>",
+    "desc": "模板函数 GetSubclass 的实现（.h 文件尾），第 207~241 行：按软类指针取子类，未加载则同步加载。",
+    "types": [
+      {
+        "name": "template<typename AssetType>",
+        "line": 207,
+        "desclist": [
+          "第 207 行模板形参 AssetType",
+          "★ 与第 168 行同款"
+        ]
+      },
+      {
+        "name": "GetSubclass 签名",
+        "line": 209,
+        "desclist": [
+          "第 209 行 TSubclassOf<AssetType> ULyraAssetManager::GetSubclass(const TSoftClassPtr<AssetType>& AssetPointer, bool bKeepInMemory)",
+          "★ 这里没有默认值（默认值 = true 只写在声明处第 67 行）",
+          "返回 TSubclassOf<AssetType>（不是指针）",
+          "★ 与 GetAsset 的差异：形参是 TSoftClassPtr、返回 TSubclassOf"
+        ]
+      },
+      {
+        "name": "LoadedSubclass",
+        "line": 212,
+        "desclist": [
+          "第 212 行局部结果句柄（TSubclassOf<AssetType>），默认空",
+          "TSubclassOf 默认构造为空类句柄（相当于 nullptr 的 UClass*）",
+          "★ 不是指针，没有用 nullptr 初始化"
+        ]
+      },
+      {
+        "name": "AssetPointer.ToSoftObjectPath()",
+        "line": 215,
+        "desclist": [
+          "第 215 行把 TSoftClassPtr 转成 FSoftObjectPath",
+          "★ 两种软指针都有 ToSoftObjectPath() —— 统一成软路径后走同一套加载"
+        ]
+      },
+      {
+        "name": "AssetPointer.Get()",
+        "line": 221,
+        "desclist": [
+          "第 221 行先问软类指针：类可能已在内存里",
+          "取出来的是 UClass*，隐式转成 TSubclassOf<AssetType>",
+          "为空 → 第 223 行走同步加载"
+        ]
+      },
+      {
+        "name": "Cast<UClass>(SynchronousLoadAsset(AssetPath))",
+        "line": 226,
+        "desclist": [
+          "第 226 行同步加载后 Cast<UClass>（★ 不是 Cast<AssetType>）",
+          "为什么：类资产的 UObject 就是 UClass 本身",
+          "赋值给 TSubclassOf<AssetType> 时带类型约束检查"
+        ]
+      },
+      {
+        "name": "ensureAlwaysMsgf(...)",
+        "line": 228,
+        "desclist": [
+          "第 228 行失败日志，文案是 \"Failed to load asset class [%s]\"",
+          "★ 与第 189 行的文案差一个 class 字（源项目原文，别写成一样的）"
+        ]
+      },
+      {
+        "name": "Get().AddLoadedAsset(...)",
+        "line": 235,
+        "desclist": [
+          "第 235 行与第 196 行同款：加载成功且 bKeepInMemory 时加进 LoadedAssets",
+          "Cast<UObject>(LoadedSubclass) 把 TSubclassOf 转成 UObject*"
+        ]
+      }
+    ],
+    "usage": "第 207 行写 template<typename AssetType>，第 209 行照抄签名，第 210 行 {、第 241 行 } 收尾。",
+    "frequency": "必然有"
+  }
+]
