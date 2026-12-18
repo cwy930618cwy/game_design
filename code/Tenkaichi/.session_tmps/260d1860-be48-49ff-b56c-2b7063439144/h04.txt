@@ -1,0 +1,40 @@
+// 版权声明：Epic Games 保留所有权利
+
+// 只编译一次
+#pragma once
+
+// 引入 GAS 执行计算基类头；UGameplayEffectExecutionCalculation（本类的父类）在这里
+#include "GameplayEffectExecutionCalculation.h"
+
+// UHT 生成的反射代码；★ 必须是最后一个 include，名字与本 .h 同名
+#include "LyraDamageExecution.generated.h"
+
+// 前置声明 UObject；★ 本文件其实用不到（源项目原文，照抄）
+class UObject;
+
+
+/**
+ * ULyraDamageExecution
+ *
+ *	GameplayEffect 用来对生命属性施加伤害的 Execution（执行计算）。
+ */
+// 声明为 UCLASS；★ 空括号
+UCLASS()
+// 继承 GE 执行计算基类；★ 没有 LYRAGAME_API
+class ULyraDamageExecution : public UGameplayEffectExecutionCalculation
+{
+	// UHT 生成的样板代码
+	GENERATED_BODY()
+
+// 访问修饰符 public
+public:
+
+	// 构造函数声明（实现在 .cpp 第 30~33 行）
+	ULyraDamageExecution();
+
+// 访问修饰符 protected
+protected:
+
+	// 覆写：执行计算（算伤害 → 输出 Damage 修饰器）
+	virtual void Execute_Implementation(const FGameplayEffectCustomExecutionParameters& ExecutionParams, FGameplayEffectCustomExecutionOutput& OutExecutionOutput) const override;
+};

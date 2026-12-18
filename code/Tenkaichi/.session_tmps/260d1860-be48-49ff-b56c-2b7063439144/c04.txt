@@ -1,0 +1,202 @@
+// 版权声明：Epic Games 保留所有权利
+
+// 引入自己的头文件
+#include "LyraDamageExecution.h"
+// 引入生命属性集头（S10 第 3 轮已建）
+#include "AbilitySystem/Attributes/LyraHealthSet.h"
+// 引入战斗属性集头（S10 第 2 轮已建）
+#include "AbilitySystem/Attributes/LyraCombatSet.h"
+// 引入 GE 上下文头（S10 第 19 轮才建）
+#include "AbilitySystem/LyraGameplayEffectContext.h"
+// 引入能力来源接口头（S06 已建）
+#include "AbilitySystem/LyraAbilitySourceInterface.h"
+// 引入世界头；UWorld 需要
+#include "Engine/World.h"
+// 引入队伍子系统头（S09 第 6 轮已建）
+#include "Teams/LyraTeamSubsystem.h"
+
+// UE5 新特性：内联 UHT 生成的反射代码；参数必须与头文件名一致（不含 .h）
+#include UE_INLINE_GENERATED_CPP_BY_NAME(LyraDamageExecution)
+
+// 捕获定义容器：把要读的属性（BaseDamage）包装成 CaptureDefinition
+struct FDamageStatics
+{
+	// 捕获定义：BaseDamage 从 Source（发起方）取
+	FGameplayEffectAttributeCaptureDefinition BaseDamageDef;
+
+	// 构造函数：给捕获定义赋值
+	FDamageStatics()
+	{
+		// 三实参：属性 / 捕获来源（Source 发起方）/ 快照（true）
+		BaseDamageDef = FGameplayEffectAttributeCaptureDefinition(ULyraCombatSet::GetBaseDamageAttribute(), EGameplayEffectAttributeCaptureSource::Source, true);
+	}
+};
+
+// 单例函数：返回文件作用域的 FDamageStatics（只构造一次）
+static FDamageStatics& DamageStatics()
+{
+	// 静态局部变量：第一次调用时构造
+	static FDamageStatics Statics;
+	// 返回它的引用
+	return Statics;
+}
+
+
+// 构造函数：把 BaseDamage 的捕获定义注册进 RelevantAttributesToCapture
+ULyraDamageExecution::ULyraDamageExecution()
+{
+	// 告诉 GAS：我要读 BaseDamage
+	RelevantAttributesToCapture.Add(DamageStatics().BaseDamageDef);
+}
+
+// 覆写 Execute_Implementation：算出最终伤害后输出一个 Damage 修饰器
+void ULyraDamageExecution::Execute_Implementation(const FGameplayEffectCustomExecutionParameters& ExecutionParams, FGameplayEffectCustomExecutionOutput& OutExecutionOutput) const
+{
+// 只在服务器代码里编译（客户端算伤害没意义）
+#if WITH_SERVER_CODE
+	// 取本次 GE 的 Spec
+	const FGameplayEffectSpec& Spec = ExecutionParams.GetOwningSpec();
+	// 从 Spec 的上下文里取出 Lyra 版上下文（ExtractEffectContext 是静态方法）
+	FLyraGameplayEffectContext* TypedContext = FLyraGameplayEffectContext::ExtractEffectContext(Spec.GetContext());
+	// 必须非空
+	check(TypedContext);
+
+	// 源标签（发起方）
+	const FGameplayTagContainer* SourceTags = Spec.CapturedSourceTags.GetAggregatedTags();
+	// 目标标签（受击方）
+	const FGameplayTagContainer* TargetTags = Spec.CapturedTargetTags.GetAggregatedTags();
+
+	// 聚合求值参数
+	FAggregatorEvaluateParameters EvaluateParameters;
+	// 把源标签填进去
+	EvaluateParameters.SourceTags = SourceTags;
+	// 把目标标签填进去
+	EvaluateParameters.TargetTags = TargetTags;
+
+	// 结果：基础伤害，默认 0
+	float BaseDamage = 0.0f;
+	// 计算捕获到的 BaseDamage 数值
+	ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(DamageStatics().BaseDamageDef, EvaluateParameters, BaseDamage);
+
+	// 取上下文里的物理造成者
+	const AActor* EffectCauser = TypedContext->GetEffectCauser();
+	// 取上下文里的命中结果（可能为空）
+	const FHitResult* HitActorResult = TypedContext->GetHitResult();
+
+	// 命中的 Actor，默认空
+	AActor* HitActor = nullptr;
+	// 命中位置，默认零向量
+	FVector ImpactLocation = FVector::ZeroVector;
+	// 命中法线，默认零向量
+	FVector ImpactNormal = FVector::ZeroVector;
+	// 射线起点，默认零向量
+	FVector StartTrace = FVector::ZeroVector;
+	// 射线终点，默认零向量
+	FVector EndTrace = FVector::ZeroVector;
+
+	// 命中 Actor、表面、部位、距离都要看有没有命中结果
+	// 直接施加（没打中目标）的 Effect 永远不带命中结果，必须回退到默认信息
+	if (HitActorResult)
+	{
+		// 取命中结果引用
+		const FHitResult& CurHitResult = *HitActorResult;
+		// 从 HitObjectHandle 取 Actor
+		HitActor = CurHitResult.HitObjectHandle.FetchActor();
+		// 取到 Actor 了
+		if (HitActor)
+		{
+			// 命中位置
+			ImpactLocation = CurHitResult.ImpactPoint;
+			// 命中法线
+			ImpactNormal = CurHitResult.ImpactNormal;
+			// 射线起点
+			StartTrace = CurHitResult.TraceStart;
+			// 射线终点
+			EndTrace = CurHitResult.TraceEnd;
+		}
+	}
+
+	// 处理「没有命中结果」或「命中结果没给出 Actor」的情况
+	UAbilitySystemComponent* TargetAbilitySystemComponent = ExecutionParams.GetTargetAbilitySystemComponent();
+	// 还没拿到 HitActor
+	if (!HitActor)
+	{
+		// 退回到目标的 Avatar Actor（属性集所在的那个 Actor）
+		HitActor = TargetAbilitySystemComponent ? TargetAbilitySystemComponent->GetAvatarActor_Direct() : nullptr;
+		// 取到了
+		if (HitActor)
+		{
+			// 用 Actor 的位置当命中位置
+			ImpactLocation = HitActor->GetActorLocation();
+		}
+	}
+
+	// 应用队伍伤害 / 自伤等规则
+	float DamageInteractionAllowedMultiplier = 0.0f;
+	// 有命中目标才判断
+	if (HitActor)
+	{
+		// 取队伍子系统
+		ULyraTeamSubsystem* TeamSubsystem = HitActor->GetWorld()->GetSubsystem<ULyraTeamSubsystem>();
+		// 子系统必须存在
+		if (ensure(TeamSubsystem))
+		{
+			// 能造成伤害 → 乘 1.0；不能（同队 / 无效）→ 乘 0.0
+			DamageInteractionAllowedMultiplier = TeamSubsystem->CanCauseDamage(EffectCauser, HitActor) ? 1.0 : 0.0;
+		}
+	}
+
+	// 计算距离
+	double Distance = WORLD_MAX;
+
+	// 上下文里存了原点
+	if (TypedContext->HasOrigin())
+	{
+		// 用原点与命中位置算距离
+		Distance = FVector::Dist(TypedContext->GetOrigin(), ImpactLocation);
+	}
+	// 否则用造成者的位置
+	else if (EffectCauser)
+	{
+		// 用造成者位置与命中位置算距离
+		Distance = FVector::Dist(EffectCauser->GetActorLocation(), ImpactLocation);
+	}
+	// 两样都没有
+	else
+	{
+		// 报警告：算不出伤害来源位置，回退到 WORLD_MAX
+		ensureMsgf(false, TEXT("Damage Calculation cannot deduce a source location for damage coming from %s; Falling back to WORLD_MAX dist!"), *GetPathNameSafe(Spec.Def));
+	}
+
+	// 应用能力来源的倍率修饰器
+	float PhysicalMaterialAttenuation = 1.0f;
+	// 距离衰减，默认 1
+	float DistanceAttenuation = 1.0f;
+	// 上下文带能力来源接口
+	if (const ILyraAbilitySourceInterface* AbilitySource = TypedContext->GetAbilitySource())
+	{
+		// 上下文带物理材质
+		if (const UPhysicalMaterial* PhysMat = TypedContext->GetPhysicalMaterial())
+		{
+			// 问能力来源：这个物理材质的衰减倍率
+			PhysicalMaterialAttenuation = AbilitySource->GetPhysicalMaterialAttenuation(PhysMat, SourceTags, TargetTags);
+		}
+
+		// 问能力来源：这个距离的衰减倍率
+		DistanceAttenuation = AbilitySource->GetDistanceAttenuation(Distance, SourceTags, TargetTags);
+	}
+	// 距离衰减不小于 0
+	DistanceAttenuation = FMath::Max(DistanceAttenuation, 0.0f);
+
+	// 钳制是在「伤害折算成 -Health」时才做的
+	const float DamageDone = FMath::Max(BaseDamage * DistanceAttenuation * PhysicalMaterialAttenuation * DamageInteractionAllowedMultiplier, 0.0f);
+
+	// 最终伤害大于 0 才输出
+	if (DamageDone > 0.0f)
+	{
+		// 输出一个 Damage 修饰器（会被 HealthSet 的 PostExecute 折算成 -Health）
+		OutExecutionOutput.AddOutputModifier(FGameplayModifierEvaluatedData(ULyraHealthSet::GetDamageAttribute(), EGameplayModOp::Additive, DamageDone));
+	}
+// 服务器代码条件编译结束
+#endif // #if WITH_SERVER_CODE
+}
