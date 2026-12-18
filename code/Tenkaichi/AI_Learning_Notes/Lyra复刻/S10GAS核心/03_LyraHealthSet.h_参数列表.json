@@ -1,0 +1,865 @@
+[
+  {
+    "name": "版权行",
+    "kind": "header",
+    "line": 1,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "// 版权声明：Epic Games 保留所有权利",
+    "desc": "第一行的 Epic 版权声明（已译中文）。",
+    "usage": "第 1 行照抄这行中文版权注释。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#pragma once",
+    "kind": "header",
+    "line": 4,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "#pragma once",
+    "desc": "头文件防重复包含。",
+    "usage": "第 4 行原样写 #pragma once。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"AbilitySystemComponent.h\"",
+    "kind": "using",
+    "line": 7,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "#include \"AbilitySystemComponent.h\"",
+    "desc": "引入 GAS 能力系统组件头；FGameplayAttributeData、ATTRIBUTE_ACCESSORS 用到的宏都在这里。",
+    "types": [
+      {
+        "name": "FGameplayAttributeData",
+        "line": 108,
+        "desclist": [
+          "第 108 / 113 / 130 / 135 行四个属性字段的类型",
+          "里面有 BaseValue 与 CurrentValue 两个值",
+          "作用：GAS 属性不是 float，而是它"
+        ]
+      },
+      {
+        "name": "GAMEPLAYATTRIBUTE_* 宏",
+        "line": 57,
+        "desclist": [
+          "第 57 / 59 / 61 / 63 行 ATTRIBUTE_ACCESSORS 宏展开用到的四个 GAMEPLAYATTRIBUTE_* 宏都在这里",
+          "第 80 / 85 行的 FGameplayAttributeData 形参类型也来自这里"
+        ]
+      }
+    ],
+    "usage": "第 7 行原样写 #include \"AbilitySystemComponent.h\"；漏掉时第 108 行报 C2027。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraAttributeSet.h\"",
+    "kind": "using",
+    "line": 9,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "#include \"LyraAttributeSet.h\"",
+    "desc": "引入 Lyra 属性集基类头（S10 第 1 轮已建）；ULyraAttributeSet 与 FLyraAttributeEvent 在这里。",
+    "types": [
+      {
+        "name": "ULyraAttributeSet",
+        "line": 45,
+        "desclist": [
+          "第 45 行 class ULyraHealthSet : public ULyraAttributeSet 的基类",
+          "第 100 行 ClampAttribute 的形参 FGameplayAttribute 也与它配套"
+        ]
+      },
+      {
+        "name": "FLyraAttributeEvent",
+        "line": 66,
+        "desclist": [
+          "第 66 / 69 / 72 行三个 mutable 委托成员的类型",
+          "它是 S10 01 号 .h 第 42 行声明的 6 参数多播委托"
+        ]
+      }
+    ],
+    "usage": "第 9 行原样写 #include \"LyraAttributeSet.h\"；漏掉时第 45 行报 C2504。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"NativeGameplayTags.h\"",
+    "kind": "using",
+    "line": 11,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "#include \"NativeGameplayTags.h\"",
+    "desc": "引入原生标签头；UE_DECLARE_GAMEPLAY_TAG_EXTERN 宏在这里。",
+    "types": [
+      {
+        "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN",
+        "line": 22,
+        "desclist": [
+          "第 22 / 24 / 26 / 28 / 30 行五个原生标签声明用的宏",
+          "对应 .cpp 第 26 / 28 / 30 / 32 / 34 行的 UE_DEFINE_GAMEPLAY_TAG 定义",
+          "作用：在 C++ 里直接声明并注册 GameplayTag，不用 ini 配置"
+        ]
+      }
+    ],
+    "usage": "第 11 行原样写 #include \"NativeGameplayTags.h\"；漏掉时第 22 行报宏未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "#include \"LyraHealthSet.generated.h\"",
+    "kind": "using",
+    "line": 14,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "#include \"LyraHealthSet.generated.h\"",
+    "desc": "UHT 生成的反射代码；必须是最后一个 include，名字与本 .h 同名。",
+    "usage": "第 14 行原样写 #include \"LyraHealthSet.generated.h\"；放前面会报 generated.h must be the last include。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class UObject;",
+    "kind": "api",
+    "line": 17,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "class UObject;",
+    "desc": "前置声明 UObject；本文件其实用不到（源项目原文，照抄）。",
+    "types": [
+      {
+        "name": "UObject",
+        "line": 17,
+        "desclist": [
+          "第 17 行前置声明 —— 本 .h 里没有一处直接用 UObject",
+          "Epic 的 .h 习惯写法，照抄别删"
+        ]
+      }
+    ],
+    "usage": "第 17 行原样写 class UObject;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FFrame;",
+    "kind": "api",
+    "line": 19,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "struct FFrame;",
+    "desc": "前置声明 FFrame；本文件其实用不到（源项目原文，照抄）。",
+    "types": [
+      {
+        "name": "FFrame",
+        "line": 19,
+        "desclist": [
+          "第 19 行前置声明 —— 本 .h 里没有一处用到 FFrame",
+          "Epic 的 .h 习惯写法，照抄别删"
+        ]
+      }
+    ],
+    "usage": "第 19 行原样写 struct FFrame;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_Damage)",
+    "kind": "api",
+    "line": 22,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_Damage);",
+    "desc": "声明原生标签 TAG_Gameplay_Damage（定义在 .cpp 第 26 行）。",
+    "types": [
+      {
+        "name": "TAG_Gameplay_Damage",
+        "line": 22,
+        "desclist": [
+          "第 22 行声明；.cpp 第 26 行 UE_DEFINE_GAMEPLAY_TAG(TAG_Gameplay_Damage, \"Gameplay.Damage\") 给它定义",
+          "标签字符串是 \"Gameplay.Damage\"（点分路径）"
+        ]
+      }
+    ],
+    "usage": "第 22 行原样写 UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_Damage);；漏掉时 .cpp 第 26 行报未定义。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_DamageImmunity)",
+    "kind": "api",
+    "line": 24,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_DamageImmunity);",
+    "desc": "声明原生标签 TAG_Gameplay_DamageImmunity（伤害免疫，.cpp 第 28 行定义）。",
+    "types": [
+      {
+        "name": "TAG_Gameplay_DamageImmunity",
+        "line": 24,
+        "desclist": [
+          "第 24 行声明；.cpp 第 28 行定义，字符串 \"Gameplay.DamageImmunity\"",
+          ".cpp 第 124 行 PreGameplayEffectExecute 里用它判断目标是否免疫伤害"
+        ]
+      }
+    ],
+    "usage": "第 24 行原样写 UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_DamageImmunity);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_DamageSelfDestruct)",
+    "kind": "api",
+    "line": 26,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_DamageSelfDestruct);",
+    "desc": "声明原生标签 TAG_Gameplay_DamageSelfDestruct（自爆伤害，.cpp 第 30 行定义）。",
+    "types": [
+      {
+        "name": "TAG_Gameplay_DamageSelfDestruct",
+        "line": 26,
+        "desclist": [
+          "第 26 行声明；.cpp 第 30 行定义，字符串 \"Gameplay.Damage.SelfDestruct\"",
+          ".cpp 第 121 / 163 行用它判断是不是自爆伤害（自爆不受免疫 / GodMode 保护）"
+        ]
+      }
+    ],
+    "usage": "第 26 行原样写 UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_DamageSelfDestruct);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_FellOutOfWorld)",
+    "kind": "api",
+    "line": 28,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_FellOutOfWorld);",
+    "desc": "声明原生标签 TAG_Gameplay_FellOutOfWorld（掉出世界，.cpp 第 32 行定义）。",
+    "types": [
+      {
+        "name": "TAG_Gameplay_FellOutOfWorld",
+        "line": 28,
+        "desclist": [
+          "第 28 行声明；.cpp 第 32 行定义，字符串 \"Gameplay.Damage.FellOutOfWorld\"",
+          "本文件里没被直接引用（留给 S11 的伤害组件用）"
+        ]
+      }
+    ],
+    "usage": "第 28 行原样写 UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Gameplay_FellOutOfWorld);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Lyra_Damage_Message)",
+    "kind": "api",
+    "line": 30,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Lyra_Damage_Message);",
+    "desc": "声明原生标签 TAG_Lyra_Damage_Message（伤害消息，.cpp 第 34 行定义）。",
+    "types": [
+      {
+        "name": "TAG_Lyra_Damage_Message",
+        "line": 30,
+        "desclist": [
+          "第 30 行声明；.cpp 34 行定义，字符串 \"Lyra.Damage.Message\"",
+          ".cpp 第 196 行 Message.Verb = TAG_Lyra_Damage_Message 用它当消息 Verb"
+        ]
+      }
+    ],
+    "usage": "第 30 行原样写 UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Lyra_Damage_Message);。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "struct FGameplayEffectModCallbackData;",
+    "kind": "api",
+    "line": 33,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "struct FGameplayEffectModCallbackData;",
+    "desc": "前置声明 GE 执行回调数据；第 88 / 90 行的形参类型。",
+    "types": [
+      {
+        "name": "FGameplayEffectModCallbackData",
+        "line": 88,
+        "desclist": [
+          "第 88 行 PreGameplayEffectExecute(FGameplayEffectModCallbackData& Data) 的形参类型",
+          "第 90 行 PostGameplayEffectExecute(...) 同理",
+          "完整定义在 GameplayEffectExtension.h（.cpp 第 16 行 include）"
+        ]
+      }
+    ],
+    "usage": "第 33 行原样写 struct FGameplayEffectModCallbackData;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "类说明块注释",
+    "kind": "comment_block",
+    "line": 36,
+    "endLine": 41,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "/**",
+    "desc": "ULyraHealthSet 的 Doxygen 块注释（第 36~41 行），已译成中文。",
+    "usage": "第 36~41 行写块注释（/** … */），内容照抄中文版。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UCLASS(BlueprintType)",
+    "kind": "api",
+    "line": 43,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "UCLASS(BlueprintType)",
+    "desc": "声明为 UCLASS 并允许蓝图当变量类型。",
+    "types": [
+      {
+        "name": "BlueprintType",
+        "line": 43,
+        "desclist": [
+          "蓝图里可把这个类当变量类型",
+          "与 02 号 ULyraCombatSet 的 UCLASS(BlueprintType) 同款"
+        ]
+      }
+    ],
+    "usage": "第 43 行原样写 UCLASS(BlueprintType)。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "class ULyraHealthSet : public ULyraAttributeSet",
+    "kind": "class",
+    "line": 45,
+    "endLine": 136,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "class ULyraHealthSet : public ULyraAttributeSet",
+    "desc": "属性集本类，第 45~136 行；继承 ULyraAttributeSet（S10 01 号），没有 LYRAGAME_API。",
+    "types": [
+      {
+        "name": "GENERATED_BODY()",
+        "line": 48,
+        "desclist": [
+          "第 48 行 UHT 生成的样板代码",
+          "必须在 `{` 之后、任何成员之前"
+        ]
+      },
+      {
+        "name": "public:（第 51 行）",
+        "line": 51,
+        "desclist": [
+          "第 51 行第一个访问区：构造函数 / 四个 ATTRIBUTE_ACCESSORS / 三个 mutable 委托",
+          "范围：第 54~72 行"
+        ]
+      },
+      {
+        "name": "protected:（第 75 行）",
+        "line": 75,
+        "desclist": [
+          "第 75 行 protected 区：两个 OnRep + 五个钩子 + ClampAttribute",
+          "范围：第 78~100 行"
+        ]
+      },
+      {
+        "name": "private:（第 103 行）",
+        "line": 103,
+        "desclist": [
+          "第 103 行 private 区：四个属性 + 三个 bool/float 快照",
+          "范围：第 106~135 行"
+        ]
+      }
+    ],
+    "usage": "第 45 行照抄整行，第 46 行 {、第 136 行 }; 收尾（分号不能少）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ULyraHealthSet();",
+    "kind": "constructor",
+    "line": 54,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tULyraHealthSet();",
+    "desc": "构造函数声明；实现在 .cpp 第 37~49 行。",
+    "types": [
+      {
+        "name": "构造函数",
+        "line": 54,
+        "desclist": [
+          "第 54 行无参数构造函数声明",
+          "实现在 .cpp 第 37 行：: Health(100.0f) / , MaxHealth(100.0f) + 三个标记清零",
+          "★ 无参数（与 02 号 ULyraCombatSet 一样，不是 = FObjectInitializer::Get()）"
+        ]
+      }
+    ],
+    "usage": "第 54 行照抄整行（一个 Tab 缩进）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ATTRIBUTE_ACCESSORS(ULyraHealthSet, Health)",
+    "kind": "macro",
+    "line": 57,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tATTRIBUTE_ACCESSORS(ULyraHealthSet, Health);",
+    "desc": "为 Health 属性生成四个存取函数（宏定义在 S10 01 号 .h 第 27 行）。",
+    "types": [
+      {
+        "name": "ATTRIBUTE_ACCESSORS",
+        "line": 57,
+        "desclist": [
+          "第 57 行宏调用：生成 GetHealthAttribute() / GetHealth() / SetHealth() / InitHealth()",
+          "第 2 个实参 Health 必须与第 108 行的字段名一致",
+          "★ 末尾有分号（宏本身末尾不带分号）"
+        ]
+      }
+    ],
+    "usage": "第 57 行照抄整行；漏掉第 108 行的 Health 字段或名字不一致会报「未声明标识符」。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ATTRIBUTE_ACCESSORS(ULyraHealthSet, MaxHealth)",
+    "kind": "macro",
+    "line": 59,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tATTRIBUTE_ACCESSORS(ULyraHealthSet, MaxHealth);",
+    "desc": "为 MaxHealth 属性生成四个存取函数。",
+    "types": [
+      {
+        "name": "ATTRIBUTE_ACCESSORS",
+        "line": 59,
+        "desclist": [
+          "第 59 行宏调用：生成 GetMaxHealthAttribute() / GetMaxHealth() / SetMaxHealth() / InitMaxHealth()",
+          "对应第 113 行的 MaxHealth 字段"
+        ]
+      }
+    ],
+    "usage": "第 59 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ATTRIBUTE_ACCESSORS(ULyraHealthSet, Healing)",
+    "kind": "macro",
+    "line": 61,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tATTRIBUTE_ACCESSORS(ULyraHealthSet, Healing);",
+    "desc": "为 Meta 属性 Healing 生成四个存取函数。",
+    "types": [
+      {
+        "name": "ATTRIBUTE_ACCESSORS",
+        "line": 61,
+        "desclist": [
+          "第 61 行宏调用：生成 GetHealingAttribute() / GetHealing() / SetHealing() / InitHealing()",
+          "对应第 130 行的 Healing 字段",
+          ".cpp 第 222 / 227 行用到 GetHealingAttribute() / GetHealing() / SetHealing(0)"
+        ]
+      }
+    ],
+    "usage": "第 61 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "ATTRIBUTE_ACCESSORS(ULyraHealthSet, Damage)",
+    "kind": "macro",
+    "line": 63,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tATTRIBUTE_ACCESSORS(ULyraHealthSet, Damage);",
+    "desc": "为 Meta 属性 Damage 生成四个存取函数。",
+    "types": [
+      {
+        "name": "ATTRIBUTE_ACCESSORS",
+        "line": 63,
+        "desclist": [
+          "第 63 行宏调用：生成 GetDamageAttribute() / GetDamage() / SetDamage() / InitDamage()",
+          "对应第 135 行的 Damage 字段",
+          ".cpp 第 115 / 188 行用到 GetDamageAttribute()"
+        ]
+      }
+    ],
+    "usage": "第 63 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "mutable FLyraAttributeEvent OnHealthChanged;",
+    "kind": "field",
+    "line": 66,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tmutable FLyraAttributeEvent OnHealthChanged;",
+    "desc": "生命变化时广播的多播委托；mutable 让它在 const 成员函数里也能广播。",
+    "types": [
+      {
+        "name": "OnHealthChanged",
+        "line": 66,
+        "desclist": [
+          "第 66 行 mutable 多播委托成员（非 UPROPERTY）",
+          "类型 FLyraAttributeEvent 来自 S10 01 号 .h 第 42 行（6 参数多播委托）",
+          "广播点：.cpp 第 79 行（OnRep_Health）/ 第 248 行（PostGameplayEffectExecute）",
+          "★ 为什么加 mutable：要在 const 成员函数里广播"
+        ]
+      }
+    ],
+    "usage": "第 66 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "mutable FLyraAttributeEvent OnMaxHealthChanged;",
+    "kind": "field",
+    "line": 69,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tmutable FLyraAttributeEvent OnMaxHealthChanged;",
+    "desc": "最大生命变化时广播的多播委托。",
+    "types": [
+      {
+        "name": "OnMaxHealthChanged",
+        "line": 69,
+        "desclist": [
+          "第 69 行 mutable 多播委托成员",
+          "广播点：.cpp 第 101 行（OnRep_MaxHealth）/ 第 241 行（PostGameplayEffectExecute）"
+        ]
+      }
+    ],
+    "usage": "第 69 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "mutable FLyraAttributeEvent OnOutOfHealth;",
+    "kind": "field",
+    "line": 72,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tmutable FLyraAttributeEvent OnOutOfHealth;",
+    "desc": "生命归零时广播的多播委托。",
+    "types": [
+      {
+        "name": "OnOutOfHealth",
+        "line": 72,
+        "desclist": [
+          "第 72 行 mutable 多播委托成员",
+          "广播点：.cpp 第 85 行（OnRep_Health，客户端）/ 第 255 行（PostGameplayEffectExecute，服务器）"
+        ]
+      }
+    ],
+    "usage": "第 72 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UFUNCTION() OnRep_Health",
+    "kind": "method",
+    "line": 80,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tvoid OnRep_Health(const FGameplayAttributeData& OldValue);",
+    "desc": "复制回调声明：Health 变化时触发（.cpp 第 64~90 行实现）。",
+    "types": [
+      {
+        "name": "OnRep_Health",
+        "line": 80,
+        "desclist": [
+          "第 80 行声明；第 78 行 UFUNCTION() 包着它",
+          "形参 const FGameplayAttributeData& OldValue —— 旧值",
+          "实现在 .cpp 第 64~90 行：GAMEPLAYATTRIBUTE_REPNOTIFY + 广播委托"
+        ]
+      }
+    ],
+    "usage": "第 78 行写 UFUNCTION()，第 80 行照抄声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UFUNCTION() OnRep_MaxHealth",
+    "kind": "method",
+    "line": 85,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tvoid OnRep_MaxHealth(const FGameplayAttributeData& OldValue);",
+    "desc": "复制回调声明：MaxHealth 变化时触发（.cpp 第 93~102 行实现）。",
+    "types": [
+      {
+        "name": "OnRep_MaxHealth",
+        "line": 85,
+        "desclist": [
+          "第 85 行声明；第 83 行 UFUNCTION() 包着它",
+          "形参 const FGameplayAttributeData& OldValue",
+          "实现在 .cpp 第 93~102 行"
+        ]
+      }
+    ],
+    "usage": "第 83 行写 UFUNCTION()，第 85 行照抄声明。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual bool PreGameplayEffectExecute(...) override;",
+    "kind": "method",
+    "line": 88,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tvirtual bool PreGameplayEffectExecute(FGameplayEffectModCallbackData& Data) override;",
+    "desc": "GE 执行前的拦截钩子；返回 false 就取消本次执行（.cpp 第 105~154 行）。",
+    "types": [
+      {
+        "name": "PreGameplayEffectExecute",
+        "line": 88,
+        "desclist": [
+          "第 88 行 virtual ... override 声明",
+          "实现在 .cpp 第 105~154 行：目标有 TAG_Gameplay_DamageImmunity 或 Cheat_GodMode（非自爆）→ 伤害改 0 并 return false",
+          "还把当前 Health / MaxHealth 记进 HealthBeforeAttributeChange / MaxHealthBeforeAttributeChange"
+        ]
+      }
+    ],
+    "usage": "第 88 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void PostGameplayEffectExecute(...) override;",
+    "kind": "method",
+    "line": 90,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tvirtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data) override;",
+    "desc": "GE 执行后的处理钩子（.cpp 第 157~260 行）：把 Damage / Healing 折算进 Health。",
+    "types": [
+      {
+        "name": "PostGameplayEffectExecute",
+        "line": 90,
+        "desclist": [
+          "第 90 行声明，实现在 .cpp 第 157~260 行",
+          "形参是 const 引用（Pre 那个不是 const）",
+          "里面处理 Damage / Healing / Health / MaxHealth 四种属性 + 广播三个委托"
+        ]
+      }
+    ],
+    "usage": "第 90 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void PreAttributeBaseChange(...) const override;",
+    "kind": "method",
+    "line": 93,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tvirtual void PreAttributeBaseChange(const FGameplayAttribute& Attribute, float& NewValue) const override;",
+    "desc": "属性基础值变化前的钩子；**带 const**（.cpp 第 263~270 行）。",
+    "types": [
+      {
+        "name": "PreAttributeBaseChange",
+        "line": 93,
+        "desclist": [
+          "第 93 行声明 —— ★ 末尾带 const（另外两个钩子不带）",
+          "形参 float& NewValue（引用，直接改）",
+          "实现在 .cpp 第 263~270 行：先调父类，再 ClampAttribute"
+        ]
+      }
+    ],
+    "usage": "第 93 行照抄整行（末尾 const 不能漏）。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void PreAttributeChange(...) override;",
+    "kind": "method",
+    "line": 95,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tvirtual void PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue) override;",
+    "desc": "属性当前值变化前的钩子（.cpp 第 273~280 行）。",
+    "types": [
+      {
+        "name": "PreAttributeChange",
+        "line": 95,
+        "desclist": [
+          "第 95 行声明（不带 const）",
+          "实现在 .cpp 第 273~280 行：先调父类，再 ClampAttribute"
+        ]
+      }
+    ],
+    "usage": "第 95 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "virtual void PostAttributeChange(...) override;",
+    "kind": "method",
+    "line": 97,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tvirtual void PostAttributeChange(const FGameplayAttribute& Attribute, float OldValue, float NewValue) override;",
+    "desc": "属性变化后的钩子（.cpp 第 283~310 行）：MaxHealth 变小时把 Health 压到新上限。",
+    "types": [
+      {
+        "name": "PostAttributeChange",
+        "line": 97,
+        "desclist": [
+          "第 97 行声明（3 个形参：Attribute / OldValue / NewValue）",
+          "实现在 .cpp 第 283~310 行：MaxHealth 变小时 ApplyModToAttribute(..., Override, NewValue)；生命回升清 bOutOfHealth"
+        ]
+      }
+    ],
+    "usage": "第 97 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "void ClampAttribute(...) const;",
+    "kind": "method",
+    "line": 100,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tvoid ClampAttribute(const FGameplayAttribute& Attribute, float& NewValue) const;",
+    "desc": "钳制属性值：Health 限 [0, MaxHealth]、MaxHealth 至少 1（.cpp 第 313~327 行）。",
+    "types": [
+      {
+        "name": "ClampAttribute",
+        "line": 100,
+        "desclist": [
+          "第 100 行声明 —— 末尾 const",
+          "实现在 .cpp 第 313~327 行：FMath::Clamp(NewValue, 0.0f, GetMaxHealth()) / FMath::Max(NewValue, 1.0f)",
+          "调用方：.cpp 第 269 / 279 行（两个 Pre 钩子）"
+        ]
+      }
+    ],
+    "usage": "第 100 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Health, ...) Health",
+    "kind": "field",
+    "line": 106,
+    "endLine": 108,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tUPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_Health, Category = \"Lyra|Health\", Meta = (HideFromModifiers, AllowPrivateAccess = true))",
+    "desc": "当前生命属性，第 106~108 行；对修饰器隐藏（HideFromModifiers），只有执行能改它。",
+    "types": [
+      {
+        "name": "UPROPERTY(BlueprintReadOnly, ...)",
+        "line": 106,
+        "desclist": [
+          "第 106 行 UPROPERTY 说明符：BlueprintReadOnly + ReplicatedUsing = OnRep_Health + Category = \"Lyra|Health\" + Meta = (HideFromModifiers, AllowPrivateAccess = true)",
+          "★ 这里 ReplicatedUsing 与 Meta 的 = 两边**有空格**（对比第 128 / 133 行无空格）",
+          "★ HideFromModifiers：修饰器不能改它，只有 Execution 能改",
+          "★ Meta 大写 M"
+        ]
+      },
+      {
+        "name": "Health",
+        "line": 108,
+        "desclist": [
+          "第 108 行字段本体：FGameplayAttributeData Health",
+          "对应第 57 行 ATTRIBUTE_ACCESSORS(ULyraHealthSet, Health)",
+          "初值 100（.cpp 第 39 行 : Health(100.0f)）"
+        ]
+      }
+    ],
+    "usage": "第 106 行照抄 UPROPERTY(...)，第 108 行照抄 FGameplayAttributeData Health;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxHealth, ...) MaxHealth",
+    "kind": "field",
+    "line": 111,
+    "endLine": 113,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tUPROPERTY(BlueprintReadOnly, ReplicatedUsing = OnRep_MaxHealth, Category = \"Lyra|Health\", Meta = (AllowPrivateAccess = true))",
+    "desc": "当前最大生命属性，第 111~113 行（GE 可以改它，所以它也是属性）。",
+    "types": [
+      {
+        "name": "UPROPERTY 说明符",
+        "line": 111,
+        "desclist": [
+          "第 111 行 UPROPERTY：与第 106 行同款，但 Meta 里**没有 HideFromModifiers**",
+          "ReplicatedUsing = OnRep_MaxHealth（= 两边有空格）"
+        ]
+      },
+      {
+        "name": "MaxHealth",
+        "line": 113,
+        "desclist": [
+          "第 113 行字段本体：FGameplayAttributeData MaxHealth",
+          "对应第 59 行 ATTRIBUTE_ACCESSORS(ULyraHealthSet, MaxHealth)",
+          "初值 100（.cpp 第 41 行 : MaxHealth(100.0f)）"
+        ]
+      }
+    ],
+    "usage": "第 111 行照抄 UPROPERTY(...)，第 113 行照抄 FGameplayAttributeData MaxHealth;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "bool bOutOfHealth;",
+    "kind": "field",
+    "line": 116,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tbool bOutOfHealth;",
+    "desc": "记录「生命是否已归零」；没有 UPROPERTY（纯 C++ 成员）。",
+    "types": [
+      {
+        "name": "bOutOfHealth",
+        "line": 116,
+        "desclist": [
+          "第 116 行字段：bool，标记生命是否已归零",
+          "没有 UPROPERTY（不需要反射 / 复制）",
+          "读写点：.cpp 第 44 / 82 / 89 / 252 / 259 / 305 / 308 行"
+        ]
+      }
+    ],
+    "usage": "第 116 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "float MaxHealthBeforeAttributeChange;",
+    "kind": "field",
+    "line": 119,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tfloat MaxHealthBeforeAttributeChange;",
+    "desc": "记下任何变化之前的最大生命（纯 C++ 成员）。",
+    "types": [
+      {
+        "name": "MaxHealthBeforeAttributeChange",
+        "line": 119,
+        "desclist": [
+          "第 119 行字段：float，变化前的最大生命快照",
+          "写入：.cpp 第 46 行（构造清零）/ 第 150 行（Pre 钩子）",
+          "读取：.cpp 第 241 行（广播 OnMaxHealthChanged 时当 OldValue）"
+        ]
+      }
+    ],
+    "usage": "第 119 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "float HealthBeforeAttributeChange;",
+    "kind": "field",
+    "line": 121,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tfloat HealthBeforeAttributeChange;",
+    "desc": "记下任何变化之前的当前生命（纯 C++ 成员）。",
+    "types": [
+      {
+        "name": "HealthBeforeAttributeChange",
+        "line": 121,
+        "desclist": [
+          "第 121 行字段：float，变化前的当前生命快照",
+          "写入：.cpp 第 48 行（构造清零）/ 第 148 行（Pre 钩子）",
+          "读取：.cpp 第 245 / 248 / 255 行（比较是否变化、当 OldValue）"
+        ]
+      }
+    ],
+    "usage": "第 121 行照抄整行。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadOnly, Category=\"Lyra|Health\", Meta=(AllowPrivateAccess=true)) Healing",
+    "kind": "field",
+    "line": 128,
+    "endLine": 130,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tUPROPERTY(BlueprintReadOnly, Category=\"Lyra|Health\", Meta=(AllowPrivateAccess=true))",
+    "desc": "Meta 属性 Healing（一次性治疗输入），第 128~130 行。",
+    "types": [
+      {
+        "name": "UPROPERTY 说明符",
+        "line": 128,
+        "desclist": [
+          "第 128 行 UPROPERTY：BlueprintReadOnly + Category=\"Lyra|Health\" + Meta=(AllowPrivateAccess=true)",
+          "★ 这里 `Category=` 与 `Meta=(` **等号两边无空格**（对比第 106 / 111 行有空格）",
+          "没有 ReplicatedUsing（Meta 属性不复制）"
+        ]
+      },
+      {
+        "name": "Healing",
+        "line": 130,
+        "desclist": [
+          "第 130 行字段本体：FGameplayAttributeData Healing",
+          "对应第 61 行 ATTRIBUTE_ACCESSORS",
+          "用完在 .cpp 第 227 行 SetHealing(0.0f) 清零"
+        ]
+      }
+    ],
+    "usage": "第 128 行照抄 UPROPERTY(...)，第 130 行照抄 FGameplayAttributeData Healing;。",
+    "frequency": "必然有"
+  },
+  {
+    "name": "UPROPERTY(BlueprintReadOnly, Category=\"Lyra|Health\", Meta=(HideFromModifiers, AllowPrivateAccess=true)) Damage",
+    "kind": "field",
+    "line": 133,
+    "endLine": 135,
+    "path": "E:\\ue5\\game_design\\code\\Tenkaichi\\Source\\LyraGame\\AbilitySystem\\Attributes\\LyraHealthSet.h",
+    "raw": "\tUPROPERTY(BlueprintReadOnly, Category=\"Lyra|Health\", Meta=(HideFromModifiers, AllowPrivateAccess=true))",
+    "desc": "Meta 属性 Damage（一次性伤害输入），第 133~135 行。",
+    "types": [
+      {
+        "name": "UPROPERTY 说明符",
+        "line": 133,
+        "desclist": [
+          "第 133 行 UPROPERTY：与第 128 行同款，但 Meta 里**多了 HideFromModifiers**",
+          "`=` 两边无空格（与第 128 行一致）"
+        ]
+      },
+      {
+        "name": "Damage",
+        "line": 135,
+        "desclist": [
+          "第 135 行字段本体：FGameplayAttributeData Damage",
+          "对应第 63 行 ATTRIBUTE_ACCESSORS",
+          "用完在 .cpp 第 219 行 SetDamage(0.0f) 清零"
+        ]
+      }
+    ],
+    "usage": "第 133 行照抄 UPROPERTY(...)，第 135 行照抄 FGameplayAttributeData Damage;。",
+    "frequency": "必然有"
+  }
+]
