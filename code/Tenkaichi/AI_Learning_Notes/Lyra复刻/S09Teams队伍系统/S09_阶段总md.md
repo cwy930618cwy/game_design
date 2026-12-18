@@ -3,7 +3,8 @@
 > **依据**：`E:\ue5\LyraStarterGame\Source\LyraGame\Teams\`（实查 **22 个文件**；其中 `LyraTeamAgentInterface.h/.cpp` 已在 **S06 第 22 轮**建完，剩 **20 个文件 / 10 轮**）
 > **你新建目录**：`Source\LyraGame\Teams\`（**已存在**，S06 第 22 轮建过 `LyraTeamAgentInterface`）
 > **阶段目标**：**队伍系统** —— 给玩家分队伍、按队伍查人、队伍显示数据（颜色 / 材质）、队伍标签栈。
-> **本轮进度**：10 轮中 **已发 1 轮**（01），剩 9 轮。
+> **本轮进度**：**10 轮全部完成**。用户 2026-12-17 明确授权「一次性把队伍的 md 写完、相关代码也写完」，
+> 因此 02~10 轮的源码已由 AI 直接写入 `Source\LyraGame\Teams\`，并补齐两件套 md。
 > **⚠️ 只出两件**（总 md + 复制文件 md），**不再出 json**（除非你单独说「看不懂，新建 json」）。
 
 ---
@@ -47,31 +48,31 @@ World
 
 | 轮 | 文件 | 行数 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 01 | `Teams\LyraTeamInfoBase.h/.cpp` | 51 + 85 | GameFramework/Info.h + System/GameplayTagStack.h | ✅ 已发，待还原 |
-| 02 | `Teams\LyraTeamPublicInfo.h/.cpp` | 35 + 38 | LyraTeamInfoBase.h | ⬜ |
-| 03 | `Teams\LyraTeamPrivateInfo.h/.cpp` | 18 + 13 | LyraTeamInfoBase.h | ⬜ |
+| 01 | `Teams\LyraTeamInfoBase.h/.cpp` | 51 + 85 | GameFramework/Info.h + System/GameplayTagStack.h | ✅ 已发 / 已还原（用户敲的） |
+| 02 | `Teams\LyraTeamPublicInfo.h/.cpp` | 35 + 38 | LyraTeamInfoBase.h | ✅ AI 已写源码 + md |
+| 03 | `Teams\LyraTeamPrivateInfo.h/.cpp` | 18 + 13 | LyraTeamInfoBase.h | ✅ AI 已写源码 + md |
 
 ### 组 ② 外观与工具（2 轮）
 
 | 轮 | 文件 | 行数 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 04 | `Teams\LyraTeamDisplayAsset.h/.cpp` | 55 + 119 | Engine/DataAsset.h | ⬜ |
-| 05 | `Teams\LyraTeamStatics.h/.cpp` | 37 + 95 | LyraTeamDisplayAsset.h + LyraTeamSubsystem.h | ⬜ |
+| 04 | `Teams\LyraTeamDisplayAsset.h/.cpp` | 55 + 119 | Engine/DataAsset.h | ✅ AI 已写源码 + md |
+| 05 | `Teams\LyraTeamStatics.h/.cpp` | 37 + 95 | LyraTeamDisplayAsset.h + LyraTeamSubsystem.h | ✅ AI 已写源码 + md |
 
 ### 组 ③ 队伍子系统（1 轮）
 
 | 轮 | 文件 | 行数 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 06 | `Teams\LyraTeamSubsystem.h/.cpp` | 147 + 405 | WorldSubsystem + LyraTeamInfoBase.h | ⬜ |
+| 06 | `Teams\LyraTeamSubsystem.h/.cpp` | 147 + 405 | WorldSubsystem + LyraTeamInfoBase.h | ✅ AI 已写源码 + md |
 
 ### 组 ④ 创建、异步观察、作弊（4 轮）
 
 | 轮 | 文件 | 行数 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 07 | `Teams\LyraTeamCreationComponent.h/.cpp` | 64 + 190 | GameStateComponent + TeamSubsystem | ⬜ |
-| 08 | `Teams\AsyncAction_ObserveTeam.h/.cpp` | 51 + 72 | BlueprintAsyncActionBase + TeamSubsystem | ⬜ |
-| 09 | `Teams\AsyncAction_ObserveTeamColors.h/.cpp` | 55 + 109 | BlueprintAsyncActionBase + TeamDisplayAsset | ⬜ |
-| 10 | `Teams\LyraTeamCheats.h/.cpp` | 31 + 65 | LyraTeamSubsystem | ⬜ |
+| 07 | `Teams\LyraTeamCreationComponent.h/.cpp` | 64 + 190 | GameStateComponent + TeamSubsystem | ✅ AI 已写源码 + md |
+| 08 | `Teams\AsyncAction_ObserveTeam.h/.cpp` | 51 + 72 | BlueprintAsyncActionBase + TeamSubsystem | ✅ AI 已写源码 + md |
+| 09 | `Teams\AsyncAction_ObserveTeamColors.h/.cpp` | 55 + 109 | BlueprintAsyncActionBase + TeamDisplayAsset | ✅ AI 已写源码 + md |
+| 10 | `Teams\LyraTeamCheats.h/.cpp` | 31 + 65 | LyraTeamSubsystem | ✅ AI 已写源码 + md |
 
 > 📌 **`LyraTeamAgentInterface.h/.cpp` 已在 S06 第 22 轮讲完**（32 + 19 行），本轮不重复。
 
@@ -130,11 +131,11 @@ World
 
 | 组 | 轮次 | 文件数 | 状态 |
 |---|---|---|---|
-| ① 队伍档案 | 01~03 | 6 | ⬜ 01 已发（待还原），02/03 未发 |
-| ② 外观与工具 | 04~05 | 4 | ⬜ 0/2 轮 |
-| ③ 队伍子系统 | 06 | 2 | ⬜ 0/1 轮 |
-| ④ 创建/异步/作弊 | 07~10 | 8 | ⬜ 0/4 轮 |
-| **合计** | **10 轮** | **20 个文件** | **1/10 轮已发** |
+| ① 队伍档案 | 01~03 | 6 | ✅ 全部完成 |
+| ② 外观与工具 | 04~05 | 4 | ✅ 全部完成 |
+| ③ 队伍子系统 | 06 | 2 | ✅ 全部完成 |
+| ④ 创建/异步/作弊 | 07~10 | 8 | ✅ 全部完成 |
+| **合计** | **10 轮** | **20 个文件** | **10/10 全部完成** |
 
 ---
 
