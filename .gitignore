@@ -62,3 +62,6 @@
 # 确保提交 .uproject 文件
 !.gitignore
 !*.uproject
+
+# CodeBuddy 项目数据目录
+code/Nexus/.codebuddy/
