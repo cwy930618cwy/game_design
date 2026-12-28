@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "CommonGame",
+	"Description": "通用游戏实例基类。",
+	"Category": "Gameplay",
+	"CreatedBy": "Epic Games, Inc.",
+	"CanContainContent": false,
+	"Modules": [
+		{
+			"Name": "CommonGame",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}
