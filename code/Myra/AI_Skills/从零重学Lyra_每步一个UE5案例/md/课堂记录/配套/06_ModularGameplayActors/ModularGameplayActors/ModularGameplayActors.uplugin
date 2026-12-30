@@ -1,0 +1,16 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0",
+    "FriendlyName": "Modular Gameplay Actors",
+    "Description": "Myra 教学版的模块化角色父类",
+    "Category": "Gameplay",
+    "CanContainContent": false,
+    "EnabledByDefault": true,
+    "Modules": [
+        { "Name": "ModularGameplayActors", "Type": "Runtime", "LoadingPhase": "Default" }
+    ],
+    "Plugins": [
+        { "Name": "ModularGameplay", "Enabled": true }
+    ]
+}
