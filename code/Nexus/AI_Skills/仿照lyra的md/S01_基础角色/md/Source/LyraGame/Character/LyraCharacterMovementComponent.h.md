@@ -2,6 +2,8 @@
 
 [S01 操作首页](../../../00_从蓝图新建角色.md)
 
+[原版 Lyra 使用例子 · 蹲着按跳跃，谁调用了 CanAttemptJump？](LyraCharacterMovementComponent_原版使用例子_蹲着按跳跃.md)
+
 项目文件为 [Source/LyraGame/Character/LyraCharacterMovementComponent.h](../../../../../../../Source/LyraGame/Character/LyraCharacterMovementComponent.h)。Lyra 对照路径为 `Source/LyraGame/Character/LyraCharacterMovementComponent.h`。
 
 ## 它在角色中负责什么

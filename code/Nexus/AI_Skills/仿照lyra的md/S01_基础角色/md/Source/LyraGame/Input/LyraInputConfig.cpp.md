@@ -2,6 +2,10 @@
 
 [S01 操作首页](../../../00_从蓝图新建角色.md)
 
+[第 28 课 · 怎么用 InputTag.Move 找到 IA_Move？](../../../从零开始/28_怎么用InputTag.Move找到IA_Move_LyraInputConfig.cpp.md)
+
+[原版源码答疑 · 谁在什么时候调用 FindNativeInputActionForTag？](../../../答疑/28_谁在什么时候调用FindNativeInputActionForTag.md)
+
 项目文件为 [Source/LyraGame/Input/LyraInputConfig.cpp](../../../../../../../Source/LyraGame/Input/LyraInputConfig.cpp)。Lyra 对照路径为 `Source/LyraGame/Input/LyraInputConfig.cpp`。
 
 ## 它在角色中负责什么

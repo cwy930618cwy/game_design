@@ -10,6 +10,8 @@
 
 [用 LyraCharacter 举例 · 已经写了 ExtraModuleNames，UE 搜蓝图父类时还要看什么？](../答疑/04补充3_写了ExtraModuleNames为什么还要注册_UE怎么搜到LyraCharacter.md)
 
+[对照第 06 课 · 主游戏模块的注册宏多做了什么？](../答疑/06_主游戏模块和普通模块的注册宏有什么区别.md)
+
 上节课你写了 [`public class LyraGame : ModuleRules`](../../../../学习仿照lyra项目/Source/LyraGame/LyraGame.Build.cs#L5)。这段 C# 给构建工具看，告诉它怎么编译 `LyraGame`。
 
 **编译好以后，UE 加载 `LyraGame` 时，要创建哪个 C++ 类的对象？** 今天的答案只有一个名字，`FLyraGameModule`。
@@ -98,3 +100,5 @@ UE 加载模块时会调用它的 `StartupModule()`。我们没有重写这个�
 这次只保存一个文件。最后认一下两个名字，**`LyraGame` 是模块名，`FLyraGameModule` 是它的 C++ 实现类**。手写目录还没凑齐整个工程，暂时不用编译。
 
 [当前 S01 的实现](../../../../../Source/LyraGame/LyraGameModule.cpp) 与本课写法相同。[本机 Lyra 原版](E:/ue5/LyraStarterGame5.6/LyraStarterGame/Source/LyraGame/LyraGameModule.cpp) 还显式重写了两个空方法 `StartupModule()` 和 `ShutdownModule()`。S01 省去了这两个空方法，保留相同的类名、父类和注册宏。
+
+[下一课 · 编辑器工具怎么用到游戏代码？](05_编辑器工具怎么用到游戏代码_LyraEditor.Build.cs.md)

@@ -2,6 +2,8 @@
 
 [S01 操作首页](../00_从蓝图新建角色.md)
 
+[第 30 课 · UE 怎么知道要创建 LyraInputComponent？](../从零开始/30_UE怎么知道要创建LyraInputComponent_DefaultInput.ini.md)
+
 项目文件为 [Config/DefaultInput.ini](../../../../../Config/DefaultInput.ini)。Lyra 对照路径为 `Config/DefaultInput.ini`。
 
 ## 它在角色中负责什么

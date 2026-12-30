@@ -2,6 +2,28 @@
 
 [S01 操作首页](../../../00_从蓝图新建角色.md)
 
+[第 17 课 · 怎么把移动组件和相机装到角色上？](../../../从零开始/17_怎么把移动组件和相机装到角色上_LyraCharacter.cpp.md)
+
+[第 18 课 · 角色的胶囊体从哪来，怎么改尺寸？](../../../从零开始/18_角色的胶囊体从哪来_怎么改尺寸_LyraCharacter.cpp.md)
+
+[第 19 课 · 为什么要把角色模型转 −90°？](../../../从零开始/19_为什么要把角色模型转负90度_LyraCharacter.cpp.md)
+
+[第 20 课 · 已经有移动组件了，为什么还要 CastChecked？](../../../从零开始/20_已经有移动组件为什么还要CastChecked_LyraCharacter.cpp.md)
+
+[第 21 课 · 松开 W 后，角色怎么停下来？](../../../从零开始/21_松开W后角色怎么停下来_LyraCharacter.cpp.md)
+
+[第 22 课 · 按 D 向右移动时，角色为什么还能朝前？](../../../从零开始/22_按D向右移动时角色为什么还能朝前_LyraCharacter.cpp.md)
+
+[第 23 课 · 怎么让角色能蹲下？蹲下后有多高？](../../../从零开始/23_角色怎么允许蹲下_蹲下后有多高_LyraCharacter.cpp.md)
+
+[第 24 课 · 转向和眼高为什么直接写在角色上？](../../../从零开始/24_角色转向和眼高为什么直接写在角色上_LyraCharacter.cpp.md)
+
+[第 25 课 · 同一个按键怎么切换蹲下和起身？](../../../从零开始/25_同一个按键怎么切换蹲下和起身_ToggleCrouch.md)
+
+[第 26 课 · 移动组件允许跳跃，为什么蹲着还跳不了？](../../../从零开始/26_移动组件允许跳跃为什么蹲着还跳不了_CanJumpInternal_Implementation.md)
+
+[第 33 课 · 怎么把 PawnExtensionComponent 装到角色上？](../../../从零开始/33_怎么把PawnExtensionComponent装到角色上_LyraCharacter.md)
+
 项目文件为 [Source/LyraGame/Character/LyraCharacter.cpp](../../../../../../../Source/LyraGame/Character/LyraCharacter.cpp)。Lyra 对照路径为 `Source/LyraGame/Character/LyraCharacter.cpp`。
 
 ## 它在角色中负责什么

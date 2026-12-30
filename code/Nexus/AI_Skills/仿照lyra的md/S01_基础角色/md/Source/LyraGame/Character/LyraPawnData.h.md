@@ -2,6 +2,8 @@
 
 [S01 操作首页](../../../00_从蓝图新建角色.md)
 
+[第 31 课 · 角色用哪份输入配置？](../../../从零开始/31_角色用哪份输入配置_LyraPawnData.h.md)
+
 项目文件为 [Source/LyraGame/Character/LyraPawnData.h](../../../../../../../Source/LyraGame/Character/LyraPawnData.h)。Lyra 对照路径为 `Source/LyraGame/Character/LyraPawnData.h`。
 
 ## 它在角色中负责什么

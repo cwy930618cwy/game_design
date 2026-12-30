@@ -2,6 +2,14 @@
 
 [S01 操作首页](../../../00_从蓝图新建角色.md)
 
+[第 16 课 · 角色为什么要声明相机，却不用再声明移动组件？](../../../从零开始/16_角色为什么只声明相机不用再声明移动组件_LyraCharacter.h.md)
+
+[第 25 课 · 同一个按键怎么切换蹲下和起身？](../../../从零开始/25_同一个按键怎么切换蹲下和起身_ToggleCrouch.md)
+
+[第 26 课 · 移动组件允许跳跃，为什么蹲着还跳不了？](../../../从零开始/26_移动组件允许跳跃为什么蹲着还跳不了_CanJumpInternal_Implementation.md)
+
+[第 33 课 · 怎么把 PawnExtensionComponent 装到角色上？](../../../从零开始/33_怎么把PawnExtensionComponent装到角色上_LyraCharacter.md)
+
 项目文件为 [Source/LyraGame/Character/LyraCharacter.h](../../../../../../../Source/LyraGame/Character/LyraCharacter.h)。Lyra 对照路径为 `Source/LyraGame/Character/LyraCharacter.h`。
 
 ## 它在角色中负责什么

@@ -7,6 +7,7 @@ public class CommonGame : ModuleRules
 	public CommonGame(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-		PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine" });
+		// 通用玩家控制器的父类由 ModularGameplayActors 模块提供。
+		PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "ModularGameplayActors" });
 	}
 }

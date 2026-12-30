@@ -1,5 +1,7 @@
 # DefaultEngine.ini · 游戏实例和角色碰撞配置
 
+> **S02 更新**　下文记录 S01 的初始配置。S02 已改用 B_LyraGameMode，保留原有游戏实例和角色碰撞。 [查看 S02](../../../S02_游戏模式与Experience/md/00_从体验到角色出生.md)
+
 [S01 操作首页](../00_从蓝图新建角色.md)
 
 项目文件为 [Config/DefaultEngine.ini](../../../../../Config/DefaultEngine.ini)。Lyra 对照路径为 `Config/DefaultEngine.ini`。

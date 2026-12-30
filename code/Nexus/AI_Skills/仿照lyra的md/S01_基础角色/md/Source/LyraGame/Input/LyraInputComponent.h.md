@@ -2,6 +2,8 @@
 
 [S01 操作首页](../../../00_从蓝图新建角色.md)
 
+[第 29 课 · 怎么把 IA_Move 绑定到 Input_Move？](../../../从零开始/29_怎么把IA_Move绑定到Input_Move_LyraInputComponent.h.md)
+
 项目文件为 [Source/LyraGame/Input/LyraInputComponent.h](../../../../../../../Source/LyraGame/Input/LyraInputComponent.h)。Lyra 对照路径为 `Source/LyraGame/Input/LyraInputComponent.h`。
 
 ## 它在角色中负责什么

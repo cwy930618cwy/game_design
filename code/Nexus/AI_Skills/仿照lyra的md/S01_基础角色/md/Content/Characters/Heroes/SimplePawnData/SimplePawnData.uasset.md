@@ -1,5 +1,7 @@
 # SimplePawnData.uasset · 把角色和输入配置连起来
 
+> **S02 更新**　下文的 Character_Default 是 S01 当时的值。当前主工程的 Pawn Class 已改成 B_SimpleHeroPawn，Input Config 仍为 InputData_Hero。 [查看 S02](../../../../../../S02_游戏模式与Experience/md/00_从体验到角色出生.md)
+
 [S01 操作首页](../../../../00_从蓝图新建角色.md)
 
 项目文件为 `Content/Characters/Heroes/SimplePawnData/SimplePawnData.uasset`。Lyra 对照路径为 `Content/Characters/Heroes/SimplePawnData/SimplePawnData.uasset`。

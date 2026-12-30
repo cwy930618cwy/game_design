@@ -3,10 +3,16 @@
 	"Version": 1,
 	"VersionName": "1.0",
 	"FriendlyName": "CommonGame",
-	"Description": "通用游戏实例基类。",
+	"Description": "通用游戏实例和玩家控制器基类。",
 	"Category": "Gameplay",
 	"CreatedBy": "Epic Games, Inc.",
 	"CanContainContent": false,
+	"Plugins": [
+		{
+			"Name": "ModularGameplayActors",
+			"Enabled": true
+		}
+	],
 	"Modules": [
 		{
 			"Name": "CommonGame",
