@@ -12,6 +12,14 @@ public class Myra : ModuleRules
 
         // 让 Myra 的角色头文件可以使用 AModularCharacter。
 		PublicDependencyModuleNames.Add("ModularGameplayActors");
+		
+		PublicDependencyModuleNames.AddRange(new[]
+		{
+			"EnhancedInput",
+			"GameplayTags"
+		});
+
+		PublicIncludePaths.Add(ModuleDirectory);
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });
 
