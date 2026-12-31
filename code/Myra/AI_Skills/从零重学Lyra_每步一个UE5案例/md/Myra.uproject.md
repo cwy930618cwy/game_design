@@ -33,3 +33,7 @@ UEBridgeMCP 来自本机独立缓存的 [1.19.0 上游提交](https://github.com
 首次从「工具 → 新建 C++ 类」创建角色后，向导会登记 `Myra` 运行时模块。保留现有三个编辑器插件。配套的 [ModularGameplayActors](Plugins/ModularGameplayActors/ModularGameplayActors.uplugin.md) 在自身描述文件中默认启用。主模块通过 [Myra.Build.cs](Source/Myra/Myra.Build.cs.md) 声明对它的依赖。照[第 06 课](课堂记录/06_写出第一个C++角色类.md)操作时不用手动改写本项目描述。
 
 向导生成的文件供查阅：[游戏目标](Source/Myra.Target.cs.md) · [编辑器目标](Source/MyraEditor.Target.cs.md) · [模块头文件](Source/Myra/Myra.h.md) · [模块注册](Source/Myra/Myra.cpp.md)。
+
+## 第 17 课的插件依赖
+
+[Myra.Build.cs](Source/Myra/Myra.Build.cs.md#s17) 开始直接使用 `ModularGameplay` 模块。在 [Myra.uproject 的 Plugins 数组](../../../Myra.uproject#L18) 中也显式启用同名插件，和 [Lyra 5.6.1 的项目声明](C:/ue5/LyraStarterGame5.6/LyraStarterGame/LyraStarterGame.uproject#L64) 一致。详见[第 17 课的头文件报错与插件提示](答疑/17_角色数据与四个初始化状态/02_第17课C1083找不到两个头文件.md)。

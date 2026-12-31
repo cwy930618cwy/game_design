@@ -1,0 +1,6 @@
+{
+    "FileVersion": 3, "Version": 1, "VersionName": "S01",
+    "FriendlyName": "Common Game (Myra S01)",
+    "EnabledByDefault": true, "CanContainContent": false,
+    "Modules": [{ "Name": "CommonGame", "Type": "Runtime", "LoadingPhase": "Default" }]
+}
