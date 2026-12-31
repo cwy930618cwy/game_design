@@ -25,7 +25,7 @@
 | **角色移动 (CharMoveComp)** | 搜「最大行走速度」（Max Walk Speed）。这课只看数值 | `UCharacterMovementComponent`，第 09 课起替换为 `ULyraCharacterMovementComponent` |
 | **网格体 (CharacterMesh0)** | 「骨骼网格体资产」（Skeletal Mesh Asset）可以为空，保留原值 | `USkeletalMeshComponent` |
 
-**这三个组件为什么会自己出现？** 上一课的构造函数先调用了 `Super(ObjectInitializer)`。继承链会走到引擎的 [ACharacter 构造函数](<D:/ue5/Epic Games/UE_5.6/Engine/Source/Runtime/Engine/Private/Character.cpp#L76>)。它负责创建胶囊和[角色移动组件](<D:/ue5/Epic Games/UE_5.6/Engine/Source/Runtime/Engine/Private/Character.cpp#L110>)。你写的那行取得已经存在的胶囊，设置它的默认尺寸。
+**这三个组件为什么会自己出现？** 上一课的构造函数先调用了 `Super(ObjectInitializer)`。继承链会走到引擎的 [ACharacter 构造函数](<C:/ue5/epic/UE_5.6/Engine/Source/Runtime/Engine/Private/Character.cpp#L76>)。它负责创建胶囊和[角色移动组件](<C:/ue5/epic/UE_5.6/Engine/Source/Runtime/Engine/Private/Character.cpp#L110>)。你写的那行取得已经存在的胶囊，设置它的默认尺寸。
 
 ## 3　只改一次半高
 

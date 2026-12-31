@@ -30,7 +30,7 @@
 2. 按 **Win + E** 打开 Windows 文件资源管理器，把下面这行粘到地址栏并回车。
 
    ```text
-   E:\ue5\game_design\code\Myra
+   C:\ue5\game_design\code\Myra
    ```
 
 3. 右键 **`Myra.uproject`**，选 **Generate Visual Studio project files（生成 Visual Studio 项目文件）**。Windows 11 如果没看到，先点「显示更多选项」。这一步会重建 `.sln` 使用的工程清单，用 Rider 开发也适用。
@@ -42,7 +42,7 @@
 
 **建议以后从 Rider 里直接打开 `Myra.uproject`。** Rider 可以直接读取 UE 工程，通常能自动识别外部新增的源码，减少反复生成 Visual Studio 工程的步骤。
 
-1. 在 Rider 里点「文件 → 打开」，选 `E:\ue5\game_design\code\Myra\Myra.uproject`。从 Rider 内部选文件可以避免 Windows 双击时启动 UE 编辑器。
+1. 在 Rider 里点「文件 → 打开」，选 `C:\ue5\game_design\code\Myra\Myra.uproject`。从 Rider 内部选文件可以避免 Windows 双击时启动 UE 编辑器。
 2. 等首次项目加载和索引完成。下次从最近项目打开时，认准后缀 `.uproject`。`Myra.sln` 可以保留。
 3. 如果外部修改的旧文件也经常不更新，打开「设置 → 外观与行为 → 系统设置」，在 **同步外部更改** 下勾选 **切换到 IDE 窗口或打开编辑器标签页时**。这个选项负责[重新读取外部修改](https://www.jetbrains.com/help/rider/System_Settings.html)。使用旧的 `.sln` 时，新增文件仍可能需要刷新清单。
 

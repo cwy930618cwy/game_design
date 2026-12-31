@@ -23,7 +23,7 @@
 
 ## 从这次操作看一行 C++
 
-本次通过 MCP 调用 UE 的编辑器脚本接口。它对应本机引擎的 [ULevelEditorSubsystem::NewLevelFromTemplate](<D:/ue5/Epic Games/UE_5.6/Engine/Source/Editor/LevelEditor/Private/LevelEditorSubsystem.cpp#L401>)。下面是同一次调用的 C++ 写法，用来对照阅读。假设已有指向关卡编辑器子系统的 `LevelEditor`，本课无需往工程粘贴。
+本次通过 MCP 调用 UE 的编辑器脚本接口。它对应本机引擎的 [ULevelEditorSubsystem::NewLevelFromTemplate](<C:/ue5/epic/UE_5.6/Engine/Source/Editor/LevelEditor/Private/LevelEditorSubsystem.cpp#L401>)。下面是同一次调用的 C++ 写法，用来对照阅读。假设已有指向关卡编辑器子系统的 `LevelEditor`，本课无需往工程粘贴。
 
 ```cpp
 // 让关卡编辑器用第二个参数指定的模板创建第一张练习图，把成功与否交给 bCreated。
@@ -85,5 +85,5 @@ StopBlock->SetActorScale3D(FVector(1, 1, 2));
 
 把 `FVector(1, 1, 2)` 对照「缩放」那一行看。第三个数是 Z，这里写 2 表示高度变为原来的 2 倍。做 40 厘米练习时，对应的写法是 `FVector(1, 1, 0.4)`。
 
-[SetActorScale3D 的本机声明](<D:/ue5/Epic Games/UE_5.6/Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h#L1696>) 前面写着 `void`，表示这个调用不返回值。观察它的效果，就看方块的形状和详情中的缩放值。位置由另一项设置控制。
+[SetActorScale3D 的本机声明](<C:/ue5/epic/UE_5.6/Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h#L1696>) 前面写着 `void`，表示这个调用不返回值。观察它的效果，就看方块的形状和详情中的缩放值。位置由另一项设置控制。
 

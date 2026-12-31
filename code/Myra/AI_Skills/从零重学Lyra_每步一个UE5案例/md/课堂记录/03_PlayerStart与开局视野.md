@@ -47,7 +47,7 @@
 
 ## 这一次，C++ 从哪里取位置？
 
-在本机 [GameModeBase.cpp 第 1225 行](<D:/ue5/Epic Games/UE_5.6/Engine/Source/Runtime/Engine/Private/GameModeBase.cpp#L1225>)，默认的角色生成逻辑会读已选出生点的位置。
+在本机 [GameModeBase.cpp 第 1225 行](<C:/ue5/epic/UE_5.6/Engine/Source/Runtime/Engine/Private/GameModeBase.cpp#L1225>)，默认的角色生成逻辑会读已选出生点的位置。
 
 ```cpp
 // StartSpot 是本次选中的出生点，返回的位置交给 StartLocation。

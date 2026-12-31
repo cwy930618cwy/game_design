@@ -21,7 +21,7 @@ ALyraCharacter::ALyraCharacter(const FObjectInitializer& ObjectInitializer)
 
 InitCapsuleSize 的参数按半径、半高排列，单位为厘米。半高 90 对应全高 180。这个类目前沿用引擎移动组件，后续再加入原版角色用到的自定义组件。
 
-[Myra 项目描述](../../../Myra.uproject.md) · [查看引擎的 InitCapsuleSize](<D:/ue5/Epic Games/UE_5.6/Engine/Source/Runtime/Engine/Classes/Components/CapsuleComponent.h#L182>) · [对照蓝图数值](../../../课堂记录/07_用LyraCharacter创建角色蓝图.md)
+[Myra 项目描述](../../../Myra.uproject.md) · [查看引擎的 InitCapsuleSize](<C:/ue5/epic/UE_5.6/Engine/Source/Runtime/Engine/Classes/Components/CapsuleComponent.h#L182>) · [对照蓝图数值](../../../课堂记录/07_用LyraCharacter创建角色蓝图.md)
 
 <!-- S01-STEP-CODE -->
 

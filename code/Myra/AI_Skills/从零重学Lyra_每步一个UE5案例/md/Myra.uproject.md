@@ -2,7 +2,22 @@
 
 [打开 Myra.uproject](../../../Myra.uproject) · [编辑器连接](.codex/config.toml.md) · [回到学习进度](07_上课模板与进度.md)
 
-`EngineAssociation` 是 `5.6`。本次保留了原有的 `ModelingToolsEditorMode`，在 `Plugins` 中启用了两项编辑器工具。两项的 `TargetAllowList` 均为 `Editor`。
+## C 盘的引擎关联
+
+`EngineAssociation` 使用 `../../../epic/UE_5.6`。从 `C:\ue5\game_design\code\Myra` 向上三级到 `C:\ue5`，再进入 `epic\UE_5.6`。目录结构变化时重新核对。源码依据见 UE 5.6.1 的 [FDesktopPlatformBase::GetEngineIdentifierForProject](C:/ue5/epic/UE_5.6/Engine/Source/Developer/DesktopPlatform/Private/DesktopPlatformBase.cpp#L454) 第 454～476 行，它会以项目文件所在目录为基准解析路径。
+
+迁移后，Rider 未能从版本号 `5.6` 找到引擎，也拒绝将绝对路径当作相对路径解析。改为上述相对路径后，Rider 日志出现 `Found Unreal Engine from filepath`，生成了 Win64 Development Editor 配置。若旧解决方案还在引用旧盘符，在 Myra 根目录运行下列 PowerShell 命令重新生成。保留项目和插件源码。
+
+```powershell
+$project = (Resolve-Path -LiteralPath '.\Myra.uproject' -ErrorAction Stop).Path
+& 'C:\ue5\epic\UE_5.6\Engine\Build\BatchFiles\Build.bat' -ProjectFiles "-Project=$project" -Game -Engine -2022
+```
+
+[MyraEditor 构建方法](课堂记录/S01_从空白到角色移动/00_明天从这里开始.md#build)已在新位置验证。UE 编辑器运行和蓝图设置需要单独检查。
+
+## 编辑器插件
+
+保留原有的 `ModelingToolsEditorMode`，在 `Plugins` 中启用了两项编辑器工具。两项的 `TargetAllowList` 均为 `Editor`。
 
 | 插件 | 本课用途 |
 | --- | --- |

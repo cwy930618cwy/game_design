@@ -33,7 +33,7 @@
 APawn* ControlledPawn = PlayerController->GetPawn();
 ```
 
-`GetPawn()` 不需要你填写参数。它把当前控制的 Pawn 交给调用者。这里的 `*` 表示变量保存的是指向对象的指针。如果还没控制任何 Pawn，得到的就是空指针 `nullptr`。[在本机 Controller.h 看 GetPawn](<D:/ue5/Epic Games/UE_5.6/Engine/Source/Runtime/Engine/Classes/GameFramework/Controller.h#L230>)。
+`GetPawn()` 不需要你填写参数。它把当前控制的 Pawn 交给调用者。这里的 `*` 表示变量保存的是指向对象的指针。如果还没控制任何 Pawn，得到的就是空指针 `nullptr`。[在本机 Controller.h 看 GetPawn](<C:/ue5/epic/UE_5.6/Engine/Source/Runtime/Engine/Classes/GameFramework/Controller.h#L230>)。
 
 把两课连起来看。第 03 课的 `PlayerStart` 回答“从哪里开始”，这次的 `GetPawn()` 回答“现在控制谁”。
 

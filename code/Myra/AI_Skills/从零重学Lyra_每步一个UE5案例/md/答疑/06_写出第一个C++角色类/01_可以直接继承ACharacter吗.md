@@ -20,7 +20,7 @@
 GetCapsuleComponent()->InitCapsuleSize(40.0f, 90.0f);
 ```
 
-[引擎的 ACharacter 构造函数](<D:/ue5/Epic Games/UE_5.6/Engine/Source/Runtime/Engine/Private/Character.cpp#L76>) 已经创建了胶囊，稍后又创建了[角色移动组件](<D:/ue5/Epic Games/UE_5.6/Engine/Source/Runtime/Engine/Private/Character.cpp#L110>)。所以两种继承写法都能取得胶囊、调整尺寸、继续做蓝图。至于按 W 能不能走，还需要玩家控制和输入绑定。
+[引擎的 ACharacter 构造函数](<C:/ue5/epic/UE_5.6/Engine/Source/Runtime/Engine/Private/Character.cpp#L76>) 已经创建了胶囊，稍后又创建了[角色移动组件](<C:/ue5/epic/UE_5.6/Engine/Source/Runtime/Engine/Private/Character.cpp#L110>)。所以两种继承写法都能取得胶囊、调整尺寸、继续做蓝图。至于按 W 能不能走，还需要玩家控制和输入绑定。
 
 ## 多一层 AModularCharacter 有什么用？
 
