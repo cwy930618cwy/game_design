@@ -34,7 +34,7 @@
 		},
 		{
 			"Name": "UEBridgeMCP",
-			"Enabled": true,
+			"Enabled": false,
 			"TargetAllowList": [
 				"Editor"
 			]
