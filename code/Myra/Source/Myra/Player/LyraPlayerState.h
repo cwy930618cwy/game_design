@@ -5,17 +5,15 @@
 
 class ULyraPawnData;
 
-// 对照 Lyra Source/LyraGame/Player/LyraPlayerState.h:51, 66, 68, 146-147。
-// Myra 去掉了 AbilitySystem、队伍接口与复制，保留 PawnData 字段与 Get/Set。
+// 玩家状态保存本玩家的角色数据，GameMode 优先从这里取。
 UCLASS()
 class MYRA_API ALyraPlayerState : public APlayerState
 {
     GENERATED_BODY()
 public:
     ALyraPlayerState();
-    // 读取本玩家的角色数据，按请求类型转型。
-    template <class T>
-    const T* GetPawnData() const { return Cast<T>(PawnData); }
+    // 读取本玩家的角色数据。
+    const ULyraPawnData* GetPawnData() const { return PawnData; }
     // 写入本玩家的角色数据。
     void SetPawnData(const ULyraPawnData* InPawnData) { PawnData = InPawnData; }
 private:
